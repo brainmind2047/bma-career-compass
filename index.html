@@ -198,13 +198,20 @@ footer .help{margin-top:26px;padding-top:18px;border-top:1px solid #1d2c47;font-
 .sdlg .err{color:#d93025;font-weight:700;font-size:14px;min-height:1.2em}
 .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
 @media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}.pin{padding:22px 18px}}
+
+.lifeband{background:linear-gradient(135deg,#0b1f3a,#16305a);color:#fff}.lifeband .kicker{color:#f5a524}.lifeband .lead{color:#c9d4e6}.lifeband h2{color:#fff}
+.lifegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.lifegrid a{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:5px solid var(--c);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none}
+.lifegrid a:hover{background:rgba(255,255,255,.12)}.lifegrid b{font-size:18px}.lifegrid span{font-size:14px;color:#c9d4e6}
+.lifeband .jcta{padding-left:0}.lifeband .btn.ghost{color:#fff;border-color:#fff}
+@media(max-width:760px){.lifegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Brain & Mind Academy — home"><img src="img/BMA-logo-horizontal-white.svg" alt="Brain & Mind — B&M The Experts"></a>
   <nav id="nav" aria-label="Main">
-    <a href="#journey" data-hi="यात्रा">Journey</a><a href="#assessment" data-hi="मूल्यांकन">Assessment</a><a href="#plans" data-hi="शुल्क">Fees</a><a href="#report" data-hi="रिपोर्ट">Report</a><a href="#schools" data-hi="स्कूलों के लिए">For schools</a><a href="#faq" data-hi="प्रश्न">FAQ</a><a href="#contact" data-hi="संपर्क">Contact</a>
+    <a href="#journey" data-hi="यात्रा">Journey</a><a href="life/" data-hi="मुफ़्त जाँच">Free checks</a><a href="#assessment" data-hi="मूल्यांकन">Assessment</a><a href="#plans" data-hi="शुल्क">Fees</a><a href="#report" data-hi="रिपोर्ट">Report</a><a href="#schools" data-hi="स्कूलों के लिए">For schools</a><a href="#faq" data-hi="प्रश्न">FAQ</a><a href="#contact" data-hi="संपर्क">Contact</a>
   </nav>
   <button class="lang" id="lang" type="button">हिन्दी</button>
   <a class="btn amber js-snap" href="#" data-hi="मुफ़्त स्नैपशॉट">Free Snapshot</a>
@@ -251,6 +258,21 @@ footer .help{margin-top:26px;padding-top:18px;border-top:1px solid #1d2c47;font-
         <div class="help"><p class="hl" data-hi="BMA कैसे मदद करता है">How BMA helps</p><ul><li data-hi="ताक़तों के अनुसार स्पेशलाइज़ेशन या वैकल्पिक विषय चुनना">Choosing a specialisation or electives that match strengths</li><li data-hi="भविष्य के कौशल की जाँच — AI, संवाद, नेतृत्व">Future-ready skills check — AI fluency, communication, leadership</li><li data-hi="इंटर्नशिप और सर्टिफ़िकेशन योजना; कोर्स बदलना हो तो दोबारा मूल्यांकन">Internship and certification plan; re-assessment if a change of course is needed</li></ul><p class="tools" data-hi="करियर कम्पास · कौशल योजना">Career Compass · Skills plan</p></div></div></li>
   </ol>
   <div class="jcta"><a class="btn amber js-snap" href="#" data-hi="पहला कदम: मुफ़्त स्नैपशॉट">Take the first step: free Snapshot</a><a class="btn ghost js-wa" href="#" data-msg="Hello BMA, I would like to plan my child's career journey with you." data-hi="काउंसलर से बात करें">Talk to a counsellor</a></div>
+</div></section>
+
+<section class="band lifeband"><div class="wrap">
+  <p class="kicker" data-hi="नया · अभी मुफ़्त">New · free for now</p>
+  <h2 data-hi="हर उम्र, हर पड़ाव के लिए मुफ़्त जाँच">Free checks for every age, at every stage</h2>
+  <p class="lead" data-hi="3 मिनट की लाइफ़ चेक से शुरू करें — यह आपको सही जाँच तक ले जाएगी, और हर जाँच के बाद तुरंत रिपोर्ट और योजना मिलती है।">Start with the 3-minute Life Check — it points you to the right check, and every check gives an instant report and plan.</p>
+  <div class="lifegrid">
+    <a href="life/#/m/focus" style="--c:#16a34a"><b data-hi="फ़ोकस और परीक्षा">Focus &amp; Exam</b><span data-hi="11–25 वर्ष">Ages 11–25</span></a>
+    <a href="life/#/m/parent" style="--c:#ea580c"><b data-hi="पेरेंटिंग">Parenting</b><span data-hi="5–18 वर्ष के बच्चों के माता-पिता">Parents of 5–18</span></a>
+    <a href="life/#/m/balance" style="--c:#7c3aed"><b data-hi="जीवन संतुलन">Life Balance</b><span data-hi="18–55 वर्ष">Ages 18–55</span></a>
+    <a href="life/#/m/shift" style="--c:#0891b2"><b data-hi="करियर बदलाव">Career Change</b><span data-hi="22–55 वर्ष">Ages 22–55</span></a>
+    <a href="life/#/m/encore" style="--c:#b45309"><b data-hi="एनकोर (55+)">Encore</b><span data-hi="55+ वर्ष">Ages 55+</span></a>
+    <a href="life/#/m/early" style="--c:#db2777"><b data-hi="शुरुआती वर्ष">Early Years</b><span data-hi="5–10 वर्ष के बच्चों के माता-पिता">Parents of 5–10</span></a>
+  </div>
+  <div class="jcta"><a class="btn amber" href="life/#/check" data-hi="3 मिनट की लाइफ़ चेक शुरू करें">Start the 3-minute Life Check</a><a class="btn ghost" href="life/#/journey" data-hi="पूरी यात्रा देखें">See the whole journey</a></div>
 </div></section>
 
 <section class="band soft" id="assessment"><div class="wrap">
