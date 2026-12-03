@@ -1,642 +1,846 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BMA Career Compass — career &amp; stream guidance, Class 8 to college | Brain &amp; Mind Academy</title>
-<meta name="description" content="Brain & Mind Academy's Career Compass: psychometric career and stream guidance for Class 8 to college — stream selection, best-fit careers, entrance exams and colleges, with counselling. In English and Hindi.">
-<meta name="keywords" content="career counselling, stream selection class 10, psychometric test, career guidance India, करियर काउंसलिंग, स्ट्रीम चयन, Brain and Mind Academy">
-<meta property="og:type" content="website"><meta property="og:title" content="BMA Career Compass — from school to college, with you at every step">
-<meta property="og:description" content="Stream selection, best-fit careers, entrance exams and colleges for Class 8 to college. Free 10-minute Career Snapshot.">
-<meta property="og:locale" content="en_IN"><meta property="og:locale:alternate" content="hi_IN"><meta name="theme-color" content="#0b1f3a">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Brain & Mind Academy","alternateName":"B&M The Experts","description":"Psychometric career and stream guidance for students from Class 8 to college, with counselling, in English and Hindi.","telephone":"+91-9838793949","email":"brainmindspn@gmail.com","areaServed":"IN","knowsLanguage":["en","hi"],"makesOffer":[{"@type":"Offer","name":"Career Compass Report","price":"999","priceCurrency":"INR"},{"@type":"Offer","name":"Report + Counselling","price":"2499","priceCurrency":"INR"},{"@type":"Offer","name":"Family Mentorship","price":"5999","priceCurrency":"INR"},{"@type":"Offer","name":"Career Snapshot","price":"0","priceCurrency":"INR"}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: warm, trustworthy, clear — a counsellor speaking to a parent, not a sales page.
-   IDEA: a compass and a printed career report — the site behaves like the report's cover opening into its pages.
-   PICTURE: the real tool on a laptop and a phone in the hero; real report pages in a page-turning strip.
-   COLOUR and TYPE: BMA brand — navy #0b1f3a, blue #1d4ed8, amber #f5a524 for the main action; Figtree + Noto Sans Devanagari.
-   LAYOUT: navy hero band, then calm white sections; two versions side by side; scroller of report pages; schools; plans; FAQ; contact. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--soft:light-dark(#f4f7fc,#101a2c);--paper:light-dark(#ffffff,#111a2e);--ink:light-dark(#0f1b2d,#e6edf7);--mut:light-dark(#55657a,#9aabc0);--line:light-dark(#e3e9f2,#22314d);--blue:light-dark(#1d4ed8,#7ea6ff);--blue2:light-dark(#eaf1fe,#17233d);--navy:#0b1f3a;--amber:#f5a524;--ok:light-dark(#0f7a52,#4fd39b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip}
-:lang(hi) body{line-height:1.7}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--blue)}
-h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .4em}
-h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:20px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
-.band{padding:clamp(48px,7vw,96px) 0}
-.kicker{font-size:14px;font-weight:800;color:var(--blue);margin:0 0 10px}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:64ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:inherit;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;border:2px solid transparent}
-.btn.amber{background:var(--amber);color:#0b1f3a;box-shadow:0 8px 22px rgba(245,165,36,.32)}.btn.amber:hover{background:#ffb83d}
-.btn.ghost{border-color:currentColor;color:var(--blue);background:transparent}
-.btn.white{border-color:rgba(255,255,255,.55);color:#fff}
-.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
-/* header */
-.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 4px 18px rgba(11,31,58,.25)}
-.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
-.top .logo img{height:38px;width:auto}
-.top nav{display:flex;gap:4px;margin-left:auto}
-.top nav a{color:#dbe4f3;text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px}.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-.lang{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:38px}
-.top .btn{min-height:42px;padding:0 16px;font-size:15px}
-.menu{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
-/* hero */
-.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}
-.hero::after{content:'';position:absolute;inset:auto -10% -40% 40%;height:70%;background:radial-gradient(closest-side,rgba(29,78,216,.55),transparent);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,6vw,88px);position:relative;z-index:1}
-.hero .kicker{color:var(--amber)}
-.hero h1{font-size:clamp(38px,5.2vw,64px);margin-bottom:18px}
-.hero h1 em{font-style:normal;color:var(--amber)}
-.hero .lead{color:#c9d4e6}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0;list-style:none;color:#c9d4e6;font-size:15px}
-.facts b{color:#fff;font-size:18px;margin-right:4px}
-.devices{position:relative;height:480px}
-.laptop{position:absolute;right:0;top:40px;width:88%;border-radius:14px;background:#13294d;padding:10px 10px 14px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.laptop img{border-radius:8px}
-.laptop::after{content:'';position:absolute;left:-4%;right:-4%;bottom:-14px;height:14px;border-radius:0 0 16px 16px;background:linear-gradient(#2a3f64,#1a2b48)}
-.phone{position:absolute;left:0;bottom:0;width:30%;max-width:200px;border-radius:30px;background:#0d1626;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.5);border:1px solid #2a3f64}
-.phone img{border-radius:23px}
-/* versions */
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
-.ver{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
-.ver .tag{align-self:flex-start;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--blue2);color:var(--blue)}
-.ver ul{margin:6px 0 0;padding-left:20px;color:var(--mut)}.ver li{margin:4px 0}
-.ver .out{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-weight:600}
-/* measures */
-.soft{background:var(--soft)}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.m{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
-.m svg{width:38px;height:38px;color:var(--blue);margin-bottom:10px}
-.m h3{font-size:17px;margin-bottom:6px}.m p{margin:0;font-size:15px;color:var(--mut)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;counter-reset:s;list-style:none;padding:0}
-.steps li{position:relative;padding:56px 18px 20px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
-.steps li:first-child::before{background:var(--amber);color:#0b1f3a}
-.steps p{margin:0;font-size:15px;color:var(--mut)}
-/* report strip */
-.repgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
-.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:thin}
-.strip figure{flex:none;width:min(300px,72vw);margin:0;scroll-snap-align:start}
-.strip img{width:100%;height:auto;border-radius:10px;box-shadow:0 10px 28px rgba(11,31,58,.18);border:1px solid var(--line);background:#fff;aspect-ratio:820/1160;object-fit:cover}
-.strip figcaption{font-size:14px;color:var(--mut);margin-top:10px}
-.stripnav{display:flex;gap:10px;margin-top:4px}
-.stripnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:20px}
-.ticks{list-style:none;padding:0;margin:18px 0}
-.ticks li{position:relative;padding-left:30px;margin:10px 0}
-.ticks li::before{content:'';position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--ok);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3C/svg%3E");}
-.ticks li::after{content:'';position:absolute;left:5px;top:9px;width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
-.shot{border-radius:16px;box-shadow:0 18px 44px rgba(11,31,58,.18);border:1px solid var(--line)}
-/* features */
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px;align-items:start}
-.fcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.fcard .ph{background:linear-gradient(160deg,#0b1f3a,#1d4ed8);padding:24px 24px 0;display:flex;justify-content:center;height:300px;overflow:hidden}
-.fcard .ph img{width:62%;height:auto;align-self:flex-start;border-radius:22px 22px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.35)}
-.fcard .tx{padding:20px 22px 24px}.fcard p{margin:0;color:var(--mut);font-size:15px}
-.mini3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
-.mini3 div{border-left:3px solid var(--amber);padding:4px 0 4px 14px}.mini3 b{display:block}.mini3 span{font-size:15px;color:var(--mut)}
-/* schools */
-.schools{background:var(--navy);color:#fff}
-.schools .lead{color:#c9d4e6}.schools .kicker{color:var(--amber)}
-.schools .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-.schools ul{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
-.schools li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
-.schools li b{display:block;color:#fff}.schools li span{color:#c9d4e6;font-size:15px}
-.schools img{border-radius:12px;box-shadow:0 24px 50px rgba(0,0,0,.4);transform:rotate(1.5deg)}
-/* plans */
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
-.plan{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.plan.hot{border:2px solid var(--amber);box-shadow:0 14px 34px rgba(245,165,36,.18)}
-.plan .price{font-size:26px;font-weight:800}
-.plan ul{padding-left:18px;margin:6px 0 14px;color:var(--mut);font-size:15px}
-.plan .btn{margin-top:auto}
-.note{font-size:14px;color:var(--mut);margin-top:16px}
-/* faq */
-.faq{max-width:860px}
-details{border-bottom:1px solid var(--line);padding:4px 0}
-summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 34px 14px 0;list-style:none;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';position:absolute;right:4px;top:10px;font-size:26px;color:var(--blue);font-weight:400}
-details[open] summary::after{content:'\2013'}
-details p{margin:0 0 16px;color:var(--mut)}
-/* contact */
-.contact .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
-.cinfo p{margin:10px 0}.cinfo b{display:inline-block;min-width:90px}
-form.cf{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:14px}
-.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label span{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.formmsg{font-size:14px;color:var(--mut);margin:0}
-.formerr{font-size:14px;color:light-dark(#b91c1c,#fca5a5);margin:0;min-height:0}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.thanks{text-align:center;padding:20px 10px}.thanks h3{font-size:24px}.thanks .btn{margin-top:12px}
-/* footer */
-footer{background:#081629;color:#b6c3d8;padding:44px 0 30px;font-size:15px}
-footer .grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:30px}
-footer img{height:44px;width:auto;margin-bottom:12px}
-footer a{color:#dbe4f3;text-decoration:none}footer a:hover{text-decoration:underline}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-footer .help{margin-top:26px;padding-top:18px;border-top:1px solid #1d2c47;font-size:14px}
-@media(max-width:1000px){.grid4,.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}.fcard .ph{height:260px}.mini3{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{display:none}.menu{display:block}.top nav.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--navy);padding:10px max(4vw,18px) 18px}}
-@media(max-width:760px){.hero .wrap,.two,.repgrid,.schools .grid,.contact .grid,footer .grid{grid-template-columns:minmax(0,1fr)}.devices{height:min(78vw,420px)}.laptop{top:0}.top .btn{display:none}}
-@media(max-width:560px){.grid4,.plans,.steps,.f2,.mini3{grid-template-columns:minmax(0,1fr)}.top .logo img{height:32px}}
-
-/* journey */
-.track{list-style:none;padding:0;margin:34px 0 0;position:relative}
-.track::before{content:'';position:absolute;left:39px;top:10px;bottom:10px;width:3px;background:linear-gradient(var(--amber),var(--blue));border-radius:3px}
-.stage{display:grid;grid-template-columns:82px minmax(0,1fr);gap:22px;margin:0 0 22px;position:relative}
-.node{width:80px;height:80px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-content:center;text-align:center;border:4px solid var(--bg);box-shadow:0 0 0 3px var(--blue);position:relative;z-index:1}
-.node b{font-size:24px;line-height:1}.node span{font-size:11px;color:#c9d4e6;letter-spacing:.02em}
-.stage:first-child .node{box-shadow:0 0 0 3px var(--amber)}
-.sbody{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 28px;align-items:start;grid-template-rows:auto 1fr}
-.sbody h3{font-size:24px;margin:0}.ask{grid-column:1;margin:4px 0 0;color:var(--mut);font-style:italic;font-size:16px}
-.help{grid-column:2;grid-row:1 / span 2}
-.hl{font-size:13px;font-weight:800;color:var(--blue);margin:0 0 4px}
-.help ul{margin:0;padding-left:18px}.help li{margin:4px 0;font-size:15.5px}
-.tools{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--mut);background:var(--soft);display:inline-block;padding:4px 10px;border-radius:8px}
-.jcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;padding-left:104px}
-/* prices */
-.plan{position:relative}.plan .price{margin:6px 0 0;line-height:1.1}.plan .was{margin:0 0 6px}.plan h3{margin:0}
-.off{align-self:flex-start;font-size:12.5px;font-weight:800;color:#0b1f3a;background:var(--amber);padding:4px 10px;border-radius:999px}
-.was{margin:-4px 0 0;font-size:14px;color:var(--mut)}.was s{font-size:16px;font-weight:700}
-.note s{opacity:.75}
-.price small{font-size:15px;font-weight:600;color:inherit;opacity:.8}
-.sprice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(245,165,36,.5);border-radius:16px;padding:16px 18px;margin:0 0 18px}
-.sprice .price{font-size:30px;font-weight:800;margin:6px 0 2px}.sprice .was{color:#c9d4e6}
-.schools .sprice ul{display:block;margin:0;padding-left:18px;list-style:disc}.schools .sprice li{display:list-item;background:none;border:0;padding:2px 0;color:#c9d4e6;font-size:15px}
-@media(max-width:760px){.sbody{grid-template-columns:minmax(0,1fr)}.help{grid-column:1;grid-row:auto}.track::before{left:27px}.stage{grid-template-columns:56px minmax(0,1fr);gap:12px}.node{width:56px;height:56px}.node b{font-size:17px}.node span{font-size:9px}.jcta{padding-left:0}.sprice{grid-template-columns:minmax(0,1fr)}}
-
-/* payments, testimonials, dialogs */
-.payrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
-.paysafe{margin:0;font-size:14.5px;font-weight:700;color:var(--ok)}
-.refer{margin:0;font-size:14.5px;background:var(--blue2);border-radius:10px;padding:6px 12px}
-.note a,.refer a{color:var(--blue)}
-.js-sample{margin-top:14px}
-.season{display:inline-block;background:var(--amber);color:#0b1f3a;font-weight:800;font-size:14px;border-radius:10px;padding:6px 12px;margin:0 0 10px}
-.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
-.tq{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
-.tq blockquote{margin:0;font-size:16.5px;line-height:1.6}
-.tq figcaption{margin-top:auto;display:flex;flex-direction:column;font-size:14px;color:var(--mut)}.tq figcaption b{color:var(--ink);font-size:15.5px}
-.sdlg,.pdlg{border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35);width:min(480px,calc(100vw - 24px))}
-.pdlg{width:min(760px,calc(100vw - 24px))}
-.sdlg::backdrop,.pdlg::backdrop{background:rgba(5,14,30,.6)}
-.sdlg form{padding:24px;position:relative}.pin{padding:26px 28px;max-height:calc(100dvh - 40px);overflow:auto;position:relative;box-sizing:border-box}
-.sdlg h2,.pdlg h2{font-size:24px;margin:0 40px 8px 0}.pdlg h3{font-size:18px;margin:20px 0 6px}.pdlg p,.pdlg li{font-size:15.5px}.pdlg ul{padding-left:20px}
-.pdlg .hisum{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
-.sdlg label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
-.sdlg input,.sdlg select{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.sdlg .chk{display:flex;gap:10px;font-weight:500;align-items:flex-start}.sdlg .chk input{width:20px;height:20px;flex:none;margin-top:3px}
-.sdlg .hp{position:absolute;left:-9999px;width:1px;height:1px}
-.sdlg .err{color:#d93025;font-weight:700;font-size:14px;min-height:1.2em}
-.x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
-@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}.pin{padding:22px 18px}}
-
-.lifeband{background:linear-gradient(135deg,#0b1f3a,#16305a);color:#fff}.lifeband .kicker{color:#f5a524}.lifeband .lead{color:#c9d4e6}.lifeband h2{color:#fff}
-.lifegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.lifegrid a{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:5px solid var(--c);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none}
-.lifegrid a:hover{background:rgba(255,255,255,.12)}.lifegrid b{font-size:18px}.lifegrid span{font-size:14px;color:#c9d4e6}
-.lifeband .jcta{padding-left:0}.lifeband .btn.ghost{color:#fff;border-color:#fff}
-@media(max-width:760px){.lifegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain &amp; Mind Academy — guidance for every age and stage</title>
+<meta name="description" content="Free self-checks with instant plans from Brain &amp; Mind Academy: focus and exam stress, parenting, life balance, career change, life after 55 and early years — plus Career Compass.">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="canonical" href="https://brainmind2047.github.io/bma-career-compass/">
+<meta property="og:title" content="Brain &amp; Mind Academy — guidance for every age and stage">
+<meta property="og:description" content="Free self-checks with instant plans for students, parents, professionals and life after 55 — plus Career Compass.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--navy:#0b1f3a;--blue:#1d4ed8;--amber:#f5a524;--bg:light-dark(#f6f8fc,#0b1220);--paper:light-dark(#ffffff,#111a2e);--ink:light-dark(#0f1b2d,#e6edf7);--mut:light-dark(#55657a,#9aabc0);--line:light-dark(#dfe6f0,#22314f);--soft:light-dark(#eef3fb,#14203a)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,'Noto Sans Devanagari',system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:light-dark(#1d4ed8,#8fb2ff)}img{max-width:100%;height:auto}
+.top{position:sticky;top:0;z-index:10;background:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;flex-wrap:wrap}
+.brand{flex:none;display:block}.brand img{height:34px;width:auto;max-width:none;display:block}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}.top nav a{color:#dbe5f5;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:10px}.top nav a.on,.top nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+main{max-width:1080px;margin:0 auto;padding:0 18px 40px}
+.hero{padding:56px 0 30px}.kicker{color:var(--amber);font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 12px}h2{font-size:clamp(23px,3.4vw,30px);margin:0 0 14px}h3{margin:0 0 8px;font-size:20px}h4{margin:18px 0 6px;font-size:17px}
+.lead{font-size:19px;color:var(--mut);max-width:760px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:12px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:#fff}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#0b1f3a}.btn.ghost{background:transparent;color:light-dark(#1d4ed8,#8fb2ff);border-color:currentColor}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.sec{padding:34px 0}.sec.soft{background:var(--soft);border-radius:22px;padding:30px 24px;margin:10px 0}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.mod{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s}
+.mod:hover{transform:translateY(-2px)}.mod p{margin:0;color:var(--mut);font-size:16px}.mod .go{margin-top:auto;font-weight:800;color:var(--c)}
+.tag{font-size:13px;font-weight:800;color:var(--mut)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:s}.steps li{background:var(--paper);border-radius:16px;padding:16px;counter-increment:s}.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#0b1f3a;font-weight:800;margin-bottom:6px}.steps b{display:block}.steps span{color:var(--mut);font-size:15px}
+.jmap{list-style:none;padding:0;margin:26px 0;position:relative}.jmap::before{content:'';position:absolute;left:37px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--amber),var(--blue))}
+.jmap li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;margin-bottom:16px;position:relative}
+.jn{width:76px;height:76px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-content:center;text-align:center;z-index:1;border:4px solid var(--bg);box-shadow:0 0 0 3px var(--blue)}.jn b{font-size:17px;line-height:1}.jn span{font-size:11px;color:#c9d4e6}
+.jb{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px}.jb p{margin:0 0 8px}.jw{font-weight:800;font-size:14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:14px;font-weight:800;text-decoration:none;padding:6px 12px;border-radius:999px;border:2px solid var(--c,#1d4ed8);color:var(--c,#1d4ed8);background:transparent}.chip.c-compass{--c:#1d4ed8}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}
+.runner{max-width:760px;margin:0 auto;padding:34px 0}.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 22px}.prog i{display:block;height:100%;background:var(--c,var(--amber));border-radius:8px;transition:width .3s}
+.q{border:0;margin:0 0 20px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px}.q legend{font-weight:700;padding:0;margin-bottom:10px;float:left;width:100%}
+.opts{display:flex;flex-direction:column;gap:8px;clear:both}.opts.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.opt{font:inherit;font-size:16px;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:48px}.opt small{display:block;color:var(--mut);font-size:13px}
+.opt.on{border-color:var(--c,var(--blue));background:light-dark(#eef4ff,#1a2a4d);font-weight:700;box-shadow:inset 0 0 0 1px var(--c,var(--blue))}
+.lk{display:grid;gap:6px;clear:both}.lk5{grid-template-columns:repeat(5,minmax(0,1fr))}.lk4{grid-template-columns:repeat(4,minmax(0,1fr))}.lk .opt{text-align:center;font-size:13.5px;padding:10px 4px;line-height:1.25}
+.s10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;clear:both}.opt.sq{text-align:center;padding:10px 0;font-weight:800}.s10l{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.navb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}.center{text-align:center}.bn{font-size:14px;color:var(--mut);margin:6px 0}
+.link{background:none;border:0;color:light-dark(#1d4ed8,#8fb2ff);font:inherit;text-decoration:underline;cursor:pointer}
+.recs{display:grid;gap:14px;margin-top:18px}.rec{display:block;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:18px;text-decoration:none;color:inherit}.rec.first{box-shadow:0 0 0 3px var(--amber)}.rec p{margin:0;color:var(--mut)}
+.report{max-width:860px}.rhead{padding:30px 0 10px}.ractions{display:flex;gap:10px;flex-wrap:wrap}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:16px 0}.card.hero{border-top:5px solid var(--c)}.card ul,.card ol{padding-left:22px;margin:6px 0}.card li{margin:5px 0}
+.card.safety{border:2px solid #dc2626;background:light-dark(#fff5f5,#2a1215)}.card.safety h3{color:light-dark(#b91c1c,#ff8a80)}
+.bar{margin:10px 0}.bl{display:flex;justify-content:space-between;gap:10px;font-size:15px}.bt{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:4px}.bt i{display:block;height:100%;border-radius:10px}
+.checkin{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:15px}
+.swap td:first-child{color:light-dark(#b91c1c,#ff8a80)}.swap td:last-child{color:light-dark(#15803d,#4fd39b);font-weight:700}
+.tracker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px}.day{font:inherit;font-weight:800;padding:10px 0;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}.day.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.routes{display:grid;gap:10px}.route{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}.route b{display:block;color:light-dark(#1d4ed8,#8fb2ff)}.route span{font-size:15px;color:var(--mut)}
+.send .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.send label{display:block;font-weight:700;font-size:14px}.send input:not([type=checkbox]){width:100%;margin-top:4px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;margin-top:12px}.chk input{width:20px;height:20px;flex:none;margin-top:3px}.err{color:#dc2626;font-weight:700;min-height:1.2em}.ok{color:light-dark(#15803d,#4fd39b)}
+.note{font-size:15px;color:var(--mut);background:var(--soft);padding:10px 14px;border-radius:12px}
+.foot{max-width:1080px;margin:20px auto 0;padding:24px 18px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+@media(max-width:640px){.lk5,.lk4{grid-template-columns:minmax(0,1fr)}.lk .opt{text-align:left;font-size:15px;padding:12px}.s10{grid-template-columns:repeat(5,minmax(0,1fr))}.send .row{grid-template-columns:1fr}.jmap::before{left:27px}.jmap li{grid-template-columns:58px minmax(0,1fr);gap:10px}.jn{width:56px;height:56px}.jn b{font-size:13px}.jn span{font-size:9px}.top{padding:8px 12px}.top nav a{padding:6px 8px;font-size:14px}}
+@media print{.top,.foot,.ractions,.send,.routes,.tracker+.bn{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid;border-color:#ccc}}
+/* interactive home */
+.hero2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:30px;align-items:center;padding:50px 0 20px}
+.rot{display:inline-block;color:var(--amber);transition:opacity .25s,transform .25s}.rot.out{opacity:0;transform:translateY(-8px)}
+.stats{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:28px;flex-wrap:wrap}.stats b{display:block;font-size:34px;line-height:1}.stats span{color:var(--mut);font-size:14px}
+.orbit{--r:128px;position:relative;aspect-ratio:1;max-width:340px;width:100%;margin:auto;border-radius:50%;background:radial-gradient(circle,light-dark(#e8efff,#16264a) 0 40%,transparent 41%),repeating-radial-gradient(circle,transparent 0 59px,var(--line) 60px 61px)}
+.core{position:absolute;inset:36%;display:grid;place-items:center;font-size:56px;background:var(--navy);border-radius:50%;box-shadow:0 0 0 8px light-dark(#dbe6ff,#1d2f57)}
+.sat{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;display:grid;place-items:center;font-size:26px;background:var(--paper);border:1px solid var(--line);border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.12);animation:orb 24s linear infinite;animation-delay:calc(var(--i) * -4s)}
+@keyframes orb{from{transform:rotate(0) translateX(var(--r)) rotate(0)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
+.agebox{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.ageread{display:flex;align-items:baseline;gap:8px}.agenum{font-size:56px;font-weight:800;line-height:1;color:light-dark(#1d4ed8,#8fb2ff)}.ageyrs{color:var(--mut);font-weight:700}
+.road{position:relative;height:74px;margin:14px 0 4px}.road::before{content:'';position:absolute;left:0;right:0;height:6px;margin-top:-3px;background:var(--line);border-radius:6px}
+.fill{position:absolute;left:0;height:6px;margin-top:-3px;background:linear-gradient(90deg,var(--amber),var(--blue));border-radius:6px;transition:width .15s}
+.road::before,.fill{top:22px}
+.mile{position:absolute;top:22px;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--line);background:var(--paper);font-size:20px;display:grid;place-items:center;transition:transform .2s,border-color .2s;pointer-events:none}.mile small{position:absolute;top:46px;font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.knob{position:absolute;top:22px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--amber);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2;pointer-events:none;transition:left .1s}
+#age{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;z-index:3}
+.road:focus-within .knob{box-shadow:0 0 0 4px var(--blue)}
+.mile.done{border-color:var(--amber)}.mile.on{border-color:var(--blue);transform:scale(1.25);box-shadow:0 0 0 6px light-dark(#dbe6ff,#1d2f57)}
+.stagecard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--soft);border-radius:16px;padding:16px 18px;min-height:150px}
+.sci{font-size:44px;line-height:1}.scq{font-size:20px;font-weight:700;margin:0 0 6px;font-style:italic}
+.chipbtn{display:inline-block;font-size:15px;font-weight:800;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--c);color:#fff;margin:4px 6px 0 0}
+.needchips{display:flex;flex-wrap:wrap;gap:10px}.need{font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:all .15s}
+.need.on{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-1px)}.need.on::before{content:'✓ '}
+.needout{margin-top:16px;min-height:60px}
+.mod.hl{box-shadow:0 0 0 3px var(--amber),0 10px 26px rgba(245,165,36,.25);transform:translateY(-3px)}
+.pulse{display:grid;grid-template-columns:minmax(0,1.2fr) 180px minmax(0,1fr);gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.ps{display:block;margin:10px 0}.ps span{display:flex;justify-content:space-between;font-weight:700}.ps input{width:100%;accent-color:var(--blue);height:26px}
+.pring{position:relative;width:180px;height:180px}.pring svg{width:100%;height:100%;transform:rotate(-90deg)}.ptrack{fill:none;stroke:var(--line);stroke-width:12}.pmeter{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .4s,stroke .4s}
+.pscore{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.pscore b{font-size:42px;line-height:1}.pscore span{color:var(--mut);font-size:14px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flip{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;perspective:900px;height:200px;text-align:center}
+.fi{position:relative;display:block;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}.flip.flipped .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;border:1px solid var(--line)}
+.ff{background:var(--paper)}.fb{background:var(--navy);color:#fff;transform:rotateY(180deg);font-size:16px;line-height:1.5}
+.pe{font-size:40px}.ff b{font-size:18px}.ff small{color:var(--mut)}.ff em{font-size:12px;color:var(--mut);margin-top:6px}
+.final{text-align:center}.final .cta{justify-content:center}.final .lead{margin:0 auto}
+@media(max-width:900px){.hero2{grid-template-columns:1fr}.orbit{max-width:260px;--r:98px}.pulse{grid-template-columns:1fr;justify-items:center}.sliders{width:100%}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mile{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:15px}.mile small{top:34px;font-size:10px}.stagecard{grid-template-columns:1fr}.flip{height:180px}.agenum{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.sat{animation:none}.fi,.rot,.mile,.need,.fill{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Brain & Mind Academy — home"><img src="img/BMA-logo-horizontal-white.svg" alt="Brain & Mind — B&M The Experts"></a>
-  <nav id="nav" aria-label="Main">
-    <a href="#journey" data-hi="यात्रा">Journey</a><a href="life/" data-hi="मुफ़्त जाँच">Free checks</a><a href="#assessment" data-hi="मूल्यांकन">Assessment</a><a href="#plans" data-hi="शुल्क">Fees</a><a href="#report" data-hi="रिपोर्ट">Report</a><a href="#schools" data-hi="स्कूलों के लिए">For schools</a><a href="#faq" data-hi="प्रश्न">FAQ</a><a href="#contact" data-hi="संपर्क">Contact</a>
-  </nav>
-  <button class="lang" id="lang" type="button">हिन्दी</button>
-  <a class="btn amber js-snap" href="#" data-hi="मुफ़्त स्नैपशॉट">Free Snapshot</a>
-  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-</div></header>
-
-<main id="top">
-<section class="hero"><div class="wrap">
-  <div>
-    <p class="kicker" data-hi="मनोवैज्ञानिक करियर मार्गदर्शन · कक्षा 8 से कॉलेज तक">Psychometric career guidance · Class 8 to college</p>
-    <h1 data-hi="वह काम खोजिए जिसके लिए <em>आप बने हैं।</em>">Find the work you are <em>built for.</em></h1>
-    <p class="lead" data-hi="BMA Career Compass देखता है कि आपके बच्चे को क्या पसंद है, वह कैसे सोचता है, किन विषयों में मज़बूत है और दबाव कैसे सँभालता है — फिर सही स्ट्रीम, कक्षा 11 के विषय, करियर, कोर्स और कॉलेज सुझाता है। एक साफ़ रिपोर्ट और BMA काउंसलर के साथ बातचीत के साथ।">BMA Career Compass looks at what your child enjoys, how they think, which subjects they are strong in and how they handle pressure — then recommends the right stream, Class 11 subjects, careers, courses and colleges. With a clear report and a conversation with a BMA counsellor.</p>
-    <div class="ctas"><a class="btn amber js-snap" href="#" data-hi="मुफ़्त 10 मिनट का स्नैपशॉट लें">Take the free 10-minute Snapshot</a><a class="btn white js-wa" href="#" data-msg="Hello BMA, I would like to book the full Career Compass assessment." data-hi="पूरा मूल्यांकन बुक करें">Book the full assessment</a></div>
-    <ul class="facts"><li><b>8</b><span data-hi="आयाम मापे जाते हैं">dimensions measured</span></li><li><b>33</b><span data-hi="पृष्ठ की रिपोर्ट">page report</span></li><li><b>8 → UG</b><span data-hi="कक्षा 8 से कॉलेज तक साथ">Class 8 to college, step by step</span></li><li><b>2</b><span data-hi="भाषाएँ: English और हिन्दी">languages: English & हिन्दी</span></li></ul>
-  </div>
-  <div class="devices" aria-hidden="true">
-    <div class="laptop"><img src="img/app-home.webp" alt="" width="1400" height="903"></div>
-    <div class="phone"><img src="img/m-snapshot.webp" alt="" width="560" height="1211"></div>
-  </div>
-</div></section>
-
-<section class="band journey" id="journey"><div class="wrap">
-  <p class="kicker" data-hi="आपके बच्चे के साथ हमारी यात्रा">Our journey with your child</p>
-  <h2 data-hi="स्कूल से कॉलेज तक — हर कदम पर साथ">From school to college — with you at every step</h2>
-  <p class="lead" data-hi="करियर का फ़ैसला एक दिन में नहीं होता। कक्षा 8 से कॉलेज तक हर पड़ाव पर नए प्रश्न आते हैं — और BMA हर पड़ाव पर सही जाँच, सही जानकारी और काउंसलर के साथ मौजूद रहता है।">A career is not decided in one day. From Class 8 to college, every stage brings new questions — and BMA is there at each one, with the right assessment, the right information and a counsellor who knows your child.</p>
-  <ol class="track">
-    <li class="stage"><div class="node"><b>8</b><span data-hi="कक्षा">Class</span></div>
-      <div class="sbody"><h3 data-hi="खोज">Discover</h3><p class="ask" data-hi="“मैं किसमें अच्छा हूँ? मुझे सच में क्या पसंद है?”">“What am I good at? What do I really enjoy?”</p>
-        <div class="help"><p class="hl" data-hi="BMA कैसे मदद करता है">How BMA helps</p><ul><li data-hi="मुफ़्त 10 मिनट का करियर स्नैपशॉट: रुचियाँ, बुद्धियाँ और पहले करियर क्षेत्र">Free 10-minute Career Snapshot: interests, intelligences and first career fields</li><li data-hi="बच्चे के अनुकूल सीखने की शैली और पढ़ाई की आदतें">Learning style and study habits that suit your child</li><li data-hi="किसी दबाव से पहले कई करियर क्षेत्रों से परिचय">Early exposure to many career fields — before any pressure</li></ul><p class="tools" data-hi="करियर स्नैपशॉट · सीखने की शैली">Career Snapshot · Learning profile</p></div></div></li>
-    <li class="stage"><div class="node"><b>9</b><span data-hi="कक्षा">Class</span></div>
-      <div class="sbody"><h3 data-hi="मज़बूती">Build</h3><p class="ask" data-hi="“अभी मुझे किन विषयों पर ध्यान देना चाहिए?”">“Which subjects should I focus on now?”</p>
-        <div class="help"><p class="hl" data-hi="BMA कैसे मदद करता है">How BMA helps</p><ul><li data-hi="गणित, विज्ञान, अंग्रेज़ी आदि में असली ताक़त और कमियाँ जानने के लिए विषय टेस्ट">Subject test to find real strengths and gaps in Maths, Science, English and more</li><li data-hi="कमज़ोर विषयों के लिए अभ्यास योजना, जब अभी समय है">A practice plan for weaker subjects, while there is still time</li><li data-hi="भावनात्मक बुद्धि और परीक्षा के तनाव से निपटने की स्वस्थ आदतें">Emotional intelligence and healthy habits for handling exam stress</li></ul><p class="tools" data-hi="विषय टेस्ट · भावनात्मक बुद्धि">Subject test · EI & wellbeing</p></div></div></li>
-    <li class="stage"><div class="node"><b>10</b><span data-hi="कक्षा">Class</span></div>
-      <div class="sbody"><h3 data-hi="फ़ैसला">Decide</h3><p class="ask" data-hi="“विज्ञान, कॉमर्स या ह्यूमैनिटीज़ — मेरे लिए कौन-सी सही है?”">“Science, Commerce or Humanities — which is right for me?”</p>
-        <div class="help"><p class="hl" data-hi="BMA कैसे मदद करता है">How BMA helps</p><ul><li data-hi="स्ट्रीम चयन मूल्यांकन: अंदाज़ा नहीं — रुचि, क्षमता और अंक">Stream Selection assessment: interest + ability + marks, not guesswork</li><li data-hi="आपके बोर्ड के अनुसार कक्षा 11 की विषय योजना — CBSE, ICSE/ISC, यूपी बोर्ड या राज्य बोर्ड">Class 11 subject plan for your board — CBSE, ICSE/ISC, UP Board or state board</li><li data-hi="अभिभावक की राय की तुलना, और साथ मिलकर फ़ैसले के लिए परिवार सत्र">Parent's view compared side by side, and a family session to decide together</li></ul><p class="tools" data-hi="स्ट्रीम चयन · अभिभावक की राय · परिवार सत्र">Stream Selection · Parent's view · Family session</p></div></div></li>
-    <li class="stage"><div class="node"><b>11</b><span data-hi="कक्षा">Class</span></div>
-      <div class="sbody"><h3 data-hi="लक्ष्य">Focus</h3><p class="ask" data-hi="“कौन-सी प्रवेश परीक्षा? क्या कोचिंग ज़रूरी है?”">“Which entrance exam? Do I need coaching?”</p>
-        <div class="help"><p class="hl" data-hi="BMA कैसे मदद करता है">How BMA helps</p><ul><li data-hi="करियर कम्पास मूल्यांकन: Plan A, B और C के साथ सबसे उपयुक्त करियर">Career Compass assessment: best-fit careers with Plan A, B and C</li><li data-hi="प्रवेश परीक्षाओं का रोडमैप और समय-सारणी — JEE, NEET, CUET, CLAT, CA, डिज़ाइन आदि">Entrance exam roadmap and timeline — JEE, NEET, CUET, CLAT, CA, design and more</li><li data-hi="रुचियाँ परिपक्व होने पर दिशा पक्की करने के लिए दोबारा टेस्ट">A re-test to confirm the direction as interests mature</li></ul><p class="tools" data-hi="करियर कम्पास · दोबारा टेस्ट">Career Compass · Re-test</p></div></div></li>
-    <li class="stage"><div class="node"><b>12</b><span data-hi="कक्षा">Class</span></div>
-      <div class="sbody"><h3 data-hi="आवेदन">Apply</h3><p class="ask" data-hi="“कौन-सा कॉलेज? अगर पहली पसंद न मिले तो?”">“Which college? What if I don’t get my first choice?”</p>
-        <div class="help"><p class="hl" data-hi="BMA कैसे मदद करता है">How BMA helps</p><ul><li data-hi="राज्य, प्रवेश परीक्षा और नवीनतम कट-ऑफ़ के साथ कॉलेज सूची">College shortlist with state, admission exam and latest cut-offs</li><li data-hi="परिवार के बजट और स्थान के अनुसार ड्रीम, टारगेट और सुरक्षित विकल्प">Dream, target and safe options that fit the family budget and location</li><li data-hi="प्रवेश और काउंसलिंग राउंड में मार्गदर्शन, और त्वरित प्रश्नों के लिए Ask Compass">Guidance through admission and counselling rounds, with Ask Compass for quick questions</li></ul><p class="tools" data-hi="कॉलेज सूची · Ask Compass">College shortlist · Ask Compass</p></div></div></li>
-    <li class="stage"><div class="node"><b>UG</b><span data-hi="कॉलेज">College</span></div>
-      <div class="sbody"><h3 data-hi="उड़ान">Launch</h3><p class="ask" data-hi="“कौन-सी स्पेशलाइज़ेशन, कौन-से कौशल और इंटर्नशिप?”">“Which specialisation, skills and internships?”</p>
-        <div class="help"><p class="hl" data-hi="BMA कैसे मदद करता है">How BMA helps</p><ul><li data-hi="ताक़तों के अनुसार स्पेशलाइज़ेशन या वैकल्पिक विषय चुनना">Choosing a specialisation or electives that match strengths</li><li data-hi="भविष्य के कौशल की जाँच — AI, संवाद, नेतृत्व">Future-ready skills check — AI fluency, communication, leadership</li><li data-hi="इंटर्नशिप और सर्टिफ़िकेशन योजना; कोर्स बदलना हो तो दोबारा मूल्यांकन">Internship and certification plan; re-assessment if a change of course is needed</li></ul><p class="tools" data-hi="करियर कम्पास · कौशल योजना">Career Compass · Skills plan</p></div></div></li>
-  </ol>
-  <div class="jcta"><a class="btn amber js-snap" href="#" data-hi="पहला कदम: मुफ़्त स्नैपशॉट">Take the first step: free Snapshot</a><a class="btn ghost js-wa" href="#" data-msg="Hello BMA, I would like to plan my child's career journey with you." data-hi="काउंसलर से बात करें">Talk to a counsellor</a></div>
-</div></section>
-
-<section class="band lifeband"><div class="wrap">
-  <p class="kicker" data-hi="नया · अभी मुफ़्त">New · free for now</p>
-  <h2 data-hi="हर उम्र, हर पड़ाव के लिए मुफ़्त जाँच">Free checks for every age, at every stage</h2>
-  <p class="lead" data-hi="3 मिनट की लाइफ़ चेक से शुरू करें — यह आपको सही जाँच तक ले जाएगी, और हर जाँच के बाद तुरंत रिपोर्ट और योजना मिलती है।">Start with the 3-minute Life Check — it points you to the right check, and every check gives an instant report and plan.</p>
-  <div class="lifegrid">
-    <a href="life/#/m/focus" style="--c:#16a34a"><b data-hi="फ़ोकस और परीक्षा">Focus &amp; Exam</b><span data-hi="11–25 वर्ष">Ages 11–25</span></a>
-    <a href="life/#/m/parent" style="--c:#ea580c"><b data-hi="पेरेंटिंग">Parenting</b><span data-hi="5–18 वर्ष के बच्चों के माता-पिता">Parents of 5–18</span></a>
-    <a href="life/#/m/balance" style="--c:#7c3aed"><b data-hi="जीवन संतुलन">Life Balance</b><span data-hi="18–55 वर्ष">Ages 18–55</span></a>
-    <a href="life/#/m/shift" style="--c:#0891b2"><b data-hi="करियर बदलाव">Career Change</b><span data-hi="22–55 वर्ष">Ages 22–55</span></a>
-    <a href="life/#/m/encore" style="--c:#b45309"><b data-hi="एनकोर (55+)">Encore</b><span data-hi="55+ वर्ष">Ages 55+</span></a>
-    <a href="life/#/m/early" style="--c:#db2777"><b data-hi="शुरुआती वर्ष">Early Years</b><span data-hi="5–10 वर्ष के बच्चों के माता-पिता">Parents of 5–10</span></a>
-  </div>
-  <div class="jcta"><a class="btn amber" href="life/#/check" data-hi="3 मिनट की लाइफ़ चेक शुरू करें">Start the 3-minute Life Check</a><a class="btn ghost" href="life/#/journey" data-hi="पूरी यात्रा देखें">See the whole journey</a></div>
-</div></section>
-
-<section class="band soft" id="assessment"><div class="wrap">
-  <p class="kicker" data-hi="एक लिंक, दो संस्करण">One link, two versions</p>
-  <h2 data-hi="कक्षा के अनुसार सही मूल्यांकन — अपने आप">The right assessment for each class — chosen automatically</h2>
-  <p class="lead" data-hi="छात्र अपनी कक्षा चुनता है, और Career Compass सही संस्करण दिखाता है। दोनों हिन्दी और अंग्रेज़ी में, फ़ोन या लैपटॉप पर।">The student picks their class and Career Compass shows the right version. Both work in Hindi and English, on a phone or a laptop.</p>
-  <div class="two">
-    <article class="ver"><span class="tag" data-hi="कक्षा 8, 9, 10">Class 8, 9, 10</span><h3 data-hi="स्ट्रीम चयन">Stream Selection</h3>
-      <p data-hi="कक्षा 11 में कौन-सी स्ट्रीम और विषय? रुचि और असली क्षमता दोनों के आधार पर।">Which stream and subjects for Class 11 — based on both interest and real ability.</p>
-      <ul><li data-hi="करियर रुचियाँ, व्यक्तित्व और बहु-बुद्धि">Career interests, personality and multiple intelligences</li><li data-hi="14 विषयों में रुचि और आत्मविश्वास">Interest and confidence in 14 subjects</li><li data-hi="40 मिनट का विषय टेस्ट: गणित, भौतिकी, रसायन, जीव विज्ञान, अंग्रेज़ी, सामाजिक विज्ञान, कॉमर्स">40-minute subject test: Maths, Physics, Chemistry, Biology, English, Social science, Commerce</li><li data-hi="भावनात्मक बुद्धि और मानसिक स्वास्थ्य जाँच">Emotional intelligence and a wellbeing check</li></ul>
-      <p class="out" data-hi="परिणाम: PCM, PCB, PCMB, कॉमर्स (गणित के साथ/बिना) या ह्यूमैनिटीज़ — और CBSE, ICSE/ISC, यूपी बोर्ड या अन्य राज्य बोर्ड के अनुसार कक्षा 11 के विषय।">Result: PCM, PCB, PCMB, Commerce (with or without Maths) or Humanities — plus Class 11 subjects for CBSE, ICSE/ISC, UP Board or other state boards.</p></article>
-    <article class="ver"><span class="tag" data-hi="कक्षा 11, 12 और कॉलेज">Class 11, 12 and college</span><h3 data-hi="करियर कम्पास">Career Compass</h3>
-      <p data-hi="कौन-से करियर, कोर्स, प्रवेश परीक्षाएँ और कॉलेज आपके लिए सबसे उपयुक्त हैं।">Which careers, courses, entrance exams and colleges suit you best.</p>
-      <ul><li data-hi="करियर रुचियाँ, व्यक्तित्व और बहु-बुद्धि">Career interests, personality and multiple intelligences</li><li data-hi="2026 के जॉब मार्केट के कौशल और करियर मूल्य">Skills the 2026 job market rewards, and career values</li><li data-hi="30 मिनट का अभिरुचि टेस्ट: संख्या, शब्द, तर्क, स्थानिक और डेटा">30-minute aptitude test: numbers, words, logic, spatial and data</li><li data-hi="भावनात्मक बुद्धि और मानसिक स्वास्थ्य जाँच">Emotional intelligence and a wellbeing check</li></ul>
-      <p class="out" data-hi="परिणाम: सबसे उपयुक्त करियर, Plan A/B/C, डिग्री रोडमैप, प्रवेश परीक्षाएँ और राज्य व कट-ऑफ़ के साथ कॉलेज।">Result: best-fit careers with Plan A/B/C, degree roadmaps, entrance exams, and colleges with state and cut-offs.</p></article>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <p class="kicker" data-hi="हम क्या मापते हैं">What we measure</p>
-  <h2 data-hi="पूरी तस्वीर — सिर्फ़ अंक नहीं">The whole picture — not just marks</h2>
-  <div class="grid4">
-    <div class="m"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="20" r="15"/><path d="M20 9l4 11-4 11-4-11z" fill="currentColor" stroke="none" opacity=".85"/></svg><h3 data-hi="करियर रुचियाँ">Career interests</h3><p data-hi="हॉलैंड RIASEC मॉडल: बनाना, सोचना, रचना, मदद, नेतृत्व या व्यवस्था।">Holland RIASEC model: building, thinking, creating, helping, leading or organising.</p></div>
-    <div class="m"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="14" r="6"/><path d="M8 34c2-8 7-12 12-12s10 4 12 12"/></svg><h3 data-hi="व्यक्तित्व">Personality</h3><p data-hi="12 गुण: अनुशासन और ज़िम्मेदारी से लेकर रचनात्मकता और संवाद तक।">12 traits, from discipline and responsibility to creativity and communication.</p></div>
-    <div class="m"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 30c-5-2-8-6-8-11a10 10 0 0 1 20-2 6 6 0 0 1 8 6c0 4-3 7-7 7z"/><path d="M15 18h10M17 23h6"/></svg><h3 data-hi="बहु-बुद्धि">Multiple intelligences</h3><p data-hi="हावर्ड गार्डनर की आठ बुद्धियाँ — BMA की अपनी प्रश्नावली।">Howard Gardner's eight intelligences — BMA's own inventory.</p></div>
-    <div class="m"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="8" width="28" height="24" rx="3"/><path d="M12 16h16M12 22h10"/></svg><h3 data-hi="विषय या अभिरुचि टेस्ट">Subject or aptitude test</h3><p data-hi="समयबद्ध टेस्ट जो सिर्फ़ रुचि नहीं, असली क्षमता दिखाते हैं।">Timed tests that show real ability, not just interest.</p></div>
-    <div class="m"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 33s-12-7-12-16a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 9-12 16-12 16z"/></svg><h3 data-hi="भावनात्मक बुद्धि">Emotional intelligence</h3><p data-hi="आत्म-जागरूकता, आत्म-नियंत्रण, प्रेरणा, सहानुभूति और सामाजिक कौशल।">Self-awareness, self-regulation, motivation, empathy and social skills.</p></div>
-    <div class="m"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 22h6l3-8 5 16 4-12 3 4h7"/></svg><h3 data-hi="मानसिक स्वास्थ्य जाँच">Wellbeing check</h3><p data-hi="तनाव और परीक्षा के दबाव की छोटी जाँच; ज़रूरत हो तो काउंसलर संपर्क करते हैं।">A short check on stress and exam pressure; a counsellor follows up if needed.</p></div>
-    <div class="m"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 12h24v16H8z"/><path d="M14 20h12M20 14v12"/></svg><h3 data-hi="विषय या भविष्य के कौशल">Subjects or future skills</h3><p data-hi="कक्षा 8–10: विषयों में रुचि। कक्षा 11+: AI, नेतृत्व और पर्यावरण जैसे कौशल।">Class 8–10: subject interests. Class 11+: skills such as AI fluency, leadership and green awareness.</p></div>
-    <div class="m"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13" cy="15" r="5"/><circle cx="28" cy="15" r="5"/><path d="M4 32c1-6 5-9 9-9s8 3 9 9M19 32c1-6 5-9 9-9s8 3 9 9"/></svg><h3 data-hi="अभिभावक की राय">Parent's view</h3><p data-hi="वैकल्पिक: माता-पिता की राय की तुलना, ताकि परिवार मिलकर फ़ैसला करे।">Optional: the parent's view, compared side by side so the family decides together.</p></div>
-  </div>
-</div></section>
-
-<section class="band soft" id="how"><div class="wrap">
-  <p class="kicker" data-hi="कैसे काम करता है">How it works</p>
-  <h2 data-hi="पहले सवाल से काउंसलिंग तक">From the first question to a counselling session</h2>
-  <ol class="steps">
-    <li><h3 data-hi="मुफ़्त स्नैपशॉट">Free Snapshot</h3><p data-hi="10 मिनट, बिना साइन-अप: रुचि कोड, शीर्ष बुद्धियाँ, करियर क्षेत्र और स्ट्रीम का संकेत।">10 minutes, no sign-up: interest code, top intelligences, career fields and a stream hint.</p></li>
-    <li><h3 data-hi="पूरा मूल्यांकन">Full assessment</h3><p data-hi="लगभग 90 मिनट, किसी भी क्रम में। हर उत्तर अपने आप सहेजा जाता है — किसी भी डिवाइस पर जारी रखें।">About 90 minutes, in any order. Every answer saves itself — continue on any device.</p></li>
-    <li><h3 data-hi="तुरंत रिपोर्ट">Instant report</h3><p data-hi="छात्र की फ़ोटो और रिपोर्ट ID वाली 33 पृष्ठ की PDF रिपोर्ट, हिन्दी सारांश के साथ।">A 33-page PDF report with the student's photo and Report ID, plus a Hindi summary for parents.</p></li>
-    <li><h3 data-hi="परिवार के साथ काउंसलिंग">Family counselling</h3><p data-hi="BMA काउंसलर छात्र और माता-पिता के साथ रिपोर्ट समझाते हैं और योजना बनाते हैं।">A BMA counsellor walks the student and parents through the report and plans the next steps.</p></li>
-  </ol>
-</div></section>
-
-<section class="band" id="report"><div class="wrap">
-  <div class="repgrid">
-    <div>
-      <p class="kicker" data-hi="रिपोर्ट">The report</p>
-      <h2 data-hi="एक रिपोर्ट जिसे परिवार सच में पढ़ता है">A report families actually read</h2>
-      <ul class="ticks">
-        <li data-hi="सुझाई गई स्ट्रीम, कारण और सावधानियाँ">Recommended stream, with the reasons and the watch-outs</li>
-        <li data-hi="आपके बोर्ड के अनुसार कक्षा 11 के विषय">Class 11 subjects for your board</li>
-        <li data-hi="ताक़तों और कमियों के साथ शीर्ष करियर">Top careers with strengths and gaps for each</li>
-        <li data-hi="डिग्री रोडमैप, प्रवेश परीक्षाएँ और कट-ऑफ़ वाले कॉलेज">Degree roadmaps, entrance exams and colleges with cut-offs</li>
-        <li data-hi="छात्र और अभिभावक के विचारों की तुलना">Student and parent views compared</li>
-        <li data-hi="SWOT, विकास योजना और काउंसलर के हस्ताक्षर">SWOT, development plan and counsellor sign-off</li>
-      </ul>
-      <div class="stripnav"><button type="button" id="prev" aria-label="Previous page">&larr;</button><button type="button" id="next" aria-label="Next page">&rarr;</button></div>
-      <p class="note" data-hi="नमूना रिपोर्ट: काल्पनिक छात्र।">Sample report for a fictional student.</p>
-      <button class="btn amber js-sample" type="button" data-hi="नमूना रिपोर्ट डाउनलोड करें (PDF, 10 पृष्ठ)">Download a sample report (PDF, 10 pages)</button>
-    </div>
-    <div class="strip" id="strip" tabindex="0" aria-label="Sample report pages">
-      <figure><img src="img/rep-cover.webp" alt="Report cover page" loading="lazy" width="820" height="1160"><figcaption data-hi="कवर: छात्र विवरण और रिपोर्ट ID">Cover with student details and Report ID</figcaption></figure>
-      <figure><img src="img/rep-stream.webp" alt="Stream recommendation page" loading="lazy" width="820" height="1160"><figcaption data-hi="स्ट्रीम सुझाव">Stream recommendation</figcaption></figure>
-      <figure><img src="img/rep-plan.webp" alt="Class 11 subject plan page" loading="lazy" width="820" height="1160"><figcaption data-hi="कक्षा 11 विषय योजना">Class 11 subject plan</figcaption></figure>
-      <figure><img src="img/rep-careers.webp" alt="Top career matches page" loading="lazy" width="820" height="1160"><figcaption data-hi="शीर्ष करियर मिलान">Top career matches</figcaption></figure>
-      <figure><img src="img/rep-parent.webp" alt="Student and parent views page" loading="lazy" width="820" height="1160"><figcaption data-hi="छात्र और अभिभावक के विचार">Student and parent views</figcaption></figure>
-      <figure><img src="img/rep-ei.webp" alt="Emotional intelligence and wellbeing page" loading="lazy" width="820" height="1160"><figcaption data-hi="भावनात्मक बुद्धि और मानसिक स्वास्थ्य">Emotional intelligence and wellbeing</figcaption></figure>
-    </div>
-  </div>
-</div></section>
-
-<section class="band soft" id="stories"><div class="wrap">
-  <p class="kicker" data-hi="परिवारों की राय">What families say</p>
-  <h2 data-hi="जिन परिवारों का हमने मार्गदर्शन किया">Families we have guided</h2>
-  <p class="lead" data-hi="BMA के पिछले मूल्यांकन और काउंसलिंग कार्यक्रमों में शामिल परिवारों के शब्द (अंग्रेज़ी में, जैसे उन्होंने लिखे)।">In their own words — feedback from families and individuals BMA has counselled through its earlier assessment programmes.</p>
-  <div class="tgrid">
-    <figure class="tq"><blockquote>“It actually helps and guides a person to make right decisions in his/her life. … I personally feel that it is very important to use these conclusions for the further development of a child. If the parents fail to understand this, then the value becomes zero.”</blockquote><figcaption><b>Dr. Smita Singh</b><span data-hi="बी.एच.एम.एस.">B.H.M.S.</span></figcaption></figure>
-    <figure class="tq"><blockquote>“I was very much confused about how to handle my child and make her understand. With the help of Brain &amp; Mind, I am able to understand my child’s strengths and weaknesses and learn how to tackle her — what I am supposed to talk about and what not. I would recommend the same to other parents.”</blockquote><figcaption><b>Mahi’s mother</b><span data-hi="कक्षा 3 की छात्रा की माँ">Parent of a Grade 3 student</span></figcaption></figure>
-    <figure class="tq"><blockquote>“Each of my daughters had their own positives and negatives. We not only understood the good qualities but also found out where they were average and below average. Now, by following the remedies and suggestions provided by the counsellors, we can already see results within a few months. I would definitely recommend this for growing children.”</blockquote><figcaption><b>Mother of Ananya and Shaily</b><span data-hi="कक्षा 10 और कक्षा 5 की छात्राओं की माँ">Parent of Grade 10 and Grade 5 students</span></figcaption></figure>
-    <figure class="tq"><blockquote>“I heard about Brain &amp; Mind from my friend. As I had some problems with my job, I followed the suggestions of the counsellor. I discovered many of my hidden talents from the report. … Thank you, Brain &amp; Mind – The Experts, for helping me in such a scientific way.”</blockquote><figcaption><b>Shalini Bajpai</b><span data-hi="शिक्षा क्षेत्र, सरकारी सेवा">Education professional, government sector</span></figcaption></figure>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <p class="kicker" data-hi="और क्या ख़ास है">What else makes it different</p>
-  <h2 data-hi="आपके परिवार के लिए बनाया गया">Built for Indian families</h2>
-  <div class="feat">
-    <article class="fcard"><div class="ph"><img src="img/m-hindi.webp" alt="A test question in Hindi on a phone" loading="lazy" width="560" height="1211"></div><div class="tx"><h3 data-hi="पूरी तरह हिन्दी में">Fully in Hindi</h3><p data-hi="हर प्रश्न, हर बटन और परिणाम — एक टैप में हिन्दी या अंग्रेज़ी।">Every question, button and result — Hindi or English with one tap.</p></div></article>
-    <article class="fcard"><div class="ph"><img src="img/m-chat.webp" alt="Ask Compass chat answering a question" loading="lazy" width="560" height="1211"></div><div class="tx"><h3 data-hi="Ask Compass AI चैट">Ask Compass AI chat</h3><p data-hi="छात्र और माता-पिता अपने ही परिणामों के बारे में प्रश्न पूछ सकते हैं — स्ट्रीम, परीक्षाएँ, कॉलेज।">Students and parents ask questions about their own results — streams, exams, colleges.</p></div></article>
-    <article class="fcard"><div class="ph"><img src="img/app-stream.webp" alt="Stream recommendation card" loading="lazy" width="1100" height="546" style="width:auto;height:240px;border-radius:14px 14px 0 0;object-fit:cover;object-position:left top"></div><div class="tx"><h3 data-hi="बोर्ड के अनुसार स्ट्रीम योजना">Board-wise stream plan</h3><p data-hi="CBSE, ICSE/ISC, यूपी बोर्ड या अन्य राज्य बोर्ड — छात्र की रुचि के अनुसार वैकल्पिक विषय।">CBSE, ICSE/ISC, UP Board or other state boards — with optional subjects ranked by the student's interests.</p></div></article>
-  </div>
-  <div class="mini3">
-    <div><b data-hi="सुरक्षित लॉगिन">Safe login and auto-save</b><span data-hi="स्टूडेंट ID या मोबाइल + PIN; कोई Google अकाउंट ज़रूरी नहीं।">Student ID or mobile + PIN; no Google account needed.</span></div>
-    <div><b data-hi="मानसिक स्वास्थ्य का ध्यान">Wellbeing first</b><span data-hi="तनाव दिखे तो सहायक संदेश, टेली-मानस 14416 और काउंसलर का संपर्क।">Supportive messages, Tele-MANAS 14416 and a counsellor follow-up when stress shows.</span></div>
-    <div><b data-hi="प्रगति ट्रैकिंग">Progress tracking</b><span data-hi="6–12 महीने बाद दोबारा टेस्ट; रिपोर्ट में पहले और अब की तुलना।">Re-test after 6–12 months; the report compares then and now.</span></div>
-    <div><b data-hi="गोपनीयता">Privacy</b><span data-hi="माता-पिता की सहमति; डेटा कभी बेचा नहीं जाता (DPDP अधिनियम 2023)।">Parent consent; data is never sold (DPDP Act 2023).</span></div>
-  </div>
-</div></section>
-
-<section class="band schools" id="schools"><div class="wrap grid">
-  <div>
-    <p class="kicker" data-hi="स्कूलों के लिए">For schools</p>
-    <p class="season" data-hi="अब बुकिंग: जनवरी–मार्च 2027 — कक्षा 10 स्ट्रीम चयन कार्यक्रम, बोर्ड परीक्षा से पहले">Now booking for January–March 2027: Class 10 stream selection programme, before board exams</p>
-    <h2 data-hi="पूरी कक्षा के लिए करियर तैयारी">Career readiness for a whole class</h2>
-    <p class="lead" data-hi="BMA पूरे बैच का मूल्यांकन करता है और हर परिवार को अलग रिपोर्ट, और प्रधानाचार्य को समूह रिपोर्ट देता है।">BMA assesses a whole batch, gives every family its own report, and gives the principal a group report.</p>
-    <ul>
-      <li><b data-hi="स्कूल सारांश रिपोर्ट">School summary report</b><span data-hi="रुचियाँ, स्ट्रीम, करियर, विषयों की तैयारी, भावनात्मक बुद्धि — और स्कूल के लिए सुझाव।">Interests, streams, careers, subject readiness and emotional intelligence — with recommendations for the school.</span></li>
-      <li><b data-hi="गोपनीयता का सम्मान">Privacy built in</b><span data-hi="मानसिक स्वास्थ्य केवल समूह संख्या में; 5 से कम छात्रों वाले आँकड़े छिपे रहते हैं।">Wellbeing appears only as group counts; figures for fewer than five students are hidden.</span></li>
-      <li><b data-hi="अभिभावक सत्र">Parent orientation</b><span data-hi="विषय चयन से पहले छात्रों और अभिभावकों के लिए स्ट्रीम सत्र।">Stream sessions for students and parents before subject selection.</span></li>
-    </ul>
-    <div class="sprice"><div><span class="off" data-hi="स्कूल शुल्क · 44% छूट">School fee · 44% off</span><p class="price">₹499 <small data-hi="प्रति छात्र">per student</small></p><p class="was"><s>₹899</s> <span data-hi="नियमित · न्यूनतम 50 छात्र">regular · minimum 50 students</span></p></div>
-      <ul><li data-hi="200+ छात्रों पर ₹399 प्रति छात्र">₹399 per student for 200+ students</li><li data-hi="परिवार सत्र (वैकल्पिक): <s>₹1,199</s> ₹699">Family session add-on: <s>₹1,199</s> ₹699</li><li data-hi="हर छात्र की रिपोर्ट, स्कूल सारांश रिपोर्ट और अभिभावक सत्र शामिल">Includes every student's report, the school summary report and parent orientation</li></ul></div>
-    <a class="btn amber js-wa" href="#" data-msg="Hello BMA, I would like a Career Compass proposal for our school." data-hi="स्कूल प्रस्ताव माँगें">Request a school proposal</a>
-  </div>
-  <img src="img/school-report.webp" alt="Sample school summary report page" loading="lazy" width="820" height="1160">
-</div></section>
-
-<section class="band" id="plans"><div class="wrap">
-  <p class="kicker" data-hi="विकल्प">Options</p>
-  <h2 data-hi="अपनी ज़रूरत के अनुसार चुनें">Choose what suits you</h2>
-  <div class="plans">
-    <article class="plan"><h3 data-hi="करियर स्नैपशॉट">Career Snapshot</h3><p class="price" data-hi="मुफ़्त">Free</p><p class="was">&nbsp;</p><ul><li data-hi="10 मिनट, 42 प्रश्न">10 minutes, 42 questions</li><li data-hi="रुचि कोड और शीर्ष बुद्धियाँ">Interest code and top intelligences</li><li data-hi="3 करियर क्षेत्र और स्ट्रीम का संकेत">3 career fields and a stream hint</li></ul><a class="btn ghost js-snap" href="#" data-hi="अभी शुरू करें">Start now</a></article>
-    <article class="plan"><span class="off" data-hi="50% छूट">50% off</span><h3 data-hi="करियर कम्पास रिपोर्ट">Career Compass Report</h3><p class="price">₹999</p><p class="was"><s>₹1,999</s> <span data-hi="नियमित शुल्क">regular price</span></p><ul><li data-hi="सभी भाग और समयबद्ध टेस्ट">All parts and the timed test</li><li data-hi="33 पृष्ठ की फ़ोटो रिपोर्ट + हिन्दी सारांश">33-page photo report + Hindi summary</li><li data-hi="Ask Compass चैट">Ask Compass chat</li></ul><button class="btn ghost js-pay" type="button" data-plan="report" data-hi="अभी भुगतान करें">Buy now</button></article>
-    <article class="plan hot"><span class="off" data-hi="₹1,500 की बचत · सबसे लोकप्रिय">Save ₹1,500 · Most popular</span><h3 data-hi="रिपोर्ट + काउंसलिंग">Report + Counselling</h3><p class="price">₹2,499</p><p class="was"><s>₹3,999</s> <span data-hi="नियमित शुल्क">regular price</span></p><ul><li data-hi="पूरी रिपोर्ट + अभिभावक की राय">Full report + parent's view</li><li data-hi="BMA काउंसलर के साथ 60 मिनट का परिवार सत्र">60-minute family session with a BMA counsellor</li><li data-hi="2 हफ़्ते WhatsApp पर सहायता">2 weeks of WhatsApp follow-up</li></ul><button class="btn amber js-pay" type="button" data-plan="counsel" data-hi="अभी भुगतान करें">Buy now</button></article>
-    <article class="plan"><span class="off" data-hi="₹3,000 की बचत">Save ₹3,000</span><h3 data-hi="परिवार मेंटरशिप">Family Mentorship</h3><p class="price">₹5,999</p><p class="was"><s>₹8,999</s> <span data-hi="नियमित शुल्क">regular price</span></p><ul><li data-hi="सब कुछ, साथ में 2 और सत्र">Everything, plus 2 more sessions</li><li data-hi="स्ट्रीम फ़ैसला, परीक्षा और कॉलेज योजना">Stream decision, exam and college plan</li><li data-hi="10 कॉलेजों की सूची + 12 महीने बाद दोबारा टेस्ट">10-college shortlist + re-test after 12 months</li></ul><button class="btn ghost js-pay" type="button" data-plan="mentor" data-hi="अभी भुगतान करें">Buy now</button></article>
-  </div>
-  <div class="payrow"><p class="paysafe" data-hi="🔒 किसी भी UPI ऐप से सीधे ब्रेन एंड माइंड एकेडमी को भुगतान · कोई GST नहीं · भुगतान जाँच के बाद एक कार्यदिवस में WhatsApp पर लॉगिन">🔒 Pay Brain &amp; Mind Academy directly with any UPI app · No GST · Login on WhatsApp within one working day of payment</p>
-  <p class="refer" data-hi="<b>दोस्त को रेफ़र करें:</b> उन्हें ₹200 की छूट, आपको ₹200 वापस। आपका रेफ़रल कोड लॉगिन के साथ आता है।"><b>Refer a friend:</b> they get ₹200 off and you get ₹200 back. Your referral code comes with your login.</p></div>
-  <p class="note" data-hi="परिचयात्मक शुल्क। लौटने वाले छात्रों के लिए दोबारा टेस्ट <s>₹999</s> ₹499 (<a href='#' class='js-pay' data-plan='retest'>भुगतान करें</a>) · दूसरे बच्चे पर 20% छूट (WhatsApp पर पूछें) · <a href='#terms' class='js-pol' data-pol='terms'>शर्तें व रिफ़ंड नीति</a>। स्कूल कार्यक्रम का शुल्क ऊपर “स्कूलों के लिए” में देखें।">Introductory prices. Re-test for returning students <s>₹999</s> ₹499 (<a href="#" class="js-pay" data-plan="retest">pay now</a>) · 20% off for a second child (ask on WhatsApp) · <a href="#terms" class="js-pol" data-pol="terms">Terms &amp; refund policy</a>. School programme fees are in the “For schools” section above.</p>
-</div></section>
-
-<section class="band soft" id="faq"><div class="wrap faq">
-  <p class="kicker" data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently asked questions</p>
-  <h2 data-hi="माता-पिता अक्सर पूछते हैं">Parents often ask</h2>
-  <details><summary data-hi="क्या यह वैज्ञानिक है?">Is it scientific?</summary><p data-hi="यह मान्य ढाँचों पर आधारित है: हॉलैंड का RIASEC, गार्डनर की बहु-बुद्धि, गोलमैन का भावनात्मक बुद्धि मॉडल, और समयबद्ध अभिरुचि टेस्ट। परिणाम प्रवृत्तियाँ दिखाते हैं, अंतिम फ़ैसला नहीं, और BMA हर कक्षा के लिए अपने मानक (norms) बना रहा है।">It builds on established frameworks: Holland's RIASEC interests, Gardner's multiple intelligences, Goleman's emotional intelligence model and timed aptitude tests. Results show tendencies, not verdicts, and BMA is building its own norms for each class.</p></details>
-  <details><summary data-hi="इसमें कितना समय लगता है?">How long does it take?</summary><p data-hi="पूरा मूल्यांकन लगभग 90 मिनट का है और इसे कई बार में किया जा सकता है; केवल समयबद्ध टेस्ट (30 या 40 मिनट) एक बार में करना होता है। अभिभावक का भाग लगभग 8 मिनट का है।">The full assessment takes about 90 minutes and can be done over several sittings; only the timed test (30 or 40 minutes) must be done in one go. The parent's part takes about 8 minutes.</p></details>
-  <details><summary data-hi="क्या यह हिन्दी में उपलब्ध है?">Is it available in Hindi?</summary><p data-hi="हाँ। सभी प्रश्न और स्क्रीन हिन्दी में हैं, और रिपोर्ट में माता-पिता के लिए दो पृष्ठ का हिन्दी सारांश है। अंग्रेज़ी भाषा के टेस्ट प्रश्न अंग्रेज़ी में ही रहते हैं।">Yes. All questions and screens are in Hindi, and the report includes a two-page Hindi summary for parents. The English-language test questions stay in English, because they test English.</p></details>
-  <details><summary data-hi="क्या फ़ोन पर किया जा सकता है?">Can my child take it on a phone?</summary><p data-hi="हाँ — फ़ोन, टैबलेट या लैपटॉप। हर पृष्ठ के बाद प्रगति सहेजी जाती है, इसलिए इंटरनेट जाने पर भी कुछ नहीं खोता और आप किसी भी डिवाइस पर जारी रख सकते हैं।">Yes — phone, tablet or laptop. Progress saves after every page, so nothing is lost if the internet drops, and you can continue on any device.</p></details>
-  <details><summary data-hi="हमारा डेटा कौन देखता है?">Who sees our data?</summary><p data-hi="केवल BMA काउंसलर। माता-पिता की सहमति ली जाती है, डेटा कभी बेचा या साझा नहीं किया जाता, और अनुरोध पर हटा दिया जाता है। स्कूल रिपोर्ट में मानसिक स्वास्थ्य कभी व्यक्तिगत रूप से नहीं दिखता।">Only BMA counsellors. We ask for parent consent, never sell or share data, and delete it on request. School reports never show any individual's wellbeing.</p></details>
-  <details><summary data-hi="क्या रिपोर्ट से स्ट्रीम का फ़ैसला हो जाता है?">Does the report decide the stream?</summary><p data-hi="नहीं। रिपोर्ट रुचि, क्षमता और अंकों के आधार पर सबसे उपयुक्त विकल्प और कारण दिखाती है। अंतिम फ़ैसला हमेशा छात्र और परिवार का होता है — काउंसलर इसमें मदद करते हैं।">No. It shows the best-fitting options and the reasons, based on interest, ability and marks. The final decision always belongs to the student and family — the counsellor helps you get there.</p></details>
-  <details><summary data-hi="भुगतान कैसे करें?">How do I pay?</summary><p data-hi="योजना पर “अभी भुगतान करें” दबाएँ, विवरण भरें और किसी भी UPI ऐप (Google Pay, PhonePe, Paytm, BHIM) से QR स्कैन करके भुगतान करें। फिर 12 अंकों का UTR लिखें। BMA भुगतान जाँचकर एक कार्यदिवस में WhatsApp पर छात्र का लॉगिन भेजता है।">Tap “Buy now” on a plan, fill in the details and pay by scanning the QR with any UPI app (Google Pay, PhonePe, Paytm, BHIM). Then enter the 12-digit UTR. BMA checks the payment and sends the student’s login on WhatsApp within one working day.</p></details>
-  <details><summary data-hi="क्या रिफ़ंड मिलता है?">Can I get a refund?</summary><p data-hi="हाँ — टेस्ट शुरू होने से पहले रद्द करने पर पूरा पैसा वापस। जो काउंसलिंग सत्र नहीं हुए, उनका हिस्सा वापस होता है। पूरी जानकारी: <a href='#terms' class='js-pol' data-pol='terms'>शर्तें व रिफ़ंड नीति</a>।">Yes — a full refund if you cancel before the student starts the test, and the counselling part of the fee if sessions have not taken place. Details: <a href="#terms" class="js-pol" data-pol="terms">terms &amp; refund policy</a>.</p></details>
-</div></section>
-
-<section class="band contact" id="contact"><div class="wrap grid">
-  <div class="cinfo">
-    <p class="kicker" data-hi="संपर्क">Contact</p>
-    <h2 data-hi="बात करें">Talk to us</h2>
-    <p class="lead" data-hi="मूल्यांकन बुक करने, शुल्क जानने या स्कूल कार्यक्रम के लिए।">To book an assessment, ask about fees or plan a school programme.</p>
-    <p><b>WhatsApp</b> <a class="js-wa" href="#" data-msg="Hello BMA, I have a question about Career Compass.">+91 98387 93949</a></p>
-    <p><b data-hi="फ़ोन">Phone</b> <a href="tel:+919838793949">+91 98387 93949</a></p>
-    <p><b data-hi="ईमेल">Email</b> <a href="mailto:brainmindspn@gmail.com">brainmindspn@gmail.com</a></p>
-    <p><b data-hi="काउंसलर">Counsellor</b> Anurag Agarwal, Brain &amp; Mind Academy</p>
-  </div>
-  <form class="cf" id="cf" novalidate>
-    <h3 data-hi="संदेश भेजें">Send us a message</h3>
-    <div class="f2"><label><span data-hi="नाम">Name</span><input id="cname" autocomplete="name" required></label><label><span data-hi="मोबाइल">Mobile</span><input id="cmob" type="tel" inputmode="numeric" autocomplete="tel"></label></div>
-    <div class="f2"><label><span data-hi="छात्र की कक्षा">Student's class</span><select id="cclass"><option value="">—</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>College</option></select></label>
-      <label><span data-hi="मुझे चाहिए">I'm interested in</span><select id="cwant"><option>Career Compass Report</option><option>Report + Counselling</option><option>Family Mentorship</option><option>Free Career Snapshot</option><option>School programme</option><option>Something else</option></select></label></div>
-    <label><span data-hi="संदेश (वैकल्पिक)">Message (optional)</span><textarea id="cmsg" rows="3"></textarea></label>
-    <label class="hp" aria-hidden="true">Website <input id="cweb" tabindex="-1" autocomplete="off"></label>
-    <p class="formerr" id="cerr" role="alert"></p>
-    <button class="btn amber" type="submit" id="csend" data-hi="WhatsApp पर भेजें">Send on WhatsApp</button>
-    <p class="formmsg" id="cnote" data-hi="आपका संदेश WhatsApp में खुलेगा; भेजने से पहले आप उसे देख सकते हैं।">Your message opens in WhatsApp, where you can check it before sending.</p>
-  </form>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <div class="grid">
-    <div><img src="img/BMA-logo-horizontal-white.svg" alt="Brain & Mind Academy"><p data-hi="ब्रेन एंड माइंड एकेडमी — छात्रों और परिवारों को आत्म-जागरूकता पर आधारित विषय, पढ़ाई और करियर के फ़ैसले लेने में मदद।">Brain &amp; Mind Academy helps students and families make subject, study and career decisions built on real self-awareness.</p></div>
-    <div><ul><li><a href="#journey" data-hi="यात्रा">Journey</a></li><li><a href="#assessment" data-hi="मूल्यांकन">Assessment</a></li><li><a href="#plans" data-hi="शुल्क">Fees</a></li><li><a href="#report" data-hi="रिपोर्ट">Report</a></li><li><a href="#schools" data-hi="स्कूलों के लिए">For schools</a></li><li><a href="#faq" data-hi="प्रश्न">FAQ</a></li></ul></div>
-    <div><ul><li><a class="js-snap" href="#" data-hi="मुफ़्त स्नैपशॉट">Free Snapshot</a></li><li><a class="js-wa" href="#" data-msg="Hello BMA, I would like to book the full Career Compass assessment." data-hi="मूल्यांकन बुक करें">Book an assessment</a></li><li><a href="mailto:brainmindspn@gmail.com">brainmindspn@gmail.com</a></li><li><a href="#privacy" class="js-pol" data-pol="privacy" data-hi="गोपनीयता नीति">Privacy policy</a></li><li><a href="#terms" class="js-pol" data-pol="terms" data-hi="शर्तें व रिफ़ंड नीति">Terms &amp; refund policy</a></li></ul></div>
-  </div>
-  <p class="help" data-hi="तनाव या भावनात्मक परेशानी में किसी छात्र को तुरंत बात करनी हो तो: टेली-मानस 14416 या 1800-891-4416 (मुफ़्त, गोपनीय, 24×7)। © 2026 ब्रेन एंड माइंड एकेडमी।">If a student needs to talk to someone now: Tele-MANAS 14416 or 1800-891-4416 (free, confidential, 24×7). © 2026 Brain &amp; Mind Academy.</p>
-</div></footer>
-
-
-<dialog class="sdlg" id="sdlg" aria-labelledby="sdh"><form id="sform" novalidate>
-  <button class="x" type="button" data-close aria-label="Close">×</button>
-  <h2 id="sdh" data-hi="नमूना रिपोर्ट डाउनलोड करें">Download the sample report</h2>
-  <p data-hi="एक काल्पनिक छात्र की रिपोर्ट के 10 पृष्ठ: सारांश, रुचियाँ, बहु-बुद्धि, शीर्ष करियर, Plan A/B/C, रोडमैप, कॉलेज और विकास योजना।">10 pages from a fictional student’s report: summary, interests, intelligences, top careers, Plan A/B/C, roadmap, colleges and development plan.</p>
-  <label for="sname" data-hi="आपका नाम">Your name</label><input id="sname" autocomplete="name" maxlength="60">
-  <label for="smob" data-hi="मोबाइल (WhatsApp)">Mobile (WhatsApp)</label><input id="smob" inputmode="numeric" maxlength="10" autocomplete="tel-national">
-  <label for="sclass" data-hi="छात्र की कक्षा">Student’s class</label><select id="sclass"><option value="Class 8">Class 8</option><option value="Class 9">Class 9</option><option value="Class 10" selected>Class 10</option><option value="Class 11">Class 11</option><option value="Class 12">Class 12</option><option value="College">College</option></select>
-  <label class="chk"><input type="checkbox" id="scons"><span data-hi="मैं सहमत हूँ कि BMA करियर मार्गदर्शन के बारे में मुझसे संपर्क कर सकता है। <a href='#privacy' class='js-pol' data-pol='privacy'>गोपनीयता नीति</a>">I agree that BMA may contact me about career guidance. <a href="#privacy" class="js-pol" data-pol="privacy">Privacy policy</a></span></label>
-  <input id="sweb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <p class="err" id="serr" role="alert"></p>
-  <button class="btn amber" type="submit" id="sgo" data-hi="डाउनलोड करें">Download</button>
-</form></dialog>
-<dialog class="pdlg" id="pdlg" aria-labelledby="pdh"><div class="pin"><button class="x" type="button" data-close aria-label="Close">×</button><div id="pbody"></div></div></dialog>
-<template id="pol-privacy">
-  <h2>Privacy policy</h2>
-  <p class="small">Brain &amp; Mind Academy (“BMA”) · Last updated 2 December 2026</p>
-  <p class="hisum" lang="hi"><b>हिन्दी सारांश:</b> हम छात्र का विवरण, टेस्ट के उत्तर और परिणाम केवल करियर रिपोर्ट, काउंसलिंग और भुगतान की पुष्टि के लिए रखते हैं। 18 वर्ष से कम आयु के छात्रों के लिए माता-पिता की सहमति ज़रूरी है। डेटा कभी बेचा नहीं जाता, अधिकतम 3 साल रखा जाता है, और आपके कहने पर पहले हटा दिया जाता है। डेटा देखने, सुधारने या हटाने के लिए 98387 93949 या brainmindspn@gmail.com पर संपर्क करें।</p>
-  <h3>1. Who we are</h3>
-  <p>Brain &amp; Mind Academy provides career and stream assessments (Career Compass, Career Snapshot) and counselling. Contact and grievance officer: Anurag Agarwal, +91 98387 93949, brainmindspn@gmail.com.</p>
-  <h3>2. What we collect</h3>
-  <ul>
-    <li>Student details: name, class, school, state, board, date of birth, marks you choose to enter, and a photo if you add one.</li>
-    <li>Parent / guardian details: name, mobile number, email (optional), and the answers in the parent’s questionnaire.</li>
-    <li>Assessment data: answers, scores, emotional-intelligence and wellbeing responses, and questions asked in the Ask Compass chat.</li>
-    <li>Payment details you give us: order ID, plan, amount and the UPI reference number (UTR). We never see or store your UPI PIN, card or bank login.</li>
-    <li>Enquiries: what you write in our contact and sample-report forms.</li>
-  </ul>
-  <h3>3. Why we use it</h3>
-  <ul>
-    <li>To run the assessment, prepare the report and provide counselling.</li>
-    <li>To verify payments, send the student’s login and schedule sessions.</li>
-    <li>To contact you about the service you asked about. You can ask us to stop at any time.</li>
-    <li>To improve our tests, using only combined, anonymised statistics.</li>
-  </ul>
-  <h3>4. Children</h3>
-  <p>For students under 18 we process data only with the consent of a parent or guardian, given through the consent box. We do not use children’s data for advertising, and we do not track or profile children for marketing, in line with India’s Digital Personal Data Protection Act, 2023.</p>
-  <h3>5. Wellbeing answers</h3>
-  <p>The wellbeing questions are a short check, not a diagnosis. Individual results are shown only to the student’s family and the BMA counsellor. School reports show wellbeing only as group counts, and hide any group smaller than five students.</p>
-  <h3>6. Where data is kept and who processes it</h3>
-  <p>Data is stored in BMA’s Google account (Google Sheets / Google Workspace). If you use the Ask Compass chat, the student’s results summary and your question are sent to Anthropic, our AI provider, to produce the answer. We do not sell personal data. We share it only with BMA counsellors, the service providers named here, the school when the school arranged the assessment (a group summary, and a student list without wellbeing details only where agreed with the school), or authorities when the law requires it.</p>
-  <h3>7. How long we keep it</h3>
-  <p>Up to 3 years after the assessment, so re-tests can show progress; payment records for as long as the law requires. You can ask us to delete data earlier.</p>
-  <h3>8. Your rights</h3>
-  <p>You can ask to see, correct or delete your data, withdraw consent, or nominate someone to act for you. Contact us as above; we reply as soon as possible and within 30 days.</p>
-  <h3>9. Security</h3>
-  <p>Access to the data is limited to BMA. Student PINs are stored only as secure hashes, and logins expire automatically.</p>
-  <h3>10. This website</h3>
-  <p>The site stores your language choice and unfinished form details in your own browser only. We do not use advertising trackers.</p>
-  <h3>11. Changes</h3>
-  <p>If we change this policy, we will update the date above.</p>
-</template>
-<template id="pol-terms">
-  <h2>Terms &amp; refund policy</h2>
-  <p class="small">Brain &amp; Mind Academy (“BMA”) · Last updated 2 December 2026</p>
-  <p class="hisum" lang="hi"><b>हिन्दी सारांश:</b> शुल्क भारतीय रुपये में है और कोई GST नहीं लगता। भुगतान UPI से होता है; जाँच के बाद एक कार्यदिवस में लॉगिन भेजा जाता है। टेस्ट शुरू होने से पहले रद्द करने पर पूरा पैसा वापस; जो काउंसलिंग सत्र नहीं हुए उनका हिस्सा वापस। रिफ़ंड 7 कार्यदिवसों में उसी UPI खाते में। रिपोर्ट मार्गदर्शन है, किसी परिणाम की गारंटी नहीं।</p>
-  <h3>1. Services</h3>
-  <p>Career Snapshot (free), Career Compass Report, Report + Counselling, Family Mentorship, Re-test, and school programmes under a written proposal. What each plan includes is shown on the Fees section of this website.</p>
-  <h3>2. Fees and payment</h3>
-  <ul>
-    <li>Prices are in Indian rupees. BMA is not registered for GST, so no GST is charged.</li>
-    <li>The prices shown are introductory offer prices; the regular price is shown struck through. The price at the time you pay applies.</li>
-    <li>Pay by UPI to the BMA UPI ID shown at checkout, then enter the 12-digit UPI reference number (UTR). Please keep it until your login arrives.</li>
-    <li>BMA checks each payment and sends the Student ID and PIN on WhatsApp (and by email if given) within one working day.</li>
-  </ul>
-  <h3>3. Referral offer</h3>
-  <p>A new family using a valid referral code gets ₹200 off. The family that shared the code gets ₹200 back by UPI after the new family’s payment is verified. One code per order; not combined with other offers. BMA may withdraw the offer if it is misused.</p>
-  <h3>4. Counselling sessions</h3>
-  <p>Sessions are online or at the BMA centre, at a time agreed on WhatsApp. You can reschedule free with at least 24 hours’ notice. A session missed without notice may count as used.</p>
-  <h3>5. Refunds</h3>
-  <ul>
-    <li><b>Before the test starts:</b> full refund.</li>
-    <li><b>After the test has started or the report is ready:</b> the report part (₹999, or ₹499 for a re-test) is not refundable.</li>
-    <li><b>Counselling not yet held:</b> the counselling part of the fee is refunded — the plan price minus ₹999.</li>
-    <li><b>Duplicate or extra payments:</b> refunded in full.</li>
-    <li>To ask for a refund, WhatsApp +91 98387 93949 with your order ID. Refunds go to the paying UPI account within 7 working days of approval.</li>
-  </ul>
-  <h3>6. Nature of the guidance</h3>
-  <p>The assessment and counselling support your decisions; they do not guarantee admission, marks or a career outcome, and they are not a medical or psychological diagnosis. College cut-offs are previous-year figures — always check the official website. If a student is in distress, call Tele-MANAS on 14416 (free, 24×7).</p>
-  <h3>7. Fair use</h3>
-  <p>The student should answer alone and honestly. Reports are for the family’s personal use.</p>
-  <h3>8. Contact and grievances</h3>
-  <p>Anurag Agarwal, +91 98387 93949, brainmindspn@gmail.com. These terms are governed by the laws of India.</p>
-</template>
-<script src="bmapay.js"></script>
+<div id="app"><p style="padding:40px;text-align:center">Loading…</p></div>
 <script>
-{
-  // ---- Google Sheets connection ----
-  // Paste your Apps Script web-app URL (ends in /exec) below. Then the test buttons open your test,
-  // and the contact form saves enquiries to the "Compass Leads" tab of your Google Sheet.
-  // (Not needed when this page is opened from the Apps Script link itself with ?page=home.)
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycbxxN6EK7THP1_RXyOCiKKHKeHOfxhHR6a0vMjCINptxoUkcjdBIjndU4GjEUyXP9HrNuQ/exec';
-  const EXEC = window.BMA_EXEC || '';                       // set automatically when served by Apps Script
-  const INGAS = !!(EXEC && window.google && google.script && google.script.run);
-  const BASE = EXEC || GAS_URL || 'https://claude.ai/artifact/U1Zd5V55R49rtEnGLn1wPy';
-  const SNAPSHOT_URL = /script\.google(usercontent)?\.com/.test(BASE) ? BASE + '?snapshot=1' : BASE + '#snapshot';
-  const SAVES = INGAS || !!GAS_URL;
-  const WA = '919838793949';
-  const wa = msg => `https:/\/wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-  document.querySelectorAll('.js-snap').forEach(a => { a.href = SNAPSHOT_URL; a.target = INGAS ? '_top' : '_blank'; a.rel = 'noopener'; });
-  document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(a.dataset.msg || 'Hello BMA'); a.target = '_blank'; a.rel = 'noopener'; });
+// BMA Life — assessment content. All items are original BMA wording (non-clinical self-reflection, not diagnosis).
+const SCALES = {
+  agree: ['Strongly disagree', 'Disagree', 'Not sure', 'Agree', 'Strongly agree'],
+  freq: ['Never', 'Rarely', 'Sometimes', 'Often', 'Almost always'],
+  safe: ['Not at all', 'Several days', 'More than half the days', 'Nearly every day']
+};
+const SAFETY_ITEMS = [
+  {id: 'S1', t: 'Felt down, hopeless, or that things will not get better', type: 'safe'},
+  {id: 'S2', t: 'Had thoughts that you would be better off not here, or of hurting yourself', type: 'safe'},
+  {id: 'S3', t: 'Found it hard to manage daily things — studies or work, eating, sleep — because of how you feel', type: 'safe'}
+];
+const SAFETY_SECTION = {title: 'In the last two weeks, how often have you…', note: 'These three questions help us make sure you get the right kind of support. Your answers stay private.', items: SAFETY_ITEMS};
 
-  if (SAVES) {
-    const sb = document.getElementById('csend'), cn = document.getElementById('cnote');
-    sb.textContent = 'Request a call back'; sb.dataset.hi = 'कॉल-बैक का अनुरोध करें';
-    cn.textContent = 'BMA will call you back, usually within one working day. Your details are used only to reply to you.'; cn.dataset.hi = 'BMA आपको कॉल करेगा, आमतौर पर एक कार्यदिवस में। आपका विवरण केवल आपको उत्तर देने के लिए उपयोग होता है।';
-    document.getElementById('cmob').required = true;
+const AGE_BANDS = [
+  {id: 'a5', label: '5–10 years', stage: 'Early years'},
+  {id: 'a11', label: '11–13 years', stage: 'Discover'},
+  {id: 'a14', label: '14–16 years', stage: 'Decide'},
+  {id: 'a17', label: '17–18 years', stage: 'Direct'},
+  {id: 'a19', label: '19–25 years', stage: 'Launch'},
+  {id: 'a26', label: '26–40 years', stage: 'Grow'},
+  {id: 'a41', label: '41–55 years', stage: 'Lead'},
+  {id: 'a56', label: '55+ years', stage: 'Renew'}
+];
+
+// Journey map: stages × pillars → what BMA offers (module ids link to apps)
+const JOURNEY = [
+  {stage: 'Early years', ages: '5–10', who: 'Parents', need: 'Understanding the child, routines, screens, love of learning',
+    offer: [['early', 'Early Years Check (for parents)'], ['parent', 'Parenting Check']]},
+  {stage: 'Discover', ages: '11–13', who: 'Student + parents', need: 'Interests, study habits, first phone, mood changes',
+    offer: [['focus', 'Focus & Exam Check'], ['parent', 'Parenting Check'], ['compass', 'Career Snapshot']]},
+  {stage: 'Decide', ages: '14–16', who: 'Student + parents', need: 'Stream choice, board-exam pressure, home friction',
+    offer: [['compass', 'Stream Selection'], ['focus', 'Focus & Exam Check'], ['parent', 'Parenting Check']]},
+  {stage: 'Direct', ages: '17–18', who: 'Student + parents', need: 'Careers, entrance exams, colleges, exam calm',
+    offer: [['compass', 'Career Compass'], ['focus', 'Focus & Exam Check']]},
+  {stage: 'Launch', ages: '19–25', who: 'Young adult', need: 'Degree and skills, first job, identity, comparison',
+    offer: [['focus', 'Focus & Exam Check'], ['balance', 'Life Balance Check'], ['shift', 'Career Change Check']]},
+  {stage: 'Grow', ages: '26–40', who: 'Professional', need: 'Growth, burnout, relationships, career change',
+    offer: [['balance', 'Life Balance Check'], ['shift', 'Career Change Check'], ['parent', 'Parenting Check']]},
+  {stage: 'Lead', ages: '41–55', who: 'Professional / parent', need: 'Leadership, parenting teens, midlife reinvention',
+    offer: [['balance', 'Life Balance Check'], ['shift', 'Career Change Check'], ['parent', 'Parenting Check']]},
+  {stage: 'Renew', ages: '55+', who: 'Adult', need: 'Purpose, health routine, second career, staying connected',
+    offer: [['encore', 'Encore Check (55+)'], ['balance', 'Life Balance Check']]}
+];
+
+const MODULES = {
+  focus: {
+    title: 'Focus & Exam Check', short: 'Focus & Exam', color: '#16a34a', ages: 'Ages 11–25', mins: 12,
+    pitch: 'Find out what is really behind procrastination and exam nerves, and get a 21-day reset plan matched to your focus span.',
+    sections: [
+      {title: 'When you put off studying, it is usually because…', items: [
+        {id: 'P1', t: 'I worry my work will not be good enough, so I delay starting', type: 'agree', sc: 'PERF'},
+        {id: 'P2', t: 'If I cannot do something perfectly, I would rather not do it yet', type: 'agree', sc: 'PERF'},
+        {id: 'P3', t: 'A bad mark or mistake stays on my mind for days', type: 'agree', sc: 'PERF'},
+        {id: 'P4', t: 'The syllabus feels so big that I do not know where to begin', type: 'agree', sc: 'OVER'},
+        {id: 'P5', t: 'I am often unsure what exactly I should study next', type: 'agree', sc: 'OVER'},
+        {id: 'P6', t: 'I make plans, but they fall apart within a few days', type: 'agree', sc: 'OVER'},
+        {id: 'P7', t: 'I pick up my phone "for a minute" and lose much longer', type: 'agree', sc: 'SCRN'},
+        {id: 'P8', t: 'Short videos or games make studying feel boring', type: 'agree', sc: 'SCRN'},
+        {id: 'P9', t: 'I check notifications even while studying', type: 'agree', sc: 'SCRN'},
+        {id: 'P10', t: 'I do not see why what I am studying matters to me', type: 'agree', sc: 'MEAN'},
+        {id: 'P11', t: 'I feel tired or flat most days, even after rest', type: 'agree', sc: 'MEAN'},
+        {id: 'P12', t: 'I am studying a subject or stream I do not really like', type: 'agree', sc: 'MEAN'}
+      ]},
+      {title: 'Your attention and routine', items: [
+        {id: 'F1', t: 'How long can you usually study before your mind wanders or you check your phone?', type: 'choice', opts: ['Less than 10 minutes', '10–20 minutes', '20–40 minutes', 'More than 40 minutes']},
+        {id: 'F2', t: 'While studying, how often do you check your phone?', type: 'choice', opts: ['Several times an hour', 'About once an hour', 'Rarely', 'Phone is away while I study']},
+        {id: 'F3', t: 'On school or college nights, how much sleep do you usually get?', type: 'choice', opts: ['Less than 6 hours', '6–7 hours', '7–8 hours', 'More than 8 hours']},
+        {id: 'F4', t: 'Do you use your phone in bed before sleeping?', type: 'choice', opts: ['Almost every night', 'Some nights', 'Rarely', 'Never']}
+      ]},
+      {title: 'When exams or tests come close…', items: [
+        {id: 'X1', t: 'My mind races with "what if I fail" thoughts', type: 'freq', sc: 'COG'},
+        {id: 'X2', t: 'I compare my preparation with others and feel behind', type: 'freq', sc: 'COG'},
+        {id: 'X3', t: 'One bad test makes me feel the whole exam is lost', type: 'freq', sc: 'COG'},
+        {id: 'X4', t: 'I go blank in the exam even on things I know', type: 'freq', sc: 'BODY'},
+        {id: 'X5', t: 'My heart races, hands shake or my stomach feels upset', type: 'freq', sc: 'BODY'},
+        {id: 'X6', t: 'I get headaches or cannot sleep before exams', type: 'freq', sc: 'BODY'},
+        {id: 'X7', t: 'Studies or marks lead to arguments at home', type: 'freq', sc: 'HOME'}
+      ]},
+      {title: 'How you study', items: [
+        {id: 'M1', t: 'I re-read notes or the textbook several times', type: 'freq', sc: 'PASS'},
+        {id: 'M2', t: 'I highlight or underline a lot', type: 'freq', sc: 'PASS'},
+        {id: 'M3', t: 'I mostly watch lectures or videos without testing myself', type: 'freq', sc: 'PASS'},
+        {id: 'M4', t: 'I close the book and test myself from memory', type: 'freq', sc: 'ACT'},
+        {id: 'M5', t: 'I revise topics again after a few days and a few weeks', type: 'freq', sc: 'ACT'},
+        {id: 'M6', t: 'I keep a list of my mistakes and revisit them', type: 'freq', sc: 'ACT'}
+      ]},
+      {title: 'Right now', items: [
+        {id: 'C1', t: 'How calm and in control of your studies do you feel these days?', type: 'scale10', lo: 'Not at all', hi: 'Fully in control'}
+      ]},
+      SAFETY_SECTION
+    ]
+  },
+  parent: {
+    title: 'Parenting Check', short: 'Parenting', color: '#ea580c', ages: 'Parents of children 5–18', mins: 10,
+    pitch: 'See your home climate clearly, find your top flashpoints, and get calm phrases and a 4-week plan that work.',
+    sections: [
+      {title: 'About your child', items: [
+        {id: 'K1', t: 'How old is the child you are thinking about?', type: 'choice', opts: ['5–9 years', '10–13 years', '14–16 years', '17–18 years']},
+        {id: 'K2', t: 'What causes the most friction at home? (choose up to 3)', type: 'multi', max: 3, opts: ['Phone, screens or gaming', 'Studies and homework', 'Sleep and morning routine', 'Tone, backtalk or respect', 'Friends and going out', 'Food, chores or routine', 'Siblings', 'Career or stream choice']}
+      ]},
+      {title: 'In everyday conversations with my child, I…', items: [
+        {id: 'R1', t: 'Ask about marks or tests first when we talk', type: 'freq', sc: 'REACT'},
+        {id: 'R2', t: 'End up giving a lecture when something goes wrong', type: 'freq', sc: 'REACT'},
+        {id: 'R3', t: 'Compare them with siblings, cousins or classmates', type: 'freq', sc: 'REACT'},
+        {id: 'R4', t: 'Jump in with solutions before they finish speaking', type: 'freq', sc: 'REACT'},
+        {id: 'N1', t: 'Listen to the whole story without correcting', type: 'freq', sc: 'CONNECT'},
+        {id: 'N2', t: 'Ask curious questions about their day, friends or interests', type: 'freq', sc: 'CONNECT'},
+        {id: 'N3', t: 'Notice and name their effort, not only results', type: 'freq', sc: 'CONNECT'},
+        {id: 'N4', t: 'Spend relaxed one-to-one time with them each week', type: 'freq', sc: 'CONNECT'}
+      ]},
+      {title: 'What goes on inside me', items: [
+        {id: 'A1', t: 'I worry a lot about my child\'s future', type: 'agree', sc: 'ANX'},
+        {id: 'A2', t: 'Other children\'s marks or achievements make me anxious', type: 'agree', sc: 'ANX'},
+        {id: 'A3', t: 'I feel one exam result could decide my child\'s whole life', type: 'agree', sc: 'ANX'},
+        {id: 'A4', t: 'I sometimes push my child towards what I could not achieve', type: 'agree', sc: 'ANX'},
+        {id: 'A5', t: 'I feel stressed or exhausted as a parent', type: 'freq', sc: 'PSTRESS'},
+        {id: 'A6', t: 'Work or relationship stress spills into how I react at home', type: 'freq', sc: 'PSTRESS'}
+      ]},
+      {title: 'Rules and boundaries at home', items: [
+        {id: 'B1', t: 'Our rules about screens, study and sleep are clear to everyone', type: 'agree', sc: 'CONS'},
+        {id: 'B2', t: 'When a rule is broken, I follow through calmly', type: 'agree', sc: 'CONS'},
+        {id: 'B3', t: 'I swing between giving in and being very strict', type: 'agree', sc: 'CONS', rev: true},
+        {id: 'B4', t: 'Both parents and grandparents follow the same rules', type: 'agree', sc: 'CONS'}
+      ]},
+      {title: 'Right now', items: [
+        {id: 'C1', t: 'How calm and connected does your home feel these days?', type: 'scale10', lo: 'Very tense', hi: 'Calm and close'}
+      ]}
+    ]
+  },
+  balance: {
+    title: 'Life Balance Check', short: 'Life Balance', color: '#7c3aed', ages: 'Ages 18–55', mins: 10,
+    pitch: 'Measure mental noise, energy drains and relationship patterns, and get a 7-day quiet reset to start this week.',
+    sections: [
+      {title: 'Mental noise', items: [
+        {id: 'N1', t: 'My sense of worth rises and falls with how well I perform', type: 'agree', sc: 'NOISE'},
+        {id: 'N2', t: 'I find it hard to switch off from messages, news or social media', type: 'agree', sc: 'NOISE'},
+        {id: 'N3', t: 'I keep comparing my life with people I see online', type: 'agree', sc: 'NOISE'},
+        {id: 'N4', t: 'Nothing I do feels good enough to me', type: 'agree', sc: 'NOISE'}
+      ]},
+      {title: 'Energy', items: [
+        {id: 'E1', t: 'I say yes to things I do not have time or energy for', type: 'freq', sc: 'DRAIN'},
+        {id: 'E2', t: 'I carry silent resentment about how much I do for others', type: 'freq', sc: 'DRAIN'},
+        {id: 'E3', t: 'My week has almost no time that is truly my own', type: 'freq', sc: 'DRAIN'},
+        {id: 'E4', t: 'I feel depleted even when things are going well', type: 'freq', sc: 'DRAIN'},
+        {id: 'E5', t: 'My work or studies feel out of line with who I am', type: 'agree', sc: 'MISFIT'}
+      ]},
+      {title: 'When there is tension with someone, I tend to…', items: [
+        {id: 'T1', t: 'Go quiet and avoid the conversation', type: 'freq', sc: 'AVOID'},
+        {id: 'T2', t: 'Over-explain and keep justifying myself', type: 'freq', sc: 'EXPLAIN'},
+        {id: 'T3', t: 'Take charge and push for my way', type: 'freq', sc: 'CONTROL'},
+        {id: 'T4', t: 'Absorb the other person\'s mood and try to keep them happy', type: 'freq', sc: 'ABSORB'}
+      ]},
+      {title: 'Support and recovery', items: [
+        {id: 'W1', t: 'I sleep well enough to feel rested most days', type: 'agree', sc: 'RECOVER'},
+        {id: 'W2', t: 'I have people I can talk openly with', type: 'agree', sc: 'RECOVER'},
+        {id: 'W3', t: 'I make time for movement, hobbies or rest each week', type: 'agree', sc: 'RECOVER'}
+      ]},
+      {title: 'Right now', items: [
+        {id: 'C1', t: 'How clear and balanced do you feel these days?', type: 'scale10', lo: 'Very foggy', hi: 'Clear and steady'}
+      ]},
+      SAFETY_SECTION
+    ]
+  },
+  shift: {
+    title: 'Career Change Check', short: 'Career Change', color: '#0891b2', ages: 'Ages 22–55', mins: 10,
+    pitch: 'Map your transferable skills, check your runway and get a 90-day plan for switching without starting from zero.',
+    sections: [
+      {title: 'Where you are now', items: [
+        {id: 'Q1', t: 'Your current field', type: 'choice', opts: ['IT / software', 'Sales / marketing', 'Finance / accounts', 'Teaching / education', 'Engineering / manufacturing', 'Healthcare', 'Operations / admin', 'Government / defence', 'Business owner', 'Other / not working']},
+        {id: 'Q2', t: 'Years of work experience', type: 'choice', opts: ['0–2', '3–7', '8–15', '16+']},
+        {id: 'Q3', t: 'Why do you want a change? (choose up to 3)', type: 'multi', max: 3, opts: ['Growth has stopped', 'Burnout or stress', 'Pay', 'Worry about AI or automation', 'Want meaningful work', 'Family or location', 'Want my own business', 'Lost my job']}
+      ]},
+      {title: 'Your strengths (rate how good you are)', items: [
+        {id: 'K1', t: 'Explaining ideas and teaching others', type: 'agree', sc: 'COMM'},
+        {id: 'K2', t: 'Persuading, selling or negotiating', type: 'agree', sc: 'INFL'},
+        {id: 'K3', t: 'Working with numbers, data or spreadsheets', type: 'agree', sc: 'DATA'},
+        {id: 'K4', t: 'Solving technical problems or using new software', type: 'agree', sc: 'TECH'},
+        {id: 'K5', t: 'Planning, organising and following through', type: 'agree', sc: 'ORG'},
+        {id: 'K6', t: 'Leading or developing a team', type: 'agree', sc: 'LEAD'},
+        {id: 'K7', t: 'Creating — writing, design, content', type: 'agree', sc: 'CREATE'},
+        {id: 'K8', t: 'Caring for and supporting people', type: 'agree', sc: 'CARE'}
+      ]},
+      {title: 'Your role and the future', items: [
+        {id: 'Z1', t: 'Much of my work is repetitive and could be done by software', type: 'agree', sc: 'AIX'},
+        {id: 'Z2', t: 'My work relies on judgement, relationships or hands-on skill', type: 'agree', sc: 'AIX', rev: true}
+      ]},
+      {title: 'Your reality', items: [
+        {id: 'R1', t: 'If income paused, how long could you manage on savings?', type: 'choice', opts: ['Less than 3 months', '3–6 months', '6–12 months', 'More than a year']},
+        {id: 'R2', t: 'Time you can give to learning each week', type: 'choice', opts: ['Under 3 hours', '3–6 hours', '6–10 hours', '10+ hours']},
+        {id: 'R3', t: 'Open to moving city?', type: 'choice', opts: ['No', 'Maybe', 'Yes']},
+        {id: 'V1', t: 'What matters most in your next role? (choose up to 3)', type: 'multi', max: 3, opts: ['Stability', 'Income growth', 'Flexibility / remote', 'Meaning and impact', 'Creativity', 'Status and leadership', 'Learning', 'Work–life balance']}
+      ]},
+      {title: 'Right now', items: [
+        {id: 'C1', t: 'How clear are you about your next career step?', type: 'scale10', lo: 'No idea', hi: 'Very clear'}
+      ]},
+      SAFETY_SECTION
+    ]
+  },
+  encore: {
+    title: 'Encore Check (55+)', short: 'Encore 55+', color: '#b45309', ages: 'Ages 55+', mins: 8,
+    pitch: 'A gentle check of purpose, health routine and connection, with encore paths and a 30-day starter plan.',
+    sections: [
+      {title: 'How life feels these days', items: [
+        {id: 'L1', t: 'I wake up with something I look forward to', type: 'agree', sc: 'PURPOSE'},
+        {id: 'L2', t: 'I feel useful and valued', type: 'agree', sc: 'PURPOSE'},
+        {id: 'L3', t: 'I meet or talk with friends or family most weeks', type: 'agree', sc: 'CONNECT'},
+        {id: 'L4', t: 'I often feel lonely', type: 'agree', sc: 'CONNECT', rev: true},
+        {id: 'L5', t: 'I walk, exercise or do yoga most days', type: 'agree', sc: 'HEALTH'},
+        {id: 'L6', t: 'My sleep and routine are regular', type: 'agree', sc: 'HEALTH'},
+        {id: 'L7', t: 'I am learning something new these days', type: 'agree', sc: 'LEARN'},
+        {id: 'L8', t: 'I share my experience by helping, guiding or volunteering', type: 'agree', sc: 'GIVE'}
+      ]},
+      {title: 'Your encore', items: [
+        {id: 'G1', t: 'Which of these appeal to you? (choose up to 3)', type: 'multi', max: 3, opts: ['Mentoring or teaching', 'Consulting in my field', 'Volunteering', 'A small business', 'Creative pursuits', 'Spiritual or community work', 'Caring for family', 'Travel and learning']},
+        {id: 'G2', t: 'Do you need income from this?', type: 'choice', opts: ['Yes, regular income', 'Some extra income', 'No, purpose matters more']},
+        {id: 'G3', t: 'Time you would like to give each week', type: 'choice', opts: ['A few hours', 'Half-time', 'Nearly full-time']}
+      ]},
+      {title: 'Right now', items: [
+        {id: 'C1', t: 'How satisfied are you with this phase of life?', type: 'scale10', lo: 'Not at all', hi: 'Very satisfied'}
+      ]},
+      SAFETY_SECTION
+    ]
+  },
+  early: {
+    title: 'Early Years Check (for parents of 5–10)', short: 'Early Years', color: '#db2777', ages: 'Parents of children 5–10', mins: 8,
+    pitch: 'A no-labels look at routines, screens, play, reading and feelings at home, with a 4-week habit plan.',
+    sections: [
+      {title: 'About your child', items: [
+        {id: 'K1', t: 'Your child\'s age', type: 'choice', opts: ['5–6 years', '7–8 years', '9–10 years']},
+        {id: 'K2', t: 'What does your child enjoy most? (choose up to 3)', type: 'multi', max: 3, opts: ['Drawing and making things', 'Stories and books', 'Music and dance', 'Sports and running', 'Building and puzzles', 'Nature and animals', 'Talking and pretend play', 'Numbers and games']}
+      ]},
+      {title: 'In a typical week, my child…', items: [
+        {id: 'H1', t: 'Sleeps and wakes at roughly the same time', type: 'freq', sc: 'ROUTINE'},
+        {id: 'H2', t: 'Has a calm bedtime without screens', type: 'freq', sc: 'ROUTINE'},
+        {id: 'H3', t: 'Uses a phone, tablet or TV for long stretches', type: 'freq', sc: 'SCREEN', rev: true},
+        {id: 'H4', t: 'Gets upset when screen time ends', type: 'freq', sc: 'SCREEN', rev: true},
+        {id: 'H5', t: 'Plays outdoors or moves actively', type: 'freq', sc: 'PLAY'},
+        {id: 'H6', t: 'Plays freely without a screen or adult directing', type: 'freq', sc: 'PLAY'},
+        {id: 'H7', t: 'Is read to, or reads, for pleasure', type: 'freq', sc: 'READ'},
+        {id: 'H8', t: 'Asks "why" and "how" questions that we explore together', type: 'freq', sc: 'READ'},
+        {id: 'H9', t: 'Can name or show feelings, and we talk about them', type: 'freq', sc: 'FEEL'},
+        {id: 'H10', t: 'Has big meltdowns that are hard to calm', type: 'freq', sc: 'FEEL', rev: true}
+      ]},
+      {title: 'Right now', items: [
+        {id: 'C1', t: 'How confident do you feel about your child\'s daily routine and habits?', type: 'scale10', lo: 'Not confident', hi: 'Very confident'}
+      ]}
+    ]
   }
-  // ---- UPI payments (bmapay.js). Apps Script injects BMA_PAY with your UPI ID; elsewhere set DEFAULT_UPI in bmapay.js ----
-  if (!(window.BMA_PAY && window.BMA_PAY.ingas)) window.BMA_PAY = Object.assign({}, window.BMA_PAY || {}, {exec: GAS_URL, site: location.href.split('#')[0]});
-  document.addEventListener('click', e => { const b = e.target.closest('.js-pay'); if (!b || !window.BMAPay) return; e.preventDefault(); BMAPay.open(b.dataset.plan, {source: 'Website'}); });
+};
 
-  // ---- policies (#privacy, #terms) ----
-  const pd = document.getElementById('pdlg'), pb = document.getElementById('pbody');
-  const openPol = k => { const t = document.getElementById('pol-' + k); if (!t) return; pb.innerHTML = t.innerHTML; pd.showModal(); pd.querySelector('.pin').scrollTop = 0; };
-  document.addEventListener('click', e => { const a = e.target.closest('.js-pol'); if (!a) return; e.preventDefault(); if (a.closest('.sdlg') || a.closest('.bp-dlg')) { window.open(location.href.split('#')[0] + '#' + a.dataset.pol, '_blank'); return; } openPol(a.dataset.pol); });
-  if (/^#(privacy|terms)$/.test(location.hash)) openPol(location.hash.slice(1));
-  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
+const LIFE_CHECK = {
+  needs: [
+    {id: 'career', label: 'Career or stream choice', mod: ['compass']},
+    {id: 'study', label: 'Studies, focus or procrastination', mod: ['focus']},
+    {id: 'exam', label: 'Exam stress or nerves', mod: ['focus']},
+    {id: 'parent', label: 'Parent–child relationship', mod: ['parent']},
+    {id: 'habits', label: "Child's habits, routine or screens", mod: ['early', 'parent']},
+    {id: 'stress', label: 'Stress, burnout or feeling stuck', mod: ['balance']},
+    {id: 'rel', label: 'Relationships at home or work', mod: ['balance']},
+    {id: 'change', label: 'Changing my career', mod: ['shift']},
+    {id: 'purpose', label: 'Purpose after retirement', mod: ['encore']}
+  ]
+};
 
-  // ---- sample report: details first, then download ----
-  const sd = document.getElementById('sdlg'), sf = document.getElementById('sform'), serr = document.getElementById('serr');
-  document.querySelectorAll('.js-sample').forEach(b => b.addEventListener('click', () => { serr.textContent = ''; sd.showModal(); }));
-  const download = () => {
-    const name = 'BMA-Career-Compass-sample-report.pdf';
-    const save = href => { const a = document.createElement('a'); a.href = href; a.download = name; a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); };
-    if (INGAS) google.script.run.withSuccessHandler(b64 => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); const url = URL.createObjectURL(new Blob([u], {type: 'application/pdf'})); save(url); setTimeout(() => URL.revokeObjectURL(url), 60000); }).getSample();
-    else (async () => {   // Claude-hosted copy: files are offered through the viewer's downloads permission
-      const dl = window.claude && window.claude.use ? await window.claude.use('downloads').catch(() => null) : null;
-      if (!dl) return save(name);
-      try { const blob = await (await fetch(name)).blob(); await dl.save({filename: name, data: blob}); }
-      catch (e) { if (!(e && (e.code === 'declined' || e.code === 'rate_limited'))) save(name); }
-    })();
-  };
-  sf.addEventListener('submit', e => {
-    e.preventDefault();
-    const nm = document.getElementById('sname').value.trim(), mob = document.getElementById('smob').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
-    const t = (en, hi) => { serr.textContent = lang === 'hi' ? hi : en; };
-    if (nm.length < 2) return t('Please enter your name.', 'कृपया अपना नाम लिखें।');
-    if (!/^[6-9]\d{9}$/.test(mob)) return t('Please enter a valid 10-digit mobile number.', 'कृपया सही 10 अंकों का मोबाइल नंबर लिखें।');
-    if (!document.getElementById('scons').checked) return t('Please tick the consent box.', 'कृपया सहमति पर टिक करें।');
-    const data = {name: nm, mobile: mob, grade: document.getElementById('sclass').value, interest: 'Sample report', source: 'Sample report', message: '', website: document.getElementById('sweb').value};
-    const done = () => { sd.close(); download(); };
-    if (INGAS) google.script.run.withSuccessHandler(done).withFailureHandler(done).saveEnquiry(JSON.stringify(data));
-    else if (GAS_URL) fetch(GAS_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(data)}).then(done, done);
-    else done();
+</script>
+<script>
+(function () {
+'use strict';
+// NOTE: keep "//" out of template literals (Google Apps Script strips them). URLs live in normal strings.
+const GAS_URL = 'https:' + '//script.google.com/macros/s/AKfycbxxN6EK7THP1_RXyOCiKKHKeHOfxhHR6a0vMjCINptxoUkcjdBIjndU4GjEUyXP9HrNuQ/exec';
+const SITE = 'https:' + '//brainmind2047.github.io/bma-career-compass/compass.html';
+const WA = '919838793949';
+const COMPASS = {snapshot: GAS_URL + '?snapshot=1', full: GAS_URL};
+const LOGO = window.BMA_LOGO || 'img/BMA-logo-horizontal-white.svg';
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('bma-life-' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('bma-life-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const waLink = t => 'https:' + '//wa.me/' + WA + '?text=' + encodeURIComponent(t);
+const pct = v => Math.round(v);
+const level = p => p >= 67 ? 'High' : p >= 40 ? 'Moderate' : 'Low';
+
+// ---------------- scoring ----------------
+function allItems(mod) { return mod.sections.flatMap(s => s.items); }
+function scaleScores(mod, ans) {
+  const sums = {}, counts = {};
+  allItems(mod).forEach(it => {
+    if (!it.sc || ans[it.id] == null) return;
+    const n = (it.type === 'agree' || it.type === 'freq') ? 5 : 4;
+    let v = +ans[it.id]; if (it.rev) v = (n - 1) - v;
+    sums[it.sc] = (sums[it.sc] || 0) + v / (n - 1); counts[it.sc] = (counts[it.sc] || 0) + 1;
   });
-
-  // ---- language toggle (English / हिन्दी) ----
-  const els = [...document.querySelectorAll('[data-hi]')]; els.forEach(e => e.dataset.en = e.innerHTML);
-  let lang = 'en'; try { lang = localStorage.getItem('bma-site-lang') || 'en'; } catch (e) {}
-  const btn = document.getElementById('lang');
-  const apply = () => { els.forEach(e => e.innerHTML = lang === 'hi' ? e.dataset.hi : e.dataset.en); document.documentElement.lang = lang; btn.textContent = lang === 'hi' ? 'English' : 'हिन्दी'; btn.setAttribute('aria-label', lang === 'hi' ? 'Switch to English' : 'हिन्दी में देखें'); };
-  btn.addEventListener('click', () => { lang = lang === 'hi' ? 'en' : 'hi'; try { localStorage.setItem('bma-site-lang', lang); } catch (e) {} apply(); });
-  apply();
-
-  // ---- mobile menu ----
-  const nav = document.getElementById('nav'), menu = document.getElementById('menu');
-  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
-  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
-
-  // ---- report page strip ----
-  const strip = document.getElementById('strip'), step = () => (strip.querySelector('figure').offsetWidth + 18);
-  document.getElementById('prev').addEventListener('click', () => strip.scrollBy({left:-step(), behavior:'smooth'}));
-  document.getElementById('next').addEventListener('click', () => strip.scrollBy({left:step(), behavior:'smooth'}));
-  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); strip.scrollBy({left:step()}); } if (e.key === 'ArrowLeft') { e.preventDefault(); strip.scrollBy({left:-step()}); } });
-
-  // ---- contact form → Google Sheet (Compass Leads), or WhatsApp when no Sheet is connected ----
-  const cf = document.getElementById('cf'), err = document.getElementById('cerr');
-  const say = (en, hi) => { err.textContent = lang === 'hi' ? hi : en; };
-  const openWa = msg => { const a = document.createElement('a'); a.href = wa(msg); a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); };
-  cf.addEventListener('submit', e => {
-    e.preventDefault(); say('', '');
-    const v = id => document.getElementById(id).value.trim();
-    const mob = v('cmob').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
-    const msg = `Hello BMA, I'm ${v('cname')}.${mob ? ` Mobile: ${mob}.` : ''}${v('cclass') ? ` Student's class: ${v('cclass')}.` : ''} Interested in: ${v('cwant')}.${v('cmsg') ? `\n${v('cmsg')}` : ''}`;
-    if (v('cname').length < 2) { document.getElementById('cname').focus(); return say('Please enter your name.', 'कृपया अपना नाम लिखें।'); }
-    if (!SAVES) return openWa(msg);
-    if (!/^[6-9]\d{9}$/.test(mob)) { document.getElementById('cmob').focus(); return say('Please enter a valid 10-digit mobile number.', 'कृपया सही 10 अंकों का मोबाइल नंबर लिखें।'); }
-    const data = {name:v('cname'), mobile:mob, grade:v('cclass'), interest:v('cwant'), message:v('cmsg'), website:v('cweb')};
-    const btn = document.getElementById('csend'); btn.disabled = true; btn.textContent = lang === 'hi' ? 'भेजा जा रहा है…' : 'Sending…';
-    const thanks = () => { cf.innerHTML = `<div class="thanks"><h3>${lang === 'hi' ? 'धन्यवाद!' : 'Thank you!'}</h3><p>${lang === 'hi' ? `BMA आपको ${mob} पर जल्द कॉल करेगा।` : `BMA will call you on ${mob} soon.`}</p><a class="btn ghost" target="_blank" rel="noopener" href="${wa(msg)}">${lang === 'hi' ? 'WhatsApp पर भी संदेश भेजें' : 'Also message us on WhatsApp'}</a></div>`; };
-    const fail = () => { btn.disabled = false; btn.textContent = lang === 'hi' ? 'कॉल-बैक का अनुरोध करें' : 'Request a call back'; say('Could not send right now \u2014 opening WhatsApp instead.', 'अभी नहीं भेज सके \u2014 WhatsApp खुल रहा है।'); openWa(msg); };
-    if (INGAS) google.script.run.withSuccessHandler(thanks).withFailureHandler(er => { btn.disabled = false; btn.textContent = lang === 'hi' ? 'कॉल-बैक का अनुरोध करें' : 'Request a call back'; err.textContent = String((er && er.message) || er).replace(/^(Error|Exception):\s*/, ''); }).saveEnquiry(JSON.stringify(data));
-    else fetch(GAS_URL, {method:'POST', mode:'no-cors', body:new URLSearchParams(data)}).then(thanks, fail);
-  });
+  const out = {}; Object.keys(sums).forEach(k => { out[k] = 100 * sums[k] / counts[k]; }); return out;
 }
+function safety(ans) {
+  if (ans.S1 == null && ans.S2 == null) return null;
+  const s2 = +ans.S2 || 0, total = (+ans.S1 || 0) + (+ans.S3 || 0);
+  return {urgent: s2 >= 1, concern: s2 >= 1 || total >= 4};
+}
+
+// ---------------- shared UI pieces ----------------
+const bar = (label, p, color, note) => `<div class="bar"><div class="bl"><span>${esc(label)}</span><b>${pct(p)}</b></div><div class="bt"><i style="width:${Math.max(3, pct(p))}%;background:${color}"></i></div>${note ? `<p class="bn">${esc(note)}</p>` : ''}</div>`;
+const card = (title, body, cls) => `<section class="card ${cls || ''}"><h3>${title}</h3>${body}</section>`;
+const list = arr => '<ul>' + arr.map(x => `<li>${x}</li>`).join('') + '</ul>';
+function safetyCard(sf, minor) {
+  if (!sf || !sf.concern) return '';
+  const who = minor ? 'a parent, teacher or school counsellor' : 'someone you trust';
+  return `<section class="card safety" role="alert"><h3>${sf.urgent ? 'Please talk to someone today' : 'You deserve support right now'}</h3>
+    <p>Some of your answers show you have been going through a hard time. That matters more than any plan on this page. Please talk to ${who} today.</p>
+    <p><b>Tele-MANAS (free, 24×7, confidential):</b> call <a href="tel:14416">14416</a> or <a href="tel:18008914416">1800-891-4416</a>. If you are in immediate danger, call <a href="tel:112">112</a>.</p>
+    <p>A BMA counsellor can also help you find the right professional: <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to talk to a counsellor.'))}">message BMA on WhatsApp</a>.</p></section>`;
+}
+function crossRoute(items) {
+  if (!items.length) return '';
+  return card('Also worth exploring', '<div class="routes">' + items.map(([id, why]) => {
+    const href = id === 'compass' ? COMPASS.snapshot : '#/m/' + id, ext = id === 'compass' ? ' target="_blank" rel="noopener"' : '';
+    const name = id === 'compass' ? 'Career Compass (free Snapshot)' : MODULES[id].title;
+    return `<a class="route" href="${href}"${ext}><b>${esc(name)}</b><span>${esc(why)}</span></a>`;
+  }).join('') + '</div>');
+}
+function history(id, c1) {
+  const h = store.get('hist-' + id, []);
+  const prev = h.length ? h[h.length - 1] : null;
+  return {prev, save() { if (c1 == null) return; const today = new Date().toISOString().slice(0, 10); if (!h.length || h[h.length - 1].d !== today) h.push({d: today, v: +c1}); else h[h.length - 1].v = +c1; store.set('hist-' + id, h.slice(-12)); }};
+}
+function checkInLine(id, c1, label) {
+  const hs = history(id, c1); const prev = hs.prev; hs.save();
+  const now = +c1 + 1;
+  return `<p class="checkin"><b>${esc(label)}:</b> ${now}/10${prev && prev.d !== new Date().toISOString().slice(0, 10) ? ` · last time (${esc(prev.d)}): ${+prev.v + 1}/10` : ''}. Take this check again in 3–4 weeks to see your progress.</p>`;
+}
+
+// ---------------- results per module ----------------
+const RESULTS = {
+  focus(ans) {
+    const s = scaleScores(MODULES.focus, ans), sf = safety(ans);
+    const roots = [['PERF', 'The Perfectionist', 'You delay because the work has to be "good enough" first. Fear of mistakes, not laziness, is the brake.', ['Start with a deliberately "rough first try" — 10 minutes, no judging.', 'Set a finish line before you start (e.g., "3 questions", not "until perfect").', 'Keep a "done list" each evening to notice progress.']],
+      ['OVER', 'The Overwhelmed Planner', 'The task feels too big and unclear, so starting is hard and plans collapse.', ['Break each subject into chapter → topic → 25-minute chunks.', 'Each evening, write tomorrow\'s first task in one line.', 'Plan only 3 priorities a day; leave buffer time.']],
+      ['SCRN', 'The Screen-Hooked', 'Your phone wins the fight for attention. Short videos make study feel slow.', ['Phone in another room during study sprints — not on silent beside you.', 'Turn off all non-essential notifications today.', 'Use the phone as a reward after a sprint, not during it.']],
+      ['MEAN', 'Running on Empty', 'Low energy or low meaning — the "why" behind studying feels missing.', ['Fix sleep first: same wake-up time every day.', 'Link each subject to one real goal you care about.', 'Talk to someone about whether the stream or subjects fit you.']]];
+    roots.sort((a, b) => (s[b[0]] || 0) - (s[a[0]] || 0));
+    const top = roots[0], span = +ans.F1, sprint = [['10 minutes', '3 minutes'], ['20 minutes', '5 minutes'], ['25–30 minutes', '5 minutes'], ['40–45 minutes', '10 minutes']][span] || ['20 minutes', '5 minutes'];
+    const phone = +ans.F2, sleep = +ans.F3, bed = +ans.F4;
+    const anchors = [];
+    if (phone <= 1) anchors.push('Digital boundary: phone outside the room during study sprints.'); else anchors.push('Digital boundary: keep doing what works — phone away, notifications off.');
+    if (sleep <= 1 || bed <= 1) anchors.push('Sleep anchor: no phone in bed; same wake-up time every day, even weekends.'); else anchors.push('Sleep anchor: protect your 7–8 hours, especially in exam weeks.');
+    const stressType = (s.BODY || 0) > (s.COG || 0) + 8 ? 'body' : (s.COG || 0) > (s.BODY || 0) + 8 ? 'mind' : 'both';
+    const routes = [];
+    if ((s.MEAN || 0) >= 60 || +ans.P12 >= 3) routes.push(['compass', 'Low meaning or disliking your subjects can point to a stream or career mismatch.']);
+    if ((s.HOME || 0) >= 50) routes.push(['parent', 'Studies are causing arguments at home — the Parenting Check helps your parents help you.']);
+    if ((s.COG || 0) >= 67 && (s.BODY || 0) >= 67) routes.push(['balance', 'High stress in both mind and body — learn more ways to recover (18+).']);
+    const days = store.get('tracker-focus', []);
+    const tracker = '<div class="tracker">' + Array.from({length: 21}, (_, i) => `<button class="day ${days[i] ? 'on' : ''}" data-day="${i}" aria-pressed="${days[i] ? 'true' : 'false'}">${i + 1}</button>`).join('') + '</div><p class="bn">Tap a day when you completed that day\'s plan. Saved on this device.</p>';
+    return {
+      summary: `Focus type: ${top[1]}; sprint ${sprint[0]}; stress: ${stressType}; active ${pct(s.ACT || 0)} vs passive ${pct(s.PASS || 0)}; calm ${+ans.C1 + 1}/10`,
+      safety: sf, minor: true,
+      html: safetyCard(sf, true) +
+        card('Your focus type: ' + esc(top[1]), `<p class="lead">${esc(top[2])}</p>${list(top[3].map(esc))}<p class="bn">Second-biggest factor: <b>${esc(roots[1][1])}</b>.</p>`, 'hero') +
+        card('Your Focus Friction Scorecard', bar('Perfectionism / fear of mistakes', s.PERF || 0, '#16a34a') + bar('Overwhelm / unclear plan', s.OVER || 0, '#16a34a') + bar('Screen pull', s.SCRN || 0, '#16a34a') + bar('Low energy or meaning', s.MEAN || 0, '#16a34a') +
+          bar('Exam stress — thoughts', s.COG || 0, '#0ea5e9') + bar('Exam stress — body', s.BODY || 0, '#0ea5e9') + bar('Active study methods', s.ACT || 0, '#7c3aed', 'Higher is better') + bar('Passive study methods', s.PASS || 0, '#a3a3a3', 'Lower is better') + checkInLine('focus', ans.C1, 'Calm and in control')) +
+        card('Your 21-Day Reset Plan', `<h4>Week 1 — Stabilise</h4>${list(anchors.map(esc).concat(['Study in sprints of <b>' + sprint[0] + '</b> with a <b>' + sprint[1] + '</b> break. Two sprints a day is a win.', 'The 5-minute start: tell yourself you will do just 5 minutes. Most days you will continue.']))}
+          <h4>Week 2 — Study smarter</h4>${list(['Replace one re-reading session a day with <b>self-testing</b>: close the book, write what you remember, then check.', 'Start an <b>Error Log</b>: every mistake, why it happened, the correct method. Revisit it every Sunday.', 'Revise each topic again after 2 days, 1 week and 3 weeks.'])}
+          <h4>Week 3 — Exam calm</h4>${list((stressType === 'mind' ? ['When "what if" thoughts start, write them down, then write one thing you can do about each.', 'Compare only with your own last test, never with friends.'] : ['Box breathing: breathe in 4 counts, hold 4, out 4, hold 4 — repeat 4 times.', 'Physiological sigh: two short breaths in through the nose, one long breath out. Use it in the exam hall.']).concat(['60-second grounding: name 5 things you see, 4 you feel, 3 you hear.', 'Do one full timed mock in exam conditions this week.']))}
+          <h4>Bad-day protocol</h4><p>On a low day, do the <b>minimum routine</b>: one sprint, one self-test, sleep on time. One bad day never ruins the week.</p>
+          <h4>Your 21-day tracker</h4>${tracker}`) +
+        crossRoute(routes)
+    };
+  },
+  parent(ans) {
+    const s = scaleScores(MODULES.parent, ans);
+    const fl = (ans.K2 || []).map(i => MODULES.parent.sections[0].items[1].opts[i]);
+    const age = ['5–9', '10–13', '14–16', '17–18'][+ans.K1] || '';
+    const climate = (s.CONNECT || 0) - (s.REACT || 0);
+    const verdict = climate >= 20 ? 'Warm and open — keep protecting it.' : climate >= -10 ? 'Mixed — caring, but some habits are closing doors.' : 'Tense — reactive habits are crowding out connection right now.';
+    const SWAPS = [['"How much did you get?"', '"How did the test feel?"'], ['"Look at Sharma ji\'s son."', '"You worked hard on this — what helped most?"'], ['"Because I said so!"', '"Let\'s agree on a rule we can both live with."'], ['"You never listen!"', '"I can see you\'re upset. I\'m here when you\'re ready."'], ['"Do it now or no phone!"', '"What time will you finish? Then phone is yours."']];
+    const extra = {'Phone, screens or gaming': ['"Give me that phone, now!"', '"Ten more minutes, then phones go to the charging spot."'], 'Studies and homework': ['"Why are you not studying?"', '"What\'s your plan for this evening? Need anything from me?"'], 'Sleep and morning routine': ['"You\'ll be late again!"', '"Let\'s set up the bag and clothes tonight together."'], 'Tone, backtalk or respect': ['"Don\'t talk back to me!"', '"I want to hear you. Can you say that again calmly?"'], 'Friends and going out': ['"You are not going anywhere."', '"Tell me the plan — who, where, and back by when?"'], 'Career or stream choice': ['"You will do engineering. Final."', '"Show me what you have found out. Let\'s look at it together."']};
+    const swaps = fl.filter(f => extra[f]).map(f => extra[f]).concat(SWAPS).slice(0, 6);
+    const agreeFor = fl[0] || 'Phone, screens or gaming';
+    const routes = [];
+    if ((s.PSTRESS || 0) >= 60) routes.push(['balance', 'Your own stress is high. Caring for yourself is part of caring for your child.']);
+    if (fl.includes('Studies and homework') && +ans.K1 >= 1) routes.push(['focus', 'Your child can take the Focus & Exam Check to find what blocks their studies.']);
+    if (fl.includes('Career or stream choice') && +ans.K1 >= 1) routes.push(['compass', 'Use objective data for the stream/career conversation.']);
+    if (+ans.K1 === 0) routes.push(['early', 'For 5–9 year olds, the Early Years Check covers routines, play and screens.']);
+    return {
+      summary: `Child ${age}; flashpoints: ${fl.join(', ') || '—'}; react ${pct(s.REACT || 0)}, connect ${pct(s.CONNECT || 0)}, anxiety ${pct(s.ANX || 0)}, consistency ${pct(s.CONS || 0)}; calm ${+ans.C1 + 1}/10`,
+      html: card('Your Home Climate Snapshot', `<p class="lead">${esc(verdict)}</p>` + bar('Connection habits', s.CONNECT || 0, '#16a34a', 'Higher is better') + bar('Reactive habits (marks-first, lectures, comparing, fixing)', s.REACT || 0, '#ea580c', 'Lower is better') +
+          bar('Parent worry load', s.ANX || 0, '#f59e0b', (s.ANX || 0) >= 60 ? 'Your worries may be landing on your child as pressure.' : '') + bar('Your own stress', s.PSTRESS || 0, '#f59e0b') + bar('Boundary consistency', s.CONS || 0, '#0ea5e9', 'Higher is better') + checkInLine('parent', ans.C1, 'Home calm') + (fl.length ? `<p><b>Top flashpoints:</b> ${fl.map(esc).join(' · ')}</p>` : ''), 'hero') +
+        card('Quick-swap phrases', '<table class="swap"><tr><th>Instead of…</th><th>Try…</th></tr>' + swaps.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('') + '</table>') +
+        card('Your 4-week plan', `<h4>Week 1 — Calm yourself first</h4>${list(['A dysregulated adult cannot calm a dysregulated child. When you feel the heat rising, use the <b>90-second pause</b>: step away, breathe slowly, come back.', 'Notice your top trigger moments this week and write them down.'])}
+          <h4>Week 2 — Open the door</h4>${list(['Retire the four conversation killers: lecturing, interrogating, comparing, unsolicited advice.', 'Ask one curious question a day that is not about marks.'])}
+          <h4>Week 3 — Agree on rules together</h4><p>In a calm moment, make a written family agreement about <b>${esc(agreeFor)}</b>:</p>${list(['What we agree (e.g., times, places, limits)', 'Why it matters to each of us', 'What happens if it is broken — decided now, calmly', 'When we will review it (in 2 weeks)'])}
+          <h4>Week 4 — From manager to mentor</h4>${list(['Let your child make small, safe choices — and learn from small mistakes.', 'Start a 15-minute weekly ritual with no marks, chores or advice: a walk, a game, a snack out.'])}`) +
+        `<p class="note">${+ans.K1 >= 2 ? 'For teenagers: if your child also uses BMA, their answers and session notes stay private from parents unless there is a safety concern.' : 'Small, steady changes at this age shape habits for the teen years.'}</p>` +
+        crossRoute(routes)
+    };
+  },
+  balance(ans) {
+    const s = scaleScores(MODULES.balance, ans), sf = safety(ans);
+    const styles = [['AVOID', 'The Avoider', 'You keep the peace by going quiet — but issues stay unresolved.', 'Name one small issue early, in one sentence: "When X happens, I feel Y. Can we try Z?"'], ['EXPLAIN', 'The Over-Explainer', 'You justify yourself at length, which can sound defensive.', 'Say your point once, then stop and ask: "How do you see it?"'], ['CONTROL', 'The Driver', 'You push for your way, which gets results but can leave others unheard.', 'Before deciding, ask two questions and summarise the other view first.'], ['ABSORB', 'The Absorber', 'You take on others\' moods and keep everyone happy — at your own cost.', 'Practise a kind "no": "I can\'t take that on this week, but I can do X."']];
+    styles.sort((a, b) => (s[b[0]] || 0) - (s[a[0]] || 0));
+    const st = styles[0];
+    const routes = [];
+    if ((s.MISFIT || 0) >= 60) routes.push(['shift', 'Your work feels out of line with who you are — explore a planned change.']);
+    if ((s.DRAIN || 0) >= 70 && (s.RECOVER || 0) <= 40) routes.push(['balance', 'Consider the 1-on-1 Clarity & Reset sessions with a BMA counsellor (book below).']);
+    return {
+      summary: `Noise ${pct(s.NOISE || 0)}, drain ${pct(s.DRAIN || 0)}, recovery ${pct(s.RECOVER || 0)}, style ${st[1]}; clarity ${+ans.C1 + 1}/10`,
+      safety: sf,
+      html: safetyCard(sf, false) +
+        card('Your Clarity Snapshot', bar('Mental noise (performance pressure, comparison, digital overload)', s.NOISE || 0, '#7c3aed', 'Lower is better') + bar('Energy drains (over-commitment, resentment, no own time)', s.DRAIN || 0, '#7c3aed', 'Lower is better') + bar('Recovery and support', s.RECOVER || 0, '#16a34a', 'Higher is better') + bar('Work/life fit with who you are', 100 - (s.MISFIT || 0), '#0ea5e9', 'Higher is better') + checkInLine('balance', ans.C1, 'Clarity'), 'hero') +
+        card('Under tension, you are: ' + esc(st[1]), `<p class="lead">${esc(st[2])}</p><p><b>Try this week:</b> ${esc(st[3])}</p>`) +
+        card('Your 7-day quiet reset (5 minutes a day)', '<ol>' + ['Write down everything on your mind. Circle the 3 that truly matter this week.', 'List what drains you and what fills you. Drop or delegate one drain.', 'Notice one moment you said yes but meant no. Write the kind "no" you could have said.', 'Take a 20-minute walk without your phone.', 'Which commitment is truly yours, and which did you inherit from others\' expectations?', 'Reach out to one person you trust, just to talk.', 'Plan next week with one block of time that is only yours.'].map(x => `<li>${esc(x)}</li>`).join('') + '</ol>') +
+        crossRoute(routes)
+    };
+  },
+  shift(ans) {
+    const s = scaleScores(MODULES.shift, ans), sf = safety(ans);
+    const SK = {COMM: ['Explaining & teaching', ['Corporate training / L&D', 'Content and education', 'Customer success']], INFL: ['Persuading & selling', ['Business development', 'Partnerships', 'Sales leadership']], DATA: ['Numbers & data', ['Data / business analyst', 'Financial planning & analysis', 'Business intelligence']], TECH: ['Tech problem-solving', ['No-code / automation specialist', 'Cloud & IT support', 'Product operations']], ORG: ['Planning & organising', ['Project / programme management', 'Operations', 'Supply chain']], LEAD: ['Leading people', ['People manager', 'HR business partner', 'Consulting']], CREATE: ['Creating', ['UX / content writing', 'Design', 'Digital marketing']], CARE: ['Caring & supporting', ['HR & employee wellbeing', 'Healthcare support roles', 'Teaching / counselling pathways']]};
+    const ranked = Object.keys(SK).sort((a, b) => (s[b] || 0) - (s[a] || 0));
+    const top = ranked.slice(0, 3);
+    const aix = s.AIX || 0, runway = +ans.R1, time = +ans.R2;
+    const path = runway <= 0 ? ['Bridge path', 'Keep your income. Move toward the new field inside your current job or with a small side project first.'] : runway === 1 ? ['Build-while-employed path', 'Upskill and build proof of work for 3–6 months while still employed, then switch.'] : ['Planned-leap path', 'You have room for a focused switch — a short course plus portfolio, then apply with confidence.'];
+    const vals = (ans.V1 || []).map(i => MODULES.shift.sections[3].items[3].opts[i]);
+    const reasons = (ans.Q3 || []).map(i => MODULES.shift.sections[0].items[2].opts[i]);
+    const routes = [['compass', 'For a deep, 5-dimension fit across careers, take the full Career Compass assessment.']];
+    if (reasons.includes('Burnout or stress')) routes.push(['balance', 'Burnout is one of your reasons — recover energy before (and during) the switch.']);
+    return {
+      summary: `Top skills: ${top.map(k => SK[k][0]).join(', ')}; AI exposure ${level(aix)}; ${path[0]}; values: ${vals.join(', ') || '—'}; clarity ${+ans.C1 + 1}/10`,
+      safety: sf,
+      html: safetyCard(sf, false) +
+        card('Your transferable strengths', top.map(k => bar(SK[k][0], s[k] || 0, '#0891b2')).join('') + `<p class="bn">Compound idea: combine <b>${esc(SK[top[0]][0])}</b> + <b>${esc(SK[top[1]][0])}</b> — dual skill stacks are harder to replace.</p>` + checkInLine('shift', ans.C1, 'Clarity about next step'), 'hero') +
+        card('Pathways that use what you already have', '<div class="paths">' + top.map(k => `<div><b>${esc(SK[k][0])}</b>${list(SK[k][1].map(esc))}</div>`).join('') + '</div>' +
+          `<p><b>AI exposure of your current role:</b> ${level(aix)}. ${aix >= 60 ? 'Shift toward tasks that need judgement, relationships or hands-on skill.' : 'Your work already relies on human judgement — build on it.'}</p>` + (vals.length ? `<p><b>What matters most to you:</b> ${vals.map(esc).join(' · ')}. Use these to judge every option.</p>` : '')) +
+        card('Your plan: ' + esc(path[0]), `<p class="lead">${esc(path[1])}</p><h4>Days 1–30 — Explore</h4>${list(['Shortlist 3 target roles from the pathways above.', 'Talk to 3 people already doing them (LinkedIn, alumni, friends).', 'List your achievements in the language of the new role.'])}
+          <h4>Days 31–60 — Build proof</h4>${list([time <= 0 ? 'With limited time, pick one short course (2–4 hours a week) and one small project.' : 'Take one focused course and complete one real project you can show.', 'Update your CV and LinkedIn headline for the target role.'])}
+          <h4>Days 61–90 — Move</h4>${list(['Apply to 10–15 well-chosen roles, or pitch an internal move.', 'Keep a Plan B: an adjacent role that uses 70% of your current skills.'])}`) +
+        crossRoute(routes)
+    };
+  },
+  encore(ans) {
+    const s = scaleScores(MODULES.encore, ans), sf = safety(ans);
+    const picks = (ans.G1 || []).map(i => MODULES.encore.sections[1].items[0].opts[i]);
+    const income = +ans.G2;
+    const IDEAS = {'Mentoring or teaching': 'Mentor young professionals or teach part-time at a school, coaching centre or online.', 'Consulting in my field': 'Offer advisory or project work to small businesses in your field.', 'Volunteering': 'Give regular time to an NGO, school or hospital that matches your skills.', 'A small business': 'Start small and test demand before investing — a home-based or service business.', 'Creative pursuits': 'Write, paint, cook or make music — and share it with a community or class.', 'Spiritual or community work': 'Take a role in a community, satsang or neighbourhood group.', 'Caring for family': 'Structure caregiving so you still keep time for yourself.', 'Travel and learning': 'Join a course or study tour; learning keeps the mind sharp and social.'};
+    const low = ['PURPOSE', 'CONNECT', 'HEALTH', 'LEARN', 'GIVE'].sort((a, b) => (s[a] || 0) - (s[b] || 0)).slice(0, 2);
+    const LBL = {PURPOSE: 'Purpose', CONNECT: 'Connection', HEALTH: 'Health routine', LEARN: 'Learning', GIVE: 'Giving back'};
+    const TIP = {PURPOSE: 'Write down three things you would love to be known for in the next five years.', CONNECT: 'Schedule two calls or meet-ups with friends this week.', HEALTH: 'A 30-minute walk at the same time every day.', LEARN: 'Pick one thing to learn — a language, an instrument, a digital skill.', GIVE: 'Offer one hour a week to guide someone younger.'};
+    return {
+      summary: `Purpose ${pct(s.PURPOSE || 0)}, connection ${pct(s.CONNECT || 0)}, health ${pct(s.HEALTH || 0)}; interests: ${picks.join(', ') || '—'}; satisfaction ${+ans.C1 + 1}/10`,
+      safety: sf,
+      html: safetyCard(sf, false) +
+        card('Your life wheel', Object.keys(LBL).map(k => bar(LBL[k], s[k] || 0, '#b45309')).join('') + checkInLine('encore', ans.C1, 'Satisfaction'), 'hero') +
+        card('Your encore paths', picks.length ? list(picks.map(p => `<b>${esc(p)}</b> — ${esc(IDEAS[p] || '')}`)) + `<p class="bn">${income === 0 ? 'Since regular income matters, start with mentoring, consulting or a small service business.' : income === 1 ? 'Some extra income: paid mentoring or project work fits well.' : 'Purpose first: volunteering, teaching and community roles give deep satisfaction.'}</p>` : '<p>Choose a few interests to see suggested paths.</p>') +
+        card('Your 30-day starter plan', list(low.map(k => `<b>${LBL[k]}:</b> ${esc(TIP[k])}`).concat(['Week 3: try one encore activity for a few hours.', 'Week 4: review — what gave you energy? Do more of that.']))) +
+        crossRoute([['balance', 'Join a BMA circle to share this phase with others.']])
+    };
+  },
+  early(ans) {
+    const s = scaleScores(MODULES.early, ans);
+    const likes = (ans.K2 || []).map(i => MODULES.early.sections[0].items[1].opts[i]);
+    const AREAS = {ROUTINE: ['Sleep & routine', 'Fix a regular bedtime and a calm, screen-free last hour before sleep.'], SCREEN: ['Healthy screen use', 'Set predictable screen times, keep screens out of bedrooms and meals, and give a 5-minute warning before switching off.'], PLAY: ['Active & free play', 'Daily outdoor time and unstructured play — let boredom lead to creativity.'], READ: ['Reading & curiosity', 'Read together for 15 minutes daily; answer "why" with "what do you think?"'], FEEL: ['Feelings & calm', 'Name feelings together ("You look frustrated") and practise calm breathing when things are easy, so it works when they are hard.']};
+    const ranked = Object.keys(AREAS).sort((a, b) => (s[a] || 0) - (s[b] || 0));
+    const focus2 = ranked.slice(0, 2);
+    const ACT = {'Drawing and making things': 'a weekly "maker box" of paper, glue and scraps', 'Stories and books': 'a library visit every two weeks', 'Music and dance': 'a family music time after dinner', 'Sports and running': 'a weekend park or sport routine', 'Building and puzzles': 'puzzle or block challenges instead of screen time', 'Nature and animals': 'a small plant or nature-walk journal', 'Talking and pretend play': 'dress-up and story-telling games', 'Numbers and games': 'board games and cooking measurements'};
+    const routes = [['parent', 'For calmer conversations and family rules, take the Parenting Check.']];
+    return {
+      summary: `Lowest areas: ${focus2.map(k => AREAS[k][0]).join(', ')}; enjoys: ${likes.join(', ') || '—'}; confidence ${+ans.C1 + 1}/10`,
+      html: card('Your home habits snapshot', Object.keys(AREAS).map(k => bar(AREAS[k][0], s[k] || 0, '#db2777', 'Higher is healthier')).join('') + checkInLine('early', ans.C1, 'Your confidence') + '<p class="bn">This is a look at daily habits, not a test of your child\'s ability. Every child grows at their own pace.</p>', 'hero') +
+        card('Your 4-week habit plan', list([`<b>Weeks 1–2 — ${esc(AREAS[focus2[0]][0])}:</b> ${esc(AREAS[focus2[0]][1])}`, `<b>Weeks 3–4 — ${esc(AREAS[focus2[1]][0])}:</b> ${esc(AREAS[focus2[1]][1])}`, 'Every day: 10 minutes of undivided, phone-free attention for your child.']) +
+          (likes.length ? `<h4>Build on what your child loves</h4>${list(likes.map(l => esc(l) + ': try ' + esc(ACT[l] || 'more time for it')))}` : '')) +
+        ((s.FEEL || 100) < 35 ? card('When to ask for help', '<p>If meltdowns are frequent, very intense, or affect school, sleep or friendships for several weeks, talk to your paediatrician or a child psychologist. Asking early is a sign of good parenting.</p>') : '') +
+        crossRoute(routes)
+    };
+  }
+};
+
+// ---------------- views ----------------
+function nav(active) {
+  return `<header class="top"><a class="brand" href="#/"><img src="${LOGO}" alt="Brain &amp; Mind Academy" height="34"></a>
+    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="${SITE}#schools">Schools</a></nav></header>`;
+}
+const footer = () => `<footer class="foot"><p><b>Free for now.</b> These checks are guidance for self-reflection, not a medical or psychological diagnosis. Your answers stay on this device unless you choose to send them to BMA.</p><p>If you or someone you know needs to talk to someone now: <b>Tele-MANAS 14416</b> or 1800-891-4416 (free, 24×7). Emergency: 112.</p><p>© ${new Date().getFullYear()} Brain &amp; Mind Academy · <a href="${SITE}#privacy">Privacy</a> · WhatsApp <a href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a></p></footer>`;
+function modCard(id) {
+  const m = MODULES[id], done = store.get('res-' + id, null);
+  return `<a class="mod" href="#/m/${id}" style="--c:${m.color}"><span class="tag">${esc(m.ages)} · ${m.mins} min</span><h3>${esc(m.title)}</h3><p>${esc(m.pitch)}</p><span class="go">${done ? 'See my result →' : 'Start free →'}</span></a>`;
+}
+// ---------- interactive home ----------
+const STAGE_AGES = [[5, 10], [11, 13], [14, 16], [17, 18], [19, 25], [26, 40], [41, 55], [56, 80]];
+const STAGE_ICON = ['🌱', '🔍', '🧭', '🎯', '🚀', '📈', '🌳', '🌅'];
+const STAGE_Q = ['"How do I build good habits and a love of learning?"', '"What am I good at? Why can\'t I focus?"', '"Science, Commerce or Humanities?"', '"Which career, exam and college?"', '"Am I on the right path? Why do I feel so behind?"', '"How do I grow without burning out?"', '"How do I lead, parent teens and reinvent?"', '"What gives my days meaning now?"'];
+const PULSE = [['energy', 'Energy', '⚡'], ['focus', 'Focus', '🎯'], ['calm', 'Calm', '🌊'], ['connect', 'Connection', '🤝']];
+const stageOf = age => STAGE_AGES.findIndex(([a, b]) => age >= a && age <= b);
+const posOf = age => { const si = stageOf(age), [a, b] = STAGE_AGES[si]; return si * 100 + Math.round((age - a) / (b - a + 1) * 100); };
+const ageOf = pos => { const si = Math.min(7, Math.floor(pos / 100)), [a, b] = STAGE_AGES[si]; return Math.min(b, a + Math.floor((pos - si * 100) / 100 * (b - a + 1))); };
+function checkLink(id, label) {
+  if (id === 'compass') return `<a class="chipbtn" style="--c:#1d4ed8" href="${COMPASS.snapshot}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+  return `<a class="chipbtn" style="--c:${MODULES[id].color}" href="#/m/${id}">${esc(label)} →</a>`;
+}
+function home() {
+  const hs = store.get('home', {age: 15, needs: [], pulse: {energy: 6, focus: 6, calm: 6, connect: 6}});
+  const roles = ['students', 'parents', 'young professionals', 'leaders', 'life after 55'];
+  app.innerHTML = nav('home') + `<main class="home">
+    <section class="hero2">
+      <div class="h2l"><p class="kicker">Brain &amp; Mind Academy</p>
+        <h1>Clarity for <span class="rot" aria-live="polite">${roles[0]}</span><br>at every stage of life</h1>
+        <p class="lead">Free self-checks with instant, practical plans — and a BMA counsellor whenever you want a human.</p>
+        <div class="cta"><a class="btn amber" href="#/check">Start the 3-minute Life Check</a><a class="btn ghost" href="#explore">Explore by age ↓</a></div>
+        <ul class="stats"><li><b data-count="6">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>10</b><span>minutes each</span></li></ul></div>
+      <div class="orbit" aria-hidden="true"><div class="core">🧭</div>${['🌱', '🎯', '🌊', '🤝', '🚀', '🌅'].map((e, i) => `<span class="sat" style="--i:${i}">${e}</span>`).join('')}</div>
+    </section>
+
+    <section class="sec" id="explore"><p class="kicker">Explore by age</p><h2>Slide to any age and see what BMA offers</h2>
+      <div class="agebox"><div class="ageread"><span class="agenum" id="agenum">${hs.age}</span><span class="ageyrs">years</span></div>
+        <div class="road"><div class="fill" id="fill"></div><div class="knob" id="knob" aria-hidden="true"></div>${JOURNEY.map((j, i) => `<span class="mile" data-stage="${i}" style="left:${(i + .5) / 8 * 100}%" aria-hidden="true">${STAGE_ICON[i]}<small>${esc(j.ages)}</small></span>`).join('')}
+          <input type="range" id="age" min="0" max="799" value="${posOf(hs.age)}" aria-label="Choose an age" aria-describedby="stagecard"></div>
+        <p class="bn center">Drag along the road, or use the arrow keys</p>
+        <div class="stagecard" id="stagecard" aria-live="polite"></div></div></section>
+
+    <section class="sec soft"><p class="kicker">What's on your mind?</p><h2>Tap everything that feels true right now</h2>
+      <div class="needchips">${LIFE_CHECK.needs.map(n => `<button class="need ${hs.needs.includes(n.id) ? 'on' : ''}" data-need="${n.id}" aria-pressed="${hs.needs.includes(n.id)}">${esc(n.label)}</button>`).join('')}</div>
+      <div class="needout" id="needout" aria-live="polite"></div></section>
+
+    <section class="sec"><p class="kicker">30-second pulse</p><h2>How are you, really?</h2><p class="lead">Move the sliders. Nothing is saved or sent.</p>
+      <div class="pulse"><div class="sliders">${PULSE.map(([k, l, e]) => `<label class="ps"><span>${e} ${l}<b id="pv-${k}">${hs.pulse[k]}</b></span><input type="range" min="1" max="10" value="${hs.pulse[k]}" data-pulse="${k}" aria-label="${l}"></label>`).join('')}</div>
+        <div class="pring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ptrack"/><circle cx="60" cy="60" r="50" class="pmeter" id="pmeter"/></svg><div class="pscore"><b id="pscore">0</b><span>/ 100</span></div></div>
+        <div class="pmsg" id="pmsg" aria-live="polite"></div></div></section>
+
+    <section class="sec soft"><p class="kicker">Four pillars, every age</p><h2>What BMA helps with</h2>
+      <div class="pillars">${[['🧭', 'Direction', 'Career, stream, purpose', 'Career Compass for students, Career Change for adults, Encore after 55.'], ['🎯', 'Learning & Focus', 'Study, skills, attention', 'Beat procrastination, study smarter, stay calm in exams.'], ['🌊', 'Mind & Wellbeing', 'Stress, balance, confidence', 'Spot burnout early and build daily recovery habits.'], ['🤝', 'Relationships & Family', 'Parents, partners, teams', 'Calmer homes, clearer conversations, healthier boundaries.']].map(([e, t, s, b]) => `<button class="flip" aria-label="${esc(t)}: ${esc(b)}"><span class="fi"><span class="ff"><span class="pe">${e}</span><b>${esc(t)}</b><small>${esc(s)}</small><em>Tap to flip</em></span><span class="fb">${esc(b)}</span></span></button>`).join('')}</div></section>
+
+    <section class="sec"><p class="kicker">All checks</p><h2>Choose a check</h2><div class="mods" id="mods">${['focus', 'parent', 'balance', 'shift', 'encore', 'early'].map(modCard).join('')}
+      <a class="mod" data-mod="compass" href="${COMPASS.snapshot}" target="_blank" rel="noopener" style="--c:#1d4ed8"><span class="tag">Class 8 to college · 10 min</span><h3>Career Compass</h3><p>Stream selection, best-fit careers, entrance exams and colleges. Start with the free 10-minute Snapshot.</p><span class="go">Open Career Compass →</span></a></div></section>
+
+    <section class="sec soft final"><h2>Not sure where to start?</h2><p class="lead">Answer four quick questions and we'll point you to the right check.</p><div class="cta"><a class="btn amber" href="#/check">Start the Life Check</a><a class="btn ghost" href="#/journey">See the whole journey</a></div></section>
+  </main>` + footer();
+  document.querySelectorAll('#mods .mod').forEach(m => { if (!m.dataset.mod) m.dataset.mod = m.getAttribute('href').split('/').pop(); });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // rotating role word
+  let ri = 0; const rot = app.querySelector('.rot');
+  if (!reduce) { clearInterval(window.__rot); window.__rot = setInterval(() => { if (!document.body.contains(rot)) return clearInterval(window.__rot); rot.classList.add('out'); setTimeout(() => { ri = (ri + 1) % roles.length; rot.textContent = roles[ri]; rot.classList.remove('out'); }, 250); }, 2400); }
+  // count-up stats
+  app.querySelectorAll('[data-count]').forEach(el => { const n = +el.dataset.count; if (reduce) { el.textContent = n; return; } let k = 0; const t = setInterval(() => { el.textContent = ++k; if (k >= n) clearInterval(t); }, 90); });
+  // age explorer
+  const ageIn = document.getElementById('age');
+  const drawAge = () => {
+    const pos = +ageIn.value, age = ageOf(pos), si = stageOf(age), j = JOURNEY[si], pct = (pos + 50) / 800 * 100;
+    document.getElementById('agenum').textContent = age === 80 ? '80+' : age;
+    document.getElementById('fill').style.width = pct + '%'; document.getElementById('knob').style.left = pct + '%';
+    ageIn.setAttribute('aria-valuetext', age + ' years, ' + j.stage + ' stage');
+    app.querySelectorAll('.mile').forEach((m, i) => { m.classList.toggle('done', i < si); m.classList.toggle('on', i === si); });
+    document.getElementById('stagecard').innerHTML = `<div class="sci">${STAGE_ICON[si]}</div><div><p class="kicker">${esc(j.stage)} · ages ${esc(j.ages)}</p><p class="scq">${STAGE_Q[si]}</p><p class="bn">${esc(j.who)} · ${esc(j.need)}</p><div class="chips">${j.offer.map(([id, label]) => checkLink(id, label)).join('')}</div></div>`;
+    hs.age = age; store.set('home', hs);
+  };
+  ageIn.addEventListener('input', drawAge); drawAge();
+  // needs
+  const drawNeeds = () => {
+    const ids = new Set(); hs.needs.forEach(n => LIFE_CHECK.needs.find(x => x.id === n).mod.forEach(m => ids.add(m)));
+    app.querySelectorAll('#mods .mod').forEach(m => m.classList.toggle('hl', ids.has(m.dataset.mod)));
+    const out = document.getElementById('needout');
+    out.innerHTML = ids.size ? `<p><b>${ids.size} check${ids.size > 1 ? 's' : ''} match what you tapped:</b></p><div class="chips">${[...ids].map(id => checkLink(id, id === 'compass' ? 'Career Compass' : MODULES[id].title)).join('')}</div>` : '<p class="bn">Tap one or more to see which checks fit.</p>';
+    store.set('home', hs);
+  };
+  drawNeeds();
+  // pulse
+  const drawPulse = () => {
+    const v = hs.pulse, total = Math.round((v.energy + v.focus + v.calm + v.connect - 4) / 36 * 100);
+    PULSE.forEach(([k]) => { document.getElementById('pv-' + k).textContent = v[k]; });
+    const C = 2 * Math.PI * 50, m = document.getElementById('pmeter');
+    m.style.strokeDasharray = C; m.style.strokeDashoffset = C * (1 - total / 100);
+    m.style.stroke = total >= 67 ? '#16a34a' : total >= 40 ? '#f5a524' : '#dc2626';
+    document.getElementById('pscore').textContent = total;
+    const low = PULSE.slice().sort((a, b) => v[a[0]] - v[b[0]])[0], kid = hs.age <= 18;
+    const SUG = {energy: kid ? ['focus', 'Low energy often comes from sleep and screens — the Focus & Exam Check builds a simple reset.'] : ['balance', 'Low energy is an early burnout signal — the Life Balance Check shows what is draining you.'],
+      focus: hs.age <= 25 ? ['focus', 'The Focus & Exam Check finds what is really pulling your attention.'] : ['balance', 'Scattered focus often means mental overload — try the Life Balance Check.'],
+      calm: hs.age <= 25 ? ['focus', 'Exam and study stress? The Focus & Exam Check includes calm tools you can use today.'] : ['balance', 'The Life Balance Check includes a 7-day quiet reset.'],
+      connect: hs.age <= 18 ? ['parent', 'Feeling disconnected at home? Share the Parenting Check with your parents.'] : hs.age >= 56 ? ['encore', 'Connection matters most after 55 — try the Encore Check.'] : ['balance', 'The Life Balance Check looks at relationships and support.']};
+    const [id, why] = SUG[low[0]];
+    document.getElementById('pmsg').innerHTML = total >= 80 ? `<p><b>You're doing well.</b> Keep the habits that got you here — and check in again next month.</p>` : `<p><b>Your lowest area: ${low[2]} ${low[1]}.</b> ${esc(why)}</p>${checkLink(id, MODULES[id].title)}` + (total < 25 ? `<p class="bn">If things feel very hard, talk to someone today — Tele-MANAS <a href="tel:14416">14416</a> (free, 24×7).</p>` : '');
+    store.set('home', hs);
+  };
+  drawPulse();
+  app.oninput = e => { const k = e.target.dataset.pulse; if (k) { hs.pulse[k] = +e.target.value; drawPulse(); } };
+  app.onclick = e => {
+    const n = e.target.closest('[data-need]'); if (n) { const id = n.dataset.need, i = hs.needs.indexOf(id); if (i >= 0) hs.needs.splice(i, 1); else hs.needs.push(id); n.classList.toggle('on'); n.setAttribute('aria-pressed', i < 0); drawNeeds(); return; }
+    const f = e.target.closest('.flip'); if (f) { f.classList.toggle('flipped'); return; }
+    const a = e.target.closest('a[href="#explore"]'); if (a) { e.preventDefault(); document.getElementById('explore').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
+  };
+}
+
+function journey() {
+  app.innerHTML = nav('journey') + `<main><section class="sec"><p class="kicker">The BMA journey</p><h1>One companion for every stage of life</h1>
+    <p class="lead">Four pillars at every age — <b>Direction</b>, <b>Learning &amp; Focus</b>, <b>Mind &amp; Wellbeing</b> and <b>Relationships &amp; Family</b>. Tap any check to start.</p>
+    <ol class="jmap">${JOURNEY.map(j => `<li><div class="jn"><b>${esc(j.ages)}</b><span>${esc(j.stage)}</span></div><div class="jb"><p class="jw">${esc(j.who)}</p><p>${esc(j.need)}</p><div class="chips">${j.offer.map(([id, label]) => id === 'compass' ? `<a class="chip c-compass" href="${COMPASS.snapshot}" target="_blank" rel="noopener">${esc(label)}</a>` : `<a class="chip" style="--c:${MODULES[id].color}" href="#/m/${id}">${esc(label)}</a>`).join('')}</div></div></li>`).join('')}</ol>
+    <h2>How the checks connect</h2><div class="table-wrap"><table class="xr"><tr><th>If this shows up…</th><th>…we suggest</th></tr>
+      <tr><td>Exam panic or procrastination during career guidance</td><td>Focus &amp; Exam Check</td></tr><tr><td>Progress blocked by home conflict</td><td>Parenting Check (for parents)</td></tr><tr><td>Strong dislike of the chosen stream or subjects</td><td>Career Compass</td></tr><tr><td>Graduates feeling isolated in college or first job</td><td>Life Balance Check</td></tr><tr><td>Parents carrying work burnout or partner friction home</td><td>Life Balance Check</td></tr><tr><td>Burnout traced to the wrong role or industry</td><td>Career Change Check</td></tr></table></div>
+    <div class="cta"><a class="btn amber" href="#/check">Find my starting point</a></div></section></main>` + footer();
+}
+
+// ---------- Life Check (triage) ----------
+let lc = store.get('lifecheck', {who: null, age: null, needs: [], feel: null});
+function lifeCheck(step) {
+  step = step || 0;
+  const steps = [
+    () => `<h2>Who is this for?</h2><div class="opts">${[['me', 'Myself'], ['child', 'My child'], ['family', 'Another family member']].map(([v, l]) => `<button class="opt ${lc.who === v ? 'on' : ''}" data-lc="who" data-v="${v}">${l}</button>`).join('')}</div>`,
+    () => `<h2>${lc.who === 'me' ? 'Your age' : 'Their age'}</h2><div class="opts grid2">${AGE_BANDS.filter(a => lc.who === 'me' ? a.id !== 'a5' : true).map(a => `<button class="opt ${lc.age === a.id ? 'on' : ''}" data-lc="age" data-v="${a.id}">${a.label}<small>${a.stage}</small></button>`).join('')}</div>`,
+    () => `<h2>What's on your mind? <small>(up to 3)</small></h2><div class="opts grid2">${LIFE_CHECK.needs.map(n => `<button class="opt ${lc.needs.includes(n.id) ? 'on' : ''}" data-lc="needs" data-v="${n.id}">${n.label}</button>`).join('')}</div>`,
+    () => `<h2>${lc.who === 'me' ? 'How have you been feeling overall these days?' : 'How are they doing overall these days?'}</h2><div class="s10">${Array.from({length: 10}, (_, i) => `<button class="opt sq ${lc.feel === i ? 'on' : ''}" data-lc="feel" data-v="${i}">${i + 1}</button>`).join('')}</div><div class="s10l"><span>Very low</span><span>Very good</span></div>`
+  ];
+  const can = [lc.who, lc.age, lc.needs.length, lc.feel != null][step];
+  app.innerHTML = nav('check') + `<main><section class="runner"><p class="kicker">Life Check · step ${step + 1} of 4</p><div class="prog"><i style="width:${(step + 1) * 25}%"></i></div>${steps[step]()}
+    <div class="navb">${step ? `<button class="btn ghost" data-go="${step - 1}">Back</button>` : '<span></span>'}<button class="btn amber" data-go="${step + 1}" ${can ? '' : 'disabled'}>${step === 3 ? 'See my starting point' : 'Next'}</button></div></section></main>` + footer();
+  app.onclick = e => {
+    const o = e.target.closest('[data-lc]'), g = e.target.closest('[data-go]');
+    if (o) { const k = o.dataset.lc, v = o.dataset.v;
+      if (k === 'needs') { const i = lc.needs.indexOf(v); if (i >= 0) lc.needs.splice(i, 1); else if (lc.needs.length < 3) lc.needs.push(v); }
+      else lc[k] = k === 'feel' ? +v : v;
+      if (k === 'who' && lc.who === 'me' && lc.age === 'a5') lc.age = null;
+      store.set('lifecheck', lc); lifeCheck(step); }
+    if (g) { const n = +g.dataset.go; if (n > 3) { location.hash = '#/check/result'; } else lifeCheck(n); }
+  };
+}
+const AGE_OK = {focus: ['a11', 'a14', 'a17', 'a19'], early: ['a5'], balance: ['a19', 'a26', 'a41', 'a56'], shift: ['a19', 'a26', 'a41', 'a56'], encore: ['a56'], compass: ['a11', 'a14', 'a17', 'a19'], parent: ['a5', 'a11', 'a14', 'a17']};
+function lifeResult() {
+  if (!lc.who || !lc.age) { location.hash = '#/check'; return; }
+  const band = AGE_BANDS.find(a => a.id === lc.age), recs = [], seen = new Set();
+  const add = (id, why) => { if (seen.has(id)) return; seen.add(id); recs.push([id, why]); };
+  const forParent = lc.who !== 'me' && AGE_OK.parent.includes(lc.age);
+  lc.needs.forEach(n => { const need = LIFE_CHECK.needs.find(x => x.id === n); need.mod.forEach(id => {
+    if (id === 'parent') { if (lc.who !== 'me' || ['a26', 'a41'].includes(lc.age)) add('parent', 'You mentioned the parent–child relationship or habits at home.'); return; }
+    if (AGE_OK[id] && AGE_OK[id].includes(lc.age)) add(id, 'Matches what you said is on your mind: ' + need.label.toLowerCase() + '.');
+  }); });
+  const stage = JOURNEY.find(j => j.stage === band.stage);
+  stage.offer.forEach(([id, label]) => { if (id === 'parent' && !forParent && !['a26', 'a41'].includes(lc.age)) return; if (AGE_OK[id] && !AGE_OK[id].includes(lc.age) && id !== 'parent') return; add(id, 'Recommended for the ' + band.stage + ' stage (' + band.label + ').'); });
+  if (forParent) add('parent', 'Helpful for you as the parent, alongside your child\'s check.');
+  const low = lc.feel != null && lc.feel <= 2;
+  const recHtml = recs.slice(0, 4).map(([id, why], i) => {
+    if (id === 'compass') { const href = ['a11'].includes(lc.age) ? COMPASS.snapshot : COMPASS.full; return `<a class="rec ${i ? '' : 'first'}" href="${href}" target="_blank" rel="noopener" style="--c:#1d4ed8"><span class="tag">${i ? 'Also useful' : 'Start here'}</span><h3>Career Compass</h3><p>${esc(why)}</p></a>`; }
+    const m = MODULES[id]; return `<a class="rec ${i ? '' : 'first'}" href="#/m/${id}" style="--c:${m.color}"><span class="tag">${i ? 'Also useful' : 'Start here'} · ${m.mins} min</span><h3>${esc(m.title)}</h3><p>${esc(why)}</p></a>`;
+  }).join('');
+  app.innerHTML = nav('check') + `<main><section class="runner"><p class="kicker">Your Life Check result</p><h1>Your starting point</h1>
+    <p class="lead">${lc.who === 'me' ? 'You are' : 'They are'} in the <b>${esc(band.stage)}</b> stage (${esc(band.label)}). Based on what you shared, here is where to begin.</p>
+    ${low ? `<section class="card safety"><h3>It sounds like things are hard right now</h3><p>${lc.who === 'me' ? 'Please talk to someone you trust today.' : 'Please make sure they have someone to talk to today.'} <b>Tele-MANAS</b> is free, 24×7 and confidential: call <a href="tel:14416">14416</a>. In an emergency, call <a href="tel:112">112</a>.</p></section>` : ''}
+    <div class="recs">${recHtml || '<p>Explore the checks on the home page.</p>'}</div>
+    <div class="navb"><a class="btn ghost" href="#/check">Change answers</a><a class="btn ghost" href="#/journey">See the whole journey</a></div></section></main>` + footer();
+}
+
+// ---------- module runner ----------
+function runner(id, page) {
+  const m = MODULES[id]; if (!m) { location.hash = '#/'; return; }
+  const st = store.get('ans-' + id, {page: 0, ans: {}});
+  if (page != null) st.page = page;
+  if (st.page === -1 || (page == null && !Object.keys(st.ans).length)) return intro(id);
+  const sec = m.sections[st.page], total = m.sections.length;
+  const item = it => {
+    const v = st.ans[it.id];
+    if (it.type === 'choice') return `<fieldset class="q" data-q="${it.id}"><legend>${esc(it.t)}</legend><div class="opts">${it.opts.map((o, i) => `<button type="button" class="opt ${v === i ? 'on' : ''}" data-a="${i}">${esc(o)}</button>`).join('')}</div></fieldset>`;
+    if (it.type === 'multi') return `<fieldset class="q" data-q="${it.id}"><legend>${esc(it.t)}</legend><div class="opts grid2">${it.opts.map((o, i) => `<button type="button" class="opt ${(v || []).includes(i) ? 'on' : ''}" data-m="${i}" data-max="${it.max}">${esc(o)}</button>`).join('')}</div></fieldset>`;
+    if (it.type === 'scale10') return `<fieldset class="q" data-q="${it.id}"><legend>${esc(it.t)}</legend><div class="s10">${Array.from({length: 10}, (_, i) => `<button type="button" class="opt sq ${v === i ? 'on' : ''}" data-a="${i}">${i + 1}</button>`).join('')}</div><div class="s10l"><span>${esc(it.lo)}</span><span>${esc(it.hi)}</span></div></fieldset>`;
+    const labels = SCALES[it.type];
+    return `<fieldset class="q lik" data-q="${it.id}"><legend>${esc(it.t)}</legend><div class="lk lk${labels.length}">${labels.map((l, i) => `<button type="button" class="opt ${v === i ? 'on' : ''}" data-a="${i}" aria-label="${esc(l)}">${esc(l)}</button>`).join('')}</div></fieldset>`;
+  };
+  const missing = sec.items.filter(it => st.ans[it.id] == null || (it.type === 'multi' && !(st.ans[it.id] || []).length));
+  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}"><p class="kicker">${esc(m.title)} · part ${st.page + 1} of ${total}</p><div class="prog"><i style="width:${(st.page + 1) / total * 100}%"></i></div>
+    <h2>${esc(sec.title)}</h2>${sec.note ? `<p class="bn">${esc(sec.note)}</p>` : ''}${sec.items.map(item).join('')}
+    <div class="navb"><button class="btn ghost" data-nav="${st.page - 1}">Back</button><button class="btn amber" data-nav="${st.page + 1}" ${missing.length ? 'disabled' : ''}>${st.page + 1 === total ? 'See my report' : 'Next'}</button></div>
+    <p class="bn center">${missing.length ? missing.length + ' question' + (missing.length > 1 ? 's' : '') + ' left on this page' : 'All answered'}</p></section></main>` + footer();
+  app.onclick = e => {
+    const b = e.target.closest('.opt'), q = e.target.closest('[data-q]'), n = e.target.closest('[data-nav]');
+    if (b && q) { const qid = q.dataset.q;
+      if (b.dataset.m != null) { const arr = st.ans[qid] || [], i = +b.dataset.m, k = arr.indexOf(i); if (k >= 0) arr.splice(k, 1); else if (arr.length < +b.dataset.max) arr.push(i); st.ans[qid] = arr; }
+      else st.ans[qid] = +b.dataset.a;
+      store.set('ans-' + id, st); const y = window.scrollY; runner(id, st.page); window.scrollTo(0, y); return; }
+    if (n) { const p = +n.dataset.nav; if (p < 0) { st.page = -1; store.set('ans-' + id, st); intro(id); return; }
+      if (p >= total) { store.set('res-' + id, {at: Date.now()}); location.hash = '#/r/' + id; return; }
+      st.page = p; store.set('ans-' + id, st); runner(id, p); window.scrollTo(0, 0); }
+  };
+}
+function intro(id) {
+  const m = MODULES[id], st = store.get('ans-' + id, {page: 0, ans: {}}), started = Object.keys(st.ans).length, done = store.get('res-' + id, null);
+  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}"><p class="kicker">${esc(m.ages)} · about ${m.mins} minutes · free</p><h1>${esc(m.title)}</h1><p class="lead">${esc(m.pitch)}</p>
+    ${list(['Answer how things usually are, not how they should be.', 'There are no right or wrong answers — this is not a test.', 'Your answers stay on this device unless you choose to send your result to BMA.'])}
+    <div class="navb"><a class="btn ghost" href="#/">Back</a><span>${done ? `<a class="btn ghost" href="#/r/${id}">See last result</a> ` : ''}<button class="btn amber" id="startm">${started ? 'Continue' : 'Start'}</button></span></div>
+    ${started ? '<p class="center"><button class="link" id="resetm">Start again from the beginning</button></p>' : ''}</section></main>` + footer();
+  app.onclick = e => {
+    if (e.target.id === 'startm') { st.page = Math.max(0, st.page); store.set('ans-' + id, st); runner(id, st.page); window.scrollTo(0, 0); }
+    if (e.target.id === 'resetm') { store.set('ans-' + id, {page: 0, ans: {}}); runner(id, 0); }
+  };
+}
+function result(id) {
+  const m = MODULES[id], st = store.get('ans-' + id, null);
+  if (!m || !st) { location.hash = '#/m/' + id; return; }
+  const req = allItems(m).filter(it => st.ans[it.id] == null);
+  if (req.length) { location.hash = '#/m/' + id; return; }
+  const r = RESULTS[id](st.ans);
+  const msg = 'BMA Life — ' + m.title + '\n' + r.summary + (r.safety && r.safety.concern ? '\nSafety: please follow up' : '');
+  app.innerHTML = nav('') + `<main class="report" style="--c:${m.color}"><section class="rhead"><p class="kicker">Your report · ${new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}</p><h1>${esc(m.title)}</h1>
+    <div class="ractions"><button class="btn ghost" onclick="window.print()">Save as PDF / print</button><a class="btn ghost" href="#/m/${id}" id="redo">Retake</a></div></section>
+    ${r.html}
+    <section class="card send"><h3>Talk to a BMA counsellor about this — free for now</h3><p>Send your result to BMA and a counsellor will reach out on WhatsApp. Optional.</p>
+      <form id="sendf" novalidate><div class="row"><label>Name<input id="sn" autocomplete="name" maxlength="60"></label><label>${r.minor ? 'Parent\'s mobile' : 'Mobile'} (WhatsApp)<input id="sm" inputmode="tel" maxlength="14"></label></div>
+      <label class="chk"><input type="checkbox" id="sc"><span>${r.minor ? 'I am the parent/guardian, or I have my parent\'s permission. ' : ''}I agree that BMA may contact me about this result. <a href="${SITE}#privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
+      <p class="err" id="se" role="alert"></p><div class="navb"><button class="btn amber" type="submit">Send to BMA</button><a class="btn ghost" target="_blank" rel="noopener" href="${esc(waLink(msg))}">Share on WhatsApp instead</a></div></form></section>
+  </main>` + footer();
+  app.onclick = e => {
+    const d = e.target.closest('.day');
+    if (d) { const days = store.get('tracker-focus', []); const i = +d.dataset.day; days[i] = !days[i]; store.set('tracker-focus', days); d.classList.toggle('on'); d.setAttribute('aria-pressed', days[i] ? 'true' : 'false'); }
+    if (e.target.id === 'redo') { e.preventDefault(); store.set('ans-' + id, {page: 0, ans: {}}); runner(id, 0); }
+  };
+  document.getElementById('sendf').onsubmit = e => {
+    e.preventDefault();
+    const nm = document.getElementById('sn').value.trim(), mob = document.getElementById('sm').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''), er = document.getElementById('se');
+    if (nm.length < 2) return void (er.textContent = 'Please enter your name.');
+    if (!/^[6-9]\d{9}$/.test(mob)) return void (er.textContent = 'Please enter a valid 10-digit mobile number.');
+    if (!document.getElementById('sc').checked) return void (er.textContent = 'Please tick the consent box.');
+    const lcBand = AGE_BANDS.find(a => a.id === lc.age);
+    const data = {name: nm, mobile: mob, grade: lcBand ? lcBand.label : '', interest: 'BMA Life: ' + m.short, message: msg.slice(0, 480), website: ''};
+    const b = e.target.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'Sending…';
+    fetch(GAS_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(data)}).then(() => { e.target.innerHTML = '<p class="ok"><b>Sent.</b> A BMA counsellor will message you on WhatsApp. Thank you!</p>'; }, () => { er.textContent = 'Could not send — please use the WhatsApp button.'; b.disabled = false; b.textContent = 'Send to BMA'; });
+  };
+}
+
+// ---------------- router ----------------
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [a, b] = h.split('/');
+  if (a === 'check' && b === 'result') lifeResult();
+  else if (a === 'check') lifeCheck(0);
+  else if (a === 'journey') journey();
+  else if (a === 'm' && MODULES[b]) runner(b);
+  else if (a === 'r' && MODULES[b]) result(b);
+  else home();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+})();
+
 </script>
 </body>
 </html>
