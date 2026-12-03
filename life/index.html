@@ -56,6 +56,45 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 12px}h2{font-size:
 .foot{max-width:1080px;margin:20px auto 0;padding:24px 18px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 @media(max-width:640px){.lk5,.lk4{grid-template-columns:minmax(0,1fr)}.lk .opt{text-align:left;font-size:15px;padding:12px}.s10{grid-template-columns:repeat(5,minmax(0,1fr))}.send .row{grid-template-columns:1fr}.jmap::before{left:27px}.jmap li{grid-template-columns:58px minmax(0,1fr);gap:10px}.jn{width:56px;height:56px}.jn b{font-size:13px}.jn span{font-size:9px}.top{padding:8px 12px}.top nav a{padding:6px 8px;font-size:14px}}
 @media print{.top,.foot,.ractions,.send,.routes,.tracker+.bn{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid;border-color:#ccc}}
+/* interactive home */
+.hero2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:30px;align-items:center;padding:50px 0 20px}
+.rot{display:inline-block;color:var(--amber);transition:opacity .25s,transform .25s}.rot.out{opacity:0;transform:translateY(-8px)}
+.stats{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:28px;flex-wrap:wrap}.stats b{display:block;font-size:34px;line-height:1}.stats span{color:var(--mut);font-size:14px}
+.orbit{--r:128px;position:relative;aspect-ratio:1;max-width:340px;width:100%;margin:auto;border-radius:50%;background:radial-gradient(circle,light-dark(#e8efff,#16264a) 0 40%,transparent 41%),repeating-radial-gradient(circle,transparent 0 59px,var(--line) 60px 61px)}
+.core{position:absolute;inset:36%;display:grid;place-items:center;font-size:56px;background:var(--navy);border-radius:50%;box-shadow:0 0 0 8px light-dark(#dbe6ff,#1d2f57)}
+.sat{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;display:grid;place-items:center;font-size:26px;background:var(--paper);border:1px solid var(--line);border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.12);animation:orb 24s linear infinite;animation-delay:calc(var(--i) * -4s)}
+@keyframes orb{from{transform:rotate(0) translateX(var(--r)) rotate(0)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
+.agebox{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.ageread{display:flex;align-items:baseline;gap:8px}.agenum{font-size:56px;font-weight:800;line-height:1;color:light-dark(#1d4ed8,#8fb2ff)}.ageyrs{color:var(--mut);font-weight:700}
+.road{position:relative;height:74px;margin:14px 0 4px}.road::before{content:'';position:absolute;left:0;right:0;height:6px;margin-top:-3px;background:var(--line);border-radius:6px}
+.fill{position:absolute;left:0;height:6px;margin-top:-3px;background:linear-gradient(90deg,var(--amber),var(--blue));border-radius:6px;transition:width .15s}
+.road::before,.fill{top:22px}
+.mile{position:absolute;top:22px;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--line);background:var(--paper);font-size:20px;display:grid;place-items:center;transition:transform .2s,border-color .2s;pointer-events:none}.mile small{position:absolute;top:46px;font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.knob{position:absolute;top:22px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--amber);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2;pointer-events:none;transition:left .1s}
+#age{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;z-index:3}
+.road:focus-within .knob{box-shadow:0 0 0 4px var(--blue)}
+.mile.done{border-color:var(--amber)}.mile.on{border-color:var(--blue);transform:scale(1.25);box-shadow:0 0 0 6px light-dark(#dbe6ff,#1d2f57)}
+.stagecard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--soft);border-radius:16px;padding:16px 18px;min-height:150px}
+.sci{font-size:44px;line-height:1}.scq{font-size:20px;font-weight:700;margin:0 0 6px;font-style:italic}
+.chipbtn{display:inline-block;font-size:15px;font-weight:800;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--c);color:#fff;margin:4px 6px 0 0}
+.needchips{display:flex;flex-wrap:wrap;gap:10px}.need{font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:all .15s}
+.need.on{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-1px)}.need.on::before{content:'✓ '}
+.needout{margin-top:16px;min-height:60px}
+.mod.hl{box-shadow:0 0 0 3px var(--amber),0 10px 26px rgba(245,165,36,.25);transform:translateY(-3px)}
+.pulse{display:grid;grid-template-columns:minmax(0,1.2fr) 180px minmax(0,1fr);gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.ps{display:block;margin:10px 0}.ps span{display:flex;justify-content:space-between;font-weight:700}.ps input{width:100%;accent-color:var(--blue);height:26px}
+.pring{position:relative;width:180px;height:180px}.pring svg{width:100%;height:100%;transform:rotate(-90deg)}.ptrack{fill:none;stroke:var(--line);stroke-width:12}.pmeter{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .4s,stroke .4s}
+.pscore{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.pscore b{font-size:42px;line-height:1}.pscore span{color:var(--mut);font-size:14px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flip{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;perspective:900px;height:200px;text-align:center}
+.fi{position:relative;display:block;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}.flip.flipped .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;border:1px solid var(--line)}
+.ff{background:var(--paper)}.fb{background:var(--navy);color:#fff;transform:rotateY(180deg);font-size:16px;line-height:1.5}
+.pe{font-size:40px}.ff b{font-size:18px}.ff small{color:var(--mut)}.ff em{font-size:12px;color:var(--mut);margin-top:6px}
+.final{text-align:center}.final .cta{justify-content:center}.final .lead{margin:0 auto}
+@media(max-width:900px){.hero2{grid-template-columns:1fr}.orbit{max-width:260px;--r:98px}.pulse{grid-template-columns:1fr;justify-items:center}.sliders{width:100%}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mile{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:15px}.mile small{top:34px;font-size:10px}.stagecard{grid-template-columns:1fr}.flip{height:180px}.agenum{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.sat{animation:none}.fi,.rot,.mile,.need,.fill{transition:none}}
 </style>
 </head>
 <body>
@@ -546,16 +585,109 @@ function modCard(id) {
   const m = MODULES[id], done = store.get('res-' + id, null);
   return `<a class="mod" href="#/m/${id}" style="--c:${m.color}"><span class="tag">${esc(m.ages)} · ${m.mins} min</span><h3>${esc(m.title)}</h3><p>${esc(m.pitch)}</p><span class="go">${done ? 'See my result →' : 'Start free →'}</span></a>`;
 }
-function home() {
-  app.innerHTML = nav('home') + `<main>
-    <section class="hero"><p class="kicker">Brain &amp; Mind Academy</p><h1>Guidance for every age, at every stage</h1>
-      <p class="lead">From a child's first habits to a meaningful life after 55 — free self-checks with instant, practical plans, and BMA counsellors when you want a human.</p>
-      <div class="cta"><a class="btn amber" href="#/check">Start the 3-minute Life Check</a><a class="btn ghost" href="#/journey">See the whole journey</a></div></section>
-    <section class="sec"><h2>Choose a check</h2><div class="mods">${['focus', 'parent', 'balance', 'shift', 'encore', 'early'].map(modCard).join('')}
-      <a class="mod" href="${COMPASS.snapshot}" target="_blank" rel="noopener" style="--c:#1d4ed8"><span class="tag">Class 8 to college · 10 min</span><h3>Career Compass</h3><p>Stream selection, best-fit careers, entrance exams and colleges. Start with the free 10-minute Snapshot.</p><span class="go">Open Career Compass →</span></a></div></section>
-    <section class="sec soft"><h2>How every check works</h2><ol class="steps"><li><b>Answer honestly</b><span>8–12 minutes, on your phone.</span></li><li><b>Get your instant report</b><span>Scores, what they mean, and a step-by-step plan.</span></li><li><b>Track your progress</b><span>Re-check in 3–4 weeks and see the change.</span></li><li><b>Talk to BMA if you want</b><span>Send your result to a counsellor in one tap.</span></li></ol></section>
-  </main>` + footer();
+// ---------- interactive home ----------
+const STAGE_AGES = [[5, 10], [11, 13], [14, 16], [17, 18], [19, 25], [26, 40], [41, 55], [56, 80]];
+const STAGE_ICON = ['🌱', '🔍', '🧭', '🎯', '🚀', '📈', '🌳', '🌅'];
+const STAGE_Q = ['"How do I build good habits and a love of learning?"', '"What am I good at? Why can\'t I focus?"', '"Science, Commerce or Humanities?"', '"Which career, exam and college?"', '"Am I on the right path? Why do I feel so behind?"', '"How do I grow without burning out?"', '"How do I lead, parent teens and reinvent?"', '"What gives my days meaning now?"'];
+const PULSE = [['energy', 'Energy', '⚡'], ['focus', 'Focus', '🎯'], ['calm', 'Calm', '🌊'], ['connect', 'Connection', '🤝']];
+const stageOf = age => STAGE_AGES.findIndex(([a, b]) => age >= a && age <= b);
+const posOf = age => { const si = stageOf(age), [a, b] = STAGE_AGES[si]; return si * 100 + Math.round((age - a) / (b - a + 1) * 100); };
+const ageOf = pos => { const si = Math.min(7, Math.floor(pos / 100)), [a, b] = STAGE_AGES[si]; return Math.min(b, a + Math.floor((pos - si * 100) / 100 * (b - a + 1))); };
+function checkLink(id, label) {
+  if (id === 'compass') return `<a class="chipbtn" style="--c:#1d4ed8" href="${COMPASS.snapshot}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+  return `<a class="chipbtn" style="--c:${MODULES[id].color}" href="#/m/${id}">${esc(label)} →</a>`;
 }
+function home() {
+  const hs = store.get('home', {age: 15, needs: [], pulse: {energy: 6, focus: 6, calm: 6, connect: 6}});
+  const roles = ['students', 'parents', 'young professionals', 'leaders', 'life after 55'];
+  app.innerHTML = nav('home') + `<main class="home">
+    <section class="hero2">
+      <div class="h2l"><p class="kicker">Brain &amp; Mind Academy</p>
+        <h1>Clarity for <span class="rot" aria-live="polite">${roles[0]}</span><br>at every stage of life</h1>
+        <p class="lead">Free self-checks with instant, practical plans — and a BMA counsellor whenever you want a human.</p>
+        <div class="cta"><a class="btn amber" href="#/check">Start the 3-minute Life Check</a><a class="btn ghost" href="#explore">Explore by age ↓</a></div>
+        <ul class="stats"><li><b data-count="6">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>10</b><span>minutes each</span></li></ul></div>
+      <div class="orbit" aria-hidden="true"><div class="core">🧭</div>${['🌱', '🎯', '🌊', '🤝', '🚀', '🌅'].map((e, i) => `<span class="sat" style="--i:${i}">${e}</span>`).join('')}</div>
+    </section>
+
+    <section class="sec" id="explore"><p class="kicker">Explore by age</p><h2>Slide to any age and see what BMA offers</h2>
+      <div class="agebox"><div class="ageread"><span class="agenum" id="agenum">${hs.age}</span><span class="ageyrs">years</span></div>
+        <div class="road"><div class="fill" id="fill"></div><div class="knob" id="knob" aria-hidden="true"></div>${JOURNEY.map((j, i) => `<span class="mile" data-stage="${i}" style="left:${(i + .5) / 8 * 100}%" aria-hidden="true">${STAGE_ICON[i]}<small>${esc(j.ages)}</small></span>`).join('')}
+          <input type="range" id="age" min="0" max="799" value="${posOf(hs.age)}" aria-label="Choose an age" aria-describedby="stagecard"></div>
+        <p class="bn center">Drag along the road, or use the arrow keys</p>
+        <div class="stagecard" id="stagecard" aria-live="polite"></div></div></section>
+
+    <section class="sec soft"><p class="kicker">What's on your mind?</p><h2>Tap everything that feels true right now</h2>
+      <div class="needchips">${LIFE_CHECK.needs.map(n => `<button class="need ${hs.needs.includes(n.id) ? 'on' : ''}" data-need="${n.id}" aria-pressed="${hs.needs.includes(n.id)}">${esc(n.label)}</button>`).join('')}</div>
+      <div class="needout" id="needout" aria-live="polite"></div></section>
+
+    <section class="sec"><p class="kicker">30-second pulse</p><h2>How are you, really?</h2><p class="lead">Move the sliders. Nothing is saved or sent.</p>
+      <div class="pulse"><div class="sliders">${PULSE.map(([k, l, e]) => `<label class="ps"><span>${e} ${l}<b id="pv-${k}">${hs.pulse[k]}</b></span><input type="range" min="1" max="10" value="${hs.pulse[k]}" data-pulse="${k}" aria-label="${l}"></label>`).join('')}</div>
+        <div class="pring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ptrack"/><circle cx="60" cy="60" r="50" class="pmeter" id="pmeter"/></svg><div class="pscore"><b id="pscore">0</b><span>/ 100</span></div></div>
+        <div class="pmsg" id="pmsg" aria-live="polite"></div></div></section>
+
+    <section class="sec soft"><p class="kicker">Four pillars, every age</p><h2>What BMA helps with</h2>
+      <div class="pillars">${[['🧭', 'Direction', 'Career, stream, purpose', 'Career Compass for students, Career Change for adults, Encore after 55.'], ['🎯', 'Learning & Focus', 'Study, skills, attention', 'Beat procrastination, study smarter, stay calm in exams.'], ['🌊', 'Mind & Wellbeing', 'Stress, balance, confidence', 'Spot burnout early and build daily recovery habits.'], ['🤝', 'Relationships & Family', 'Parents, partners, teams', 'Calmer homes, clearer conversations, healthier boundaries.']].map(([e, t, s, b]) => `<button class="flip" aria-label="${esc(t)}: ${esc(b)}"><span class="fi"><span class="ff"><span class="pe">${e}</span><b>${esc(t)}</b><small>${esc(s)}</small><em>Tap to flip</em></span><span class="fb">${esc(b)}</span></span></button>`).join('')}</div></section>
+
+    <section class="sec"><p class="kicker">All checks</p><h2>Choose a check</h2><div class="mods" id="mods">${['focus', 'parent', 'balance', 'shift', 'encore', 'early'].map(modCard).join('')}
+      <a class="mod" data-mod="compass" href="${COMPASS.snapshot}" target="_blank" rel="noopener" style="--c:#1d4ed8"><span class="tag">Class 8 to college · 10 min</span><h3>Career Compass</h3><p>Stream selection, best-fit careers, entrance exams and colleges. Start with the free 10-minute Snapshot.</p><span class="go">Open Career Compass →</span></a></div></section>
+
+    <section class="sec soft final"><h2>Not sure where to start?</h2><p class="lead">Answer four quick questions and we'll point you to the right check.</p><div class="cta"><a class="btn amber" href="#/check">Start the Life Check</a><a class="btn ghost" href="#/journey">See the whole journey</a></div></section>
+  </main>` + footer();
+  document.querySelectorAll('#mods .mod').forEach(m => { if (!m.dataset.mod) m.dataset.mod = m.getAttribute('href').split('/').pop(); });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // rotating role word
+  let ri = 0; const rot = app.querySelector('.rot');
+  if (!reduce) { clearInterval(window.__rot); window.__rot = setInterval(() => { if (!document.body.contains(rot)) return clearInterval(window.__rot); rot.classList.add('out'); setTimeout(() => { ri = (ri + 1) % roles.length; rot.textContent = roles[ri]; rot.classList.remove('out'); }, 250); }, 2400); }
+  // count-up stats
+  app.querySelectorAll('[data-count]').forEach(el => { const n = +el.dataset.count; if (reduce) { el.textContent = n; return; } let k = 0; const t = setInterval(() => { el.textContent = ++k; if (k >= n) clearInterval(t); }, 90); });
+  // age explorer
+  const ageIn = document.getElementById('age');
+  const drawAge = () => {
+    const pos = +ageIn.value, age = ageOf(pos), si = stageOf(age), j = JOURNEY[si], pct = (pos + 50) / 800 * 100;
+    document.getElementById('agenum').textContent = age === 80 ? '80+' : age;
+    document.getElementById('fill').style.width = pct + '%'; document.getElementById('knob').style.left = pct + '%';
+    ageIn.setAttribute('aria-valuetext', age + ' years, ' + j.stage + ' stage');
+    app.querySelectorAll('.mile').forEach((m, i) => { m.classList.toggle('done', i < si); m.classList.toggle('on', i === si); });
+    document.getElementById('stagecard').innerHTML = `<div class="sci">${STAGE_ICON[si]}</div><div><p class="kicker">${esc(j.stage)} · ages ${esc(j.ages)}</p><p class="scq">${STAGE_Q[si]}</p><p class="bn">${esc(j.who)} · ${esc(j.need)}</p><div class="chips">${j.offer.map(([id, label]) => checkLink(id, label)).join('')}</div></div>`;
+    hs.age = age; store.set('home', hs);
+  };
+  ageIn.addEventListener('input', drawAge); drawAge();
+  // needs
+  const drawNeeds = () => {
+    const ids = new Set(); hs.needs.forEach(n => LIFE_CHECK.needs.find(x => x.id === n).mod.forEach(m => ids.add(m)));
+    app.querySelectorAll('#mods .mod').forEach(m => m.classList.toggle('hl', ids.has(m.dataset.mod)));
+    const out = document.getElementById('needout');
+    out.innerHTML = ids.size ? `<p><b>${ids.size} check${ids.size > 1 ? 's' : ''} match what you tapped:</b></p><div class="chips">${[...ids].map(id => checkLink(id, id === 'compass' ? 'Career Compass' : MODULES[id].title)).join('')}</div>` : '<p class="bn">Tap one or more to see which checks fit.</p>';
+    store.set('home', hs);
+  };
+  drawNeeds();
+  // pulse
+  const drawPulse = () => {
+    const v = hs.pulse, total = Math.round((v.energy + v.focus + v.calm + v.connect - 4) / 36 * 100);
+    PULSE.forEach(([k]) => { document.getElementById('pv-' + k).textContent = v[k]; });
+    const C = 2 * Math.PI * 50, m = document.getElementById('pmeter');
+    m.style.strokeDasharray = C; m.style.strokeDashoffset = C * (1 - total / 100);
+    m.style.stroke = total >= 67 ? '#16a34a' : total >= 40 ? '#f5a524' : '#dc2626';
+    document.getElementById('pscore').textContent = total;
+    const low = PULSE.slice().sort((a, b) => v[a[0]] - v[b[0]])[0], kid = hs.age <= 18;
+    const SUG = {energy: kid ? ['focus', 'Low energy often comes from sleep and screens — the Focus & Exam Check builds a simple reset.'] : ['balance', 'Low energy is an early burnout signal — the Life Balance Check shows what is draining you.'],
+      focus: hs.age <= 25 ? ['focus', 'The Focus & Exam Check finds what is really pulling your attention.'] : ['balance', 'Scattered focus often means mental overload — try the Life Balance Check.'],
+      calm: hs.age <= 25 ? ['focus', 'Exam and study stress? The Focus & Exam Check includes calm tools you can use today.'] : ['balance', 'The Life Balance Check includes a 7-day quiet reset.'],
+      connect: hs.age <= 18 ? ['parent', 'Feeling disconnected at home? Share the Parenting Check with your parents.'] : hs.age >= 56 ? ['encore', 'Connection matters most after 55 — try the Encore Check.'] : ['balance', 'The Life Balance Check looks at relationships and support.']};
+    const [id, why] = SUG[low[0]];
+    document.getElementById('pmsg').innerHTML = total >= 80 ? `<p><b>You're doing well.</b> Keep the habits that got you here — and check in again next month.</p>` : `<p><b>Your lowest area: ${low[2]} ${low[1]}.</b> ${esc(why)}</p>${checkLink(id, MODULES[id].title)}` + (total < 25 ? `<p class="bn">If things feel very hard, talk to someone today — Tele-MANAS <a href="tel:14416">14416</a> (free, 24×7).</p>` : '');
+    store.set('home', hs);
+  };
+  drawPulse();
+  app.oninput = e => { const k = e.target.dataset.pulse; if (k) { hs.pulse[k] = +e.target.value; drawPulse(); } };
+  app.onclick = e => {
+    const n = e.target.closest('[data-need]'); if (n) { const id = n.dataset.need, i = hs.needs.indexOf(id); if (i >= 0) hs.needs.splice(i, 1); else hs.needs.push(id); n.classList.toggle('on'); n.setAttribute('aria-pressed', i < 0); drawNeeds(); return; }
+    const f = e.target.closest('.flip'); if (f) { f.classList.toggle('flipped'); return; }
+    const a = e.target.closest('a[href="#explore"]'); if (a) { e.preventDefault(); document.getElementById('explore').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
+  };
+}
+
 function journey() {
   app.innerHTML = nav('journey') + `<main><section class="sec"><p class="kicker">The BMA journey</p><h1>One companion for every stage of life</h1>
     <p class="lead">Four pillars at every age — <b>Direction</b>, <b>Learning &amp; Focus</b>, <b>Mind &amp; Wellbeing</b> and <b>Relationships &amp; Family</b>. Tap any check to start.</p>
