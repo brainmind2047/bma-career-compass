@@ -99,6 +99,29 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 12px}h2{font-size:
 @media(max-width:900px){.hero2{grid-template-columns:1fr}.orbit{max-width:260px;--r:98px}.pulse{grid-template-columns:1fr;justify-items:center}.sliders{width:100%}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mile{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:15px}.mile small{top:34px;font-size:10px}.stagecard{grid-template-columns:1fr}.flip{height:180px}.agenum{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.sat{animation:none}.fi,.rot,.mile,.need,.fill{transition:none}}
+/* deeper report */
+.band{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;vertical-align:middle}
+.b-str{background:light-dark(#dcfce7,#12351f);color:light-dark(#166534,#86efac)}.b-dev{background:light-dark(#fef3c7,#3a2c0c);color:light-dark(#92400e,#fcd34d)}.b-foc{background:light-dark(#fee2e2,#3b1414);color:light-dark(#991b1b,#fca5a5)}
+.prow{padding:12px 0;border-bottom:1px solid var(--line)}.prow:last-child{border:0}.prow p{margin:6px 0 0;font-size:15.5px;color:var(--mut)}
+.ph{display:flex;align-items:center;gap:10px}.ph b{flex:1}.pnum{font-weight:800;font-size:15px;min-width:28px;text-align:right}
+.prow .bt{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}.prow .bt i{display:block;height:100%;border-radius:99px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sg>div{background:var(--soft);border-radius:14px;padding:4px 16px 8px}.sgs{border-left:4px solid #16a34a}.sgg{border-left:4px solid #f59e0b}
+@media(max-width:640px){.sg{grid-template-columns:1fr}}
+details.act{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:var(--paper)}details.act summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:14px 16px;list-style:none;font-size:17px}
+details.act summary::-webkit-details-marker{display:none}details.act summary::before{content:'＋';color:var(--c);font-weight:800;margin-right:4px}details.act[open] summary::before{content:'－'}
+details.act summary span{color:var(--mut);font-size:14px;font-weight:700;white-space:nowrap;margin-left:auto}details.act ol{margin:0 16px 10px 8px}
+.ws{margin:0 16px 14px;padding:12px 14px;border:1px dashed var(--c);border-radius:12px}.wst{margin:0 0 6px;font-weight:800;color:var(--c);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.wsf{display:block;margin:8px 0}.wsf span{display:block;font-size:15px;font-weight:700;margin-bottom:4px}.wsf textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:10px}.res li{display:grid;gap:2px;padding:10px 12px;background:var(--soft);border-radius:12px}.rt{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--c)}
+.helpc{border-left:5px solid #dc2626}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.prog{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--c);text-decoration:none;color:inherit;background:var(--paper)}.prog span{color:var(--mut);font-size:15px}.prog em{font-style:normal;font-weight:800;color:var(--c);margin-top:auto}
+.pdfbox{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 6px}.pdfbox label{display:grid;gap:4px;font-weight:700;font-size:15px;flex:1 1 220px;max-width:340px}.pdfbox input{font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:48px}
+/* off-screen PDF layout (always light) */
+.pdfwrap{position:absolute;left:-12000px;top:0;width:714px;color-scheme:light;background:#fff;color:#0f1b2d;font-size:15px;--paper:#fff;--ink:#0f1b2d;--mut:#55657a;--line:#dfe6f0;--soft:#eef3fb;--bg:#f6f8fc}
+.pdfwrap .card{margin:0 0 4px;box-shadow:none;background:#fff;color:#0f1b2d}.pdfwrap a{color:#1d4ed8;text-decoration:none}
+.pcover{color:#fff;border-radius:16px;padding:26px 28px}.pcover img{height:40px;width:auto;display:block}.pcover .pk{color:#f5a524;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:13px;margin:22px 0 4px}.pcover h1{color:#fff;font-size:34px;margin:0 0 6px}.pcover .pm{color:#cbd5e1;margin:0}
+.pabout{padding:12px 4px 4px;color:#55657a;font-size:14px}.wsans{min-height:28px;border-bottom:1px solid #94a3b8;padding:4px 2px;white-space:pre-wrap;font-size:15px}
+@media print{.pdfbox{display:none}details.act{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -311,7 +334,7 @@ const JOURNEY = [
 
 const MODULES = {
   focus: {
-    title: 'Focus & Exam Check', short: 'Focus & Exam', color: '#16a34a', ages: 'Ages 11–25', mins: 12,
+    title: 'Focus & Exam Check', short: 'Focus & Exam', color: '#16a34a', ages: 'Ages 11–25', mins: 16,
     pitch: 'Find out what is really behind procrastination and exam nerves, and get a 21-day reset plan matched to your focus span.',
     sections: [
       {title: 'When you put off studying, it is usually because…', items: [
@@ -341,7 +364,13 @@ const MODULES = {
         {id: 'X4', t: 'I go blank in the exam even on things I know', type: 'freq', sc: 'BODY'},
         {id: 'X5', t: 'My heart races, hands shake or my stomach feels upset', type: 'freq', sc: 'BODY'},
         {id: 'X6', t: 'I get headaches or cannot sleep before exams', type: 'freq', sc: 'BODY'},
-        {id: 'X7', t: 'Studies or marks lead to arguments at home', type: 'freq', sc: 'HOME'}
+        {id: 'X7', t: 'Studies or marks lead to arguments at home', type: 'freq', sc: 'HOME'},
+        {id: 'X8', t: 'I feel I am letting my family down', type: 'freq', sc: 'HOME'}
+      ]},
+      {title: 'In the exam hall, I…', items: [
+        {id: 'T1', t: 'Read all instructions and plan my time before I start writing', type: 'freq', sc: 'EXT'},
+        {id: 'T2', t: 'Practise with past papers under timed conditions before the exam', type: 'freq', sc: 'EXT'},
+        {id: 'T3', t: 'Keep the last few minutes to check my answers', type: 'freq', sc: 'EXT'}
       ]},
       {title: 'How you study', items: [
         {id: 'M1', t: 'I re-read notes or the textbook several times', type: 'freq', sc: 'PASS'},
@@ -351,6 +380,13 @@ const MODULES = {
         {id: 'M5', t: 'I revise topics again after a few days and a few weeks', type: 'freq', sc: 'ACT'},
         {id: 'M6', t: 'I keep a list of my mistakes and revisit them', type: 'freq', sc: 'ACT'}
       ]},
+      {title: 'How you see yourself as a learner', items: [
+        {id: 'B1', t: 'When I work steadily, my marks improve', type: 'agree', sc: 'SELF'},
+        {id: 'B2', t: 'I can get better at difficult subjects with the right practice', type: 'agree', sc: 'SELF'},
+        {id: 'B3', t: 'I feel I am just not smart enough for some subjects', type: 'agree', sc: 'SELF', rev: true},
+        {id: 'H1', t: 'I ask a teacher or friend when I do not understand something', type: 'freq', sc: 'HELP'},
+        {id: 'H2', t: 'I tell someone at home or school when studies feel too much', type: 'freq', sc: 'HELP'}
+      ]},
       {title: 'Right now', items: [
         {id: 'C1', t: 'How calm and in control of your studies do you feel these days?', type: 'scale10', lo: 'Not at all', hi: 'Fully in control'}
       ]},
@@ -358,7 +394,7 @@ const MODULES = {
     ]
   },
   parent: {
-    title: 'Parenting Check', short: 'Parenting', color: '#ea580c', ages: 'Parents of children 5–18', mins: 10,
+    title: 'Parenting Check', short: 'Parenting', color: '#ea580c', ages: 'Parents of children 5–18', mins: 14,
     pitch: 'See your home climate clearly, find your top flashpoints, and get calm phrases and a 4-week plan that work.',
     sections: [
       {title: 'About your child', items: [
@@ -375,6 +411,14 @@ const MODULES = {
         {id: 'N3', t: 'Notice and name their effort, not only results', type: 'freq', sc: 'CONNECT'},
         {id: 'N4', t: 'Spend relaxed one-to-one time with them each week', type: 'freq', sc: 'CONNECT'}
       ]},
+      {title: 'When my child has big feelings, I…', items: [
+        {id: 'E1', t: 'Help them name the feeling before we solve the problem', type: 'freq', sc: 'EMO'},
+        {id: 'E2', t: 'Stay calm when they show anger or tears', type: 'freq', sc: 'EMO'},
+        {id: 'E3', t: 'Tell them it is okay to feel sad, scared or angry', type: 'freq', sc: 'EMO'},
+        {id: 'U1', t: 'Let them make age-appropriate choices (clothes, timetable, hobbies)', type: 'freq', sc: 'AUTO'},
+        {id: 'U2', t: 'Give them regular chores and responsibilities at home', type: 'freq', sc: 'AUTO'},
+        {id: 'U3', t: 'Do things for them that they could do themselves', type: 'freq', sc: 'AUTO', rev: true}
+      ]},
       {title: 'What goes on inside me', items: [
         {id: 'A1', t: 'I worry a lot about my child\'s future', type: 'agree', sc: 'ANX'},
         {id: 'A2', t: 'Other children\'s marks or achievements make me anxious', type: 'agree', sc: 'ANX'},
@@ -387,7 +431,14 @@ const MODULES = {
         {id: 'B1', t: 'Our rules about screens, study and sleep are clear to everyone', type: 'agree', sc: 'CONS'},
         {id: 'B2', t: 'When a rule is broken, I follow through calmly', type: 'agree', sc: 'CONS'},
         {id: 'B3', t: 'I swing between giving in and being very strict', type: 'agree', sc: 'CONS', rev: true},
-        {id: 'B4', t: 'Both parents and grandparents follow the same rules', type: 'agree', sc: 'CONS'}
+        {id: 'B4', t: 'Both parents and grandparents follow the same rules', type: 'agree', sc: 'CONS'},
+        {id: 'D1', t: 'We have phone-free times at home, such as meals', type: 'agree', sc: 'DIGI'},
+        {id: 'D2', t: 'I know which apps, games and sites my child uses', type: 'agree', sc: 'DIGI'},
+        {id: 'D3', t: 'I show the screen habits I want my child to have', type: 'agree', sc: 'DIGI'}
+      ]},
+      {title: 'Looking after yourself', items: [
+        {id: 'Y1', t: 'I get some time just for myself every week', type: 'agree', sc: 'SELFC'},
+        {id: 'Y2', t: 'I have someone I can share parenting worries with', type: 'agree', sc: 'SELFC'}
       ]},
       {title: 'Right now', items: [
         {id: 'C1', t: 'How calm and connected does your home feel these days?', type: 'scale10', lo: 'Very tense', hi: 'Calm and close'}
@@ -395,7 +446,7 @@ const MODULES = {
     ]
   },
   balance: {
-    title: 'Life Balance Check', short: 'Life Balance', color: '#7c3aed', ages: 'Ages 18–55', mins: 10,
+    title: 'Life Balance Check', short: 'Life Balance', color: '#7c3aed', ages: 'Ages 18–55', mins: 14,
     pitch: 'Measure mental noise, energy drains and relationship patterns, and get a 7-day quiet reset to start this week.',
     sections: [
       {title: 'Mental noise', items: [
@@ -415,12 +466,28 @@ const MODULES = {
         {id: 'T1', t: 'Go quiet and avoid the conversation', type: 'freq', sc: 'AVOID'},
         {id: 'T2', t: 'Over-explain and keep justifying myself', type: 'freq', sc: 'EXPLAIN'},
         {id: 'T3', t: 'Take charge and push for my way', type: 'freq', sc: 'CONTROL'},
-        {id: 'T4', t: 'Absorb the other person\'s mood and try to keep them happy', type: 'freq', sc: 'ABSORB'}
+        {id: 'T4', t: 'Absorb the other person\'s mood and try to keep them happy', type: 'freq', sc: 'ABSORB'},
+        {id: 'T5', t: 'Put off a difficult conversation for weeks', type: 'freq', sc: 'AVOID'},
+        {id: 'T6', t: 'Repeat my point many times until I feel understood', type: 'freq', sc: 'EXPLAIN'},
+        {id: 'T7', t: 'Interrupt or make the decision for others', type: 'freq', sc: 'CONTROL'},
+        {id: 'T8', t: 'Feel guilty when someone else is unhappy, even if it is not my fault', type: 'freq', sc: 'ABSORB'}
+      ]},
+      {title: 'Boundaries, body and meaning', items: [
+        {id: 'B1', t: 'I can say no without feeling guilty for days', type: 'agree', sc: 'BOUND'},
+        {id: 'B2', t: 'I protect time for rest even in busy weeks', type: 'agree', sc: 'BOUND'},
+        {id: 'B3', t: 'I stop checking work or study messages at a fixed time', type: 'agree', sc: 'BOUND'},
+        {id: 'G1', t: 'I get headaches, body aches or stomach trouble when stressed', type: 'freq', sc: 'BODY'},
+        {id: 'G2', t: 'I rely on tea, coffee, sugar or scrolling to keep going', type: 'freq', sc: 'BODY'},
+        {id: 'G3', t: 'Worries disturb my sleep', type: 'freq', sc: 'BODY'},
+        {id: 'M1', t: 'I feel that what I do each day matters', type: 'agree', sc: 'MEANING'},
+        {id: 'M2', t: 'I have goals I truly care about', type: 'agree', sc: 'MEANING'},
+        {id: 'M3', t: 'Most days I notice something I am grateful for', type: 'agree', sc: 'MEANING'}
       ]},
       {title: 'Support and recovery', items: [
         {id: 'W1', t: 'I sleep well enough to feel rested most days', type: 'agree', sc: 'RECOVER'},
         {id: 'W2', t: 'I have people I can talk openly with', type: 'agree', sc: 'RECOVER'},
-        {id: 'W3', t: 'I make time for movement, hobbies or rest each week', type: 'agree', sc: 'RECOVER'}
+        {id: 'W3', t: 'I make time for movement, hobbies or rest each week', type: 'agree', sc: 'RECOVER'},
+        {id: 'W4', t: 'I spend time in nature or doing things I enjoy', type: 'agree', sc: 'RECOVER'}
       ]},
       {title: 'Right now', items: [
         {id: 'C1', t: 'How clear and balanced do you feel these days?', type: 'scale10', lo: 'Very foggy', hi: 'Clear and steady'}
@@ -429,7 +496,7 @@ const MODULES = {
     ]
   },
   shift: {
-    title: 'Career Change Check', short: 'Career Change', color: '#0891b2', ages: 'Ages 22–55', mins: 10,
+    title: 'Career Change Check', short: 'Career Change', color: '#0891b2', ages: 'Ages 22–55', mins: 13,
     pitch: 'Map your transferable skills, check your runway and get a 90-day plan for switching without starting from zero.',
     sections: [
       {title: 'Where you are now', items: [
@@ -449,7 +516,17 @@ const MODULES = {
       ]},
       {title: 'Your role and the future', items: [
         {id: 'Z1', t: 'Much of my work is repetitive and could be done by software', type: 'agree', sc: 'AIX'},
-        {id: 'Z2', t: 'My work relies on judgement, relationships or hands-on skill', type: 'agree', sc: 'AIX', rev: true}
+        {id: 'Z2', t: 'My work relies on judgement, relationships or hands-on skill', type: 'agree', sc: 'AIX', rev: true},
+        {id: 'Z3', t: 'New software keeps changing how my job is done', type: 'agree', sc: 'AIX'}
+      ]},
+      {title: 'Your readiness to change', items: [
+        {id: 'Y1', t: 'I can learn new tools and methods quickly', type: 'agree', sc: 'READY'},
+        {id: 'Y2', t: 'I know people who could open doors in a new field', type: 'agree', sc: 'READY'},
+        {id: 'Y3', t: 'I am willing to take a temporary step down in title or pay', type: 'agree', sc: 'READY'},
+        {id: 'Y4', t: 'Fear of failing is holding me back', type: 'agree', sc: 'READY', rev: true},
+        {id: 'D1', t: 'I use AI tools such as chat assistants to work faster', type: 'agree', sc: 'DIGSK'},
+        {id: 'D2', t: 'I am comfortable learning from online courses on my own', type: 'agree', sc: 'DIGSK'},
+        {id: 'D3', t: 'I have a LinkedIn or online profile that shows my work', type: 'agree', sc: 'DIGSK'}
       ]},
       {title: 'Your reality', items: [
         {id: 'R1', t: 'If income paused, how long could you manage on savings?', type: 'choice', opts: ['Less than 3 months', '3–6 months', '6–12 months', 'More than a year']},
@@ -464,7 +541,7 @@ const MODULES = {
     ]
   },
   encore: {
-    title: 'Encore Check (55+)', short: 'Encore 55+', color: '#b45309', ages: 'Ages 55+', mins: 8,
+    title: 'Encore Check (55+)', short: 'Encore 55+', color: '#b45309', ages: 'Ages 55+', mins: 12,
     pitch: 'A gentle check of purpose, health routine and connection, with encore paths and a 30-day starter plan.',
     sections: [
       {title: 'How life feels these days', items: [
@@ -475,7 +552,21 @@ const MODULES = {
         {id: 'L5', t: 'I walk, exercise or do yoga most days', type: 'agree', sc: 'HEALTH'},
         {id: 'L6', t: 'My sleep and routine are regular', type: 'agree', sc: 'HEALTH'},
         {id: 'L7', t: 'I am learning something new these days', type: 'agree', sc: 'LEARN'},
-        {id: 'L8', t: 'I share my experience by helping, guiding or volunteering', type: 'agree', sc: 'GIVE'}
+        {id: 'L8', t: 'I share my experience by helping, guiding or volunteering', type: 'agree', sc: 'GIVE'},
+        {id: 'L9', t: 'I have a plan for how I want to spend the next few years', type: 'agree', sc: 'PURPOSE'},
+        {id: 'L10', t: 'There is someone I can call any time I need help', type: 'agree', sc: 'CONNECT'},
+        {id: 'L11', t: 'I go for regular health check-ups and follow medical advice', type: 'agree', sc: 'HEALTH'},
+        {id: 'L12', t: 'I keep my mind active with reading, puzzles or new skills', type: 'agree', sc: 'LEARN'},
+        {id: 'L13', t: 'People come to me for advice or guidance', type: 'agree', sc: 'GIVE'}
+      ]},
+      {title: 'Peace of mind', items: [
+        {id: 'N1', t: 'I feel calm and at peace most days', type: 'agree', sc: 'MIND'},
+        {id: 'N2', t: 'I worry a lot about my health or the future', type: 'agree', sc: 'MIND', rev: true},
+        {id: 'N3', t: 'I adjust well to changes in my body and routine', type: 'agree', sc: 'MIND'},
+        {id: 'F1', t: 'I feel secure about money for the coming years', type: 'agree', sc: 'MONEY'},
+        {id: 'F2', t: 'My financial and legal papers (will, nominations) are in order', type: 'agree', sc: 'MONEY'},
+        {id: 'D1', t: 'I can use a smartphone for video calls, payments and bookings', type: 'agree', sc: 'DIGI'},
+        {id: 'D2', t: 'I can spot fake messages, calls and online frauds', type: 'agree', sc: 'DIGI'}
       ]},
       {title: 'Your encore', items: [
         {id: 'G1', t: 'Which of these appeal to you? (choose up to 3)', type: 'multi', max: 3, opts: ['Mentoring or teaching', 'Consulting in my field', 'Volunteering', 'A small business', 'Creative pursuits', 'Spiritual or community work', 'Caring for family', 'Travel and learning']},
@@ -489,7 +580,7 @@ const MODULES = {
     ]
   },
   early: {
-    title: 'Early Years Check (for parents of 5–10)', short: 'Early Years', color: '#db2777', ages: 'Parents of children 5–10', mins: 8,
+    title: 'Early Years Check (for parents of 5–10)', short: 'Early Years', color: '#db2777', ages: 'Parents of children 5–10', mins: 12,
     pitch: 'A no-labels look at routines, screens, play, reading and feelings at home, with a 4-week habit plan.',
     sections: [
       {title: 'About your child', items: [
@@ -506,7 +597,22 @@ const MODULES = {
         {id: 'H7', t: 'Is read to, or reads, for pleasure', type: 'freq', sc: 'READ'},
         {id: 'H8', t: 'Asks "why" and "how" questions that we explore together', type: 'freq', sc: 'READ'},
         {id: 'H9', t: 'Can name or show feelings, and we talk about them', type: 'freq', sc: 'FEEL'},
-        {id: 'H10', t: 'Has big meltdowns that are hard to calm', type: 'freq', sc: 'FEEL', rev: true}
+        {id: 'H10', t: 'Has big meltdowns that are hard to calm', type: 'freq', sc: 'FEEL', rev: true},
+        {id: 'H11', t: 'Eats meals at regular times, with the family', type: 'freq', sc: 'ROUTINE'},
+        {id: 'H12', t: 'Watches screens during meals or just before sleep', type: 'freq', sc: 'SCREEN', rev: true},
+        {id: 'H13', t: 'Plays with other children face to face', type: 'freq', sc: 'PLAY'},
+        {id: 'H14', t: 'Retells what they read or watched in their own words', type: 'freq', sc: 'READ'},
+        {id: 'H15', t: 'Calms down within a few minutes after being upset', type: 'freq', sc: 'FEEL'}
+      ]},
+      {title: 'Growing skills — my child…', items: [
+        {id: 'I1', t: 'Dresses, packs the school bag or tidies up with little help', type: 'freq', sc: 'INDEP'},
+        {id: 'I2', t: 'Tries again when something is hard, before asking for help', type: 'freq', sc: 'INDEP'},
+        {id: 'I3', t: 'Does small chores at home', type: 'freq', sc: 'INDEP'},
+        {id: 'J1', t: 'Shares, takes turns and waits in games', type: 'freq', sc: 'SOCIAL'},
+        {id: 'J2', t: 'Says sorry or helps when a friend is hurt', type: 'freq', sc: 'SOCIAL'},
+        {id: 'A1', t: 'Listens to a story or instructions without getting up many times', type: 'freq', sc: 'ATTN'},
+        {id: 'A2', t: 'Finishes a puzzle, drawing or task before moving to the next', type: 'freq', sc: 'ATTN'},
+        {id: 'A3', t: 'Follows two- or three-step instructions', type: 'freq', sc: 'ATTN'}
       ]},
       {title: 'Right now', items: [
         {id: 'C1', t: 'How confident do you feel about your child\'s daily routine and habits?', type: 'scale10', lo: 'Not confident', hi: 'Very confident'}
@@ -527,6 +633,384 @@ const LIFE_CHECK = {
     {id: 'change', label: 'Changing my career', mod: ['shift']},
     {id: 'purpose', label: 'Purpose after retirement', mod: ['encore']}
   ]
+};
+
+// BMA Life — deeper report content: per-area meaning, activities with worksheets, resources, support tips and when to seek help.
+// good: 'hi' = a higher score is healthier, 'lo' = a lower score is healthier. style: true = shown elsewhere, not in the profile.
+// NOTE: keep two slashes in a row out of this file (Google Apps Script strips them inside templates).
+const DEEP = {
+  focus: {
+    scales: {
+      PERF: {n: 'Perfectionism', good: 'lo', act: ['rough', 'done'],
+        hi: 'Fear of mistakes is a big brake for you. You may wait for the "right mood" or redo work again and again. Aim for "good enough, then improve".',
+        mid: 'You sometimes hold back until work feels perfect. Notice when high standards help you and when they stop you starting.',
+        lo: 'You can start without needing everything to be perfect — a real strength for steady progress.'},
+      OVER: {n: 'Overwhelm and planning', good: 'lo', act: ['chunk', 'plan3'],
+        hi: 'The syllabus feels like a mountain with no path. Breaking it into small, named chunks will lower stress a lot.',
+        mid: 'Planning works on some days and falls apart on others. A simple, repeatable daily plan will help.',
+        lo: 'You usually know what to study next. Keep your plan visible and review it weekly.'},
+      SCRN: {n: 'Screen pull', pos: 'Screen control', good: 'lo', act: ['phone', 'sprint'],
+        hi: 'Your phone is winning the fight for attention. Willpower alone will not fix this — change the environment (phone in another room).',
+        mid: 'Screens interrupt some study sessions. Clear phone rules for study time will give you back hours each week.',
+        lo: 'You keep screens under control while studying. Protect this habit in exam season.'},
+      MEAN: {n: 'Low energy or meaning', pos: 'Good energy and motivation', good: 'lo', act: ['why', 'sleep'],
+        hi: 'Low energy or not seeing the point of studies is draining you. Sleep, movement and a clear personal goal come first; also check whether the stream fits you.',
+        mid: 'Motivation comes and goes. Linking each subject to a goal you care about will steady it.',
+        lo: 'You feel reasonably energised and see why your studies matter.'},
+      COG: {n: 'Exam worry (thoughts)', good: 'lo', act: ['worry', 'calm'],
+        hi: '"What if" thoughts and comparison take up a lot of space before exams. Writing worries down and planning one action for each shrinks them.',
+        mid: 'Some exam worry is normal and can even help. Use calm tools when thoughts start racing.',
+        lo: 'Your thoughts stay fairly steady around exams.'},
+      BODY: {n: 'Exam stress (body)', good: 'lo', act: ['calm', 'sleep'],
+        hi: 'Your body reacts strongly — racing heart, going blank, poor sleep. Breathing practice done daily (not only on exam day) calms the body.',
+        mid: 'Your body sometimes reacts to exam pressure. Regular breathing and good sleep will help.',
+        lo: 'Your body stays fairly calm under exam pressure.'},
+      HOME: {n: 'Pressure from home', pos: 'Supportive home', good: 'lo', act: ['talk'],
+        hi: 'Studies are creating tension or guilt at home. A calm conversation with your parents about your plan can change the mood.',
+        mid: 'Marks sometimes cause friction at home. Sharing your plan early keeps everyone calmer.',
+        lo: 'Home feels supportive about your studies.'},
+      PASS: {n: 'Passive study methods', pos: 'Avoids passive study methods', good: 'lo', act: ['recall'],
+        hi: 'You rely a lot on re-reading, highlighting and watching. These feel productive but are the least effective. Swap some of this time for self-testing.',
+        mid: 'You mix passive and active methods. Shift more time to testing yourself.',
+        lo: 'You do not depend on passive methods — good.'},
+      ACT: {n: 'Active study methods', good: 'hi', act: ['recall', 'errlog'],
+        hi: 'You already use the strongest methods — self-testing, spaced revision and an error log. Keep going.',
+        mid: 'You use some active methods. Make self-testing and spaced revision a daily habit.',
+        lo: 'You rarely test yourself or revise on a schedule. Adding these two habits is the fastest way to raise marks.'},
+      SELF: {n: 'Belief in growth', good: 'hi', act: ['wins'],
+        hi: 'You believe effort and good methods lead to improvement — this "growth mindset" keeps you going after setbacks.',
+        mid: 'Sometimes you doubt whether you can improve in hard subjects. Tracking small wins builds belief.',
+        lo: 'You often feel you are "not smart enough". Ability grows with the right practice — your scores so far are not your limit.'},
+      HELP: {n: 'Asking for help', good: 'hi', act: ['talk'],
+        hi: 'You ask for help when stuck — one of the smartest study habits there is.',
+        mid: 'You ask for help sometimes. Asking earlier saves hours of struggle.',
+        lo: 'You tend to struggle alone. Make a rule: if stuck for 20 minutes, ask a teacher, friend or parent.'},
+      EXT: {n: 'Exam technique', good: 'hi', act: ['mock'],
+        hi: 'You plan your time, practise past papers and check answers — strong exam technique.',
+        mid: 'Your exam technique is developing. Timed practice and a checking routine can add several marks.',
+        lo: 'You may be losing marks you have earned. Practise full papers under time and always keep 10 minutes to check.'}
+    },
+    activities: {
+      rough: {t: 'The rough first try', mins: 10, steps: ['Pick one task you have been avoiding.', 'Set a 10-minute timer and do a deliberately rough version — messy notes, half answers.', 'Stop when the timer ends. Notice how starting felt easier than you feared.'], ws: ['The task I keep delaying', 'What I am afraid will happen if it is not perfect', 'What "good enough" looks like for this task']},
+      done: {t: 'The evening done-list', mins: 3, steps: ['Every night write three things you finished today, however small.', 'Tick them. This trains your brain to notice progress instead of gaps.']},
+      chunk: {t: 'Syllabus into chunks', mins: 30, steps: ['Write each subject on a page.', 'Split it into chapters, then topics, then 25-minute chunks.', 'Colour each chunk: green (confident), yellow (shaky), red (not started).', 'Start every day with one red or yellow chunk.'], ws: ['Subject that feels biggest', 'Its chapters (list)', 'Three chunks I will finish this week']},
+      plan3: {t: 'Three priorities a day', mins: 5, steps: ['Each evening write tomorrow\'s three priorities — no more.', 'Write the very first action in one line (e.g., "Open maths book, page 42, Q1–5").', 'Leave one hour as buffer for surprises.']},
+      phone: {t: 'Phone parking', mins: 2, steps: ['Before each study sprint, put your phone in another room — not on silent beside you.', 'Turn off all notifications except calls from family.', 'Use the phone as a reward after the sprint.'], ws: ['Where my phone will stay while I study', 'Apps I will mute', 'My reward after each sprint']},
+      sprint: {t: 'Focus sprints', mins: 25, steps: ['Choose one topic and set a timer for your sprint length.', 'Work only on that topic. If a thought pops up, jot it down and return.', 'Take a short break away from screens. Two to four sprints a day is a great day.']},
+      why: {t: 'Find your why', mins: 15, steps: ['For each subject, write one way it helps a goal you care about.', 'If you cannot find any link for most subjects, talk to someone about whether your stream fits you.'], ws: ['A goal I really care about', 'How my studies help that goal', 'Subject I struggle to connect with, and why']},
+      sleep: {t: 'Sleep anchor', mins: 5, steps: ['Fix one wake-up time for all seven days.', 'No phone in bed — charge it outside the bedroom.', 'Aim for 8–9 hours (teens) or 7–8 hours (adults).']},
+      worry: {t: 'Worry window', mins: 10, steps: ['Set a 10-minute "worry time" each evening.', 'Write every worry, then one small action for each.', 'If a worry comes at other times, tell yourself "not now — at worry time".'], ws: ['My biggest exam worry', 'One thing I can do about it this week', 'What I would tell a friend with the same worry']},
+      calm: {t: 'Calm-body practice', mins: 4, steps: ['Box breathing: in 4, hold 4, out 4, hold 4 — four rounds.', 'Physiological sigh: two short breaths in through the nose, one long breath out.', 'Practise daily for two weeks so it works automatically in the exam hall.']},
+      talk: {t: 'The plan conversation', mins: 15, steps: ['Choose a calm time — not right after results.', 'Show your parents your study plan and what support would help.', 'Agree on one thing they will do and one thing they will stop doing.'], ws: ['What I want my parents to know', 'Help I would like', 'One thing that makes me more stressed']},
+      recall: {t: 'Blank-page recall', mins: 15, steps: ['After studying a topic, close the book.', 'Write or say everything you remember on a blank page.', 'Open the book and fill gaps in a different colour. Repeat after 2 days, 1 week and 3 weeks.']},
+      errlog: {t: 'Error log', mins: 10, steps: ['For every mistake in tests or practice, note the question, why you got it wrong and the correct method.', 'Revisit the log every Sunday.', 'Before exams, revise your error log first.'], ws: ['A recent mistake', 'Why it happened (concept, careless, time)', 'What I will do next time']},
+      wins: {t: 'Proof of progress', mins: 5, steps: ['Keep a page titled "Things I could not do before".', 'Add one item a week — a question type, a chapter, a habit.', 'Read it when you feel "not smart enough".']},
+      mock: {t: 'Full mock routine', mins: 180, steps: ['Once a week, do a full past paper in exam conditions.', 'Spend the first 5 minutes reading and planning time per section.', 'Keep 10 minutes to check. Afterwards, add mistakes to your error log.']}
+    },
+    resources: [
+      ['Book', 'Atomic Habits — James Clear', 'Small habit changes that add up; great for study routines.'],
+      ['Book', 'Make It Stick — Brown, Roediger and McDaniel', 'The science of self-testing and spaced revision.'],
+      ['Book', 'Mindset — Carol Dweck', 'Why believing you can grow helps you grow.'],
+      ['Book', 'Deep Work — Cal Newport (older students)', 'How to focus in a distracted world.'],
+      ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Talk to a trained counsellor about stress or low mood.']
+    ],
+    support: {title: 'For parents and teachers', items: [
+      'Ask "How did the paper feel?" before "How much did you get?"',
+      'Praise effort and methods ("You tested yourself every day") more than marks.',
+      'Help keep phones out of the study room — and model it yourself.',
+      'Protect sleep in exam weeks; late-night cramming lowers marks.',
+      'If your child seems flat or tired for weeks, talk gently and consider professional support.']},
+    help: ['Low mood, hopelessness or crying most days for two weeks or more', 'Panic attacks, or refusing to go to school or college', 'Big changes in sleep, eating or weight', 'Any thoughts of self-harm — talk to someone today (Tele-MANAS 14416)'],
+    programmes: [['BMA Study & Focus coaching', 'Weekly sessions on planning, focus and exam technique.', 'Hello BMA, I am interested in Study & Focus coaching.'], ['Career Compass', 'If low meaning comes from the wrong stream or subjects, get clarity with data.', 'Hello BMA, I would like to know about Career Compass.'], ['1-on-1 counselling', 'Talk privately with a BMA counsellor about stress or exam anxiety.', 'Hello BMA, I would like a 1-on-1 counselling session.']]
+  },
+
+  parent: {
+    scales: {
+      CONNECT: {n: 'Connection habits', good: 'hi', act: ['special', 'curious'],
+        hi: 'You listen, ask and notice effort. This warm connection is the foundation that makes rules work.',
+        mid: 'Connection is there but can get crowded out by busy days. Small daily rituals keep it strong.',
+        lo: 'Your conversations are mostly about tasks and marks. Rebuilding connection comes first — before more rules.'},
+      REACT: {n: 'Reactive habits', pos: 'Calm, non-reactive responses', good: 'lo', act: ['pause', 'swap'],
+        hi: 'Lectures, comparisons and quick fixes are frequent. They usually make children close up. A pause before reacting changes a lot.',
+        mid: 'Reactive habits show up on stressful days. Notice your triggers.',
+        lo: 'You rarely lecture or compare — your child is more likely to come to you.'},
+      ANX: {n: 'Parent worry load', good: 'lo', act: ['worrysort'],
+        hi: 'Worry about your child\'s future is heavy. Children often feel this as pressure. Separate what you can control from what you cannot.',
+        mid: 'You carry some worry about results and comparisons. Keep it from becoming your child\'s burden.',
+        lo: 'You hold a calm, long-term view of your child\'s future.'},
+      PSTRESS: {n: 'Your own stress', good: 'lo', act: ['refill'],
+        hi: 'You are stretched thin, and it spills into reactions at home. Your recovery is part of good parenting.',
+        mid: 'Stress sometimes spills over. A small daily recharge helps you respond, not react.',
+        lo: 'You are managing your own stress well.'},
+      CONS: {n: 'Boundary consistency', good: 'hi', act: ['agreement'],
+        hi: 'Rules are clear and followed calmly — children feel safe with predictable limits.',
+        mid: 'Rules are sometimes unclear or applied unevenly. A written family agreement helps.',
+        lo: 'Rules swing between strict and soft, or adults disagree. Agree on a few rules together and follow through calmly.'},
+      EMO: {n: 'Emotion coaching', good: 'hi', act: ['nameit'],
+        hi: 'You help your child name and handle feelings — a key skill for resilience and friendships.',
+        mid: 'You sometimes help with feelings, and sometimes jump to solutions. Naming the feeling first works wonders.',
+        lo: 'Big feelings may get dismissed or met with anger. Learning to "name it to tame it" will calm many conflicts.'},
+      AUTO: {n: 'Independence support', good: 'hi', act: ['choices'],
+        hi: 'You give your child choices and responsibilities, building confidence and self-discipline.',
+        mid: 'Some independence is encouraged. Hand over one more age-appropriate task.',
+        lo: 'You may be doing too much for your child. Small responsibilities now build a capable teenager later.'},
+      DIGI: {n: 'Digital parenting', good: 'hi', act: ['screenplan'],
+        hi: 'You know your child\'s digital world and model healthy habits.',
+        mid: 'Screen rules exist but are patchy. A family media plan makes them clear for everyone.',
+        lo: 'Screens are largely unmanaged or adults model heavy use. Start with phone-free meals and bedrooms.'},
+      SELFC: {n: 'Parent self-care', good: 'hi', act: ['refill'],
+        hi: 'You have time and support for yourself — this keeps your patience reserves full.',
+        mid: 'Self-care is irregular. Protect a small weekly slot.',
+        lo: 'You rarely get time or support for yourself. Even 20 minutes a day helps.'}
+    },
+    activities: {
+      special: {t: 'Special time', mins: 15, steps: ['Daily or weekly, give 15 minutes of one-to-one time where your child chooses the activity.', 'No phones, no marks talk, no teaching.', 'Just follow their lead and enjoy them.'], ws: ['When we will do special time', 'Activities my child might choose', 'What I noticed about my child']},
+      curious: {t: 'Curious questions', mins: 5, steps: ['Swap "How was school?" for specific questions: "What made you laugh today?", "Who did you sit with?"', 'Listen to the whole answer without correcting.']},
+      pause: {t: 'The 90-second pause', mins: 2, steps: ['When you feel anger rising, say "I need a minute" and step away.', 'Breathe slowly for 90 seconds — the stress wave passes.', 'Return and speak in a low, slow voice.'], ws: ['My top trigger moments', 'What I feel in my body before I react', 'What I will say instead']},
+      swap: {t: 'Phrase swaps', mins: 5, steps: ['Choose two phrases from your report\'s "Instead of… Try…" table.', 'Write them on a sticky note on the fridge.', 'Use them this week and notice the difference.']},
+      worrysort: {t: 'Worry sort', mins: 10, steps: ['List your worries about your child.', 'Mark each: C (I can control), I (I can influence), N (not in my control).', 'Act on C, gently support I, and practise letting go of N.'], ws: ['Worries I can control', 'Worries I can influence', 'Worries I need to let go of']},
+      refill: {t: 'Refill your cup', mins: 20, steps: ['Pick a daily 20-minute recharge: walk, music, prayer, a friend\'s call.', 'Put it in your calendar like an appointment.', 'Ask your partner or family to cover that time.']},
+      agreement: {t: 'Family agreement', mins: 30, steps: ['In a calm moment, agree on rules for one area (e.g., screens).', 'Write: what we agree, why, what happens if it is broken, when we review.', 'Everyone signs it — including adults.'], ws: ['Area for our agreement', 'What we agree', 'What happens if it is broken', 'Review date']},
+      nameit: {t: 'Name it to tame it', mins: 5, steps: ['When your child is upset, name the feeling: "You look really disappointed."', 'Wait. Let them talk.', 'Only after they calm down, solve the problem together.']},
+      choices: {t: 'Hand over a task', mins: 10, steps: ['Choose one task you do that your child could do (pack bag, set alarm, make a snack).', 'Teach it once, then step back.', 'Accept "good enough" and praise the effort.'], ws: ['Task I will hand over', 'How I will teach it', 'How I will respond to mistakes']},
+      screenplan: {t: 'Family media plan', mins: 20, steps: ['Agree screen-free zones (bedrooms, dining table) and times (meals, the hour before bed).', 'Keep a family charging spot outside bedrooms.', 'Adults follow the same plan.']}
+    },
+    resources: [
+      ['Book', 'How to Talk So Kids Will Listen & Listen So Kids Will Talk — Faber and Mazlish', 'Practical phrases for calmer conversations.'],
+      ['Book', 'The Whole-Brain Child — Siegel and Bryson', 'Simple brain science for handling big feelings.'],
+      ['Book', 'Hold On to Your Kids — Neufeld and Maté', 'Why connection matters more than control.'],
+      ['Book', 'The Self-Driven Child — Stixrud and Johnson', 'Helping children take charge of their own lives.'],
+      ['Helpline', 'CHILDLINE 1098 (free, 24×7)', 'For any child in distress or needing protection.']
+    ],
+    support: {title: 'For both parents and grandparents', items: [
+      'Agree on the same few rules and support each other in front of the child.',
+      'Avoid comparing the child with siblings or cousins — even as a joke.',
+      'Share the load: one parent steps in when the other is losing patience.',
+      'Talk about disagreements privately, not in front of the child.']},
+    help: ['Your child seems sad, withdrawn or angry most days for weeks', 'School refusal, falling marks or loss of friends', 'Self-harm, talk of not wanting to live, or risky behaviour', 'You feel constantly exhausted, hopeless or unable to cope as a parent'],
+    programmes: [['BMA Parent coaching', 'Small-group or 1-on-1 sessions on calm, connected parenting.', 'Hello BMA, I am interested in Parent coaching.'], ['Career Compass for your child', 'Objective data for stream and career conversations.', 'Hello BMA, I would like Career Compass for my child.'], ['Family counselling session', 'A guided conversation to reset a tense home.', 'Hello BMA, I would like a family counselling session.']]
+  },
+
+  balance: {
+    scales: {
+      NOISE: {n: 'Mental noise', pos: 'Quiet, steady mind', good: 'lo', act: ['dump', 'digital'],
+        hi: 'Performance pressure, comparison and digital overload are loud in your head. Less input and more quiet will help you think clearly.',
+        mid: 'Mental noise rises on busy weeks. Regular quiet time keeps it down.',
+        lo: 'Your mind is fairly quiet and steady.'},
+      DRAIN: {n: 'Energy drains', pos: 'Protected energy', good: 'lo', act: ['drainfill', 'no'],
+        hi: 'You give more than you get back — over-commitment and silent resentment are draining you. Your energy needs protecting.',
+        mid: 'Some weeks drain you more than others. Drop or delegate one drain at a time.',
+        lo: 'You keep your energy in good balance.'},
+      MISFIT: {n: 'Work or study misfit', pos: 'Good fit with your work or studies', good: 'lo', act: ['values'],
+        hi: 'Your work or studies feel out of line with who you are. This is a major hidden source of tiredness — worth exploring.',
+        mid: 'Parts of your work fit you, others do not. Notice which tasks give energy.',
+        lo: 'Your work or studies fit who you are fairly well.'},
+      RECOVER: {n: 'Recovery and support', good: 'hi', act: ['walk', 'reach'],
+        hi: 'You sleep, move and have people to talk to — your recovery system is strong.',
+        mid: 'Recovery happens, but not regularly. Make one recovery habit non-negotiable.',
+        lo: 'Little rest, movement or support. Recovery is not a luxury — start with sleep and one person to talk to.'},
+      BOUND: {n: 'Healthy boundaries', good: 'hi', act: ['no', 'shutdown'],
+        hi: 'You can say no and protect your rest time — this keeps burnout away.',
+        mid: 'Boundaries hold on some days. A fixed "switch-off" time helps.',
+        lo: 'You find it hard to say no or switch off. Practising small, kind "no"s is a powerful first step.'},
+      BODY: {n: 'Stress in the body', pos: 'Calm body', good: 'lo', act: ['breath', 'walk'],
+        hi: 'Your body is carrying stress — aches, poor sleep, or leaning on caffeine and scrolling. Listen to these signals early.',
+        mid: 'Stress shows up in your body sometimes. Daily movement and breathing help.',
+        lo: 'Your body is not showing much stress — good.'},
+      MEANING: {n: 'Meaning and gratitude', good: 'hi', act: ['gratitude', 'values'],
+        hi: 'You feel your days matter and notice good things — a strong buffer against stress.',
+        mid: 'Meaning is there but sometimes buried by busyness. A daily gratitude note helps.',
+        lo: 'Days feel like going through the motions. Reconnecting with what matters to you is important.'},
+      AVOID: {style: true}, EXPLAIN: {style: true}, CONTROL: {style: true}, ABSORB: {style: true}
+    },
+    activities: {
+      dump: {t: 'Brain dump', mins: 10, steps: ['Write everything on your mind — tasks, worries, ideas.', 'Circle the three that truly matter this week.', 'Schedule them, delegate some, and let the rest wait.'], ws: ['Everything on my mind', 'The three that matter this week', 'What I can let go of']},
+      digital: {t: 'Digital diet', mins: 5, steps: ['Remove social apps from your home screen.', 'No news or social media for the first and last hour of the day.', 'Unfollow accounts that make you feel "not enough".']},
+      drainfill: {t: 'Drains and fills', mins: 15, steps: ['Make two lists: what drains you and what fills you.', 'Drop, delegate or shrink one drain this week.', 'Add one "fill" activity to every day.'], ws: ['What drains me', 'What fills me', 'One drain I will reduce', 'One fill I will add daily']},
+      no: {t: 'The kind no', mins: 5, steps: ['Prepare one sentence: "I can\'t take that on this week, but I can do X."', 'Use it once this week.', 'Notice that people usually accept it.'], ws: ['A request I want to say no to', 'My kind-no sentence', 'How it felt after']},
+      values: {t: 'Values check', mins: 20, steps: ['Pick your top 5 values (e.g., family, growth, freedom, service, security).', 'Rate how much your current week reflects each, out of 10.', 'Choose one small change to close the biggest gap.'], ws: ['My top 5 values', 'Where my life matches them', 'The biggest gap and one change']},
+      walk: {t: 'Phone-free walk', mins: 20, steps: ['Walk for 20 minutes without your phone, ideally among trees.', 'Notice five things you see, hear or smell.', 'Do it at least three times this week.']},
+      reach: {t: 'Reach out', mins: 10, steps: ['Message or call one person you trust — just to talk.', 'Plan one meet-up this month.']},
+      shutdown: {t: 'Shutdown ritual', mins: 5, steps: ['At a fixed time, write tomorrow\'s top three tasks.', 'Close the laptop and turn off work notifications.', 'Say "done for today" — and mean it.']},
+      breath: {t: '4-7-8 breathing', mins: 3, steps: ['Breathe in through the nose for 4 counts.', 'Hold for 7.', 'Breathe out slowly through the mouth for 8. Repeat four times, twice a day.']},
+      gratitude: {t: 'Three good things', mins: 5, steps: ['Each night write three good things from the day and why they happened.', 'Do it for 14 days and notice your mood.']}
+    },
+    resources: [
+      ['Book', 'Burnout — Emily and Amelia Nagoski', 'Why stress builds up and how to complete the stress cycle.'],
+      ['Book', 'Set Boundaries, Find Peace — Nedra Glover Tawwab', 'Clear, kind boundaries at work and home.'],
+      ['Book', 'Digital Minimalism — Cal Newport', 'Taking back your attention from screens.'],
+      ['Book', 'Ikigai — García and Miralles', 'Finding purpose in everyday life.'],
+      ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Confidential support for stress, anxiety and low mood.']
+    ],
+    support: {title: 'For your partner, family or manager', items: [
+      'Ask "What would help this week?" rather than giving advice.',
+      'Share household and care tasks fairly — invisible work counts.',
+      'Respect switch-off times; avoid late-night work messages.',
+      'Notice early signs of burnout: irritability, withdrawal, poor sleep.']},
+    help: ['Feeling hopeless, empty or numb most days for two weeks or more', 'Panic attacks or constant anxiety that stops daily life', 'Using alcohol, pills or other substances to cope', 'Thoughts of self-harm — talk to someone today (Tele-MANAS 14416)'],
+    programmes: [['BMA Clarity & Reset sessions', '1-on-1 sessions to reduce mental noise and rebuild energy.', 'Hello BMA, I am interested in Clarity & Reset sessions.'], ['Career Change Check', 'If work misfit is high, explore a planned change.', 'Hello BMA, I would like to talk about a career change.'], ['BMA circles', 'Small peer groups to share and support each other.', 'Hello BMA, I would like to join a BMA circle.']]
+  },
+
+  shift: {
+    scales: {
+      AIX: {n: 'AI and automation exposure', pos: 'Low automation risk', good: 'lo', act: ['aiaudit'],
+        hi: 'Much of your current work could be automated. Move toward tasks that need judgement, relationships or hands-on skill — and learn to use AI yourself.',
+        mid: 'Some of your work is exposed to automation. Build skills that combine your expertise with AI tools.',
+        lo: 'Your work relies on human judgement and relationships — a solid base to build on.'},
+      READY: {n: 'Readiness to change', good: 'hi', act: ['network', 'fear'],
+        hi: 'You learn fast, have contacts and can accept a short-term step back — you are well placed to switch.',
+        mid: 'You have some readiness. Strengthening your network and facing fears will speed things up.',
+        lo: 'Fear, a thin network or reluctance to step back may hold you up. Start small — conversations and a side project.'},
+      DIGSK: {n: 'Digital fluency', good: 'hi', act: ['aiaudit', 'profile'],
+        hi: 'You use AI tools, learn online and have a visible profile — modern job-search essentials.',
+        mid: 'Your digital skills are developing. A strong online profile and AI basics will help.',
+        lo: 'Digital skills need attention. A LinkedIn profile and a free AI-tools course are quick wins.'},
+      COMM: {style: true}, INFL: {style: true}, DATA: {style: true}, TECH: {style: true}, ORG: {style: true}, LEAD: {style: true}, CREATE: {style: true}, CARE: {style: true}
+    },
+    activities: {
+      aiaudit: {t: 'AI task audit', mins: 30, steps: ['List the 10 tasks you do most at work.', 'Mark each: A (could be automated), H (needs human judgement), M (mix).', 'Learn one AI tool that speeds up an A task, and grow your H tasks.'], ws: ['My most common tasks', 'Tasks AI could do', 'Human tasks I will grow']},
+      network: {t: 'Three conversations', mins: 60, steps: ['Find three people already in your target role (LinkedIn, alumni, friends).', 'Ask for 20 minutes: "What does a typical week look like? What skills matter most?"', 'Thank them and keep in touch.'], ws: ['Three people to contact', 'My questions for them', 'What I learnt']},
+      fear: {t: 'Fear setting', mins: 20, steps: ['Write the worst that could happen if you switch.', 'For each, write how to prevent it and how to repair it.', 'Then write the cost of staying where you are for 3 more years.'], ws: ['What I fear', 'How I could prevent or repair it', 'The cost of not changing']},
+      profile: {t: 'Profile refresh', mins: 45, steps: ['Rewrite your LinkedIn headline for the role you want, not the one you have.', 'Add three achievements with numbers.', 'Post or share one thing a week about your target field.']},
+      story: {t: 'Your switch story', mins: 20, steps: ['Write a 3-sentence story: where you come from, what you have learnt, why the new role fits.', 'Practise saying it in 30 seconds.'], ws: ['Where I come from', 'What I bring', 'Why this new role']}
+    },
+    resources: [
+      ['Book', 'Designing Your Life — Burnett and Evans', 'Prototype your next career step instead of guessing.'],
+      ['Book', 'Range — David Epstein', 'Why broad experience is an advantage.'],
+      ['Book', 'So Good They Can\'t Ignore You — Cal Newport', 'Building rare, valuable skills.'],
+      ['Free courses', 'SWAYAM and NPTEL (Government of India)', 'Free online courses with certificates.'],
+      ['Tool', 'LinkedIn Learning / Coursera (free audits)', 'Short skill courses for most fields.']
+    ],
+    support: {title: 'For your family', items: [
+      'Talk openly about money runway and the timeline before the switch.',
+      'Expect a learning phase — the first months may feel slower.',
+      'Celebrate small milestones: a course finished, a good conversation.',
+      'Share household load during intensive learning weeks.']},
+    help: ['Burnout so severe that daily functioning is hard', 'Sudden job loss causing panic or hopelessness', 'Financial stress affecting sleep and health — consider a financial adviser', 'Thoughts of self-harm — talk to someone today (Tele-MANAS 14416)'],
+    programmes: [['BMA Career transition mentoring', '90-day guided plan with a mentor.', 'Hello BMA, I am interested in Career transition mentoring.'], ['Career Compass (adult)', 'Deep 5-dimension fit across careers.', 'Hello BMA, I would like Career Compass for myself.'], ['CV and interview prep', 'Reposition your experience for the new role.', 'Hello BMA, I would like help with my CV and interviews.']]
+  },
+
+  encore: {
+    scales: {
+      PURPOSE: {n: 'Purpose', good: 'hi', act: ['legacy'],
+        hi: 'You feel useful and have things to look forward to — the strongest predictor of wellbeing at this stage.',
+        mid: 'Purpose comes and goes. A simple plan for the next few years will anchor it.',
+        lo: 'Days can feel empty. Finding one meaningful role — mentoring, volunteering, a project — can change a lot.'},
+      CONNECT: {n: 'Connection', good: 'hi', act: ['circle'],
+        hi: 'You have people around you and someone to call — a powerful protector of health.',
+        mid: 'Connection is there but thin at times. Regular fixed meet-ups help.',
+        lo: 'Loneliness may be creeping in. Even one weekly call or group activity makes a real difference.'},
+      HEALTH: {n: 'Health routine', good: 'hi', act: ['walk30'],
+        hi: 'You move regularly, sleep well and follow medical advice.',
+        mid: 'Your routine is partly regular. Add daily movement at a fixed time.',
+        lo: 'Movement, sleep or check-ups need attention. Small daily steps matter most now.'},
+      LEARN: {n: 'Learning', good: 'hi', act: ['newskill'],
+        hi: 'You keep your mind active and curious.',
+        mid: 'You learn occasionally. Pick one thing to learn over three months.',
+        lo: 'Learning has paused. New skills keep the brain sharp and open new circles.'},
+      GIVE: {n: 'Giving back', good: 'hi', act: ['mentor'],
+        hi: 'You share your experience and others value it.',
+        mid: 'You give back sometimes. A regular slot makes it rewarding.',
+        lo: 'Your experience is not being shared yet — someone younger could benefit from it.'},
+      MIND: {n: 'Peace of mind', good: 'hi', act: ['calmday'],
+        hi: 'You feel calm and adapt well to change.',
+        mid: 'Worries sometimes take over. Daily calm practices help.',
+        lo: 'Worry about health or the future is heavy. Talking about it and calm routines help.'},
+      MONEY: {n: 'Financial peace', good: 'hi', act: ['papers'],
+        hi: 'You feel secure and your papers are in order.',
+        mid: 'Some money or paperwork questions remain. Sorting them brings peace of mind.',
+        lo: 'Money or paperwork worries may be weighing on you. A simple checklist and an adviser can help.'},
+      DIGI: {n: 'Digital comfort', good: 'hi', act: ['digital55'],
+        hi: 'You use smartphones confidently and safely.',
+        mid: 'You manage basics; learning a few more skills will open doors.',
+        lo: 'Digital tools and fraud risks feel difficult. Learning step by step keeps you connected and safe.'}
+    },
+    activities: {
+      legacy: {t: 'Three things to be known for', mins: 15, steps: ['Write three things you would love to be known for in the next five years.', 'For each, write one small step this month.'], ws: ['Three things I want to be known for', 'One step for each this month']},
+      circle: {t: 'Weekly connection plan', mins: 10, steps: ['List five people you enjoy.', 'Schedule one call or meeting with each over the next two weeks.', 'Join one group — walking, satsang, book club, alumni.']},
+      walk30: {t: 'Daily 30-minute walk', mins: 30, steps: ['Walk at the same time every day, with a friend if possible.', 'Add gentle stretching or yoga twice a week.', 'Book your annual health check-up this month.']},
+      newskill: {t: 'Learn one thing', mins: 20, steps: ['Choose one skill — a language, an instrument, a digital skill, cooking.', 'Practise 20 minutes a day for 30 days.', 'Share what you learnt with family.'], ws: ['What I will learn', 'When I will practise', 'Who I will share it with']},
+      mentor: {t: 'Offer an hour', mins: 60, steps: ['Offer one hour a week to guide a young person, a student or a new entrepreneur.', 'Start with family, neighbours or your old workplace.']},
+      calmday: {t: 'Calm morning routine', mins: 15, steps: ['Start the day with 5 minutes of slow breathing or prayer.', 'Then 10 minutes of sunlight and light movement.', 'Write one thing you look forward to today.']},
+      papers: {t: 'Peace-of-mind checklist', mins: 60, steps: ['Check: will, nominations on bank accounts and insurance, health insurance, a list of accounts.', 'Tell one trusted family member where papers are kept.', 'Consult a financial adviser for any gaps.'], ws: ['Papers already in order', 'Papers to update', 'Trusted person who knows where they are']},
+      digital55: {t: 'Digital confidence', mins: 20, steps: ['Learn one skill a week: video calls, UPI payments, booking tickets, health apps.', 'Never share OTPs or PINs — banks never ask for them.', 'If cheated online, call the cyber-crime helpline 1930 immediately.']}
+    },
+    resources: [
+      ['Book', 'Ikigai — García and Miralles', 'The Japanese idea of a reason to get up each morning.'],
+      ['Book', 'The Blue Zones — Dan Buettner', 'What the longest-living people in the world do every day.'],
+      ['Helpline', 'Elderline 14567 (free, Government of India)', 'Support, information and help for senior citizens.'],
+      ['Helpline', 'Cyber-crime helpline 1930 / cybercrime.gov.in', 'Report online fraud immediately.'],
+      ['Free courses', 'SWAYAM (Government of India)', 'Free online courses on many subjects.']
+    ],
+    support: {title: 'For your children and family', items: [
+      'Ask for their advice and experience — feeling useful matters deeply.',
+      'Keep a regular call or visit time, not only on occasions.',
+      'Help them learn one new digital skill at a time, patiently.',
+      'Watch for signs of loneliness, memory changes or low mood.']},
+    help: ['Low mood, loss of interest or tearfulness for two weeks or more', 'Memory problems that affect daily life (getting lost, missing medicines)', 'Feeling unsafe, neglected or financially exploited (Elderline 14567)', 'Thoughts of self-harm — talk to someone today (Tele-MANAS 14416)'],
+    programmes: [['BMA Encore circle', 'A friendly group for purpose, learning and connection after 55.', 'Hello BMA, I would like to join the Encore circle.'], ['Encore mentoring', 'Plan a second career, consulting or volunteering path.', 'Hello BMA, I would like encore mentoring.'], ['1-on-1 conversation', 'A private talk with a BMA counsellor.', 'Hello BMA, I would like a 1-on-1 conversation.']]
+  },
+
+  early: {
+    scales: {
+      ROUTINE: {n: 'Sleep and routine', good: 'hi', act: ['bedtime'],
+        hi: 'Regular sleep, meals and calm bedtimes give your child a secure base.',
+        mid: 'Routine is partly regular. A predictable bedtime routine helps behaviour and learning.',
+        lo: 'Routines are irregular. Children this age need 9–12 hours of sleep and predictable days.'},
+      SCREEN: {n: 'Healthy screen use', good: 'hi', act: ['screenbox'],
+        hi: 'Screen use is balanced and screen-free times are protected.',
+        mid: 'Screens sometimes crowd out play, meals or sleep. Clear limits help.',
+        lo: 'Screens take a big share of the day. Replacing some screen time with play and reading is the priority.'},
+      PLAY: {n: 'Active and free play', good: 'hi', act: ['outdoor'],
+        hi: 'Your child plays actively, freely and with others — the best brain food at this age.',
+        mid: 'Play happens, but could be more active or less structured.',
+        lo: 'Little free or outdoor play. Daily outdoor time builds health, focus and social skills.'},
+      READ: {n: 'Reading and curiosity', good: 'hi', act: ['readaloud'],
+        hi: 'Books, questions and conversations are part of daily life.',
+        mid: 'Reading happens sometimes. A daily 15-minute read-aloud builds language fast.',
+        lo: 'Reading and exploring questions are rare. Start with short, fun read-alouds.'},
+      FEEL: {n: 'Feelings and calm', good: 'hi', act: ['feelings'],
+        hi: 'Your child can name feelings and calms down with support.',
+        mid: 'Big feelings are sometimes hard to manage. Naming feelings together helps.',
+        lo: 'Meltdowns are frequent or intense. Calm co-regulation helps — and see the "when to seek help" section.'},
+      INDEP: {n: 'Independence', good: 'hi', act: ['selfhelp'],
+        hi: 'Your child does age-appropriate tasks and tries before asking for help.',
+        mid: 'Some independence is growing. Give one more daily responsibility.',
+        lo: 'Your child relies on adults for many tasks. Small daily jobs build confidence.'},
+      SOCIAL: {n: 'Social skills', good: 'hi', act: ['turns'],
+        hi: 'Your child shares, takes turns and shows kindness.',
+        mid: 'Social skills are developing — practise turn-taking games.',
+        lo: 'Sharing and turn-taking are hard right now. Games and play dates help, with gentle coaching.'},
+      ATTN: {n: 'Attention and listening', good: 'hi', act: ['focusgames'],
+        hi: 'Your child can stay with a task and follow instructions well for their age.',
+        mid: 'Attention varies. Short, fun focus games stretch it gradually.',
+        lo: 'Staying on a task is hard. Reduce screens, use short tasks and praise finishing — and see the "when to seek help" section if it affects school.'}
+    },
+    activities: {
+      bedtime: {t: 'Bedtime routine', mins: 30, steps: ['Same order every night: bath, pyjamas, brush, story, lights out.', 'Screens off one hour before bed.', 'Keep wake-up time the same on weekends.'], ws: ['Our bedtime', 'Our routine steps', 'What we will do instead of screens']},
+      screenbox: {t: 'Screen time box', mins: 10, steps: ['Decide screen times in advance (e.g., 30 minutes after homework).', 'Use a visual timer and give a 5-minute warning.', 'No screens at meals or in bedrooms.']},
+      outdoor: {t: 'Daily outdoor hour', mins: 60, steps: ['Aim for one hour of active play outside daily — park, terrace, garden.', 'Let your child lead the play.', 'Allow boredom; it sparks creativity.']},
+      readaloud: {t: '15-minute read-aloud', mins: 15, steps: ['Read together every day, even after your child can read alone.', 'Ask "What do you think will happen next?"', 'Visit a library every two weeks.'], ws: ['Books we read this week', 'Questions my child asked', 'Words my child learnt']},
+      feelings: {t: 'Feelings chart', mins: 10, steps: ['Make a chart of faces: happy, sad, angry, scared, excited.', 'Each evening ask your child to point to how they felt and why.', 'Practise "balloon breathing" together when calm.']},
+      selfhelp: {t: 'My jobs chart', mins: 10, steps: ['Choose 2–3 daily jobs (pack bag, water plants, set the table).', 'Use a sticker chart for one month.', 'Praise effort, not perfection.'], ws: ['My child\'s daily jobs', 'Reward or celebration', 'Progress after one month']},
+      turns: {t: 'Turn-taking games', mins: 20, steps: ['Play board games, catch or simple card games as a family.', 'Name kind behaviour: "You waited for your turn — that was kind."', 'Arrange one play date a week.']},
+      focusgames: {t: 'Focus games', mins: 10, steps: ['Play "Simon says", memory cards, jigsaws or "spot the difference".', 'Start small and slowly increase the time.', 'Praise finishing: "You stayed with it till the end!"']}
+    },
+    resources: [
+      ['Book', 'The Read-Aloud Handbook — Jim Trelease', 'Why reading aloud matters and how to do it well.'],
+      ['Book', 'Simplicity Parenting — Kim John Payne', 'Fewer toys, less screen time, calmer children.'],
+      ['Book', 'The Whole-Brain Child — Siegel and Bryson', 'Handling tantrums and big feelings.'],
+      ['Book', 'Mindset — Carol Dweck', 'Praising effort to build resilient learners.'],
+      ['Helpline', 'CHILDLINE 1098 (free, 24×7)', 'For any child in distress or needing protection.']
+    ],
+    support: {title: 'For grandparents, carers and teachers', items: [
+      'Follow the same screen and bedtime rules as the parents.',
+      'Praise effort and kindness, not only results or looks.',
+      'Read with the child and answer questions with "What do you think?"',
+      'Share any concerns about behaviour or learning with parents early.']},
+    help: ['Frequent, intense meltdowns that last long or affect school and friendships', 'Speech, learning or attention much behind other children of the same age', 'Big changes: withdrawal, fears, bed-wetting again, or loss of interest', 'Any sign of harm or abuse (CHILDLINE 1098)'],
+    programmes: [['BMA Early-years parent workshop', 'Practical routines, screens and play for 5–10 year olds.', 'Hello BMA, I am interested in the Early-years parent workshop.'], ['BMA brain-development workshops', 'Fun activity-based workshops for children.', 'Hello BMA, I would like to know about workshops for my child.'], ['Parent consultation', 'A private talk with a BMA counsellor about your child.', 'Hello BMA, I would like a parent consultation.']]
+  }
 };
 
 </script>
@@ -551,6 +1035,7 @@ const level = p => p >= 67 ? 'High' : p >= 40 ? 'Moderate' : 'Low';
 
 // ---------------- scoring ----------------
 function allItems(mod) { return mod.sections.flatMap(s => s.items); }
+const optsOf = (mid, qid) => allItems(MODULES[mid]).find(it => it.id === qid).opts;
 function scaleScores(mod, ans) {
   const sums = {}, counts = {};
   allItems(mod).forEach(it => {
@@ -585,7 +1070,7 @@ function crossRoute(items) {
     const href = id === 'compass' ? COMPASS.snapshot : '#/m/' + id, ext = id === 'compass' ? ' target="_blank" rel="noopener"' : '';
     const name = id === 'compass' ? 'Career Compass (free Snapshot)' : MODULES[id].title;
     return `<a class="route" href="${href}"${ext}><b>${esc(name)}</b><span>${esc(why)}</span></a>`;
-  }).join('') + '</div>');
+  }).join('') + '</div>', 'xroute');
 }
 function history(id, c1) {
   const h = store.get('hist-' + id, []);
@@ -636,7 +1121,7 @@ const RESULTS = {
   },
   parent(ans) {
     const s = scaleScores(MODULES.parent, ans);
-    const fl = (ans.K2 || []).map(i => MODULES.parent.sections[0].items[1].opts[i]);
+    const fl = (ans.K2 || []).map(i => optsOf('parent', 'K2')[i]);
     const age = ['5–9', '10–13', '14–16', '17–18'][+ans.K1] || '';
     const climate = (s.CONNECT || 0) - (s.REACT || 0);
     const verdict = climate >= 20 ? 'Warm and open — keep protecting it.' : climate >= -10 ? 'Mixed — caring, but some habits are closing doors.' : 'Tense — reactive habits are crowding out connection right now.';
@@ -687,8 +1172,8 @@ const RESULTS = {
     const top = ranked.slice(0, 3);
     const aix = s.AIX || 0, runway = +ans.R1, time = +ans.R2;
     const path = runway <= 0 ? ['Bridge path', 'Keep your income. Move toward the new field inside your current job or with a small side project first.'] : runway === 1 ? ['Build-while-employed path', 'Upskill and build proof of work for 3–6 months while still employed, then switch.'] : ['Planned-leap path', 'You have room for a focused switch — a short course plus portfolio, then apply with confidence.'];
-    const vals = (ans.V1 || []).map(i => MODULES.shift.sections[3].items[3].opts[i]);
-    const reasons = (ans.Q3 || []).map(i => MODULES.shift.sections[0].items[2].opts[i]);
+    const vals = (ans.V1 || []).map(i => optsOf('shift', 'V1')[i]);
+    const reasons = (ans.Q3 || []).map(i => optsOf('shift', 'Q3')[i]);
     const routes = [['compass', 'For a deep, 5-dimension fit across careers, take the full Career Compass assessment.']];
     if (reasons.includes('Burnout or stress')) routes.push(['balance', 'Burnout is one of your reasons — recover energy before (and during) the switch.']);
     return {
@@ -706,7 +1191,7 @@ const RESULTS = {
   },
   encore(ans) {
     const s = scaleScores(MODULES.encore, ans), sf = safety(ans);
-    const picks = (ans.G1 || []).map(i => MODULES.encore.sections[1].items[0].opts[i]);
+    const picks = (ans.G1 || []).map(i => optsOf('encore', 'G1')[i]);
     const income = +ans.G2;
     const IDEAS = {'Mentoring or teaching': 'Mentor young professionals or teach part-time at a school, coaching centre or online.', 'Consulting in my field': 'Offer advisory or project work to small businesses in your field.', 'Volunteering': 'Give regular time to an NGO, school or hospital that matches your skills.', 'A small business': 'Start small and test demand before investing — a home-based or service business.', 'Creative pursuits': 'Write, paint, cook or make music — and share it with a community or class.', 'Spiritual or community work': 'Take a role in a community, satsang or neighbourhood group.', 'Caring for family': 'Structure caregiving so you still keep time for yourself.', 'Travel and learning': 'Join a course or study tour; learning keeps the mind sharp and social.'};
     const low = ['PURPOSE', 'CONNECT', 'HEALTH', 'LEARN', 'GIVE'].sort((a, b) => (s[a] || 0) - (s[b] || 0)).slice(0, 2);
@@ -724,8 +1209,8 @@ const RESULTS = {
   },
   early(ans) {
     const s = scaleScores(MODULES.early, ans);
-    const likes = (ans.K2 || []).map(i => MODULES.early.sections[0].items[1].opts[i]);
-    const AREAS = {ROUTINE: ['Sleep & routine', 'Fix a regular bedtime and a calm, screen-free last hour before sleep.'], SCREEN: ['Healthy screen use', 'Set predictable screen times, keep screens out of bedrooms and meals, and give a 5-minute warning before switching off.'], PLAY: ['Active & free play', 'Daily outdoor time and unstructured play — let boredom lead to creativity.'], READ: ['Reading & curiosity', 'Read together for 15 minutes daily; answer "why" with "what do you think?"'], FEEL: ['Feelings & calm', 'Name feelings together ("You look frustrated") and practise calm breathing when things are easy, so it works when they are hard.']};
+    const likes = (ans.K2 || []).map(i => optsOf('early', 'K2')[i]);
+    const AREAS = {ROUTINE: ['Sleep & routine', 'Fix a regular bedtime and a calm, screen-free last hour before sleep.'], SCREEN: ['Healthy screen use', 'Set predictable screen times, keep screens out of bedrooms and meals, and give a 5-minute warning before switching off.'], PLAY: ['Active & free play', 'Daily outdoor time and unstructured play — let boredom lead to creativity.'], READ: ['Reading & curiosity', 'Read together for 15 minutes daily; answer "why" with "what do you think?"'], FEEL: ['Feelings & calm', 'Name feelings together ("You look frustrated") and practise calm breathing when things are easy, so it works when they are hard.'], INDEP: ['Independence', 'Give 2–3 small daily jobs (pack the bag, water plants) and let your child try before you help.'], SOCIAL: ['Social skills', 'Play turn-taking games as a family and arrange a weekly play date.'], ATTN: ['Attention & listening', 'Use short focus games (memory cards, jigsaws, Simon says) and praise finishing a task.']};
     const ranked = Object.keys(AREAS).sort((a, b) => (s[a] || 0) - (s[b] || 0));
     const focus2 = ranked.slice(0, 2);
     const ACT = {'Drawing and making things': 'a weekly "maker box" of paper, glue and scraps', 'Stories and books': 'a library visit every two weeks', 'Music and dance': 'a family music time after dinner', 'Sports and running': 'a weekend park or sport routine', 'Building and puzzles': 'puzzle or block challenges instead of screen time', 'Nature and animals': 'a small plant or nature-walk journal', 'Talking and pretend play': 'dress-up and story-telling games', 'Numbers and games': 'board games and cooking measurements'};
@@ -740,6 +1225,96 @@ const RESULTS = {
     };
   }
 };
+
+
+// ---------------- deeper report (profile, strengths, activities, resources) ----------------
+const favOf = (sc, p) => sc.good === 'lo' ? 100 - p : p;
+const bandOf = f => f >= 67 ? ['Strength', 'b-str'] : f >= 40 ? ['Developing', 'b-dev'] : ['Focus area', 'b-foc'];
+function deepScales(id, s) {
+  const D = DEEP[id]; if (!D) return [];
+  return Object.keys(D.scales).filter(k => !D.scales[k].style && s[k] != null).map(k => {
+    const sc = D.scales[k], p = s[k], f = Math.round(favOf(sc, p)), good = f >= 67 ? 2 : f >= 40 ? 1 : 0;
+    const txt = good === 1 ? sc.mid : (good === 2) === (sc.good === 'hi') ? sc.hi : sc.lo;
+    const pos = sc.pos || (sc.good === 'lo' ? 'Low ' + sc.n.charAt(0).toLowerCase() + sc.n.slice(1) : sc.n);
+    return {k, sc, p, f, txt, pos};
+  });
+}
+function wsField(id, act, i, label) {
+  const w = store.get('ws-' + id, {}), v = (w[act] || {})[i] || '';
+  return `<label class="wsf"><span>${esc(label)}</span><textarea rows="2" data-ws="${id}|${act}|${i}" placeholder="Write here — saved on this device">${esc(v)}</textarea></label>`;
+}
+function deepHtml(id, ans) {
+  const D = DEEP[id]; if (!D) return '';
+  const m = MODULES[id], s = scaleScores(m, ans), rows = deepScales(id, s);
+  const sorted = rows.slice().sort((a, b) => b.f - a.f);
+  const strengths = sorted.filter(r => r.f >= 60).slice(0, 3), growth = sorted.slice().reverse().filter(r => r.f < 60).slice(0, 3);
+  const profile = card('Your detailed profile', '<p class="bn">Every bar here is shown so that <b>longer = healthier</b>. Bands: <span class="band b-str">Strength</span> <span class="band b-dev">Developing</span> <span class="band b-foc">Focus area</span></p>' +
+    rows.map(r => { const [bl, bc] = bandOf(r.f); return `<div class="prow"><div class="ph"><b>${esc(r.sc.n)}</b><span class="band ${bc}">${bl}</span><span class="pnum">${pct(r.f)}</span></div><div class="bt"><i style="width:${Math.max(3, pct(r.f))}%;background:${r.f >= 67 ? '#16a34a' : r.f >= 40 ? '#f59e0b' : '#dc2626'}"></i></div><p>${esc(r.txt)}</p></div>`; }).join(''));
+  const sg = card('Strengths and growth areas', `<div class="sg"><div class="sgs"><h4>Your strengths</h4>${strengths.length ? list(strengths.map(r => `<b>${esc(r.pos)}</b> — keep it up`)) : '<p class="bn">Your strengths will show up as your habits grow. Start with one activity below.</p>'}</div><div class="sgg"><h4>Your growth areas</h4>${growth.length ? list(growth.map(r => `<b>${esc(r.sc.n)}</b> — see the activities below`)) : '<p class="bn">No major growth areas — well done. Keep your routines steady.</p>'}</div></div>`);
+  const actIds = []; (growth.length ? growth : sorted.slice().reverse()).concat(sorted.slice().reverse()).forEach(r => (r.sc.act || []).forEach(a => { if (!actIds.includes(a) && D.activities[a]) actIds.push(a); }));
+  const acts = card('Activities chosen for you', '<p class="bn">Matched to your growth areas. Tap to open. Worksheet answers are saved on this device and included in your PDF.</p>' +
+    actIds.slice(0, 5).map((a, n) => { const A = D.activities[a]; return `<details class="act"${n === 0 ? ' open' : ''}><summary><b>${esc(A.t)}</b><span>${A.mins >= 60 ? Math.round(A.mins / 60 * 10) / 10 + ' hr' : A.mins + ' min'}</span></summary><ol>${A.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${A.ws ? `<div class="ws"><p class="wst">Worksheet</p>${A.ws.map((q, i) => wsField(id, a, i, q)).join('')}</div>` : ''}</details>`; }).join(''));
+  const res = card('Books, tools and helplines', '<ul class="res">' + D.resources.map(([t, n, w]) => `<li><span class="rt">${esc(t)}</span><b>${esc(n)}</b><span class="bn">${esc(w)}</span></li>`).join('') + '</ul>');
+  const sup = card(esc(D.support.title), list(D.support.items.map(esc)));
+  const help = card('When to seek extra help', '<p>Please reach out to a doctor, counsellor or psychologist if you notice any of these:</p>' + list(D.help.map(esc)) + '<p class="bn">Asking early is a sign of strength. Tele-MANAS <a href="tel:14416">14416</a> is free and confidential, 24×7.</p>', 'helpc');
+  const prog = card('How BMA can help next', '<div class="progs">' + D.programmes.map(([t, d, w]) => `<a class="prog" target="_blank" rel="noopener" href="${esc(waLink(w))}"><b>${esc(t)}</b><span>${esc(d)}</span><em>Ask on WhatsApp →</em></a>`).join('') + '</div>');
+  return profile + sg + acts + res + sup + help + prog;
+}
+
+// ---------------- PDF report ----------------
+function loadLib(g, src) { return new Promise((ok, no) => { if (window[g]) return ok(); const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); }); }
+async function lifePdf(id, btn) {
+  const m = MODULES[id], nmIn = document.getElementById('pdfname'), who = (nmIn && nmIn.value.trim()) || '';
+  store.set('pdfname', who);
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Preparing PDF…';
+  const W = 794, H = 1123, M = 40, CW = W - 2 * M, TOP = 46, BOT = 50, AV = H - TOP - BOT;
+  let wrap;
+  try {
+    await loadLib('html2canvas', 'https:' + '//cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await loadLib('jspdf', 'https:' + '//cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    wrap = document.createElement('div'); wrap.className = 'pdfwrap'; wrap.style.setProperty('--c', m.color);
+    const date = new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'});
+    wrap.innerHTML = `<div class="pcover" style="background:#0b1f3a"><img src="${LOGO}" alt="" height="40"><p class="pk">Personal report</p><h1>${esc(m.title)}</h1><p class="pm">${who ? 'Prepared for <b>' + esc(who) + '</b> · ' : ''}${esc(date)}</p></div>
+      <div class="pabout"><p>This report reflects your answers today. It is guidance for self-reflection, not a medical or psychological diagnosis. Take the check again in 3–4 weeks to see your progress.</p></div>`;
+    const cards = [...document.querySelectorAll('.report > .card')].filter(c => !c.classList.contains('send'));
+    cards.forEach(c => {
+      const cl = c.cloneNode(true);
+      cl.querySelectorAll('details').forEach(d => d.setAttribute('open', ''));
+      cl.querySelectorAll('textarea').forEach((t, i) => { const src = c.querySelectorAll('textarea')[i]; const d = document.createElement('div'); d.className = 'wsans'; d.textContent = (src && src.value.trim()) || ' '; t.replaceWith(d); });
+      cl.querySelectorAll('.tracker').forEach(x => { x.outerHTML = '<p class="bn">Tick off each day in the 21-day tracker on the website.</p>'; }); cl.querySelectorAll('button').forEach(x => x.remove());
+      wrap.append(cl);
+    });
+    document.body.append(wrap);
+    // split very tall cards into page-sized pieces at child boundaries
+    [...wrap.querySelectorAll(':scope > .card')].forEach(c => {
+      if (c.offsetHeight <= AV - 10) return;
+      const kids = [...c.children], h3 = kids[0] && kids[0].tagName === 'H3' ? kids[0].textContent : '';
+      let cur = document.createElement('section'); cur.className = c.className; c.before(cur);
+      kids.forEach(k => { cur.append(k); if (cur.offsetHeight > AV - 10 && cur.children.length > 1) { cur.removeChild(k); const nx = document.createElement('section'); nx.className = c.className; nx.innerHTML = '<h3>' + esc(h3) + ' (continued)</h3>'; cur.after(nx); cur = nx; cur.append(k); } });
+      c.remove();
+    });
+    const blocks = [...wrap.children];
+    const pdf = new window.jspdf.jsPDF({unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true});
+    let y = TOP, page = 1;
+    const frame = () => { pdf.setFontSize(9); pdf.setTextColor(100, 116, 139); pdf.text('Brain & Mind Academy  |  ' + m.title.replace(/[^\x20-\x7e]/g, '-'), M, 28); pdf.text('Page ' + page, W - M, H - 22, {align: 'right'}); pdf.text('WhatsApp +91 98387 93949  |  Tele-MANAS 14416 (free, 24x7)', M, H - 22); };
+    frame();
+    for (let i = 0; i < blocks.length; i++) {
+      btn.textContent = 'Preparing PDF… ' + (i + 1) + ' of ' + blocks.length;
+      const b = blocks[i], cv = await html2canvas(b, {scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 1100});
+      const h = cv.height / cv.width * CW;
+      if (y + h > H - BOT && y > TOP) { pdf.addPage([W, H]); page++; y = TOP; frame(); }
+      pdf.addImage(cv.toDataURL('image/jpeg', 0.88), 'JPEG', M, y, CW, Math.min(h, AV), undefined, 'FAST');
+      y += Math.min(h, AV) + 12; cv.width = cv.height = 0;
+      await new Promise(r => setTimeout(r, 0));
+    }
+    const blob = pdf.output('blob'), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = ('BMA ' + m.short + (who ? ' - ' + who : '') + '.pdf').replace(/[^\w .&-]+/g, ''); document.body.append(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    btn.textContent = 'PDF downloaded ✓';
+    setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 2500);
+  } catch (e) { btn.textContent = old; btn.disabled = false; alert('Could not create the PDF here. Please use "Print / save as PDF" instead.'); }
+  if (wrap) wrap.remove();
+}
 
 // ---------------- views ----------------
 function nav(active) {
@@ -772,7 +1347,7 @@ function home() {
         <h1>Clarity for <span class="rot" aria-live="polite">${roles[0]}</span><br>at every stage of life</h1>
         <p class="lead">Free self-checks with instant, practical plans — and a BMA counsellor whenever you want a human.</p>
         <div class="cta"><a class="btn amber" href="#/check">Start the 3-minute Life Check</a><a class="btn ghost" href="#explore">Explore by age ↓</a></div>
-        <ul class="stats"><li><b data-count="6">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>10</b><span>minutes each</span></li></ul></div>
+        <ul class="stats"><li><b data-count="6">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>12–16</b><span>minutes each</span></li></ul></div>
       <div class="orbit" aria-hidden="true"><div class="core">🧭</div>${['🌱', '🎯', '🌊', '🤝', '🚀', '🌅'].map((e, i) => `<span class="sat" style="--i:${i}">${e}</span>`).join('')}</div>
     </section>
 
@@ -962,10 +1537,13 @@ function result(id) {
   if (req.length) { location.hash = '#/m/' + id; return; }
   const r = RESULTS[id](st.ans);
   if (window.BMASound) { BMASound.setContext('browse'); BMASound.play('done'); }
+  const dh = deepHtml(id, st.ans), xi = r.html.indexOf('<section class="card xroute">');
+  const body = xi >= 0 ? r.html.slice(0, xi) + dh + r.html.slice(xi) : r.html + dh;
   const msg = 'BMA Life — ' + m.title + '\n' + r.summary + (r.safety && r.safety.concern ? '\nSafety: please follow up' : '');
   app.innerHTML = nav('') + `<main class="report" style="--c:${m.color}"><section class="rhead"><p class="kicker">Your report · ${new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}</p><h1>${esc(m.title)}</h1>
-    <div class="ractions"><button class="btn ghost" onclick="window.print()">Save as PDF / print</button><a class="btn ghost" href="#/m/${id}" id="redo">Retake</a></div></section>
-    ${r.html}
+    <div class="pdfbox"><label>Name on the report (optional)<input id="pdfname" maxlength="50" autocomplete="name" value="${esc(store.get('pdfname', ''))}"></label><button class="btn amber" id="pdfbtn">Download PDF report</button></div>
+    <div class="ractions"><button class="btn ghost" onclick="window.print()">Print</button><a class="btn ghost" href="#/m/${id}" id="redo">Retake</a></div></section>
+    ${body}
     <section class="card send"><h3>Talk to a BMA counsellor about this — free for now</h3><p>Send your result to BMA and a counsellor will reach out on WhatsApp. Optional.</p>
       <form id="sendf" novalidate><div class="row"><label>Name<input id="sn" autocomplete="name" maxlength="60"></label><label>${r.minor ? 'Parent\'s mobile' : 'Mobile'} (WhatsApp)<input id="sm" inputmode="tel" maxlength="14"></label></div>
       <label class="chk"><input type="checkbox" id="sc"><span>${r.minor ? 'I am the parent/guardian, or I have my parent\'s permission. ' : ''}I agree that BMA may contact me about this result. <a href="${SITE}#privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
@@ -975,7 +1553,9 @@ function result(id) {
     const d = e.target.closest('.day');
     if (d) { const days = store.get('tracker-focus', []); const i = +d.dataset.day; days[i] = !days[i]; store.set('tracker-focus', days); d.classList.toggle('on'); d.setAttribute('aria-pressed', days[i] ? 'true' : 'false'); }
     if (e.target.id === 'redo') { e.preventDefault(); store.set('ans-' + id, {page: 0, ans: {}}); runner(id, 0); }
+    if (e.target.id === 'pdfbtn') lifePdf(id, e.target);
   };
+  app.oninput = e => { const t = e.target.closest('[data-ws]'); if (!t) return; const [mid, act, i] = t.dataset.ws.split('|'), w = store.get('ws-' + mid, {}); (w[act] = w[act] || {})[i] = t.value.slice(0, 600); store.set('ws-' + mid, w); };
   document.getElementById('sendf').onsubmit = e => {
     e.preventDefault();
     const nm = document.getElementById('sn').value.trim(), mob = document.getElementById('sm').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''), er = document.getElementById('se');
