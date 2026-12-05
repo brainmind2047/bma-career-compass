@@ -122,6 +122,7 @@ details.act summary span{color:var(--mut);font-size:14px;font-weight:700;white-s
 .pcover{color:#fff;border-radius:16px;padding:26px 28px}.pcover img{height:40px;width:auto;display:block}.pcover .pk{color:#f5a524;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:13px;margin:22px 0 4px}.pcover h1{color:#fff;font-size:34px;margin:0 0 6px}.pcover .pm{color:#cbd5e1;margin:0}
 .pabout{padding:12px 4px 4px;color:#55657a;font-size:14px}.wsans{min-height:28px;border-bottom:1px solid #94a3b8;padding:4px 2px;white-space:pre-wrap;font-size:15px}
 @media print{.pdfbox{display:none}details.act{break-inside:avoid}}
+.pbrand{display:flex;align-items:center;gap:10px;margin:0;font-weight:800;font-size:18px;color:#fff}.pbrand span{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#f5a524;color:#0b1f3a;font-size:14px}
 </style>
 </head>
 <body>
@@ -1274,7 +1275,7 @@ async function lifePdf(id, btn) {
     await loadLib('jspdf', 'https:' + '//cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     wrap = document.createElement('div'); wrap.className = 'pdfwrap'; wrap.style.setProperty('--c', m.color);
     const date = new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'});
-    wrap.innerHTML = `<div class="pcover" style="background:#0b1f3a"><img src="${LOGO}" alt="" height="40"><p class="pk">Personal report</p><h1>${esc(m.title)}</h1><p class="pm">${who ? 'Prepared for <b>' + esc(who) + '</b> · ' : ''}${esc(date)}</p></div>
+    wrap.innerHTML = `<div class="pcover" style="background:#0b1f3a"><p class="pbrand"><span>B&amp;M</span>Brain &amp; Mind Academy</p><p class="pk">Personal report</p><h1>${esc(m.title)}</h1><p class="pm">${who ? 'Prepared for <b>' + esc(who) + '</b> · ' : ''}${esc(date)}</p></div>
       <div class="pabout"><p>This report reflects your answers today. It is guidance for self-reflection, not a medical or psychological diagnosis. Take the check again in 3–4 weeks to see your progress.</p></div>`;
     const cards = [...document.querySelectorAll('.report > .card')].filter(c => !c.classList.contains('send'));
     cards.forEach(c => {
@@ -1285,26 +1286,37 @@ async function lifePdf(id, btn) {
       wrap.append(cl);
     });
     document.body.append(wrap);
-    // split very tall cards into page-sized pieces at child boundaries
-    [...wrap.querySelectorAll(':scope > .card')].forEach(c => {
-      if (c.offsetHeight <= AV - 10) return;
-      const kids = [...c.children], h3 = kids[0] && kids[0].tagName === 'H3' ? kids[0].textContent : '';
-      let cur = document.createElement('section'); cur.className = c.className; c.before(cur);
-      kids.forEach(k => { cur.append(k); if (cur.offsetHeight > AV - 10 && cur.children.length > 1) { cur.removeChild(k); const nx = document.createElement('section'); nx.className = c.className; nx.innerHTML = '<h3>' + esc(h3) + ' (continued)</h3>'; cur.after(nx); cur = nx; cur.append(k); } });
-      c.remove();
-    });
-    const blocks = [...wrap.children];
+    // plan pages: place blocks top to bottom; split a card at child boundaries when it does not fit
     const pdf = new window.jspdf.jsPDF({unit: 'px', format: [W, H], hotfixes: ['px_scaling'], compress: true});
-    let y = TOP, page = 1;
-    const frame = () => { pdf.setFontSize(9); pdf.setTextColor(100, 116, 139); pdf.text('Brain & Mind Academy  |  ' + m.title.replace(/[^\x20-\x7e]/g, '-'), M, 28); pdf.text('Page ' + page, W - M, H - 22, {align: 'right'}); pdf.text('WhatsApp +91 98387 93949  |  Tele-MANAS 14416 (free, 24x7)', M, H - 22); };
-    frame();
-    for (let i = 0; i < blocks.length; i++) {
-      btn.textContent = 'Preparing PDF… ' + (i + 1) + ' of ' + blocks.length;
-      const b = blocks[i], cv = await html2canvas(b, {scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 1100});
-      const h = cv.height / cv.width * CW;
-      if (y + h > H - BOT && y > TOP) { pdf.addPage([W, H]); page++; y = TOP; frame(); }
-      pdf.addImage(cv.toDataURL('image/jpeg', 0.88), 'JPEG', M, y, CW, Math.min(h, AV), undefined, 'FAST');
-      y += Math.min(h, AV) + 12; cv.width = cv.height = 0;
+    const queue = [...wrap.children], plan = []; let y = TOP, page = 1;
+    const cont = (b, title) => { const h = document.createElement('h3'); h.textContent = title + ' (continued)'; b.prepend(h); };
+    const splitTo = (b, room) => {
+      if (!b.classList.contains('card') || b.children.length < 3) return null;
+      const kids = [...b.children], h3 = kids[0].tagName === 'H3' ? kids[0] : null, cur = document.createElement('section');
+      cur.className = b.className; b.before(cur); if (h3) cur.append(h3);
+      for (const k of kids.slice(h3 ? 1 : 0)) { cur.append(k); if (cur.offsetHeight > room) { b.prepend(k); break; } }
+      if (cur.children.length < (h3 ? 2 : 1)) { [...cur.children].reverse().forEach(k => b.prepend(k)); cur.remove(); return null; }
+      cont(b, h3 ? h3.textContent.replace(/ \(continued\)$/, '') : ''); return cur;
+    };
+    while (queue.length) {
+      const b = queue.shift(), h = b.offsetHeight, room = H - BOT - y;
+      if (h <= room) { plan.push({b, page, y}); y += h + 12; continue; }
+      const part = room > 140 ? splitTo(b, room) : null;
+      if (part) { plan.push({b: part, page, y}); queue.unshift(b); }
+      else if (y === TOP) { const p2 = splitTo(b, AV); if (p2) { plan.push({b: p2, page, y}); queue.unshift(b); } else plan.push({b, page, y}); }
+      else queue.unshift(b);
+      page++; y = TOP;
+    }
+    const frame = pg => { pdf.setFontSize(9); pdf.setTextColor(100, 116, 139); pdf.text('Brain & Mind Academy  |  ' + m.title.replace(/[^\x20-\x7e]/g, '-'), M, 28); pdf.text('Page ' + pg, W - M, H - 22, {align: 'right'}); pdf.text('WhatsApp +91 98387 93949  |  Tele-MANAS 14416 (free, 24x7)', M, H - 22); };
+    let cp = 1; frame(1);
+    for (let i = 0; i < plan.length; i++) {
+      btn.textContent = 'Preparing PDF… ' + (i + 1) + ' of ' + plan.length;
+      const {b, page: pg, y: yy} = plan[i];
+      while (cp < pg) { pdf.addPage([W, H]); cp++; frame(cp); }
+      const cv = await html2canvas(b, {scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, windowWidth: 1100});
+      const h = Math.min(cv.height / cv.width * CW, AV);
+      pdf.addImage(cv.toDataURL('image/jpeg', 0.88), 'JPEG', M, yy, CW, h, undefined, 'FAST');
+      cv.width = cv.height = 0;
       await new Promise(r => setTimeout(r, 0));
     }
     const blob = pdf.output('blob'), url = URL.createObjectURL(blob), a = document.createElement('a');
