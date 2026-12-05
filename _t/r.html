@@ -2969,7 +2969,7 @@ async function makePdf(btn) {
     const sc = Math.min(2, Math.max(1.25, window.devicePixelRatio || 1.5));
     for (let i = 0; i < pgs.length; i++) {
       btn.textContent = `Preparing PDF\u2026 ${i + 1}/${pgs.length}`;
-      const cv = await html2canvas(pgs[i], {scale:sc, useCORS:true, backgroundColor:'#ffffff', width:W, height:H, windowWidth:1200, scrollX:0, scrollY:-window.scrollY, logging:false});
+      const cv = await html2canvas(pgs[i], {scale:sc, useCORS:true, backgroundColor:'#ffffff', width:W, height:H, windowWidth:1200, scrollX:0, scrollY:-window.scrollY, logging:false, ignoreElements:el => el !== pgs[i] && el.classList && (el.classList.contains('pg') || el.id === 'bmsui' || el.classList.contains('bms'))});
       if (i) pdf.addPage([W, H]);
       pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, W, H, undefined, 'FAST');
       cv.width = cv.height = 0;
