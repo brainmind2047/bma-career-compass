@@ -9,6 +9,7 @@
 <meta property="og:title" content="Brain &amp; Mind Academy — guidance for every age and stage">
 <meta property="og:description" content="Free self-checks with instant plans for students, parents, professionals and life after 55 — plus Career Compass.">
 <meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light dark;--navy:#0b1f3a;--blue:#1d4ed8;--amber:#f5a524;--bg:light-dark(#f6f8fc,#0b1220);--paper:light-dark(#ffffff,#111a2e);--ink:light-dark(#0f1b2d,#e6edf7);--mut:light-dark(#55657a,#9aabc0);--line:light-dark(#dfe6f0,#22314f);--soft:light-dark(#eef3fb,#14203a)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,'Noto Sans Devanagari',system-ui,-apple-system,Segoe UI,sans-serif}
@@ -218,10 +219,46 @@ details.act summary span{color:var(--mut);font-size:14px;font-weight:700;white-s
 .pdfwrap .rlab{fill:#0f1b2d}.pdfwrap .rring,.pdfwrap .raxis{stroke:#dfe6f0}
 .calm .kicker{color:#0f766e}.btn.calmbtn{border-color:#0f766e}
 #tabs{scroll-margin-top:80px}
+/* accounts, dashboard, pair, booking */
+.narrow{max-width:760px;margin:0 auto}.login h1{margin-top:4px}.lbox{background:var(--card,#fff);border:1px solid #d7e6e2;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;margin:18px 0}
+.lbox label{display:flex;flex-direction:column;gap:6px;font-weight:600}.lbox input,.lbox select,.lbox textarea{font:inherit;padding:11px 12px;border:1px solid #c5d6d2;border-radius:10px;background:#fff;color:#0b1f3a}
+.lbox .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f2937;border:1px solid #c5d6d2}
+.lor{display:flex;align-items:center;gap:10px;color:#64748b;font-size:14px}.lor:before,.lor:after{content:"";flex:1;height:1px;background:#d7e6e2}
+.mob{display:flex;align-items:stretch}.mob span{display:flex;align-items:center;padding:0 12px;border:1px solid #c5d6d2;border-right:0;border-radius:10px 0 0 10px;background:#eef6f4;font-weight:700}.mob input{flex:1;border-radius:0 10px 10px 0}
+.minorbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.mylink{font-weight:800}.instbtn{background:#0f766e;color:#fff;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer;margin-left:6px}
+.duebar{display:block;text-align:center;background:#ecfdf5;color:#065f46;padding:10px 16px;font-weight:700;text-decoration:none;border-bottom:1px solid #a7f3d0}
+.duec{background:#ecfdf5;border-color:#a7f3d0}.mrow{display:grid;grid-template-columns:1fr 220px auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #e2ece9;border-left:4px solid var(--c);padding-left:12px}
+.mrow>div:first-child{display:flex;flex-direction:column;gap:2px}.chg{font-size:13px;font-weight:700}.chg.up{color:#0f766e}.chg.down{color:#b45309}.spark{width:220px;height:54px}.mact{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.btn.sm{padding:8px 14px;font-size:14px}
+.grid2c{display:grid;grid-template-columns:1fr 1fr;gap:16px}.code{font-family:ui-monospace,monospace;letter-spacing:.12em;background:#ecfdf5;padding:2px 10px;border-radius:8px}
+.pcmp .bt{margin:3px 0}.bt i.teen,.lg.teen{background:#0f766e}.bt i.par,.lg.par{background:#f59e0b}.lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle}
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pkg{background:#fff;border:1px solid #d7e6e2;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}.pkg span{font-size:14px;color:#475569}.pkg em{font-size:13px;color:#0f766e;font-style:normal;font-weight:700}.mt{margin-top:28px}
+.prose h3{margin-top:22px}
+@media(max-width:760px){.lbox .row,.grid2c,.pkgs{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}.mact{align-items:flex-start}.spark{width:100%}}
+@media(prefers-color-scheme:dark){.lbox,.pkg{background:#10223d;border-color:#24406a}.lbox input,.lbox select,.lbox textarea{background:#0b1a30;color:#e6eef8;border-color:#2c4a75}.gbtn{background:#fff;color:#1f2937}.mob span{background:#16304f;border-color:#2c4a75;color:#e6eef8}.minorbox{background:#3a2a12;border-color:#7c5a1e}.duebar,.duec{background:#0d3b33;color:#a7f3d0;border-color:#145c4f}.pkg span{color:#c9d4e6}.mrow{border-top-color:#24406a}.code{background:#0d3b33}}
+/* toolkit + mood */
+.tkmenu{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}.tkmenu a{padding:7px 13px;border-radius:99px;border:1px solid #c5d6d2;text-decoration:none;color:inherit;font-size:14px;font-weight:600;background:#fff}.tkmenu a.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.tkbody{display:flex;flex-direction:column;gap:14px}.tkc{background:#fff;border:1px solid #d7e6e2;border-radius:16px;padding:16px 18px}.tkc h4{margin:0 0 8px;font-size:18px}.tkc summary{cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.tkw{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;margin-top:10px}.tkw textarea{font:inherit;font-weight:400;padding:10px;border:1px solid #c5d6d2;border-radius:10px;resize:vertical}
+.tksteps li{margin:4px 0}.tkpair{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0}.tkpair span:nth-child(odd){color:#b45309}.tkpair span:nth-child(even){color:#0f766e;font-weight:600}
+.affirm{font-size:21px;font-weight:700;color:#0f766e;text-align:center;padding:14px;background:#ecfdf5;border-radius:12px}
+.eis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eis div{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}.eis div:nth-child(1){background:#fee2e2}.eis div:nth-child(2){background:#dcfce7}.eis div:nth-child(3){background:#fef9c3}.eis div:nth-child(4){background:#e5e7eb}.eis span{font-size:14px}
+.lcomp{display:flex;flex-direction:column;gap:8px}.lcrow{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e2ece9}.lcrow label{display:flex;align-items:center;gap:6px;font-size:13px}.lcrow input{flex:1;accent-color:#0f766e}.gap{font-size:12px;font-weight:700;color:#0f766e}.gap.big{color:#b45309}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #c5d6d2;background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.chip.on{background:#be185d;color:#fff;border-color:#be185d}
+.cyc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pt3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}.pt3 h5{margin:0 0 4px}.ptopics{display:flex;flex-direction:column;gap:10px}
+.breathe{width:90px;height:90px;margin:10px auto;border-radius:50%;background:#99f6e4;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0f766e;animation:bx 16s ease-in-out infinite}
+@keyframes bx{0%,100%{transform:scale(.7)}25%,50%{transform:scale(1.1)}75%{transform:scale(.7)}}@media(prefers-reduced-motion:reduce){.breathe{animation:none}}
+.moodpick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.moodpick button{border:2px solid var(--mc);background:#fff;border-radius:14px;padding:10px 4px;font:inherit;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}.moodpick span{font-size:26px}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin:10px 0}.mgrid b{font-size:12px;color:#64748b}.mday{aspect-ratio:1;border:1px solid #d7e6e2;border-radius:10px;background:#fff;font:inherit;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}.mday small{font-size:14px;line-height:1}.mday:disabled{opacity:.35;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:middle}
+@media(max-width:760px){.lcrow{grid-template-columns:1fr 1fr}.lcrow b{grid-column:1/-1}.pt3,.cyc,.tkpair,.eis{grid-template-columns:1fr}.moodpick{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-color-scheme:dark){.tkc,.tkmenu a,.chip,.mday,.moodpick button{background:#10223d;border-color:#24406a;color:#e6eef8}.tkw textarea{background:#0b1a30;color:#e6eef8;border-color:#2c4a75}.affirm{background:#0d3b33;color:#a7f3d0}.eis div{color:#0b1f3a}.lcrow{border-top-color:#24406a}}
+.lcrow>*{min-width:0}.lcrow input{min-width:0;width:100%}
 </style>
 </head>
 <body>
 <div id="app"><p style="padding:40px;text-align:center">Loading…</p></div>
+<script src="firebase-config.js"></script>
 <script>
 // BMA Sound — soft UI sounds and generative calm music, synthesised live with the Web Audio API (no audio files).
 // Public API: BMASound.setContext('assess'|'browse'), BMASound.play('tap'|'select'|'next'|'back'|'done'), BMASound.suggestMusic()
@@ -1866,6 +1903,192 @@ const STAGE_TXT = [
   ['Already changing', 'Well done. Keep going with the plan below, use the tracker to count good days, and plan ahead for difficult days.'],
   ['Keeping it going', 'Protect what works. Watch for old triggers, celebrate your progress, and consider helping a friend who is starting out.']
 ];
+// ---- Burnout Check: Copenhagen Burnout Inventory (Kristensen et al., 2005; free to use, item wording kept) with a studies version ----
+SCALES.cbif = ['Never or almost never', 'Seldom', 'Sometimes', 'Often', 'Always'];
+SCALES.cbid = ['To a very low degree', 'To a low degree', 'Somewhat', 'To a high degree', 'To a very high degree'];
+YOUTH.burnout = {
+  title: 'Burnout Check', short: 'Burnout', color: '#b45309', ages: 'Ages 16+', mins: 6, youth: true,
+  pitch: 'Feeling tired, drained or "done"? Measure personal, work or study, and caring burnout out of 100 with the Copenhagen Burnout Inventory — and get a gentle recovery plan.',
+  minorAge: [0], pair: ['P1', 'P5'], tracker: ['Stopped work on time', 'A real break away from screens', '7+ hours of sleep', 'Said no to one extra task', '20 minutes doing something I enjoy'],
+  dims: {
+    P: {n: 'Personal burnout', about: 'Physical and emotional tiredness in daily life', tip: 'Protect sleep and one daily pause — rest is part of the work, not a reward for it.'},
+    W: {n: 'Work-related burnout', about: 'Tiredness you link to your job', tip: 'Set a clear stop time and one boundary at work this week (for example, no messages after 9 pm).'},
+    S: {n: 'Study-related burnout', about: 'Tiredness you link to your studies', tip: 'Study in focused 45-minute blocks with real breaks, and keep one evening a week free.'},
+    C: {n: 'Caring-related burnout', about: 'Tiredness from looking after patients, students, clients or customers', tip: 'Debrief hard days with a colleague and keep small rituals that separate work from home.'}
+  },
+  sections: [
+    {title: 'About you', note: 'These help us show the right questions.', items: [
+      AGE_Q(['16–17', '18–25', '26–40', '41–55', '56+']),
+      {id: 'CTX', t: 'Right now, do you mainly…', type: 'choice', opts: ['Work (job or business)', 'Study', 'Both work and study', 'Look after home or family']},
+      {id: 'HELP', t: 'Does your work involve looking after or serving people — patients, students, clients or customers?', type: 'choice', opts: ['No', 'Yes']}
+    ]},
+    {title: 'Personal burnout', note: 'Think about the last few weeks.', items: [
+      {id: 'P1', t: 'How often do you feel tired?', type: 'cbif', sc: 'P'},
+      {id: 'P2', t: 'How often are you physically exhausted?', type: 'cbif', sc: 'P'},
+      {id: 'P3', t: 'How often are you emotionally exhausted?', type: 'cbif', sc: 'P'},
+      {id: 'P4', t: 'How often do you think: "I can\'t take it anymore"?', type: 'cbif', sc: 'P'},
+      {id: 'P5', t: 'How often do you feel worn out?', type: 'cbif', sc: 'P'},
+      {id: 'P6', t: 'How often do you feel weak and susceptible to illness?', type: 'cbif', sc: 'P'},
+      ATTN
+    ]},
+    {title: 'Work-related burnout', when: a => a.CTX === 0 || a.CTX === 2, items: [
+      {id: 'W1', t: 'Do you feel worn out at the end of the working day?', type: 'cbif', sc: 'W'},
+      {id: 'W2', t: 'Are you exhausted in the morning at the thought of another day at work?', type: 'cbif', sc: 'W'},
+      {id: 'W3', t: 'Do you feel that every working hour is tiring for you?', type: 'cbif', sc: 'W'},
+      {id: 'W4', t: 'Do you have enough energy for family and friends during leisure time?', type: 'cbif', sc: 'W', rev: true},
+      {id: 'W5', t: 'Is your work emotionally exhausting?', type: 'cbid', sc: 'W'},
+      {id: 'W6', t: 'Does your work frustrate you?', type: 'cbid', sc: 'W'},
+      {id: 'W7', t: 'Do you feel burnt out because of your work?', type: 'cbid', sc: 'W'}
+    ]},
+    {title: 'Study-related burnout', when: a => a.CTX === 1 || a.CTX === 2, items: [
+      {id: 'T1', t: 'Do you feel worn out at the end of a day of classes or study?', type: 'cbif', sc: 'S'},
+      {id: 'T2', t: 'Are you exhausted in the morning at the thought of another day of study?', type: 'cbif', sc: 'S'},
+      {id: 'T3', t: 'Do you feel that every hour of study is tiring for you?', type: 'cbif', sc: 'S'},
+      {id: 'T4', t: 'Do you have enough energy for family and friends during free time?', type: 'cbif', sc: 'S', rev: true},
+      {id: 'T5', t: 'Are your studies emotionally exhausting?', type: 'cbid', sc: 'S'},
+      {id: 'T6', t: 'Do your studies frustrate you?', type: 'cbid', sc: 'S'},
+      {id: 'T7', t: 'Do you feel burnt out because of your studies?', type: 'cbid', sc: 'S'}
+    ]},
+    {title: 'Caring for others', note: '"The people you serve" means patients, students, clients or customers.', when: a => a.HELP === 1, items: [
+      {id: 'C1', t: 'Do you find it hard to work with the people you serve?', type: 'cbid', sc: 'C'},
+      {id: 'C2', t: 'Does it drain your energy to work with the people you serve?', type: 'cbid', sc: 'C'},
+      {id: 'C3', t: 'Do you find it frustrating to work with the people you serve?', type: 'cbid', sc: 'C'},
+      {id: 'C4', t: 'Do you feel that you give more than you get back when you work with them?', type: 'cbid', sc: 'C'},
+      {id: 'C5', t: 'Are you tired of working with the people you serve?', type: 'cbif', sc: 'C'},
+      {id: 'C6', t: 'Do you sometimes wonder how long you will be able to continue working with them?', type: 'cbif', sc: 'C'}
+    ]},
+    PHQ_SECTION
+  ],
+  flags: [
+    {when: a => a.P4 >= 3, soft: true, title: '"I can\'t take it anymore" — please do not carry this alone', body: 'You often feel you cannot take any more. That is a sign to slow down and get support now — talk to someone you trust this week, and consider a confidential BMA counsellor session (paid). If it ever turns into thoughts of not wanting to live, call Tele-MANAS <a href="tel:14416">14416</a> (free, 24×7).'}
+  ],
+  plans: {
+    low: ['You have good energy reserves — protect them.', 'Keep your rest routines even in busy weeks.', 'Retake in 3 months, or after a demanding season.'],
+    mild: ['Plan recovery like you plan work: one full evening and one half-day off each week.', 'Try the 4-4-4 box breathing in the Toolkit twice a day.', 'Notice your top energy drain and change one small thing about it.', 'Use the tracker for 30 days.'],
+    mod: ['Talk honestly with your manager, teacher or family about workload — bring one concrete request.', 'Set a hard stop time and keep phones out of the bedroom.', 'Schedule something restoring every day: a walk, music, prayer, a friend.', 'Consider a BMA counsellor session (paid) to build a recovery plan.'],
+    high: ['Burnout at this level affects health. Please see a doctor for a check-up (sleep, thyroid, vitamin levels, mood).', 'Reduce load where you can for the next 4 weeks — even small cuts help.', 'Book a BMA counsellor session (paid) this week.', 'If you feel hopeless, call Tele-MANAS 14416 (free, 24×7).']
+  },
+  resources: [['Helpline', 'Tele-MANAS 14416', 'Free, 24×7 mental-health support in Indian languages.'], ['Toolkit', 'Calm your body · Manage your time', 'Breathing, grounding and planning tools in the BMA Toolkit.'], ['Research', 'Copenhagen Burnout Inventory', 'Kristensen, Borritz, Villadsen and Christensen (2005), Work & Stress 19(3).']],
+  routes: [['workplace', 'If work stress is the main driver, look deeper at your job.'], ['wheel', 'See your whole wellbeing in one picture.']],
+  extra: () => `<section class="card"><h3>About this score</h3><p class="bn">The Copenhagen Burnout Inventory is a free, widely validated questionnaire. Each answer counts 0, 25, 50, 75 or 100, and each area is the average. Burnout is a continuum from full energy to exhaustion — scores of 50 or more are usually seen as high. The study items adapt the work items for students. This is screening and guidance, not a diagnosis.</p></section>`
+};
+
+// ---- Couple Relationship Check (BMA's own wording; areas from relationship research: friendship and knowing each other,
+// appreciation, turning towards, communication, conflict, trust and commitment, shared meaning, everyday partnership) ----
+YOUTH.couple = {
+  title: 'Couple Relationship Check', short: 'Couple Check', color: '#be185d', ages: 'Adults in a relationship', mins: 8, wheel: true,
+  pitch: 'A warm, strengths-first look at your relationship across 7 areas — friendship, appreciation, communication, handling conflict, trust, shared dreams and everyday partnership. Take it together and compare side by side.',
+  minorAge: [], pair: ['A1', 'P1'],
+  wtext: {kicker: 'Your relationship overall', intro: 'Longer spokes mean that area of your relationship feels stronger to you. Every couple has strong and softer areas — start with one.', about: 'The seven areas reflect what decades of couple research link to lasting, satisfying relationships (for example the work of John Gottman and of Sue Johnson on emotionally focused therapy). Questions are BMA\'s own wording. Screening and guidance, not diagnosis — and not a substitute for couple counselling.', tracker: ['Asked about my partner\'s day and listened', 'Said thank you or a kind word', '10 minutes together without phones', 'Paused before reacting in a disagreement', 'Did one small caring act']},
+  dims: {
+    KNOW: {n: 'Friendship', icon: '🫶', about: 'Knowing each other\'s world — worries, hopes, friends, daily life', go: ['tk:couple']},
+    APP: {n: 'Appreciation', icon: '🌸', about: 'Noticing and saying what you value in each other', go: ['tk:couple']},
+    TALK: {n: 'Communication', icon: '💬', about: 'Listening, sharing openly, turning towards each other', go: ['tk:couple']},
+    CONF: {n: 'Handling conflict', icon: '🕊️', about: 'Raising issues gently, calming down, repairing after fights', go: ['tk:couple', 'tk:calm']},
+    TRUST: {n: 'Trust and commitment', icon: '🔒', about: 'Feeling safe, honest and chosen', go: ['tk:couple']},
+    MEAN: {n: 'Shared dreams', icon: '🌄', about: 'Values, goals and rituals you share', go: ['tk:values']},
+    LIFE: {n: 'Everyday partnership', icon: '🏠', about: 'Chores, money, family and time — a fair team', go: ['money', 'tk:time']}
+  },
+  sections: [
+    {title: 'About your relationship', note: 'Answer for yourself. Your partner can take it separately and you can compare.', items: [
+      {id: 'AGE', t: 'Your age group', type: 'choice', opts: ['18–25', '26–35', '36–45', '46–55', '56+']},
+      {id: 'REL', t: 'You are…', type: 'choice', opts: ['Married', 'Engaged', 'In a relationship', 'Thinking about marriage']},
+      {id: 'YRS', t: 'How long have you been together?', type: 'choice', opts: ['Less than 1 year', '1–3 years', '4–10 years', '11–20 years', 'More than 20 years']}
+    ]},
+    {title: 'Friendship, appreciation and communication', items: [
+      {id: 'A1', t: 'I know what is worrying my partner these days', type: 'agree', sc: 'KNOW'},
+      {id: 'A2', t: 'I know my partner\'s hopes and dreams', type: 'agree', sc: 'KNOW'},
+      {id: 'A3', t: 'We enjoy spending time together, just the two of us', type: 'agree', sc: 'KNOW'},
+      {id: 'B1', t: 'I often tell my partner what I appreciate about them', type: 'agree', sc: 'APP'},
+      {id: 'B2', t: 'My partner shows that they value me', type: 'agree', sc: 'APP'},
+      {id: 'B3', t: 'We show affection in ways that feel good to both of us', type: 'agree', sc: 'APP'},
+      {id: 'C1', t: 'When I share something, my partner listens and responds', type: 'agree', sc: 'TALK'},
+      {id: 'C2', t: 'I can talk about my feelings and needs openly', type: 'agree', sc: 'TALK'},
+      {id: 'C3', t: 'We often feel misunderstood by each other', type: 'agree', sc: 'TALK', rev: true}
+    ]},
+    {title: 'Conflict, trust and shared life', items: [
+      {id: 'D1', t: 'We can raise a problem without blaming or insulting each other', type: 'agree', sc: 'CONF'},
+      {id: 'D2', t: 'When a fight gets heated, one of us can call a pause and we calm down', type: 'agree', sc: 'CONF'},
+      {id: 'D3', t: 'After a disagreement, we make up and reconnect', type: 'agree', sc: 'CONF'},
+      {id: 'D4', t: 'Our fights go round in the same circle — one pushes, the other shuts down', type: 'agree', sc: 'CONF', rev: true},
+      {id: 'E1', t: 'I trust my partner', type: 'agree', sc: 'TRUST'},
+      {id: 'E2', t: 'I feel safe being myself with my partner', type: 'agree', sc: 'TRUST'},
+      {id: 'E3', t: 'I feel my partner is committed to our relationship', type: 'agree', sc: 'TRUST'},
+      ATTN,
+      {id: 'F1', t: 'We share important values and priorities', type: 'agree', sc: 'MEAN'},
+      {id: 'F2', t: 'We support each other\'s personal goals', type: 'agree', sc: 'MEAN'},
+      {id: 'F3', t: 'We have rituals we enjoy — meals, festivals, walks, prayers', type: 'agree', sc: 'MEAN'},
+      {id: 'G1', t: 'Housework and responsibilities feel fairly shared', type: 'agree', sc: 'LIFE'},
+      {id: 'G2', t: 'We make money decisions together', type: 'agree', sc: 'LIFE'},
+      {id: 'G3', t: 'We handle relationships with in-laws and extended family as a team', type: 'agree', sc: 'LIFE'},
+      {id: 'P1', t: 'I feel I understand what is going on in my partner\'s life', type: 'agree'}
+    ]},
+    {title: 'Safety', note: 'Every relationship check asks these. Your answers are confidential.', items: [
+      {id: 'H1', t: 'I feel afraid of my partner', type: 'freq'},
+      {id: 'H2', t: 'My partner controls my money, phone, friends or where I go', type: 'freq'},
+      {id: 'H3', t: 'My partner has hit, pushed, threatened or forced me', type: 'freq'}
+    ]}
+  ],
+  flags: [
+    {when: a => a.H1 >= 2 || a.H2 >= 2 || a.H3 >= 1, title: 'Your safety comes first', body: 'You said you sometimes feel afraid, controlled or hurt by your partner. That is not your fault, and you deserve to be safe. Couple exercises are <b>not</b> the right first step when there is fear or violence. Please talk privately to someone you trust, call the Women Helpline <a href="tel:181">181</a> (24×7) or <a href="tel:112">112</a> in an emergency. You can also ask BMA for a confidential individual session (paid) — we will not contact your partner.'}
+  ],
+  routes: [['wheel', 'See your own wellbeing in one picture.'], ['family', 'If family expectations are part of the strain.']]
+};
+
+// ---- Social-Emotional Skills Check (ages 8–16). Five competencies from The Indian Social-Emotional Learning Framework (ISELF),
+// The Teacher Foundation, used under CC BY 4.0 (teacherfoundation.org). Items are BMA's own child-friendly wording. ----
+YOUTH.sel = {
+  title: 'Feelings & Friends Skills Check', short: 'SEL Skills', color: '#7c3aed', ages: 'Ages 8–16', mins: 6, wheel: true,
+  pitch: 'A friendly check of the five social-emotional skills from the Indian SEL Framework (ISELF) — knowing yourself, managing yourself, understanding others, getting along, and making good choices.',
+  minorAge: [0, 1, 2], pair: ['A1', 'P1'],
+  wtext: {kicker: 'Your feelings & friends skills', intro: 'Longer spokes mean stronger skills. Everyone is still learning these — even grown-ups! Pick one skill to practise this month.', about: 'The five skills come from The Indian Social-Emotional Learning Framework (ISELF) by The Teacher Foundation, used under a Creative Commons Attribution 4.0 licence. Questions are BMA\'s own wording. For guidance and practice, not a test or diagnosis. Younger children can answer with a parent or teacher reading the questions aloud.', tracker: ['Named a feeling out loud', 'Took 3 slow breaths when upset', 'Helped someone', 'Said sorry or thank you', 'Finished homework before play']},
+  dims: {
+    SA: {n: 'Knowing myself', icon: '🪞', about: 'Naming feelings, knowing strengths, believing I can grow', go: ['tk:peace']},
+    SM: {n: 'Managing myself', icon: '🧘', about: 'Calming down, focusing, keeping going', go: ['tk:calm', 'focus']},
+    SoA: {n: 'Understanding others', icon: '👀', about: 'Noticing feelings, kindness, respecting differences', go: ['tk:parents']},
+    RM: {n: 'Getting along', icon: '🤝', about: 'Making friends, teamwork, solving fights fairly', go: ['tk:parents']},
+    RDM: {n: 'Making good choices', icon: '🧭', about: 'Thinking before acting, safety, saying no', go: ['digital', 'tk:parents']}
+  },
+  sections: [
+    {title: 'About you', note: 'There are no right or wrong answers. Think about how you usually are.', items: [
+      {id: 'AGE', t: 'How old are you?', type: 'choice', opts: ['8–10', '11–13', '14–16']}
+    ]},
+    {title: 'Me and my feelings', items: [
+      {id: 'A1', t: 'I can tell when I am feeling sad, angry, worried or happy', type: 'agree', sc: 'SA'},
+      {id: 'A2', t: 'I know what I am good at', type: 'agree', sc: 'SA'},
+      {id: 'A3', t: 'If I keep trying, I can get better at hard things', type: 'agree', sc: 'SA'},
+      {id: 'A4', t: 'I like myself, even when I make mistakes', type: 'agree', sc: 'SA'},
+      {id: 'B1', t: 'When I am upset, I can calm myself down', type: 'agree', sc: 'SM'},
+      {id: 'B2', t: 'I can keep working on something even when it is boring or difficult', type: 'agree', sc: 'SM'},
+      {id: 'B3', t: 'I can wait my turn without getting angry', type: 'agree', sc: 'SM'},
+      {id: 'B4', t: 'I lose my temper and shout or hit when I am angry', type: 'agree', sc: 'SM', rev: true},
+      ATTN
+    ]},
+    {title: 'Me and other people', items: [
+      {id: 'C1', t: 'I can tell how someone feels by looking at their face', type: 'agree', sc: 'SoA'},
+      {id: 'C2', t: 'I try to help when someone is sad or left out', type: 'agree', sc: 'SoA'},
+      {id: 'C3', t: 'I respect people who are different from me', type: 'agree', sc: 'SoA'},
+      {id: 'D1', t: 'I find it easy to make friends', type: 'agree', sc: 'RM'},
+      {id: 'D2', t: 'I work well in a team or group', type: 'agree', sc: 'RM'},
+      {id: 'D3', t: 'When I fight with a friend, we can sort it out fairly', type: 'agree', sc: 'RM'},
+      {id: 'D4', t: 'I can say sorry when I am wrong', type: 'agree', sc: 'RM'},
+      {id: 'E1', t: 'I think about what might happen before I do something', type: 'agree', sc: 'RDM'},
+      {id: 'E2', t: 'I can say "no" when friends want me to do something wrong or unsafe', type: 'agree', sc: 'RDM'},
+      {id: 'E3', t: 'I tell a trusted adult if something online or offline makes me feel unsafe', type: 'agree', sc: 'RDM'},
+      {id: 'P1', t: 'I usually know what I am feeling', type: 'agree'}
+    ]},
+    {title: 'Feeling safe', items: [
+      {id: 'H1', t: 'Someone at school, online or at home often hurts, bullies or scares me', type: 'freq'},
+      {id: 'H2', t: 'I feel so sad that I do not want to do anything', type: 'freq'}
+    ]}
+  ],
+  flags: [
+    {when: a => a.H1 >= 3, title: 'You deserve to feel safe', body: 'You said someone often hurts, bullies or scares you. This is not your fault. Please tell a parent, teacher or another adult you trust today. You can also call CHILDLINE <a href="tel:1098">1098</a> — free, any time, day or night.'},
+    {when: a => a.H2 >= 3, title: 'Feeling very sad is important to talk about', body: 'You said you often feel so sad that you do not want to do anything. Please tell a parent, teacher or school counsellor how you feel. Talking helps. CHILDLINE <a href="tel:1098">1098</a> and Tele-MANAS <a href="tel:14416">14416</a> are free.'}
+  ],
+  routes: [['digital', 'Screens and games affect feelings and friendships.'], ['focus', 'For focus and exam worries (ages 11+).']]
+};
+
 Object.keys(YOUTH).forEach(k => { const m = YOUTH[k]; if (m.youth) m.sections.splice(m.sections.length - 1, 0, STAGE_SECTION); });
 Object.assign(MODULES, YOUTH);
 
@@ -2386,22 +2609,25 @@ function wheelResult(id, st) {
   const dims = scaleScores(m, ans), keys = Object.keys(m.dims), index = keys.reduce((a, k) => a + dims[k], 0) / keys.length, b = wbandOf(index);
   const phq = ['Q1', 'Q2', 'Q3', 'Q4'].reduce((a, k) => a + (+ans[k] || 0), 0);
   const sorted = keys.slice().sort((x, y) => dims[y] - dims[x]), strong = sorted.slice(0, 3), care = sorted.slice().reverse().filter(k => dims[k] < 60).slice(0, 3);
+  const wt = m.wtext || {}, hasPhq = allItems(m).some(it => it.id === 'Q1'), flags = (m.flags || []).filter(f => f.when(ans)), hard = flags.some(f => !f.soft);
   let html = safetyCard(sf, minor);
+  html += flags.map(f => `<section class="card ${f.soft ? '' : 'safety'}"${f.soft ? '' : ' role="alert"'}><h3>${esc(f.title)}</h3><p>${f.body}</p></section>`).join('');
   if (phq >= 9 && !(sf && sf.concern)) html += `<section class="card safety"><h3>Your mood answers need attention</h3><p>Your mood check score is ${phq} out of 12. Please talk to a counsellor or doctor soon, and someone you trust today. Tele-MANAS <a href="tel:14416">14416</a> is free, 24×7.</p></section>`;
-  html += `<section class="card wheelc"><div class="wheelwrap">${radar(dims, keys, m)}</div><div><p class="kicker">Your overall wellbeing</p><h2 style="color:${b[2]}">${pct(index)} · ${b[1]}</h2><p>Longer spokes mean stronger wellbeing in that area. Every wheel has strong and softer areas — that is human. Start with one area, not all eight.</p></div></section>`;
+  html += `<section class="card wheelc"><div class="wheelwrap">${radar(dims, keys, m)}</div><div><p class="kicker">${esc(wt.kicker || 'Your overall wellbeing')}</p><h2 style="color:${b[2]}">${pct(index)} · ${b[1]}</h2><p>${esc(wt.intro || 'Longer spokes mean stronger wellbeing in that area. Every wheel has strong and softer areas — that is human. Start with one area, not all eight.')}</p></div></section>`;
   html += card('Your wheel, area by area', '<p class="bn">Higher = stronger. <span class="band yb-low">Thriving 75+</span> <span class="band yb-mild">Doing okay 50–74</span> <span class="band yb-mod">Needs care 25–49</span> <span class="band yb-high">Needs support under 25</span></p>' +
     sorted.map(k => { const v = dims[k], bb = wbandOf(v); return `<div class="prow"><div class="ph"><b>${m.dims[k].icon} ${esc(m.dims[k].n)}</b><span class="pnum">${pct(v)}</span></div><div class="bt"><i style="width:${Math.max(3, pct(v))}%;background:${bb[2]}"></i></div><p>${esc(m.dims[k].about)} · <b>${bb[1]}</b></p></div>`; }).join(''));
   html += card('Your strengths', '<p>These are working for you. Lean on them when other areas feel hard.</p>' + list(strong.map(k => `<b>${m.dims[k].icon} ${esc(m.dims[k].n)}</b> — ${pct(dims[k])}`)));
   const goCards = []; care.forEach(k => (m.dims[k].go || []).forEach(g => { if (!goCards.find(x => x[0] === g)) goCards.push([g, k]); }));
-  html += card('Where to begin', care.length ? `<p>Your softer areas: ${care.map(k => `<b>${esc(m.dims[k].n)}</b>`).join(', ')}. These checks look deeper and give you a plan:</p><div class="routes">${goCards.slice(0, 4).map(([g, k]) => { const ext = g === 'compass', href = ext ? COMPASS.snapshot : '#/m/' + g, nm = ext ? 'Career Compass (free Snapshot)' : MODULES[g].title; return `<a class="route" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${esc(nm)}</b><span>For your ${esc(m.dims[k].n.toLowerCase())} area</span></a>`; }).join('')}</div>` : '<p>All eight areas look steady. Keep doing what works, and retake the wheel every 3 months.</p>');
-  html += trackerCard(id, ['30 minutes of movement', '7+ hours of sleep', 'Called a friend or family member', '10 minutes of quiet time', 'Time outdoors']);
-  trkPresets[id] = ['30 minutes of movement', '7+ hours of sleep', 'Called a friend or family member', '10 minutes of quiet time', 'Time outdoors'];
-  html += card('Mood check (PHQ-4)', `<p>Your score: <b>${phq} out of 12</b> — ${phq >= 9 ? 'severe' : phq >= 6 ? 'moderate' : phq >= 3 ? 'mild' : 'in the normal range'}.</p><p class="bn">A short screening, not a diagnosis.</p>`);
-  html += card('About the Wellbeing Wheel', '<p class="bn">The eight areas are the dimensions most often used in wellbeing research (for example Norozi, 2023), including the physical, psychological, social and spiritual areas of the Indian 2P2S model (Barman). Questions are BMA\'s own wording. Screening and guidance, not diagnosis.</p>');
-  const tier = (sf && sf.concern) || phq >= 9 || index < 25 ? 'few' : index < 50 ? 'some' : 'all';
-  st.lastR = {index, dims, band: b[1], tier, phq, flag: (sf && sf.concern) || phq >= 9};
+  html += card('Where to begin', care.length ? `<p>Your softer areas: ${care.map(k => `<b>${esc(m.dims[k].n)}</b>`).join(', ')}. These checks look deeper and give you a plan:</p><div class="routes">${goCards.slice(0, 4).map(([g, k]) => { const ext = g === 'compass', tk = /^tk:/.test(g), href = ext ? COMPASS.snapshot : tk ? '#/toolkit/' + g.slice(3) : '#/m/' + g, nm = ext ? 'Career Compass (free Snapshot)' : tk ? 'Toolkit: ' + (TK[g.slice(3)] || {t: g}).t : MODULES[g].title; return `<a class="route" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${esc(nm)}</b><span>For your ${esc(m.dims[k].n.toLowerCase())} area</span></a>`; }).join('')}</div>` : '<p>Every area looks steady. Keep doing what works, and retake this check every 3 months.</p>');
+  const tp = wt.tracker || ['30 minutes of movement', '7+ hours of sleep', 'Called a friend or family member', '10 minutes of quiet time', 'Time outdoors'];
+  html += trackerCard(id, tp); trkPresets[id] = tp;
+  if (hasPhq) html += card('Mood check (PHQ-4)', `<p>Your score: <b>${phq} out of 12</b> — ${phq >= 9 ? 'severe' : phq >= 6 ? 'moderate' : phq >= 3 ? 'mild' : 'in the normal range'}.</p><p class="bn">A short screening, not a diagnosis.</p>`);
+  if (wt.about) html += card('About this check', `<p class="bn">${esc(wt.about)}</p>`); else html += card('About the Wellbeing Wheel', '<p class="bn">The eight areas are the dimensions most often used in wellbeing research (for example Norozi, 2023), including the physical, psychological, social and spiritual areas of the Indian 2P2S model (Barman). Questions are BMA\'s own wording. Screening and guidance, not diagnosis.</p>');
+  if (m.routes) html += crossRoute(m.routes);
+  const tier = (sf && sf.concern) || phq >= 9 || hard || index < 25 ? 'few' : index < 50 ? 'some' : 'all';
+  st.lastR = {index, dims, band: b[1], tier, phq, flag: !!((sf && sf.concern) || phq >= 9 || hard)};
   const hs = store.get('yhist-' + id, []), today = new Date().toISOString().slice(0, 10); if (!hs.length || hs[hs.length - 1].d !== today) hs.push({d: today, v: pct(index)}); else hs[hs.length - 1].v = pct(index); store.set('yhist-' + id, hs.slice(-12));
-  return {html, summary: m.title + ': ' + pct(index) + '/100 (' + b[1] + '). ' + keys.map(k => m.dims[k].n + ' ' + pct(dims[k])).join(', ') + '. PHQ-4 ' + phq + '/12.', safety: st.lastR.flag ? {concern: true} : sf, minor, research: st.lastR};
+  return {html, summary: m.title + ': ' + pct(index) + '/100 (' + b[1] + '). ' + keys.map(k => m.dims[k].n + ' ' + pct(dims[k])).join(', ') + (hasPhq ? '. PHQ-4 ' + phq + '/12.' : '.') + (hard ? ' Safety: please follow up' : ''), safety: st.lastR.flag ? {concern: true} : sf, minor, research: st.lastR};
 }
 
 // ---------------- School self-evaluation report ----------------
@@ -2413,7 +2639,7 @@ function auditResult(id, st) {
   html += card('Your four key areas', keys.map(k => { const v = dims[k], bb = wbandOf(v); return `<div class="prow"><div class="ph"><b>${esc(m.dims[k].n)}</b><span class="band yb-${v >= 75 ? 'low' : v >= 50 ? 'mild' : v >= 25 ? 'mod' : 'high'}">${lvl(v)}</span><span class="pnum">${pct(v)}</span></div><div class="bt"><i style="width:${Math.max(3, pct(v))}%;background:${bb[2]}"></i></div><p>${esc(m.dims[k].about)}.</p></div>`; }).join(''));
   html += card('Your priority actions this year', '<ol>' + weak.slice(0, 2).map(k => `<li><b>${esc(m.dims[k].n)}:</b> ${esc(m.dims[k].act)}</li>`).join('') + '<li><b>Measure student wellbeing:</b> run BMA class surveys (Wellbeing Wheel and youth tools) with your school code to see support needs by class.</li></ol>');
   html += card('A continuum of support', `<div class="tiers"><div class="t1"><b>Support for all</b><span>Whole-school culture, life-skills lessons, daily activity, parent workshops.</span></div><div class="t2"><b>Support for some</b><span>Early help for students at risk: small groups, mentoring, coaching.</span></div><div class="t3"><b>Support for a few</b><span>Individual plans and referral to counsellors or doctors for complex needs.</span></div></div><p class="bn">BMA class surveys sort students into these three tiers anonymously, so you can plan support without naming anyone.</p>`);
-  html += card('How BMA can help your school', `<p>Anonymous class surveys with a school report, teacher training to listen and signpost, parent workshops, and paid counselling for students who need more. <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, our school scored ' + pct(index) + '/100 on the School Wellbeing Self-Evaluation. We would like to discuss the school programme.'))}">Talk to BMA on WhatsApp</a> · <a href="#/schools">See the school programme</a></p>`);
+  html += card('How BMA can help your school', `<p>Class surveys with a school report (totals only), teacher training to listen and signpost, parent workshops, and paid counselling for students who need more. <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, our school scored ' + pct(index) + '/100 on the School Wellbeing Self-Evaluation. We would like to discuss the school programme.'))}">Talk to BMA on WhatsApp</a> · <a href="#/schools">See the school programme</a></p>`);
   html += card('About this self-evaluation', '<p class="bn">The four key areas and the continuum of support are adapted, in BMA\'s own words, from the Irish Department of Education\'s Wellbeing Policy Statement and Framework for Practice (2018–2023), and aligned with NEP 2020\'s focus on holistic development.</p>');
   return {html, summary: m.title + ': ' + pct(index) + '/100. ' + keys.map(k => m.dims[k].n + ' ' + pct(dims[k])).join(', '), safety: null, minor: false};
 }
@@ -2442,10 +2668,10 @@ function shareResearch(id, r, btn) {
 function schoolsPage() {
   if (window.BMASound) BMASound.setContext('browse');
   const base = location.href.split('#')[0];
-  app.innerHTML = nav('schools') + `<main class="report" style="--c:#0f766e"><section class="rhead calmhead"><p class="kicker">For schools and colleges</p><h1>BMA School Wellbeing Programme</h1><p class="lead">Every student deserves to feel safe, seen and supported. We help schools understand how their students are really doing — anonymously — and build support that reaches every child.</p></section>
-    ${card('How it works', `<ol class="steps3"><li><b>Self-evaluate</b><span>The principal or wellbeing lead completes a 20-statement review across four key areas (8 minutes).</span></li><li><b>Listen to students</b><span>Each class takes the Wellbeing Wheel and chosen youth tools with your school code. No names are collected.</span></li><li><b>Plan support</b><span>BMA's school report shows needs by class in three tiers — support for all, for some, for a few — with a priority action plan.</span></li><li><b>Train and review</b><span>Teacher training to listen and signpost, parent workshops, and a yearly review to see progress.</span></li></ol>`)}
+  app.innerHTML = nav('schools') + `<main class="report" style="--c:#0f766e"><section class="rhead calmhead"><p class="kicker">For schools and colleges</p><h1>BMA School Wellbeing Programme</h1><p class="lead">Every student deserves to feel safe, seen and supported. We help schools understand how their students are really doing — the school sees class totals, never individual answers — and build support that reaches every child.</p></section>
+    ${card('How it works', `<ol class="steps3"><li><b>Self-evaluate</b><span>The principal or wellbeing lead completes a 20-statement review across four key areas (8 minutes).</span></li><li><b>Listen to students</b><span>Each class takes the Wellbeing Wheel and chosen youth tools with your school code. Students log in (or use guest mode); the school only ever sees class totals.</span></li><li><b>Plan support</b><span>BMA's school report shows needs by class in three tiers — support for all, for some, for a few — with a priority action plan.</span></li><li><b>Train and review</b><span>Teacher training to listen and signpost, parent workshops, and a yearly review to see progress.</span></li></ol>`)}
     ${card('Start with the self-evaluation (free)', `<p>Four key areas: <b>culture and environment</b>, <b>teaching and learning</b>, <b>policy and planning</b>, <b>relationships and partnerships</b>. You get a score out of 100 for each, and your two priority actions.</p><p><a class="btn amber" href="#/m/schoolaudit">Start the school self-evaluation</a></p>`)}
-    ${card('Create class survey links', `<p>Enter your school code (agreed with BMA) and a class. Share the link in the class group or open it on school devices. Students' answers are anonymous; groups under 5 students are never reported.</p>
+    ${card('Create class survey links', `<p>Enter your school code (agreed with BMA) and a class. Share the link in the class group or open it on school devices. Schools see class totals only — never names or individual answers — and groups under 5 students are never reported.</p>
       <div class="linkgen"><label>School code<input id="lsc" maxlength="20" placeholder="e.g. DPS-SITAPUR"></label><label>Class<input id="lcl" maxlength="12" placeholder="e.g. 11A"></label><label>Tool<select id="ltool">${['wheel', 'digital', 'aspirant', 'move', 'family', 'college'].map(k => `<option value="${k}">${esc(MODULES[k].title)}</option>`).join('')}</select></label></div>
       <p><button class="btn ghost" id="lmake">Make link</button></p><p class="linkout" id="lout" aria-live="polite"></p>`)}
     ${card('A continuum of support', `<div class="tiers"><div class="t1"><b>Support for all</b><span>Most students: whole-school culture, life-skills lessons, daily activity.</span></div><div class="t2"><b>Support for some</b><span>Students at risk: early help in small groups, mentoring and coaching.</span></div><div class="t3"><b>Support for a few</b><span>Complex needs: individual plans and referral to counsellors or doctors.</span></div></div>`)}
@@ -2464,9 +2690,9 @@ function schoolsPage() {
 // ---------------- views ----------------
 function nav(active) {
   return `<header class="top"><a class="brand" href="#/"><img src="${LOGO}" alt="Brain &amp; Mind Academy" height="34"></a>
-    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="#/schools" class="${active === 'schools' ? 'on' : ''}">Schools</a><a href="#/team">Our team</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub ↗</a></nav></header><a class="sopaan-strip" href="${SOPAAN}" target="_blank" rel="noopener"><span class="ss-new">New</span><span><b>Sopaan Hub</b> — online courses &amp; live 1-to-1 classes for SAT, ACT, IB, AP, IGCSE, A Level, CBSE Maths and JEE Main</span><span class="ss-go">Free demo lesson →</span></a>`;
+    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="#/schools" class="${active === 'schools' ? 'on' : ''}">Schools</a><a href="#/team">Our team</a><a href="#/toolkit" class="${active === 'toolkit' ? 'on' : ''}">Toolkit</a><a href="#/book" class="${active === 'book' ? 'on' : ''}">Book a session</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub ↗</a>${ready(me()) ? `<a href="#/me" class="mylink ${active === 'me' ? 'on' : ''}">👤 My space</a>` : `<a href="#/login" class="mylink ${active === 'me' ? 'on' : ''}">Log in</a>`}<button class="instbtn" type="button" ${bip ? '' : 'hidden'}>⬇ Install app</button></nav></header>${ready(me()) && dueTools().length && active === 'home' ? `<a class="duebar" href="#/me">🌱 Welcome back${me().name ? ', ' + esc(me().name.split(' ')[0]) : ''} — ${dueTools().length} check-in${dueTools().length > 1 ? 's are' : ' is'} due. See your progress →</a>` : ''}<a class="sopaan-strip" href="${SOPAAN}" target="_blank" rel="noopener"><span class="ss-new">New</span><span><b>Sopaan Hub</b> — online courses &amp; live 1-to-1 classes for SAT, ACT, IB, AP, IGCSE, A Level, CBSE Maths and JEE Main</span><span class="ss-go">Free demo lesson →</span></a>`;
 }
-const footer = () => `<footer class="foot"><p><b>Free for now.</b> These checks are guidance for self-reflection, not a medical or psychological diagnosis. Your answers stay on this device unless you choose to send them to BMA.</p><p>If you or someone you know needs to talk to someone now: <b>Tele-MANAS 14416</b> or 1800-891-4416 (free, 24×7). Emergency: 112.</p><p>© ${new Date().getFullYear()} Brain &amp; Mind Academy · <a href="${SITE}#privacy">Privacy</a> · WhatsApp <a href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a></p></footer>`;
+const footer = () => `<footer class="foot"><p><b>Free for now.</b> These checks are guidance for self-reflection, not a medical or psychological diagnosis. Your answers and results are saved to your BMA account and used without names to improve the tools. <a href="#/privacy">Privacy</a>.</p><p>If you or someone you know needs to talk to someone now: <b>Tele-MANAS 14416</b> or 1800-891-4416 (free, 24×7). Emergency: 112.</p><p>© ${new Date().getFullYear()} Brain &amp; Mind Academy · <a href="#/privacy">Privacy</a> · WhatsApp <a href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a></p></footer>`;
 function modCard(id) {
   const m = MODULES[id], done = store.get('res-' + id, null);
   return `<a class="mod" href="#/m/${id}" style="--c:${m.color}"><span class="tag">${esc(m.ages)} · ${m.mins} min</span><h3>${esc(m.title)}</h3><p>${esc(m.pitch)}</p><span class="go">${done ? 'See my result →' : 'Start free →'}</span></a>`;
@@ -2487,10 +2713,10 @@ const ORB = [
   {id: 'career', icon: '🧭', label: 'Career & stream', line: 'Not sure which path is really yours? Together we can find what fits who you are — not just what others expect.', go: ['compass', 'shift']},
   {id: 'exams', icon: '📖', label: 'Exams & focus', line: 'Pressure, procrastination, going blank in exams — these are common, and they can get better with the right support.', go: ['focus', 'aspirant']},
   {id: 'phone', icon: '📱', label: 'Phone & habits', line: 'If screens, gaming or a habit feel hard to control, you are not weak — these are built to hook us. Small steps help.', go: ['digital', 'habits', 'tracker']},
-  {id: 'family', icon: '🏡', label: 'Family & parenting', line: 'Love and expectations can pull in different directions. We help families listen to each other again.', go: ['family', 'parent', 'early']},
+  {id: 'family', icon: '🏡', label: 'Family & parenting', line: 'Love and expectations can pull in different directions. We help families listen to each other again.', go: ['couple', 'family', 'parent', 'early']},
   {id: 'college', icon: '🎓', label: 'College life', line: 'New city, new people, missing home, relationships — settling in takes time, and you deserve support while it does.', go: ['college']},
-  {id: 'work', icon: '💼', label: 'Jobs & work', line: 'Waiting for a job or burning out in one can shake your confidence. Let us look at it calmly, step by step.', go: ['jobready', 'workplace']},
-  {id: 'stress', icon: '🌊', label: 'Stress & balance', line: 'When everything feels like too much, a gentle look at your whole life can show where to begin.', go: ['wheel', 'balance']},
+  {id: 'work', icon: '💼', label: 'Jobs & work', line: 'Waiting for a job or burning out in one can shake your confidence. Let us look at it calmly, step by step.', go: ['burnout', 'jobready', 'workplace']},
+  {id: 'stress', icon: '🌊', label: 'Stress & balance', line: 'When everything feels like too much, a gentle look at your whole life can show where to begin.', go: ['burnout', 'wheel', 'balance']},
   {id: 'money', icon: '🪙', label: 'Money worries', line: 'Money stress affects sleep, mood and relationships. Clarity and a simple plan bring real relief.', go: ['money']},
   {id: 'body', icon: '🌿', label: 'Body & movement', line: 'Movement, sleep and food shape how we feel. Small, kind changes add up.', go: ['move']},
   {id: 'renew', icon: '🌅', label: 'Life after 55', line: 'A new chapter can bring purpose, learning and connection. Your experience still matters deeply.', go: ['encore']}
@@ -2552,12 +2778,12 @@ function home() {
   const drawTab = k => {
     store.set('hometab', k);
     app.querySelectorAll('.tabb').forEach(b => { b.classList.toggle('on', b.dataset.tab === k); b.setAttribute('aria-selected', b.dataset.tab === k); });
-    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><div class="gchips big">${['wheel', 'focus', 'parent', 'balance', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div>`;
+    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><div class="gchips big">${['wheel', 'focus', 'parent', 'balance', 'burnout', 'couple', 'sel', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div>`;
     else if (k === 'youth') panel.innerHTML = `<p class="lead">Built on internationally validated questionnaires and written for Indian students and young professionals. Each gives a score out of 100, what is driving it, and a gentle plan.</p><div class="gchips big">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'move', 'habits'].map(goChip).join('')}</div>`;
     else if (k === 'age') { panel.innerHTML = `<div class="agebox"><div class="ageread"><span class="agenum" id="agenum">${hs.age}</span><span class="ageyrs">years</span></div><div class="road"><div class="fill" id="fill"></div><div class="knob" id="knob" aria-hidden="true"></div>${JOURNEY.map((j, i) => `<span class="mile" data-stage="${i}" style="left:${(i + .5) / 8 * 100}%" aria-hidden="true">${STAGE_ICON[i]}<small>${esc(j.ages)}</small></span>`).join('')}<input type="range" id="age" min="0" max="799" value="${posOf(hs.age)}" aria-label="Choose an age" aria-describedby="stagecard"></div><p class="bn center">Slide to any age</p><div class="stagecard" id="stagecard" aria-live="polite"></div></div>`; drawAge(); }
     else if (k === 'schools') panel.innerHTML = `<div class="tiers"><div class="t1"><b>Support for all</b><span>A caring school culture, life-skills lessons and daily activity for every student.</span></div><div class="t2"><b>Support for some</b><span>Early, gentle help for students who are struggling.</span></div><div class="t3"><b>Support for a few</b><span>Individual plans and counselling for complex needs.</span></div></div><p>Anonymous class surveys, a school self-evaluation and a clear action plan — so no child is missed.</p><div class="cta"><a class="btn calmbtn" href="#/schools">Explore the school programme</a><a class="btn ghost" href="#/m/schoolaudit">Free school self-evaluation</a></div>`;
     else if (k === 'team') panel.innerHTML = `<p class="lead">Real people, decades of experience, and one shared belief: every person can grow when they feel heard.</p><div class="team">${TEAM.map(t => `<article class="tm"><img src="${t.img}" alt="${esc(t.name)}" width="320" height="320" loading="lazy"><div><h3>${esc(t.name)}</h3><p class="trole">${esc(t.role)}</p><p class="bn">${esc(t.quals)}</p><p>${esc(t.bio)}</p><details><summary>Areas of support</summary>${list(t.areas.map(esc))}</details></div></article>`).join('')}</div><p class="center"><a class="btn calmbtn" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to book a counselling session.'))}">Book a session (paid) on WhatsApp</a></p>`;
-    else if (k === 'gifts') panel.innerHTML = `<div class="gifts"><a class="gift2" href="#/tracker"><span>🎁</span><b>30-day habit tracker</b><small>Tick off good days and print your calendar.</small></a><a class="gift2" href="${COMPASS.snapshot}" target="_blank" rel="noopener"><span>🧭</span><b>Career Snapshot</b><small>A free 10-minute look at careers that fit you.</small></a><a class="gift2" href="#/m/wheel"><span>🪷</span><b>Wellbeing Wheel</b><small>Your whole wellbeing in one picture.</small></a><a class="gift2" href="${SOPAAN}" target="_blank" rel="noopener"><span>🪜</span><b>Sopaan Hub demo lesson</b><small>A free online class for SAT, IB, IGCSE, CBSE Maths or JEE.</small></a></div>`;
+    else if (k === 'gifts') panel.innerHTML = `<div class="gifts"><a class="gift2" href="#/toolkit"><span>🧰</span><b>BMA Toolkit</b><small>Breathing, time, values, couples and parenting tools.</small></a><a class="gift2" href="#/mood"><span>📅</span><b>Mood tracker</b><small>Rate each day 1–5 and see your month.</small></a><a class="gift2" href="#/tracker"><span>🎁</span><b>30-day habit tracker</b><small>Tick off good days and print your calendar.</small></a><a class="gift2" href="${COMPASS.snapshot}" target="_blank" rel="noopener"><span>🧭</span><b>Career Snapshot</b><small>A free 10-minute look at careers that fit you.</small></a><a class="gift2" href="#/m/wheel"><span>🪷</span><b>Wellbeing Wheel</b><small>Your whole wellbeing in one picture.</small></a><a class="gift2" href="${SOPAAN}" target="_blank" rel="noopener"><span>🪜</span><b>Sopaan Hub demo lesson</b><small>A free online class for SAT, IB, IGCSE, CBSE Maths or JEE.</small></a></div>`;
   };
   const drawAge = () => {
     const ageIn = document.getElementById('age'); if (!ageIn) return;
@@ -2653,7 +2879,7 @@ function runner(id, page) {
   if (window.BMASound) BMASound.setContext('assess');
   const missing = sec.items.filter(it => st.ans[it.id] == null || (it.type === 'multi' && !(st.ans[it.id] || []).length));
   const sch = store.get('school', null);
-  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}">${sch && sch.sc ? `<p class="schoolnote">🏫 Class survey · ${esc(sch.sc)}${sch.cl ? ' · ' + esc(sch.cl) : ''} · your name is never asked</p>` : ''}<p class="kicker">${esc(m.title)} · part ${st.page + 1} of ${total}</p><div class="prog"><i style="width:${(st.page + 1) / total * 100}%"></i></div>
+  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}">${sch && sch.sc ? `<p class="schoolnote">🏫 Class survey · ${esc(sch.sc)}${sch.cl ? ' · ' + esc(sch.cl) : ''} · your school sees class totals only</p>` : ''}${id === 'wheel' && store.get('pair', null) && store.get('pair', null).role === 'parent' ? '<p class="schoolnote">👨‍👩‍👧 Parent view: answer each question <b>as you think your child feels</b>.</p>' : ''}<p class="kicker">${esc(m.title)} · part ${st.page + 1} of ${total}</p><div class="prog"><i style="width:${(st.page + 1) / total * 100}%"></i></div>
     <h2>${esc(sec.title)}</h2>${sec.note ? `<p class="bn">${esc(sec.note)}</p>` : ''}${sec.items.map(item).join('')}
     <div class="navb"><button class="btn ghost" data-nav="${st.page - 1}">Back</button><button class="btn amber" data-nav="${st.page + 1}" ${missing.length ? 'disabled' : ''}>${st.page + 1 === total ? 'See my report' : 'Next'}</button></div>
     <p class="bn center">${missing.length ? missing.length + ' question' + (missing.length > 1 ? 's' : '') + ' left on this page' : 'All answered'}</p></section></main>` + footer();
@@ -2662,7 +2888,7 @@ function runner(id, page) {
     if (b && q) { const qid = q.dataset.q;
       if (b.dataset.m != null) { const arr = st.ans[qid] || [], i = +b.dataset.m, k = arr.indexOf(i); if (k >= 0) arr.splice(k, 1); else if (arr.length < +b.dataset.max) arr.push(i); st.ans[qid] = arr; }
       else st.ans[qid] = +b.dataset.a;
-      if (!st.t0) st.t0 = Date.now();
+      if (!st.t0) { st.t0 = Date.now(); logUse(id, 'start', null, st); }
       store.set('ans-' + id, st); const y = window.scrollY; runner(id, st.page); window.scrollTo(0, y); return; }
     if (n) { const p = +n.dataset.nav; if (p < 0) { st.page = -1; store.set('ans-' + id, st); intro(id); return; }
       if (p >= total) { st.t1 = Date.now(); store.set('ans-' + id, st); store.set('res-' + id, {at: Date.now()}); location.hash = '#/r/' + id; return; }
@@ -2673,8 +2899,8 @@ function intro(id) {
   if (window.BMASound) BMASound.setContext('browse');
   const m = MODULES[id], st = store.get('ans-' + id, {page: 0, ans: {}}), started = Object.keys(st.ans).length, done = store.get('res-' + id, null);
   const sch0 = store.get('school', null);
-  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}">${sch0 && sch0.sc ? `<p class="schoolnote">🏫 Class survey · ${esc(sch0.sc)}${sch0.cl ? ' · ' + esc(sch0.cl) : ''} · your name is never asked</p>` : ''}<p class="kicker">${esc(m.ages)} · about ${m.mins} minutes · free</p><h1>${esc(m.title)}</h1><p class="lead">${esc(m.pitch)}</p>
-    ${list(['Answer how things usually are, not how they should be.', 'There are no right or wrong answers — this is not a test.', 'Your answers stay on this device unless you choose to send your result to BMA.'])}
+  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}">${sch0 && sch0.sc ? `<p class="schoolnote">🏫 Class survey · ${esc(sch0.sc)}${sch0.cl ? ' · ' + esc(sch0.cl) : ''} · your school sees class totals only</p>` : ''}<p class="kicker">${esc(m.ages)} · about ${m.mins} minutes · free</p><h1>${esc(m.title)}</h1><p class="lead">${esc(m.pitch)}</p>
+    ${list(['Answer how things usually are, not how they should be.', 'There are no right or wrong answers — this is not a test.', 'Your answers and report are saved to your BMA account so you can see your progress. Research uses them without names.'])}
     <div class="navb"><a class="btn ghost" href="#/">Back</a><span>${done ? `<a class="btn ghost" href="#/r/${id}">See last result</a> ` : ''}<button class="btn amber" id="startm">${started ? 'Continue' : 'Start'}</button></span></div>
     ${started ? '<p class="center"><button class="link" id="resetm">Start again from the beginning</button></p>' : ''}</section></main>` + footer();
   app.onclick = e => {
@@ -2688,6 +2914,7 @@ function result(id) {
   const req = secsOf(m, st.ans).flatMap(x => x.items).filter(it => st.ans[it.id] == null);
   if (req.length) { location.hash = '#/m/' + id; return; }
   const r = m.wheel ? wheelResult(id, st) : m.audit ? auditResult(id, st) : m.youth ? youthResult(id, st) : RESULTS[id](st.ans);
+  if (st.t1 && store.get('logged-' + id, 0) !== st.t1) { store.set('logged-' + id, st.t1); logUse(id, 'done', r, st); }
   if (window.BMASound) { BMASound.setContext('browse'); BMASound.play('done'); }
   const dh = (m.youth || m.wheel || m.audit) ? '' : deepHtml(id, st.ans), xi = r.html.indexOf('<section class="card xroute">');
   const body = xi >= 0 ? r.html.slice(0, xi) + dh + r.html.slice(xi) : r.html + dh;
@@ -2696,16 +2923,18 @@ function result(id) {
     <div class="pdfbox"><label>Name on the report (optional)<input id="pdfname" maxlength="50" autocomplete="name" value="${esc(store.get('pdfname', ''))}"></label><button class="btn amber" id="pdfbtn">Download PDF report</button></div>
     <div class="ractions"><button class="btn ghost" onclick="window.print()">Print</button><a class="btn ghost" href="#/m/${id}" id="redo">Retake</a></div></section>
     ${body}
-    ${(m.youth || m.wheel) && !m.noSend ? researchCard(id) : ''}
-    ${m.noSend ? `<section class="card"><h3>Your privacy</h3><p>This check is never sent to BMA or anyone else. Your answers are stored only in this browser so you can see your result again. Want them gone?</p><button class="btn ghost" id="clearans">Clear my answers from this device</button><p class="bn">Want help? You can book a confidential, paid BMA counsellor session on <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to book a confidential counselling session.'))}">WhatsApp</a> — you choose what to share.</p></section>` : ''}
+    ${store.get('pair', null) && id === (store.get('pair', null).tool || 'wheel') ? `<section class="card"><h3>👨‍👩‍👧 Your side-by-side comparison</h3><p>Pair code <b>${esc(store.get('pair', null).code)}</b>. When both of you have finished, see where you agree and where you differ.</p><a class="btn amber" href="#/pair/${esc(store.get('pair', null).code)}">See side by side</a></section>` : ''}
+    ${me() && me().login === 'guest' ? '<section class="card"><h3>Keep this report safe</h3><p>You are using BMA as a guest, so this report is only on this device. Log in to keep your reports and track your progress on any phone.</p><a class="btn ghost" href="#/login" id="guestup">Log in to save it</a></section>' : ''}
+    ${m.noSend ? `<section class="card"><h3>Your privacy</h3><p>This check is recorded with a coded ID only — never your name, mobile or email — to help validate the tool. Your counsellor cannot see it unless you choose to share it. Want your answers removed from this device?</p><button class="btn ghost" id="clearans">Clear my answers from this device</button><p class="bn">Want help? You can book a confidential, paid BMA counsellor session on <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to book a confidential counselling session.'))}">WhatsApp</a> — you choose what to share.</p></section>` : ''}
+    ${tkCard(id)}
     <section class="card send"${m.noSend ? ' hidden' : ''}><h3>Talk to a BMA counsellor about this</h3><p>Send your result to BMA and we will message you on WhatsApp with session options and fees. The checks are free; counselling sessions are paid. Optional.</p>
-      <form id="sendf" novalidate><div class="row"><label>Name<input id="sn" autocomplete="name" maxlength="60"></label><label>${r.minor ? 'Parent\'s mobile' : 'Mobile'} (WhatsApp)<input id="sm" inputmode="tel" maxlength="14"></label></div>
+      <form id="sendf" novalidate><div class="row"><label>Name<input id="sn" autocomplete="name" maxlength="60" value="${esc((me() || {}).name || '')}"></label><label>${r.minor ? 'Parent\'s mobile' : 'Mobile'} (WhatsApp)<input id="sm" inputmode="tel" maxlength="14" value="${esc(r.minor ? (me() || {}).pmobile || '' : (me() || {}).phone || '')}"></label></div>
       <label class="chk"><input type="checkbox" id="sc"><span>${r.minor ? 'I am the parent/guardian, or I have my parent\'s permission. ' : ''}I agree that BMA may contact me about this result. <a href="${SITE}#privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
       <p class="err" id="se" role="alert"></p><div class="navb"><button class="btn amber" type="submit">Send to BMA</button><a class="btn ghost" target="_blank" rel="noopener" href="${esc(waLink(msg))}">Share on WhatsApp instead</a></div></form></section>
   </main>` + footer();
   app.onclick = e => {
     if (trackerClick(e)) return;
-    if (e.target.id === 'rshare') { shareResearch(id, r, e.target); return; }
+    if (e.target.id === 'guestup') { e.preventDefault(); store.set('next', '#/r/' + id); localStorage.removeItem('bma-life-user'); location.hash = '#/login'; return; }
     if (e.target.id === 'clearans') { store.set('ans-' + id, {page: 0, ans: {}}); localStorage.removeItem('bma-life-res-' + id); localStorage.removeItem('bma-life-yhist-' + id); location.hash = '#/'; return; }
     const d = e.target.closest('.day');
     if (d) { const days = store.get('tracker-focus', []); const i = +d.dataset.day; days[i] = !days[i]; store.set('tracker-focus', days); d.classList.toggle('on'); d.setAttribute('aria-pressed', days[i] ? 'true' : 'false'); }
@@ -2726,16 +2955,397 @@ function result(id) {
   };
 }
 
+// ---------------- accounts: login (Google / mobile OTP via Firebase, or guest), profile, usage recording ----------------
+const FBC = window.BMA_FIREBASE || null;                       // filled in firebase-config.js once the Firebase project exists
+const FB_BASE = 'https:' + '//www.gstatic.com/firebasejs/10.12.2/';
+const loadJs = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+let fbP = null;
+function fb() {
+  if (window.BMA_FB_MOCK) return Promise.resolve(window.BMA_FB_MOCK);
+  if (!FBC) return Promise.reject(new Error('Login is being set up.'));
+  if (!fbP) fbP = loadJs(FB_BASE + 'firebase-app-compat.js').then(() => loadJs(FB_BASE + 'firebase-auth-compat.js')).then(() => { if (!firebase.apps.length) firebase.initializeApp(FBC); const a = firebase.auth(); a.useDeviceLanguage(); return a; });
+  return fbP;
+}
+const me = () => store.get('user', null);
+const ready = u => !!(u && u.uid && u.profile);
+async function idToken() { const u = me(); if (!u || !u.verified) return ''; try { const a = await fb(); return a.currentUser ? await a.currentUser.getIdToken() : ''; } catch (e) { return ''; } }
+const rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
+function post(data) { return fetch(GAS_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(Object.assign({website: ''}, data))}); }
+function syncUser() {
+  const u = me(); if (!u) return;
+  idToken().then(idt => post({kind: 'user', idt, uid: u.uid, login: u.login, name: u.name || '', contact: u.phone || u.email || '', mobile: u.phone || '', age: u.age || '', role: u.role || '', school: u.school || '', cls: u.cls || '', pname: u.pname || '', pmobile: u.pmobile || '', consent: u.consent || ''})).catch(() => {});
+}
+function signedIn(fu, login) {
+  const old = me() || {}, uid = 'F-' + fu.uid;
+  const u = Object.assign(old.uid === uid ? old : {}, {uid, login, verified: true, name: (old.uid === uid && old.name) || fu.displayName || '', email: fu.email || '', phone: String(fu.phoneNumber || '').replace(/\D/g, '').slice(-10)});
+  store.set('user', u); location.hash = '#/profile';
+}
+function loginPage() {
+  if (window.BMASound) BMASound.setContext('browse');
+  const next = store.get('next', '#/me'), tool = /^#\/m\/(\w+)/.exec(next), m = tool && MODULES[tool[1]];
+  app.innerHTML = nav('me') + `<main class="calm"><section class="sec narrow login">
+    <p class="kicker">Welcome to Brain &amp; Mind Academy</p><h1>Log in to ${m ? 'start the ' + esc(m.title) : 'save your progress'}</h1>
+    <p class="lead">Your reports stay in your account, so you can come back, see how you are changing and continue on any phone.</p>
+    <div class="lbox">
+      <button class="btn gbtn" id="lgoogle" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button>
+      <div class="lor"><span>or use your mobile</span></div>
+      <form id="lphone" novalidate><label>Mobile number<div class="mob"><span>+91</span><input id="lmob" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number"></div></label>
+        <div id="lotpbox" hidden><label>Enter the 6-digit code sent by SMS<input id="lotp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label></div>
+        <p class="err" id="lerr" role="alert"></p>
+        <button class="btn amber" id="lgo" type="submit">${FBC || window.BMA_FB_MOCK ? 'Send OTP' : 'Continue'}</button></form>
+      <div id="recap"></div>
+      ${FBC || window.BMA_FB_MOCK ? '' : '<p class="bn">Secure OTP and Google sign-in are being switched on. Until then your mobile number is saved without an OTP.</p>'}
+      <p class="center"><button class="link" id="lguest" type="button">Continue as a guest</button></p>
+      <p class="bn center">Guests can use every tool. Results are saved on this device and recorded without a name.</p>
+    </div>
+    <p class="bn">By continuing you agree to our <a href="#/privacy">privacy policy</a>. The checks are free; counselling sessions are paid.</p></section></main>` + footer();
+  let conf = null;
+  const er = document.getElementById('lerr'), go = document.getElementById('lgo');
+  const fail = e => { er.textContent = /popup|cancel/i.test(String(e && (e.code || e.message))) ? 'Sign-in was closed. Please try again.' : /invalid-verification|code/i.test(String(e && e.code)) ? 'That code is not right. Please check and try again.' : (e && e.message) || 'Something went wrong. Please try again.'; go.disabled = false; };
+  document.getElementById('lgoogle').onclick = () => { er.textContent = ''; fb().then(a => a.signInWithPopup(new (window.firebase ? firebase.auth.GoogleAuthProvider : Object)())).then(r => signedIn(r.user, 'google'), fail); };
+  document.getElementById('lguest').onclick = () => { store.set('user', {uid: 'G-' + rid(10), login: 'guest', verified: false}); location.hash = '#/profile'; };
+  document.getElementById('lphone').onsubmit = e => {
+    e.preventDefault(); er.textContent = '';
+    const mob = document.getElementById('lmob').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+    if (!/^[6-9]\d{9}$/.test(mob)) { er.textContent = 'Please enter a valid 10-digit mobile number.'; return; }
+    if (!FBC && !window.BMA_FB_MOCK) { const old = me() || {}; store.set('user', Object.assign(old.phone === mob ? old : {}, {uid: 'U-' + mob.slice(0, 2) + rid(8), login: 'mobile', verified: false, phone: mob})); location.hash = '#/profile'; return; }
+    go.disabled = true;
+    if (!conf) {
+      go.textContent = 'Sending…';
+      fb().then(a => { const v = window.BMA_FB_MOCK ? null : new firebase.auth.RecaptchaVerifier('recap', {size: 'invisible'}); return a.signInWithPhoneNumber('+91' + mob, v); })
+        .then(c => { conf = c; document.getElementById('lotpbox').hidden = false; go.disabled = false; go.textContent = 'Verify and continue'; document.getElementById('lotp').focus(); }, e2 => { fail(e2); go.textContent = 'Send OTP'; });
+    } else {
+      const code = document.getElementById('lotp').value.replace(/\D/g, '');
+      if (code.length !== 6) { er.textContent = 'Please enter the 6-digit code.'; go.disabled = false; return; }
+      go.textContent = 'Checking…'; conf.confirm(code).then(r => signedIn(r.user, 'phone'), e2 => { fail(e2); go.textContent = 'Verify and continue'; });
+    }
+  };
+}
+const ROLES = ['Student', 'Parent', 'Teacher or school staff', 'Working professional', 'Other'];
+function profilePage() {
+  const u = me(); if (!u) { location.hash = '#/login'; return; }
+  const sch = store.get('school', null) || {};
+  app.innerHTML = nav('me') + `<main class="calm"><section class="sec narrow login"><p class="kicker">${u.profile ? 'Your profile' : 'One last step'}</p><h1>${u.profile ? 'Edit your details' : 'Tell us a little about you'}</h1>
+    <p class="lead">This helps us show the right checks and keep under-18s safe.</p>
+    <form id="pform" class="lbox" novalidate>
+      <label>Your name${u.login === 'guest' ? ' (optional for guests)' : ''}<input id="pn" maxlength="60" autocomplete="name" value="${esc(u.name || '')}"></label>
+      <div class="row"><label>Age<input id="pa" inputmode="numeric" maxlength="2" value="${esc(u.age || '')}"></label><label>I am a<select id="pr">${ROLES.map(r => `<option ${u.role === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></label></div>
+      ${u.login === 'google' || u.login === 'guest' ? `<label>Mobile (WhatsApp)${u.login === 'guest' ? ' — optional' : ''}<input id="pm" inputmode="numeric" maxlength="10" value="${esc(u.phone || '')}"></label>` : ''}
+      <div class="row"><label>School or college code (if given)<input id="ps" maxlength="20" value="${esc(u.school || sch.sc || '')}"></label><label>Class / year<input id="pc" maxlength="12" value="${esc(u.cls || sch.cl || '')}"></label></div>
+      <div id="pminor" hidden class="minorbox"><p><b>You are under 18,</b> so we need a parent or guardian's permission.</p>
+        <div class="row"><label>Parent / guardian name<input id="ppn" maxlength="60" value="${esc(u.pname || '')}"></label><label>Parent's mobile<input id="ppm" inputmode="numeric" maxlength="10" value="${esc(u.pmobile || '')}"></label></div>
+        <label class="chk"><input type="checkbox" id="ppc" ${u.pok ? 'checked' : ''}><span>My parent or guardian knows I am using BMA's self-checks and agrees.</span></label></div>
+      <label class="chk"><input type="checkbox" id="pok" ${u.profile ? 'checked' : ''}><span>I agree that BMA records my answers and results to give me my reports and progress, to check and improve these tools (names are never used in research), and to contact me${'' } or my parent if my answers show I may need urgent support. <a href="#/privacy" target="_blank">Privacy policy</a></span></label>
+      <p class="err" id="perr" role="alert"></p>
+      <div class="navb"><button class="btn amber" type="submit">${u.profile ? 'Save' : 'Continue'}</button>${u.profile ? '<a class="btn ghost" href="#/me">Cancel</a>' : ''}</div></form></section></main>` + footer();
+  const age = () => +document.getElementById('pa').value.replace(/\D/g, '');
+  const sync = () => { document.getElementById('pminor').hidden = !(age() && age() < 18); };
+  document.getElementById('pa').oninput = sync; sync();
+  document.getElementById('pform').onsubmit = e => {
+    e.preventDefault(); const er = document.getElementById('perr'), g = id => (document.getElementById(id) || {value: ''}).value.trim();
+    const nm = g('pn'), a = age(), mob = g('pm').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''), minor = a && a < 18;
+    if (u.login !== 'guest' && nm.length < 2) return void (er.textContent = 'Please enter your name.');
+    if (!(a >= 8 && a <= 99)) return void (er.textContent = 'Please enter your age (8 or older).');
+    if (mob && !/^[6-9]\d{9}$/.test(mob)) return void (er.textContent = 'Please enter a valid 10-digit mobile number, or leave it empty.');
+    if (u.login === 'google' && !mob) return void (er.textContent = 'Please add a mobile number so a counsellor can reach you if needed.');
+    const pm = g('ppm').replace(/\D/g, '').slice(-10);
+    if (minor && u.login !== 'guest' && (g('ppn').length < 2 || !/^[6-9]\d{9}$/.test(pm))) return void (er.textContent = 'Please add your parent or guardian\'s name and mobile.');
+    if (minor && !document.getElementById('ppc').checked) return void (er.textContent = 'Please confirm your parent or guardian agrees.');
+    if (!document.getElementById('pok').checked) return void (er.textContent = 'Please tick the consent box to continue.');
+    const sc = g('ps').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20), cl = g('pc').replace(/[^\w -]/g, '').slice(0, 12);
+    Object.assign(u, {name: nm, age: a, role: g('pr'), school: sc, cls: cl, pname: minor ? g('ppn') : '', pmobile: minor ? pm : '', pok: !!minor, profile: true, consent: 'v1 ' + new Date().toISOString().slice(0, 16) + (minor ? ' +parent' : '')});
+    if (mob) u.phone = mob;
+    if (sc) store.set('school', {sc, cl}); store.set('user', u); syncUser();
+    const nx = store.get('next', '#/me'); store.set('next', '#/me'); location.hash = nx;
+  };
+}
+function signOut() { fb().then(a => a.signOut()).catch(() => {}); localStorage.removeItem('bma-life-user'); location.hash = '#/'; }
+
+// ---- record every use (start + finished report) to the BMA Google Sheet ----
+function metricsOf(id, r, st) {
+  const m = MODULES[id], flag = !!(r && r.safety && r.safety.concern);
+  if (r && r.research) return Object.assign({quality: []}, r.research, {flag: r.research.flag || flag});
+  if (m.youth) { const y = yScore(m, st), b = ybandOf(y.index); return {index: y.index, dims: y.dims, band: b[1], phq: y.phq, flag, quality: y.quality}; }
+  const dims = scaleScores(m, st.ans), keys = Object.keys(dims);
+  return {index: m.audit && keys.length ? keys.reduce((s, k) => s + dims[k], 0) / keys.length : '', dims, band: '', phq: '', flag, quality: []};
+}
+function logUse(id, ev, r, st) {
+  const u = me() || {uid: 'G-' + rid(10), login: 'guest'}, m = MODULES[id], sch = store.get('school', null) || {}, pair = store.get('pair', null);
+  const base = {kind: 'usage', event: ev, uid: u.uid, login: u.login, name: u.name || '', contact: u.phone || u.email || '', age: u.age || '', role: u.role || '', school: sch.sc || u.school || '', cls: sch.cl || u.cls || '', pmobile: u.pmobile || '', tool: id,
+    device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'mobile' : 'desktop', sid: String(st.t0 || ''), pair: pair && id === (pair.tool || 'wheel') ? pair.code : '', prole: pair && id === (pair.tool || 'wheel') ? pair.role : '', sig: id + '-' + ev + '-' + u.uid + '-' + (ev === 'done' ? st.t1 : st.t0)};
+  if (ev === 'done') {
+    const x = metricsOf(id, r, st), att = (store.get('att-' + id, 0) || 0) + 1; store.set('att-' + id, att);
+    const nQ = secsOf(m, st.ans).reduce((s, sec) => s + sec.items.length, 0);
+    Object.assign(base, {attempt: att, index: x.index === '' ? '' : Math.round(x.index), band: x.band || '', dims: JSON.stringify(Object.fromEntries(Object.keys(x.dims || {}).map(k => [k, Math.round(x.dims[k])]))), phq: x.phq == null ? '' : x.phq, flag: x.flag ? '1' : '0',
+      stage: st.ans.STAGE != null ? st.ans.STAGE : '', mins: st.t0 && st.t1 ? ((st.t1 - st.t0) / 60000).toFixed(1) : '', quality: (x.quality || []).join(', ') + (st.t0 && st.t1 && (st.t1 - st.t0) / 1000 < nQ * 2 ? (x.quality && x.quality.length ? ', ' : '') + 'fast' : ''),
+      ans: JSON.stringify(st.ans), summary: r ? String(r.summary || '').slice(0, 480) : ''});
+    const h = store.get('hist-' + id, []); h.push({t: st.t1 || Date.now(), v: base.index === '' ? null : base.index}); store.set('hist-' + id, h.slice(-24));
+  }
+  idToken().then(idt => post(Object.assign(base, {idt}))).catch(() => {});
+}
+
+// ---- my space: dashboard, progress charts, 30-day check-ins ----
+const DAY = 864e5;
+function spark(pts, good) {
+  const v = pts.filter(p => p.v != null); if (v.length < 2) return '';
+  const w = 220, h = 54, xs = i => 8 + i * (w - 16) / (v.length - 1), ys = val => h - 8 - val / 100 * (h - 16);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Scores over time: ${v.map(p => p.v).join(', ')}"><polyline fill="none" stroke="var(--c)" stroke-width="2.5" points="${v.map((p, i) => xs(i) + ',' + ys(p.v)).join(' ')}"/>${v.map((p, i) => `<circle cx="${xs(i)}" cy="${ys(p.v)}" r="3.5" fill="var(--c)"/>`).join('')}</svg>`;
+}
+const goodHigh = id => !!(MODULES[id].wheel || MODULES[id].audit);
+function dueTools() { return Object.keys(MODULES).filter(id => { const h = store.get('hist-' + id, []); return h.length && Date.now() - h[h.length - 1].t >= 30 * DAY && id !== 'schoolaudit'; }); }
+function mePage() {
+  const u = me(); if (!ready(u)) { store.set('next', '#/me'); location.hash = '#/login'; return; }
+  const ids = Object.keys(MODULES).filter(id => store.get('hist-' + id, []).length), due = dueTools();
+  const fmt = t => new Date(t).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+  const row = id => { const m = MODULES[id], h = store.get('hist-' + id, []), last = h[h.length - 1], first = h.find(p => p.v != null), ld = Math.floor((Date.now() - last.t) / DAY);
+    const ch = first && last.v != null && h.length > 1 ? last.v - first.v : null, better = ch == null ? null : goodHigh(id) ? ch > 0 : ch < 0;
+    return `<div class="mrow" style="--c:${m.color}"><div><b>${esc(m.title)}</b><span class="bn">Last: ${fmt(last.t)}${last.v != null ? ' · score ' + last.v + '/100' : ''} · ${h.length} time${h.length > 1 ? 's' : ''}</span>${ch != null && ch !== 0 ? `<span class="chg ${better ? 'up' : 'down'}">${ch > 0 ? '+' : ''}${ch} since first time ${better ? '· better' : '· needs care'}</span>` : ''}</div>${spark(h)}
+      <div class="mact">${ld >= 30 ? `<a class="btn amber sm" href="#/m/${id}" data-redo="${id}">30-day check-in due</a>` : `<a class="btn ghost sm" href="#/r/${id}">See report</a>`}${ld < 30 ? `<span class="bn">Next check-in in ${30 - ld} day${30 - ld === 1 ? '' : 's'}</span>` : ''}</div></div>`; };
+  app.innerHTML = nav('me') + `<main class="calm"><section class="sec narrow"><p class="kicker">My space</p><h1>Hello${u.name ? ', ' + esc(u.name.split(' ')[0]) : ''}</h1>
+    <p class="lead">${ids.length ? 'Here is how you are doing over time. Small changes add up.' : 'Take your first check — your results and progress will appear here.'}</p>
+    ${due.length ? `<section class="card duec"><h3>🌱 Time for your 30-day check-in</h3><p>Retaking shows what has changed since last time: ${due.map(id => `<a href="#/m/${id}" data-redo="${id}">${esc(MODULES[id].title)}</a>`).join(', ')}.</p></section>` : ''}
+    <section class="card"><h3>Your checks</h3>${ids.length ? ids.map(row).join('') : `<div class="routes">${['wheel', 'digital', 'aspirant', 'focus'].map(goChip).join('')}</div>`}<div id="srvhist"></div></section>
+    <div class="grid2c"><section class="card"><h3>👨‍👩‍👧 Parent &amp; teen, side by side</h3><p>Both take the Wellbeing Wheel and see where you see things differently — a gentle way to start real conversations.</p><a class="btn ghost" href="#/pair">Start together</a></section>
+    <section class="card"><h3>🗓️ Talk to a counsellor</h3><p>Choose a counsellor and a time that suits you. Sessions are paid, unhurried and confidential.</p><a class="btn ghost" href="#/book">Request a session</a></section></div>
+    <section class="card"><h3>Your details</h3><p>${esc(u.name || 'Guest')} · ${esc(u.age || '')} yrs · ${esc(u.role || '')}${u.school ? ' · ' + esc(u.school) : ''}${u.cls ? ' ' + esc(u.cls) : ''}<br><span class="bn">${u.login === 'guest' ? 'Guest — results saved on this device only' : u.login === 'google' ? 'Signed in with Google' + (u.email ? ' · ' + esc(u.email) : '') : 'Mobile ' + esc(u.phone || '') + (u.verified ? ' · verified by OTP' : '')}</span></p>
+    <div class="navb"><a class="btn ghost" href="#/profile">Edit details</a>${u.login === 'guest' ? '<button class="btn amber" id="upg">Log in to keep my results</button>' : ''}<button class="link" id="sout">Sign out</button></div></section></section></main>` + footer();
+  app.onclick = e => {
+    const r = e.target.closest('[data-redo]'); if (r) { e.preventDefault(); store.set('ans-' + r.dataset.redo, {page: 0, ans: {}}); location.hash = '#/m/' + r.dataset.redo; return; }
+    if (e.target.id === 'sout') signOut();
+    if (e.target.id === 'upg') { store.set('next', '#/me'); localStorage.removeItem('bma-life-user'); location.hash = '#/login'; }
+  };
+  if (u.verified) idToken().then(idt => idt && fetch(GAS_URL + '?api=history&idt=' + encodeURIComponent(idt)).then(x => x.json())).then(d => {
+    if (!d || !d.ok) return; let added = 0;
+    d.items.forEach(it => { if (!MODULES[it.tool]) return; const h = store.get('hist-' + it.tool, []); if (!h.some(p => Math.abs(p.t - it.at) < 120000)) { h.push({t: it.at, v: it.index === '' ? null : +it.index}); h.sort((a, b) => a.t - b.t); store.set('hist-' + it.tool, h.slice(-24)); added++; } });
+    if (added && location.hash === '#/me') mePage();
+  }).catch(() => {});
+}
+
+// ---- parent & teen side by side (Wellbeing Wheel) ----
+const ROLE_N = {teen: 'the young person', parent: 'the parent', p1: 'Partner 1', p2: 'Partner 2'};
+const COUPLE_TALK = {KNOW: 'Try the Getting to know each other\'s world questions this week.', APP: 'Each name three things you appreciate about the other — today.', TALK: 'Practise: one speaks for 3 minutes, the other only listens and summarises.', CONF: 'Map your negative cycle together in the Couples toolkit.', TRUST: 'Talk about what helps each of you feel safe and chosen.', MEAN: 'Share one dream each and one ritual you want to keep.', LIFE: 'List household and money tasks and agree a fairer split.'};
+const PAIR_TALK = {PHY: 'Ask: "What would help you sleep or feel more energetic?"', EMO: 'Ask: "When did you last feel really happy, and when stressed?"', PSY: 'Ask: "Which subject or skill feels hardest right now?"', SOC: 'Ask: "Who do you enjoy being with most these days?"', INT: 'Ask: "What do you think you are good at — and what do you care about?"', SPI: 'Ask: "What helps you feel calm when things are hard?"', ENV: 'Ask: "Is there a place at home where you can study or relax in peace?"', FIN: 'Ask: "Is anything about money worrying you?"'};
+function pairPage(code, joinCode) {
+  const p = joinCode ? null : store.get('pair', null);
+  if (code) return pairCompare(code.toUpperCase().replace(/[^A-Z0-9]/g, ''));
+  app.innerHTML = nav('me') + `<main class="calm"><section class="sec narrow"><p class="kicker">Parent &amp; teen, side by side</p><h1>See the same picture, together</h1>
+    <p class="lead">The young person answers the Wellbeing Wheel for themselves. The parent answers it <b>as they think their child feels</b>. Then you both see where your answers match and where they differ — a gentle starting point for a real conversation.</p>
+    ${p ? `<section class="card"><h3>Your pair code: <span class="code">${esc(p.code)}</span></h3><p>You joined as <b>${esc(ROLE_N[p.role] || p.role)}</b>. Next, take the ${esc(MODULES[p.tool || 'wheel'].title)}.</p>
+      <div class="navb"><a class="btn amber" href="#/m/${p.tool || 'wheel'}" id="pwheel">Take the ${esc(MODULES[p.tool || 'wheel'].title)}</a><a class="btn ghost" href="#/pair/${esc(p.code)}">See side by side</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(waLink('').replace(WA, '') + encodeURIComponent('Let\'s take the BMA ' + MODULES[p.tool || 'wheel'].title + ' together. Open this link and join with code ' + p.code + ': https://brainmind2047.github.io/bma-career-compass/#/pair/join/' + p.code))}">Send code on WhatsApp</a></div>
+      <p class="center"><button class="link" id="pleave">Leave this pair</button></p></section>`
+      : `<div class="grid2c"><section class="card"><h3>Start a new pair</h3><p><b>Parent &amp; teen</b> (Wellbeing Wheel) — I am the…</p><div class="navb"><button class="btn amber" data-pnew="teen">Young person</button><button class="btn amber" data-pnew="parent">Parent</button></div><p class="mt"><b>Couple</b> (Couple Relationship Check)</p><div class="navb"><button class="btn amber" data-pnew="p1">Start as a couple</button></div></section>
+      <section class="card"><h3>Join with a code</h3><form id="pjoin"><label>6-letter code<input id="pcode" maxlength="6" style="text-transform:uppercase" value="${esc(joinCode || '')}"></label><label>I am the<select id="prole"><option value="parent">Parent</option><option value="teen">Young person</option><option value="p2">My partner started it (couple)</option></select></label><p class="err" id="perr2"></p><button class="btn ghost" type="submit">Join</button></form></section></div>`}
+    <p class="bn">Only your answers to the Wheel's eight areas are compared. Names are never shown. Anyone with the code can see the comparison, so share it only with each other.</p></section></main>` + footer();
+  app.onclick = e => {
+    const n = e.target.closest('[data-pnew]'); if (n) { store.set('pair', {code: rid(6), role: n.dataset.pnew, tool: n.dataset.pnew === 'p1' ? 'couple' : 'wheel'}); pairPage(); return; }
+    if (e.target.id === 'pleave') { store.set('pair', null); pairPage(); }
+    if (e.target.id === 'pwheel') { e.preventDefault(); const t = (store.get('pair', null) || {}).tool || 'wheel'; store.set('ans-' + t, {page: 0, ans: {}}); location.hash = '#/m/' + t; }
+  };
+  const f = document.getElementById('pjoin'); if (f) f.onsubmit = e => { e.preventDefault(); const c = document.getElementById('pcode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 6) { document.getElementById('perr2').textContent = 'Please enter the 6-letter code.'; return; } const rl = document.getElementById('prole').value; store.set('pair', {code: c, role: rl, tool: rl === 'p2' ? 'couple' : 'wheel'}); pairPage(); };
+}
+function pairCompare(code) {
+  app.innerHTML = nav('me') + `<main class="calm"><section class="sec narrow"><p class="kicker">Side by side · code ${esc(code)}</p><h1>How you each see things</h1><div id="pcmp"><p>Loading…</p></div></section></main>` + footer();
+  const box = document.getElementById('pcmp'), lp = store.get('pair', null);
+  fetch(GAS_URL + '?api=pair&code=' + code).then(x => x.json()).then(d => {
+    if (!d.ok) throw new Error(d.error);
+    if (d.held) { box.innerHTML = `<section class="card"><h3>This comparison is not shown</h3><p>For everyone\'s safety, the side-by-side view is not available for this pair. If something in your relationship worries you, please talk privately to a BMA counsellor (paid), or call the Women Helpline <a href="tel:181">181</a> or <a href="tel:112">112</a>.</p><a class="btn ghost" href="#/book">Request a private session</a></section>`; return; }
+    const tool = lp && lp.code === code && lp.tool ? lp.tool : (d.p1 || d.p2) && !(d.teen || d.parent) ? 'couple' : 'wheel', cp = tool === 'couple', M = MODULES[tool], keys = Object.keys(M.dims);
+    const A = cp ? ['p1', 'p2'] : ['teen', 'parent'], LBL = cp ? ['Partner 1', 'Partner 2'] : ['Young person', 'Parent view'];
+    const pj = s => { try { return JSON.parse(s || '{}'); } catch (e) { return {}; } }, t = d[A[0]] && pj(d[A[0]].dims), p = d[A[1]] && pj(d[A[1]].dims);
+    if (!t || !p) { box.innerHTML = `<section class="card"><h3>Waiting for ${!t && !p ? 'both of you' : (!t ? LBL[0] : LBL[1]).toLowerCase()}</h3><p>The comparison appears as soon as both have finished the ${esc(M.title)} with code <b>${esc(code)}</b>.</p><a class="btn ghost" href="#/pair">Back</a></section>`; return; }
+    const gaps = keys.filter(k => Math.abs((t[k] || 0) - (p[k] || 0)) >= 20).sort((a, b) => Math.abs(t[b] - p[b]) - Math.abs(t[a] - p[a]));
+    box.innerHTML = `<section class="card"><p class="bn"><span class="lg teen"></span> ${LBL[0]} &nbsp; <span class="lg par"></span> ${LBL[1]} · higher = stronger</p>${keys.map(k => `<div class="prow pcmp"><div class="ph"><b>${M.dims[k].icon} ${esc(M.dims[k].n)}</b>${gaps.includes(k) ? '<span class="band yb-mod">Talk about this</span>' : ''}</div><div class="bt"><i class="teen" style="width:${Math.max(3, t[k] || 0)}%"></i></div><div class="bt"><i class="par" style="width:${Math.max(3, p[k] || 0)}%"></i></div><p class="bn">${t[k] || 0} vs ${p[k] || 0}</p></div>`).join('')}</section>
+      ${card('Where you see things differently', gaps.length ? '<p>A gap of 20 points or more is a good place to start talking — with curiosity, not judgement.</p>' + list(gaps.map(k => `<b>${esc(M.dims[k].n)}</b> (${cp ? (t[k] > p[k] ? 'Partner 1 sees this as stronger' : 'Partner 2 sees this as stronger') : t[k] > p[k] ? 'the young person feels better than the parent thinks' : 'the parent thinks things are better than the young person feels'}). ${esc((cp ? COUPLE_TALK : PAIR_TALK)[k] || '')}`)) : '<p>You see things in a very similar way. That is a real strength — keep talking.</p>')}
+      ${card('Tips for the conversation', list(cp ? ['Pick a calm time, phones away. Start with what is working.', 'Speak about your own feelings (I feel… when…) rather than blame.', 'Listen to understand, then summarise what you heard before replying.', 'Agree one small change each, and try the exercises in the Couples toolkit.'] : ['Choose a calm time, without phones — a walk works well.', 'Parents: listen first. Ask, then wait. Avoid fixing straight away.', 'Young person: it is okay to say I do not know yet.', 'End by agreeing one small thing to try this week.']))}
+      <section class="card"><h3>Would a guided conversation help?</h3><p>A BMA counsellor can help you both talk through the differences in a safe, structured way. ${cp ? 'Couple' : 'Family'} sessions are paid.</p><a class="btn amber" href="#/book">Request a ${cp ? 'couple' : 'family'} session</a>${cp ? ' <a class="btn ghost" href="#/toolkit/couple">Couples toolkit</a>' : ''}</section>`;
+  }).catch(e => { box.innerHTML = `<p class="err">Could not load the comparison (${esc(e.message || 'network')}). Please try again.</p>`; });
+}
+
+// ---- request a counsellor session + packages ----
+const PACKAGES = [['Single session', '50 minutes, online or in person. For one clear question or a first conversation.'], ['Student support pack', '3 sessions across a term — exams, focus, stress and stream choices.'], ['Family pack', '3 sessions for a parent and child, including one joint session.'], ['Young professional pack', '3 sessions for work stress, career change or balance.'], ['School annual plan', 'Class surveys, school report, teacher training, parent workshops and counselling days.'], ['Workplace wellbeing', 'Team check-ins, workshops and confidential sessions for employees.']];
+function bookPage() {
+  const u = me() || {}, tomorrow = new Date(Date.now() + DAY).toISOString().slice(0, 10);
+  app.innerHTML = nav('book') + `<main class="calm"><section class="sec narrow"><p class="kicker">Talk to a counsellor</p><h1>Request a session</h1>
+    <p class="lead">Tell us who you would like to talk to and when. We will confirm the time and the fee on WhatsApp. Sessions are paid, unhurried and confidential.</p>
+    <form id="bform" class="lbox" novalidate>
+      <label>Counsellor<select id="bc"><option>Whoever is available first</option>${TEAM.map(t => `<option>${esc(t.name)}</option>`).join('')}</select></label>
+      <div class="row"><label>Session for<select id="bfor"><option>Myself</option><option>My child</option><option>Parent and child together</option><option>Couple</option><option>School / organisation</option></select></label><label>Mode<select id="bm"><option>Online (video)</option><option>Phone</option><option>In person</option></select></label></div>
+      <div class="row"><label>Preferred date<input type="date" id="bd" min="${tomorrow}" value="${tomorrow}"></label><label>Time<select id="bt"><option>Morning (10–12)</option><option>Afternoon (2–4)</option><option>Evening (5–7)</option></select></label></div>
+      <label>Package<select id="bp">${PACKAGES.map(p => `<option>${esc(p[0])}</option>`).join('')}</select></label>
+      <label>What would you like help with? (optional)<textarea id="bw" maxlength="400" rows="3"></textarea></label>
+      <div class="row"><label>Name<input id="bn" maxlength="60" value="${esc(u.name || '')}"></label><label>Mobile (WhatsApp)<input id="bmob" inputmode="numeric" maxlength="10" value="${esc(u.pmobile || u.phone || '')}"></label></div>
+      <label class="chk"><input type="checkbox" id="bok"><span>I agree that BMA may contact me on WhatsApp about this request. <a href="#/privacy" target="_blank">Privacy policy</a></span></label>
+      <p class="err" id="berr" role="alert"></p><button class="btn amber" type="submit">Send request</button></form>
+    <h2 class="mt">Packages</h2><div class="pkgs">${PACKAGES.map(p => `<div class="pkg"><b>${esc(p[0])}</b><span>${esc(p[1])}</span><em>Fee shared on WhatsApp</em></div>`).join('')}</div></section></main>` + footer();
+  document.getElementById('bform').onsubmit = e => {
+    e.preventDefault(); const g = id => document.getElementById(id).value.trim(), er = document.getElementById('berr');
+    const mob = g('bmob').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+    if (g('bn').length < 2) return void (er.textContent = 'Please enter your name.');
+    if (!/^[6-9]\d{9}$/.test(mob)) return void (er.textContent = 'Please enter a valid 10-digit mobile number.');
+    if (!document.getElementById('bok').checked) return void (er.textContent = 'Please tick the consent box.');
+    const msg = ['Session request', g('bp'), 'for ' + g('bfor'), g('bc'), g('bm'), g('bd') + ' ' + g('bt'), g('bw')].filter(Boolean).join(' · ');
+    const b = e.target.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'Sending…';
+    post({name: g('bn'), mobile: mob, grade: u.age ? u.age + ' yrs' : '', interest: 'Booking: ' + g('bp'), message: msg.slice(0, 480)}).then(() => { e.target.innerHTML = '<p class="ok"><b>Request sent.</b> A BMA counsellor will message you on WhatsApp to confirm the time and fee. Thank you for reaching out — that is a brave first step.</p>'; }, () => { er.textContent = 'Could not send — please message us on WhatsApp.'; b.disabled = false; b.textContent = 'Send request'; });
+  };
+}
+
+// ---- privacy ----
+function privacyPage() {
+  app.innerHTML = nav('') + `<main class="calm"><section class="sec narrow prose"><p class="kicker">Privacy</p><h1>How we look after your information</h1>
+    <p class="lead">Brain &amp; Mind Academy (BMA) treats what you share with the same care a counsellor would. This page explains, in plain words, what we keep and why.</p>
+    <h3>What we record</h3>${list(['<b>Your login:</b> your Google email or mobile number (or a random guest code), your name, age, role, and school code and class if you give them.', '<b>For under-18s:</b> your parent or guardian\'s name and mobile, and that they agree.', '<b>Every time you use a tool:</b> when you started and finished, your answers, your scores and report summary, how long it took, and the type of device.'])}
+    <h3>Why we record it</h3>${list(['To show you your reports and your progress over time, on any device.', 'To check and improve the tools in our research pilot. Research only ever uses answers <b>without names or contact details</b>.', 'To give schools <b>class totals only</b> when you used a school code. Schools never see your name or your own answers, and groups under 5 are hidden.', 'To contact you, or your parent if you are under 18, if your answers show you may need urgent support.'])}
+    <h3>The Habits Self-Check</h3><p>This check is recorded with a coded ID only — never your name, mobile or email — so it can be validated without identifying anyone.</p>
+    <h3>Who can see it</h3><p>Only BMA's counselling team. We never sell your information or use it for advertising. Login is handled by Google (Firebase); records are kept in BMA's secure Google Workspace.</p>
+    <h3>How long we keep it</h3><p>As long as you use BMA, and for the research pilot. Research data is kept only without names. You can ask us to delete your account and records at any time.</p>
+    <h3>Your choices</h3>${list(['See, correct or delete your information: message <a target="_blank" rel="noopener" href="' + esc(waLink('Hello BMA, I would like to see / correct / delete my information.')) + '">WhatsApp +91 98387 93949</a> or email brainmindspn@gmail.com.', 'Use the tools as a guest without giving a name.', 'Sign out at any time from My space.'])}
+    <h3>Important</h3><p>These checks are for guidance and self-reflection. They are not a medical or psychological diagnosis. If you need help now, call <b>Tele-MANAS 14416</b> (free, 24×7) or <b>112</b> in an emergency.</p>
+    <p class="bn">Version 1 · ${new Date(2026, 11, 10).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}. This policy will be reviewed with a legal adviser before the full launch.</p></section></main>` + footer();
+}
+
+// ---- install as an app ----
+let bip = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; document.querySelectorAll('.instbtn').forEach(b => { b.hidden = false; }); });
+function installClick(e) { const b = e.target.closest('.instbtn'); if (!b) return false; if (bip) { bip.prompt(); bip = null; b.hidden = true; } return true; }
+document.addEventListener('click', e => installClick(e));
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+
+// ---------------- BMA Toolkit: practical tools linked from every report (all BMA's own wording) ----------------
+const tkBox = (key, label, rows) => `<label class="tkw">${esc(label)}<textarea data-tk="${esc(key)}" rows="${rows || 2}" maxlength="800">${esc((store.get('tk', {}) || {})[key] || '')}</textarea></label>`;
+const steps = arr => '<ol class="tksteps">' + arr.map(x => `<li>${x}</li>`).join('') + '</ol>';
+const tcard = (t, body) => `<div class="tkc"><h4>${t}</h4>${body}</div>`;
+const LIFE_AREAS = [['family', 'Family'], ['partner', 'Partner / close relationships'], ['parenting', 'Parenting'], ['friends', 'Friends and community'], ['work', 'Work or studies'], ['growth', 'Learning and personal growth'], ['health', 'Health and body'], ['leisure', 'Fun and rest'], ['spirit', 'Spirituality and meaning']];
+const STRENGTHS = ['Kindness', 'Honesty', 'Patience', 'Humour', 'Loyalty', 'Courage', 'Curiosity', 'Creativity', 'Hard work', 'Calmness', 'Generosity', 'Wisdom', 'Fairness', 'Forgiveness', 'Gratitude', 'Playfulness', 'Reliability', 'Warmth', 'Faith', 'Ambition', 'Gentleness', 'Respectfulness', 'Thoughtfulness', 'Adventurousness'];
+const AFFIRM = ['I am allowed to take things one step at a time.', 'My feelings are real, and they will pass.', 'I can do hard things, slowly and with help.', 'Mistakes help me learn; they do not define me.', 'I am more than my marks, my job or my salary.', 'I choose progress, not perfection.', 'I deserve rest without earning it.', 'I can ask for help — that is a strength.', 'Today I will be kind to myself in at least one way.', 'I have handled difficult days before, and I am still here.', 'My worth does not depend on anyone\'s approval.', 'I can pause, breathe and then respond.', 'Small steps every day add up to big change.', 'I am learning to listen to my body.', 'I bring something good to the people around me.', 'I can let go of what I cannot control.', 'It is okay not to have everything figured out.', 'I am grateful for one good thing in this moment.', 'I can set a boundary with kindness.', 'My breath is always with me as an anchor.', 'I am becoming the person I want to be.', 'Calm is a skill, and I am practising it.', 'I can start again at any moment.', 'I speak to myself the way I would speak to a good friend.'];
+const PT = [
+  ['Academic stress', 'focus', 'When study demands feel bigger than a child\'s coping resources.', ['Constant comparing of marks, extreme competitiveness', 'Irritability, mood swings, tears before exams', 'Poor concentration, forgetting deadlines or books', 'Headaches, stomach aches, trouble sleeping', 'Skipping play and rest to study, or avoiding school'], ['Praise effort and learning, not only marks', 'Help them build a realistic study plan with breaks', 'Value sport, art and music as much as toppers', 'Talk privately and gently when you notice signs'], ['Compare them with siblings or classmates', 'Say "don\'t worry, it\'s nothing"', 'Ignore early signs of anxiety']],
+  ['Alcohol, smoking and drugs', 'habits', 'Ranges from trying once, to using despite harm, to dependence. The teenage brain gets hooked faster.', ['New secretive friends, locked doors, lying', 'Frequently asking for money, things going missing', 'Red eyes, unusual smell, change in hygiene', 'Falling grades, loss of interest in hobbies', 'Sudden mood changes, very tired or very hyper'], ['Talk early and often — calmly, without lectures', 'Focus on the behaviour, not the person; addiction is not a moral failing', 'Bring in the school counsellor or a doctor with their consent', 'Talk when they are sober, in private, with time'], ['Shame, threaten or label them', 'Assume it is "just a phase"', 'Try to handle a crisis alone']],
+  ['Anxiety', 'focus', 'Worry that is stronger or longer than the situation needs, and gets in the way of daily life.', ['Constant "what if" worries, needing reassurance', 'Avoiding school, tests, people or places', 'Racing heart, breathlessness, stomach upsets', 'Trouble sleeping, restlessness, irritability', 'Perfectionism, fear of mistakes'], ['Listen and name the feeling: "You seem really worried"', 'Teach slow breathing and grounding (see Calm your body)', 'Encourage small brave steps rather than avoidance', 'Seek professional help if it lasts weeks'], ['Dismiss fears or force big exposures', 'Do everything for them to avoid anxiety', 'Make them feel weak for worrying']],
+  ['Body image', 'move', 'How young people see and feel about their bodies — easily shaped by social media and comments.', ['Constant checking in mirrors or avoiding them', 'Skipping meals, strict dieting, over-exercising', 'Covering up, avoiding sport or photos', 'Negative talk about weight, skin or shape', 'Comparing themselves with influencers'], ['Talk about what bodies can do, not how they look', 'Model healthy eating and kind self-talk', 'Discuss how photos online are edited', 'Get help early if food or weight worries grow'], ['Comment on weight — even as a joke', 'Praise thinness or diets', 'Ignore skipped meals or sudden weight change']],
+  ['Bullying', 'sel', 'Repeated hurtful behaviour where one side has more power — physical, verbal, social or online.', ['Unexplained injuries, torn clothes, lost things', 'Not wanting to go to school or use the phone', 'Sudden drop in grades, fewer friends', 'Nightmares, bed-wetting, stomach aches', 'Bullying others younger or weaker'], ['Believe them and thank them for telling you', 'Work with the school; keep a record of incidents', 'Teach them to block and report online bullying', 'Build their confidence through friendships and activities'], ['Tell them to "just hit back" or ignore it', 'Confront the other child\'s family angrily', 'Take away their phone as punishment for being bullied']],
+  ['Conflict', 'family', 'Disagreements with parents, teachers or friends — normal in adolescence, harmful when constant or aggressive.', ['Frequent arguments, slamming doors, silent treatment', 'Defiance of every rule', 'Physical fights or threats', 'Withdrawing from family time', 'Blaming others for everything'], ['Stay calm and take a break when tempers rise', 'Listen fully before giving your view', 'Agree a few clear rules together, with reasons', 'Repair after fights — say sorry when you are wrong too'], ['Shout, insult or use physical punishment', 'Bring up old fights', 'Win at the cost of the relationship']],
+  ['Depression', 'wheel', 'More than sadness — a low mood or loss of interest lasting two weeks or more.', ['Sad, empty or irritable most days', 'Losing interest in friends and things they loved', 'Sleeping or eating much more or less', 'Tiredness, feeling worthless or guilty', 'Talking about death, hopelessness or self-harm'], ['Take it seriously and stay connected', 'Encourage routine: sleep, meals, movement, sunlight', 'Get a professional assessment', 'If they mention self-harm or suicide, stay with them and get help now (Tele-MANAS 14416, 112)'], ['Say "snap out of it" or "others have it worse"', 'Keep it a secret if there is risk', 'Leave a person at risk alone']],
+  ['Relationships and abuse', 'college', 'Crushes, dating and friendships — and the warning signs of control, pressure or abuse.', ['A partner who checks their phone, controls clothes or friends', 'Pressure for photos or physical intimacy', 'Fear, secrecy, sudden isolation', 'Injuries or unexplained gifts', 'Talking about being "not good enough"'], ['Talk openly about healthy and unhealthy relationships', 'Explain consent and that "no" is always okay', 'Make sure they know they can tell you anything without blame', 'For sexual abuse of a child, the law (POCSO) requires reporting — involve the school and authorities'], ['Blame them for what happened', 'Mock their feelings or first relationships', 'Promise to keep abuse secret']],
+  ['Sexual orientation and gender', 'wheel', 'Young people may question who they are attracted to or how they experience their gender.', ['Seeming anxious, withdrawn or secretive', 'Being teased or bullied for how they look or act', 'Searching for information or community online', 'Low mood or self-harm, especially if rejected', 'Testing reactions before sharing'], ['Listen without judgement; thank them for trusting you', 'Use the name and words they ask you to', 'Protect them from bullying at school and at home', 'Find supportive professionals if they are struggling'], ['Treat it as a phase, illness or something to fix', 'Share their identity with others without consent', 'Allow jokes or slurs to pass']],
+  ['Loss and grief', 'wheel', 'Death, separation, moving or a broken friendship — grief comes in waves and looks different at each age.', ['Crying, anger or numbness', 'Trouble concentrating, falling grades', 'Fear that others will die or leave', 'Acting younger than their age', 'Physical complaints, poor sleep'], ['Tell the truth in simple words', 'Let them see it is okay to cry and remember', 'Keep routines and offer extra comfort', 'Seek help if grief stays very intense for months'], ['Hide the loss "to protect" them', 'Set a deadline for "getting over it"', 'Avoid talking about the person who died']],
+  ['Loneliness', 'sel', 'Feeling disconnected even when around people — common in teens and young adults.', ['Few or no friends to talk to', 'Spending long hours alone online', 'Saying nobody understands them', 'Avoiding groups, clubs or events', 'Low mood, low confidence'], ['Make time to talk every day, even briefly', 'Encourage one club, sport, class or volunteering', 'Help them practise starting conversations', 'Notice if loneliness turns into depression'], ['Force them into crowds', 'Dismiss it — "you have so many people around you"', 'Take away their only online connections suddenly']]
+];
+const TK = {
+  calm: {t: 'Calm your body', icon: '🌬️', d: 'Quick body-based tools for stress, panic, anger or feeling stuck.', html: () =>
+    tcard('Notice when you are triggered', list(['Racing heart or shallow breathing', 'Looping, intrusive thoughts', 'Sudden strong anger or fear', 'Tight jaw, shoulders or fists', 'Over-reacting to small things', 'Feeling far away or numb', 'Wanting to withdraw or lie down and do nothing (freeze)'])) +
+    tcard('Box breathing (4-4-4-4)', steps(['Breathe in slowly through your nose, counting to 4.', 'Hold gently for 4.', 'Breathe out through your mouth for 4.', 'Hold empty for 4.', 'Repeat 4–6 rounds until you feel steadier.']) + '<div class="breathe" aria-hidden="true"><span>Breathe</span></div>') +
+    tcard('Humming and "voo" breath', '<p>Long, low sounds lengthen your out-breath and calm the nervous system. Breathe in, then let out a low "voooo" or a hum until your breath runs out. Feel the vibration in your chest and belly. Repeat 5 times.</p>') +
+    tcard('Butterfly hug', '<p>Cross your arms over your chest, hands resting below your collarbones. Tap gently, left–right, left–right, slowly, for one minute while breathing out longer than you breathe in. Good for children too.</p>') +
+    tcard('Shake it out', '<p>Stand up and shake your hands, then arms, shoulders, legs — for 30–60 seconds, like a dog shaking off water. Animals release stress this way. Finish with three slow breaths.</p>') +
+    tcard('Tapping', '<p>With two fingers, gently tap the side of your hand, eyebrow, side of the eye, under the eye, under the nose, chin, collarbone and top of the head while naming the feeling ("Even though I feel anxious, I am okay right now"). Many people find it soothing; use it alongside, not instead of, professional help.</p>') +
+    tcard('5-4-3-2-1 grounding', '<p>Name <b>5</b> things you see, <b>4</b> you can touch, <b>3</b> you hear, <b>2</b> you smell and <b>1</b> you taste. It brings your mind back to the present.</p>') +
+    tcard('Listen to your body', '<p>Once a day, close your eyes and scan from head to toe. Where is there tension, restlessness or tiredness? Check your throat, chest and belly for feelings. Gently move each joint and notice the sensation. Your body often whispers before it shouts.</p>' + tkBox('calm-notice', 'What did your body tell you today?'))},
+  peace: {t: 'Peace of mind & positive thinking', icon: '🪷', d: 'Quieten a busy mind, watch thoughts without getting caught, and practise kinder self-talk.', html: () =>
+    tcard('Watching thoughts like fish in a river', '<p>Sit comfortably for 5 minutes. Imagine your thoughts are fish swimming past in a clear river. You notice each one — "a worry", "a plan", "a memory" — and let it swim on, without jumping into the water to chase it. When you get pulled in (everyone does), gently come back to the riverbank. With practice, you learn that you are the one watching, not the thoughts themselves.</p>') +
+    tcard('Peace of mind in daily life', list(['Do one thing at a time, with full attention.', 'Leave small gaps in your day — 2 minutes between tasks to breathe.', 'Let go of arguments you do not need to win.', 'Spend a few minutes in nature or silence every day.', 'Before sleep, name three things that went well.'])) +
+    tcard('Turning unhelpful thoughts around', '<p>Catch the thought, check it, change it.</p><div class="tkpair"><span>"I always mess up."</span><span>"I made a mistake this time; I can learn from it."</span><span>"Nobody likes me."</span><span>"Some people are close to me; I can build more friendships."</span><span>"I can\'t do this."</span><span>"I can\'t do this <i>yet</i> — what is one small step?"</span></div>' + tkBox('peace-thought', 'A thought that bothered me — and a kinder, truer version', 3)) +
+    tcard('Daily affirmations', `<p class="affirm" id="affirm">${esc(AFFIRM[new Date().getDate() % AFFIRM.length])}</p><p><button class="btn ghost sm" type="button" id="affnext">Show another</button></p><p class="bn">Say it slowly, three times, ideally out loud. Choose the ones that feel true enough to grow into.</p>` + tkBox('peace-aff', 'My own affirmation'))},
+  time: {t: 'Manage your time', icon: '⏳', d: 'Ten practical strategies, an urgent–important sorter and a weekly plan.', html: () =>
+    tcard('You manage events, not time', '<p>Everyone gets 24 hours. What changes is how you plan, choose and protect them. People who manage time well usually feel less stressed, more in control and have more energy for what matters.</p>') +
+    tcard('Ten strategies', steps(['<b>Know where your time goes.</b> Keep a simple time log for 3–7 days.', '<b>Set priorities.</b> Make one to-do list and rank it — aim to finish the most important things, not the most things.', '<b>Use one planner</b> (paper or phone) and check it every day.', '<b>Get organised.</b> Clear clutter; deal with each paper or message once — do, delegate, file or delete.', '<b>Schedule your best hours</b> for your hardest task. Plan only about three-quarters of your day.', '<b>Ask for help.</b> Share chores and tasks; you do not have to do everything.', '<b>Beat procrastination.</b> Break tasks into 10-minute pieces and start with just one.', '<b>Cut time-wasters.</b> Notifications off during focus time; batch messages twice a day.', '<b>Do one thing at a time.</b> Multitasking makes everything slower and more tiring.', '<b>Stay healthy.</b> Sleep, movement and breaks are what make productive hours possible.'])) +
+    tcard('Urgent–important sorter', '<div class="eis"><div><b>Do now</b><span>Urgent and important — exams tomorrow, a crisis</span></div><div><b>Plan it</b><span>Important, not urgent — revision, exercise, relationships (spend most time here)</span></div><div><b>Limit or hand over</b><span>Urgent, not important — many calls and messages</span></div><div><b>Drop</b><span>Neither — endless scrolling</span></div></div>' + tkBox('time-plan', 'This week, my top 3 "plan it" tasks are…', 3)) +
+    tcard('My time log', tkBox('time-log', 'Where did my time go yesterday? (study/work, phone, family, sleep, travel, fun)', 3))},
+  values: {t: 'Values & goals', icon: '🧭', d: 'Clarify what matters to you, see how closely you are living it, and set a values-based goal.', html: () => {
+    const lc = store.get('lifecompass', {});
+    return tcard('Your life compass', '<p>For each area, how <b>important</b> is it to you right now, and how fully are you <b>living</b> it? A big gap shows where to put energy next.</p><div class="lcomp">' + LIFE_AREAS.map(([k, l]) => { const v = lc[k] || {i: 5, l: 5}; return `<div class="lcrow"><b>${esc(l)}</b><label>Importance <input type="range" min="0" max="10" value="${v.i}" data-lc="${k}|i"><output>${v.i}</output></label><label>Living it <input type="range" min="0" max="10" value="${v.l}" data-lc="${k}|l"><output>${v.l}</output></label><span class="gap ${v.i - v.l >= 4 ? 'big' : ''}">${v.i - v.l >= 4 ? 'Big gap' : v.i - v.l >= 2 ? 'Some gap' : 'Close'}</span></div>`; }).join('') + '</div>') +
+      tcard('The bull\'s-eye', '<p>Picture a target for four areas — <b>work/studies</b>, <b>relationships</b>, <b>personal growth and health</b>, <b>fun and rest</b>. The centre means "I am living exactly like the person I want to be"; the outer ring means "far from it". Where would you mark yourself today? What is one action that moves you one ring closer?</p>' + tkBox('val-bull', 'One action that moves me closer to the centre')) +
+      tcard('A goal guided by your values', steps(['<b>Value first:</b> what kind of person do you want to be in this area?', '<b>Specific:</b> what exactly will you do, when and where?', '<b>Meaningful:</b> is it truly yours — not just to please others or avoid discomfort?', '<b>Realistic:</b> can you do it with the time, money and energy you have?', '<b>Timed:</b> by when?', '<b>Obstacles and willingness:</b> what might get in the way, and what uncomfortable feelings are you willing to make room for?']) + tkBox('val-value', 'My value') + tkBox('val-goal', 'My goal (specific, with a time)') + tkBox('val-obst', 'What might get in the way — and my plan'));
+  }},
+  couple: {t: 'Couples: closer together', icon: '💞', d: 'Exercises for partners — know each other\'s world, appreciate strengths, break negative cycles and check in.', html: () =>
+    tcard('Getting to know each other\'s world', '<p>Set aside 20 minutes, phones away. Take turns choosing a question, listen fully, then swap.</p>' + list(['What is stressing you most this month?', 'Who are your closest friends right now, and what do you like about them?', 'What is a dream you have not told me about?', 'What was the best moment of your week?', 'What is something you want us to do more of?', 'What did you need from me last week that you did not get?', 'What do you wish people understood about you?', 'What is a childhood memory that shaped you?'])) +
+    tcard('Our strengths', '<p>Tap five strengths you see in your partner, then tell them a memory where they showed each one.</p><div class="chips">' + STRENGTHS.map(s2 => `<button type="button" class="chip ${(store.get('tk-str', []) || []).includes(s2) ? 'on' : ''}" data-str="${esc(s2)}">${esc(s2)}</button>`).join('') + '</div>' + tkBox('cp-mem', 'A memory where my partner showed one of these strengths', 3)) +
+    tcard('Map your negative cycle', '<p>Many couples get stuck in the same loop — for example one <b>pushes</b> (criticises, chases) and the other <b>pulls away</b> (goes quiet, leaves). Under the anger or silence there are softer feelings and needs. The cycle is the enemy, not your partner.</p><div class="cyc"><div><b>What I do</b>' + tkBox('cyc-do1', '') + '</div><div><b>What I show (anger, silence…)</b>' + tkBox('cyc-sec1', '') + '</div><div><b>What I feel underneath (hurt, fear, loneliness…)</b>' + tkBox('cyc-pri1', '') + '</div><div><b>What I need (to matter, to feel safe, to be close…)</b>' + tkBox('cyc-need1', '') + '</div></div><p class="bn">Share this with your partner when you are both calm, and ask them to fill in their side.</p>') +
+    tcard('Weekly relationship check-in', '<p>Once a week, 15 minutes. Each partner rates 0–3 and shares one thing:</p>' + list(['<b>Communication</b> — open, honest, listening', '<b>Closeness</b> — affection, kindness, quality time', '<b>Money and home</b> — decisions, chores, routines', '<b>Family and friends</b> — time together and apart, in-laws', '<b>Values and goals</b> — where we are going together']) + '<p>End with: "One thing I appreciated this week…" and "One thing that would help next week…"</p>') +
+    tcard('Our story', list(['How did you first meet? What drew you to each other?', 'What were the hardest times you have come through together — and how?', 'What makes your relationship different from your parents\' marriages?', 'What traditions or rituals do you want to keep or create?'])) +
+    `<p class="bn">If there is fear, control or violence in the relationship, couple exercises are not safe as a first step — please call the Women Helpline <a href="tel:181">181</a> or 112, or ask BMA for a confidential individual session.</p>`},
+  family: {t: 'Family patterns & hurtful relationships', icon: '🌳', d: 'Reflect on the family you grew up in and on relationships that leave you feeling small or confused.', html: () =>
+    tcard('Patterns from the family I grew up in', '<p>Tick any that feel familiar. Noticing patterns is not betraying your family — it is the first step to doing things differently.</p><div class="chips">' + ['Family secrets we never talked about', 'Fear of being left or rejected', 'I had to look after a parent\'s feelings', 'Love depended on achievements', 'Trust was often broken', 'I learned to keep everyone happy', 'Being pulled into others\' fights', 'Messages passed through other people', 'Unclear boundaries — privacy not respected', 'Looking good mattered more than feeling good'].map(x => `<button type="button" class="chip ${(store.get('tk-fam', []) || []).includes(x) ? 'on' : ''}" data-fam="${esc(x)}">${esc(x)}</button>`).join('') + '</div>' + tkBox('fam-ex', 'An example from my life, and how it affects me today', 3)) +
+    tcard('Signs a relationship may be hurting you', list(['You often feel confused, "too sensitive" or that you are always wrong', 'Your needs are ignored while theirs always come first', 'Charm and affection switch suddenly to coldness or criticism', 'You walk on eggshells to avoid their anger', 'You feel isolated from friends or family', 'You have lost confidence in your own memory or judgement'])) +
+    tcard('Should I stay or go? — a balance sheet', '<p>It is normal to feel pulled both ways. Write honestly, then talk it through with a counsellor.</p><div class="cyc"><div><b>Reasons I stay</b>' + tkBox('bal-stay', '', 4) + '</div><div><b>Reasons I want to leave</b>' + tkBox('bal-go', '', 4) + '</div></div>') +
+    tcard('Recognise the cycle', '<p>Hurtful relationships often repeat: <b>idealising</b> (you are wonderful) → <b>devaluing</b> (criticism, silent treatment) → <b>discarding or threats</b> → <b>making up</b>, and round again. Naming the cycle helps you step out of it.</p>') +
+    tcard('Further reading', list(['Karyl McBride — <i>Will I Ever Be Good Enough?</i> (adult daughters of narcissistic mothers)', 'Karyl McBride — <i>Will I Ever Be Free of You?</i> (separating from a narcissistic partner)', 'Lundy Bancroft — <i>Why Does He Do That?</i> (controlling and abusive partners)']) + '<p class="bn">Women Helpline <a href="tel:181">181</a> · Emergency 112 · Tele-MANAS 14416.</p>')},
+  parents: {t: 'For parents & teachers', icon: '👩‍🏫', d: 'Eleven common teen struggles — the signs to notice, what helps, and what to avoid.', html: () =>
+    '<div class="ptopics">' + PT.map(([t, tool, what, signs, dos, donts], i) => `<details class="tkc"${i ? '' : ' open'}><summary><b>${esc(t)}</b><span class="bn">${esc(what)}</span></summary><div class="pt3"><div><h5>Signs to notice</h5>${list(signs.map(esc))}</div><div><h5>What helps</h5>${list(dos.map(esc))}</div><div><h5>Avoid</h5>${list(donts.map(esc))}</div></div>${MODULES[tool] ? `<p><a href="#/m/${tool}">Related self-check: ${esc(MODULES[tool].title)} →</a></p>` : ''}</details>`).join('') + '</div><p class="bn">Helplines: Tele-MANAS 14416 · CHILDLINE 1098 · Women 181 · Emergency 112.</p>'},
+  sel: {t: 'Social-emotional skills in class', icon: '🏫', d: 'The five ISELF skills with simple classroom activities by age.', html: () =>
+    '<p>The Indian Social-Emotional Learning Framework (ISELF, The Teacher Foundation, CC BY 4.0) describes five connected skills. Work on all five together, model them yourself, and avoid lecturing — children learn these by practising.</p>' +
+    [['Self-awareness', 'Feelings check-in chart at the start of the day; "I am good at…" posters; journals about a time I grew.'], ['Self-management', 'One-minute breathing before tests; a calm corner; goal cards for the week; "pause, breathe, choose" for anger.'], ['Social awareness', 'Read stories and ask "how did this character feel?"; celebrate festivals and languages of every child; kindness challenges.'], ['Relationship skills', 'Rotating group roles; role-play saying sorry and solving a fight; buddy systems for new students.'], ['Responsible decision-making', 'Discuss real dilemmas (copying, online dares); "stop–think–choose" steps; class rules made together.']].map(([t, a]) => tcard(t, `<p>${esc(a)}</p>`)).join('') +
+    tcard('By age', list(['<b>Ages 5–8:</b> naming feelings with faces and colours, turn-taking games, simple breathing ("smell the flower, blow the candle").', '<b>Ages 9–12:</b> feelings vocabulary, teamwork projects, handling teasing, screen-time choices.', '<b>Ages 13–16:</b> stress and exam skills, healthy relationships and consent, peer pressure, online safety, values and goals.', '<b>Ages 17+:</b> career decisions, emotional regulation under pressure, leadership and service.'])) + '<p><a href="#/m/sel">Students can take the Feelings &amp; Friends Skills Check →</a></p>'},
+  health: {t: 'Healthy body basics', icon: '🍎', d: 'Daily habits that protect mood and energy — for children, teens and families.', html: () =>
+    tcard('Food', list(['Breakfast every day; three regular meals.', 'Half the plate vegetables and fruit; whole grains, dal, eggs, milk or curd for protein.', 'Limit packaged snacks, sugary drinks and late-night eating.', 'Drink water through the day.'])) +
+    tcard('Sleep', list(['Ages 6–12: 9–12 hours. Teens: 8–10 hours. Adults: 7–9 hours.', 'Same bedtime and wake time daily; screens off an hour before bed.'])) +
+    tcard('Movement', list(['Ages 5–17: about an hour of activity a day, including running, play and strength.', 'Adults: at least 150 minutes a week, plus two strength sessions.', 'Break long sitting every 45 minutes.'])) +
+    tcard('Growing up and hygiene', list(['Talk openly about puberty and body changes before they happen.', 'Daily bathing, clean clothes, handwashing before meals and after the toilet.', 'Menstrual hygiene: clean products, changing regularly, no shame or restrictions.'])) +
+    tcard('Safety', list(['Teach children their full name, address and a parent\'s number.', 'Good touch / bad touch, and that they can always tell a trusted adult.', 'Road safety, helmets and seat belts; online safety rules at home.']))}
+};
+const TK_MAP = {focus: ['time', 'calm', 'peace'], aspirant: ['time', 'calm', 'peace'], digital: ['time', 'calm'], college: ['calm', 'peace', 'time'], jobready: ['values', 'time', 'peace'], workplace: ['calm', 'time', 'values'], money: ['values', 'time'], family: ['family', 'values', 'calm'], move: ['health', 'calm'], habits: ['calm', 'peace'], burnout: ['calm', 'time', 'values'], wheel: ['values', 'calm', 'peace'], couple: ['couple', 'values', 'calm'], sel: ['calm', 'peace', 'parents'], parent: ['parents', 'family', 'calm'], balance: ['time', 'values', 'calm'], shift: ['values', 'time'], encore: ['values', 'peace', 'health'], early: ['parents', 'health'], schoolaudit: ['sel', 'parents', 'health']};
+function tkCard(id) {
+  const ks = TK_MAP[id] || ['calm', 'values']; if (!ks.length) return '';
+  return `<section class="card tkfor"><h3>Tools for you</h3><p>Practical exercises from the BMA Toolkit that fit this result:</p><div class="routes">${ks.map(k => `<a class="route" href="#/toolkit/${k}"><b>${TK[k].icon} ${esc(TK[k].t)}</b><span>${esc(TK[k].d)}</span></a>`).join('')}<a class="route" href="#/mood"><b>📅 Mood tracker</b><span>Rate each day 1–5 and see your month.</span></a></div></section>`;
+}
+function toolkitPage(k) {
+  if (window.BMASound) BMASound.setContext('browse');
+  const cur = TK[k] ? k : null;
+  app.innerHTML = nav('toolkit') + `<main class="calm"><section class="sec narrow"><p class="kicker">BMA Toolkit · free</p><h1>${cur ? TK[cur].icon + ' ' + esc(TK[cur].t) : 'Practical tools for everyday life'}</h1><p class="lead">${cur ? esc(TK[cur].d) : 'Short, practical exercises our counsellors use — for calm, focus, relationships and growth. Your notes stay on this device.'}</p>
+    <div class="tkmenu">${Object.keys(TK).map(x => `<a href="#/toolkit/${x}" class="${x === cur ? 'on' : ''}">${TK[x].icon} ${esc(TK[x].t)}</a>`).join('')}<a href="#/mood">📅 Mood tracker</a><a href="#/tracker">🎁 Habit tracker</a></div>
+    ${cur ? `<div class="tkbody">${TK[cur].html()}</div>` : `<div class="routes">${Object.keys(TK).map(x => `<a class="route" href="#/toolkit/${x}"><b>${TK[x].icon} ${esc(TK[x].t)}</b><span>${esc(TK[x].d)}</span></a>`).join('')}</div>`}
+    <section class="card"><h3>Want a guide?</h3><p>These tools work best with someone walking beside you. BMA counsellors can tailor them to you or your family (sessions are paid).</p><a class="btn ghost" href="#/book">Request a session</a></section></section></main>` + footer();
+  app.oninput = e => {
+    const t = e.target.closest('[data-tk]'); if (t) { const all = store.get('tk', {}) || {}; all[t.dataset.tk] = t.value.slice(0, 800); store.set('tk', all); return; }
+    const r = e.target.closest('[data-lc]'); if (r) { const [a, f] = r.dataset.lc.split('|'), lc = store.get('lifecompass', {}); lc[a] = lc[a] || {i: 5, l: 5}; lc[a][f] = +r.value; store.set('lifecompass', lc); r.nextElementSibling.textContent = r.value; const row = r.closest('.lcrow'), g = row.querySelector('.gap'), d = lc[a].i - lc[a].l; g.textContent = d >= 4 ? 'Big gap' : d >= 2 ? 'Some gap' : 'Close'; g.classList.toggle('big', d >= 4); }
+  };
+  app.onclick = e => {
+    if (e.target.id === 'affnext') { const p = document.getElementById('affirm'), i = (AFFIRM.indexOf(p.textContent) + 1) % AFFIRM.length; p.textContent = AFFIRM[i]; return; }
+    const c = e.target.closest('[data-str],[data-fam]'); if (c) { const key = c.dataset.str ? 'tk-str' : 'tk-fam', v = c.dataset.str || c.dataset.fam, arr = store.get(key, []) || [], i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); store.set(key, arr); c.classList.toggle('on'); }
+  };
+}
+
+// ---- daily mood tracker (1 very tough – 5 amazing) ----
+const MOODS = [['😣', 'Very tough', '#dc2626'], ['😕', 'Difficult', '#f97316'], ['😐', 'Average', '#eab308'], ['🙂', 'Great', '#22c55e'], ['😄', 'Amazing', '#0d9488']];
+function moodPage(ym) {
+  const now = new Date(), [y, mo] = ym ? ym.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1], days = new Date(y, mo, 0).getDate(), md = store.get('mood', {}) || {}, today = now.toISOString().slice(0, 10);
+  const key = d => `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`, vals = Array.from({length: days}, (_, i) => md[key(i + 1)]).filter(v => v != null);
+  const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null, prev = new Date(y, mo - 2, 1), next = new Date(y, mo, 1), first = new Date(y, mo - 1, 1).getDay();
+  const ymOf = d => `${d.getFullYear()}-${d.getMonth() + 1}`;
+  app.innerHTML = nav('toolkit') + `<main class="calm"><section class="sec narrow"><p class="kicker">BMA Toolkit · Mood tracker</p><h1>How was your day?</h1><p class="lead">Rate each day from 1 to 5. Over a month you will see patterns — and what helps. Saved on this device.</p>
+    ${!md[today] ? `<section class="card"><h3>Today</h3><div class="moodpick">${MOODS.map((m, i) => `<button type="button" data-mset="${today}|${i + 1}" style="--mc:${m[2]}"><span>${m[0]}</span>${i + 1}. ${m[1]}</button>`).join('')}</div></section>` : ''}
+    <section class="card"><div class="navb"><a class="btn ghost sm" href="#/mood/${ymOf(prev)}">‹</a><h3>${new Date(y, mo - 1, 1).toLocaleDateString('en-IN', {month: 'long', year: 'numeric'})}</h3><a class="btn ghost sm" href="#/mood/${ymOf(next)}">›</a></div>
+      <div class="mgrid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<b>${d}</b>`).join('')}${'<span></span>'.repeat(first)}${Array.from({length: days}, (_, i) => { const k2 = key(i + 1), v = md[k2], fut = k2 > today; return `<button type="button" class="mday" ${fut ? 'disabled' : ''} data-mday="${k2}" style="${v ? `background:${MOODS[v - 1][2]};color:#fff` : ''}" aria-label="${k2}${v ? ': ' + MOODS[v - 1][1] : ''}">${i + 1}${v ? '<small>' + MOODS[v - 1][0] + '</small>' : ''}</button>`; }).join('')}</div>
+      <p>${vals.length ? `Days rated: <b>${vals.length}</b> · Average: <b>${avg.toFixed(1)}</b> (${MOODS[Math.round(avg) - 1][1]}) · ${MOODS.map((m, i) => `${m[0]} ${vals.filter(v => v === i + 1).length}`).join(' · ')}` : 'Tap a day to rate it.'}</p>
+      ${vals.length >= 7 && avg < 2.5 ? '<p class="bn"><b>Many tough days this month.</b> That is worth talking about — with someone you trust, or a BMA counsellor. Tele-MANAS 14416 is free, 24×7.</p>' : ''}</section>
+    <div class="legend">${MOODS.map((m, i) => `<span><i style="background:${m[2]}"></i>${i + 1} ${m[1]}</span>`).join('')}</div></section></main>` + footer();
+  app.onclick = e => {
+    const s2 = e.target.closest('[data-mset]'); if (s2) { const [d, v] = s2.dataset.mset.split('|'); md[d] = +v; store.set('mood', md); moodPage(ym); return; }
+    const d = e.target.closest('[data-mday]'); if (d && !d.disabled) { const k2 = d.dataset.mday, v = md[k2]; if (v === 5) delete md[k2]; else md[k2] = (v || 0) + 1; store.set('mood', md); moodPage(ym); }
+  };
+}
+
+
 // ---------------- router ----------------
 function route() {
   let h = location.hash.replace(/^#\/?/, '');
   if (h.includes('?')) { const [p0, q] = h.split('?'); const qs = new URLSearchParams(q); if (qs.get('sc')) store.set('school', {sc: qs.get('sc').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20), cl: (qs.get('cl') || '').replace(/[^\w -]/g, '').slice(0, 12)}); if (qs.get('sc') === '') store.set('school', null); h = p0; }
   if (window.BMASound && !/^(m|r)\//.test(h)) BMASound.setContext('browse');
-  const [a, b] = h.split('/');
+  const [a, b, c] = h.split('/');
+  if ((a === 'm' || a === 'r') && MODULES[b] && !ready(me())) { store.set('next', '#/' + a + '/' + b); if (me() && !me().profile) profilePage(); else loginPage(); window.scrollTo(0, 0); return; }
   if (a === 'check' && b === 'result') lifeResult();
   else if (a === 'check') lifeCheck(0);
   else if (a === 'journey') journey();
   else if (a === 'tracker') trackerPage();
+  else if (a === 'login') { if (ready(me())) location.hash = '#/me'; else loginPage(); }
+  else if (a === 'profile') profilePage();
+  else if (a === 'me') mePage();
+  else if (a === 'book') bookPage();
+  else if (a === 'privacy') privacyPage();
+  else if (a === 'toolkit') toolkitPage(b);
+  else if (a === 'mood') moodPage(b);
+  else if (a === 'pair' && b === 'join') pairPage(null, String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
+  else if (a === 'pair') pairPage(b);
   else if (a === 'schools') schoolsPage();
   else if (a === 'team') { home(); setTimeout(() => { const t = document.querySelector('[data-tab="team"]'); if (t) t.click(); const el = document.getElementById('tabs'); if (el) el.scrollIntoView(); }, 30); return; }
   else if (a === 'm' && MODULES[b]) runner(b);
