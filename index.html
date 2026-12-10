@@ -345,7 +345,7 @@ const AGE_BANDS = [
 // Journey map: stages × pillars → what BMA offers (module ids link to apps)
 const JOURNEY = [
   {stage: 'Early years', ages: '5–10', who: 'Parents', need: 'Understanding the child, routines, screens, love of learning',
-    offer: [['habits', 'Habits Self-Check'], ['jobready', 'Job Readiness Check'], ['jobready', 'Job Readiness Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['early', 'Early Years Check (for parents)'], ['parent', 'Parenting Check']]},
+    offer: [['workplace', 'Workplace Stress Check'], ['money', 'Money Smarts Check'], ['college', 'College Life Check'], ['workplace', 'Workplace Stress Check'], ['money', 'Money Smarts Check'], ['family', 'Family & Expectations Check'], ['college', 'College Life Check'], ['family', 'Family & Expectations Check'], ['family', 'Family & Expectations Check'], ['habits', 'Habits Self-Check'], ['jobready', 'Job Readiness Check'], ['jobready', 'Job Readiness Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['early', 'Early Years Check (for parents)'], ['parent', 'Parenting Check']]},
   {stage: 'Discover', ages: '11–13', who: 'Student + parents', need: 'Interests, study habits, first phone, mood changes',
     offer: [['focus', 'Focus & Exam Check'], ['parent', 'Parenting Check'], ['compass', 'Career Snapshot']]},
   {stage: 'Decide', ages: '14–16', who: 'Student + parents', need: 'Stream choice, board-exam pressure, home friction',
@@ -665,6 +665,10 @@ const LIFE_CHECK = {
     {id: 'aspirant', label: 'Competitive exam pressure (JEE, NEET, UPSC…)', mod: ['aspirant']},
     {id: 'job', label: 'Finding a job', mod: ['jobready']},
     {id: 'habit', label: 'Smoking, vaping, alcohol or betting', mod: ['habits']},
+    {id: 'college', label: 'Settling into college', mod: ['college']},
+    {id: 'work', label: 'Stress or burnout at work', mod: ['workplace']},
+    {id: 'money', label: 'Money worries, loans or scams', mod: ['money']},
+    {id: 'family', label: 'Family pressure or expectations', mod: ['family']},
     {id: 'purpose', label: 'Purpose after retirement', mod: ['encore']}
   ]
 };
@@ -1286,6 +1290,309 @@ const YOUTH = {
     resources: [['Portal', 'National Career Service — ncs.gov.in', 'Government job portal with counselling and job fairs.'], ['Portal', 'PM Internship Scheme', 'Paid internships with leading companies for young graduates.'], ['Free courses', 'SWAYAM and NPTEL', 'Free online courses with certificates.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Talk about the stress of job hunting.'], ['Book', 'What Color Is Your Parachute? — Richard Bolles', 'The classic guide to finding work that fits.']],
     routes: [['compass', 'Not sure which field fits you? Career Compass maps it.'], ['balance', 'For stress, energy and boundaries while you search.']]
   },
+
+  college: {
+    title: 'College Life Check', short: 'College Life', color: '#2563eb', ages: 'Ages 17–23', mins: 9, youth: true,
+    pitch: 'How well are you settling into college? Measure studies, belonging, homesickness, ragging, relationships, peer pressure and purpose — out of 100, with a settle-in plan.',
+    minorAge: [0], pair: ['B2', 'P1'],
+    dims: {
+      A: {n: 'Academic adjustment', about: 'Keeping up, feeling lost in class, fear of backlogs, English-medium shift', tip: 'Join or start a study group of 3–4 classmates and meet twice a week before tests.'},
+      B: {n: 'Belonging and loneliness', about: 'Feeling left out, no one to turn to, isolation, close friend, belonging', tip: 'Join one club or society this month and go three times in a row — friendships need repeat meetings.'},
+      C: {n: 'Homesickness and settling in', about: 'Missing home, hostel or PG life, new city or language', tip: 'Fix one call home a week and build one new weekly routine here — a café, a gym, a temple, a walk.'},
+      D: {n: 'Ragging, bullying, discrimination', about: 'Ragging, bullying, unfair treatment, feeling unsafe', tip: 'Ragging is a crime. Save evidence and report it — the UGC helpline 1800-180-5522 is confidential.'},
+      E: {n: 'Relationships', about: 'Relationship worries, breakups, controlling partner, pressure for intimacy', tip: 'A healthy relationship never controls who you meet or checks your phone. Talk to someone you trust.'},
+      F: {n: 'Peer pressure', about: 'Going along to fit in, substance offers, overspending, saying no', tip: 'Prepare one easy "no" line in advance and keep one friend who has your back at parties.'},
+      G: {n: 'Purpose and future', about: 'Faith in your course, placement worry, wrong-course feeling, clarity after college', tip: 'Talk to two seniors and one alumnus about where your course really leads.'}
+    },
+    sections: [
+      {title: 'About you', note: 'These do not change your score. They help us tailor your plan.', items: [
+        AGE_Q(['17', '18–19', '20–21', '22–23']),
+        {id: 'YEAR', t: 'Year of study', type: 'choice', opts: ['First year', 'Second year', 'Third year', 'Final year or later']},
+        {id: 'STAY', t: 'Where do you live during college?', type: 'choice', opts: ['At home', 'Hostel', 'PG or rented room']},
+        {id: 'FIRST', t: 'Are you the first in your family to go to college?', type: 'choice', opts: ['Yes', 'No']}
+      ]},
+      {title: 'Studies and belonging — in the last 2 weeks…', items: [
+        {id: 'A1', t: 'I keep up with classes, assignments and attendance', type: 'freq', sc: 'A', rev: true},
+        {id: 'A2', t: 'I feel lost or unprepared in lectures', type: 'freq', sc: 'A'},
+        {id: 'A3', t: 'I worry about backlogs, arrears or failing a semester', type: 'freq', sc: 'A'},
+        {id: 'A4', t: 'Studying in English or a new medium makes classes hard for me', type: 'freq', sc: 'A'},
+        {id: 'B1', t: 'I feel left out by others at college', type: 'freq', sc: 'B'},
+        {id: 'B2', t: 'I feel I have no one to turn to when I need company', type: 'freq', sc: 'B'},
+        {id: 'B3', t: 'I feel cut off from others, even in a crowd', type: 'freq', sc: 'B'},
+        {id: 'B4', t: 'I have at least one close friend at college', type: 'agree', sc: 'B', rev: true},
+        {id: 'B5', t: 'I feel I belong at this college', type: 'agree', sc: 'B', rev: true}
+      ]},
+      {title: 'Settling in and safety', items: [
+        {id: 'C1', t: 'I miss home so much that it is hard to concentrate', type: 'freq', sc: 'C'},
+        {id: 'C2', t: 'Hostel or PG life (food, room-mates, rules) is hard to adjust to', type: 'freq', sc: 'C'},
+        {id: 'C3', t: 'A new city, language or culture is hard for me to cope with', type: 'freq', sc: 'C'},
+        {id: 'D1', t: 'Seniors or others have forced me to do embarrassing or harmful things', type: 'freq', sc: 'D'},
+        {id: 'D2', t: 'I have been teased, threatened or bullied at college', type: 'freq', sc: 'D'},
+        ATTN,
+        {id: 'D3', t: 'I have been treated unfairly because of my caste, religion, region, language, gender or family income', type: 'freq', sc: 'D'},
+        {id: 'D4', t: 'I feel unsafe somewhere on campus, in the hostel or while travelling', type: 'freq', sc: 'D'}
+      ]},
+      {title: 'Relationships and friends', note: 'Some of these are personal. Answer honestly — your answers stay on this device unless you choose to share your result.', items: [
+        {id: 'E1', t: 'Problems in a relationship take up most of my thoughts', type: 'freq', sc: 'E'},
+        {id: 'E2', t: 'A breakup or rejection is still affecting my studies or sleep', type: 'freq', sc: 'E'},
+        {id: 'E3', t: 'Someone I am close to controls who I meet, checks my phone or puts me down', type: 'freq', sc: 'E'},
+        {id: 'E4', t: 'I feel pressured into physical closeness I am not comfortable with', type: 'freq', sc: 'E'},
+        {id: 'F1', t: 'I go along with things I do not want to do, to fit in with friends', type: 'freq', sc: 'F'},
+        {id: 'F2', t: 'I am offered alcohol, vapes or drugs at parties or in the hostel', type: 'freq', sc: 'F'},
+        {id: 'F3', t: 'I spend more than I can afford to keep up with friends', type: 'freq', sc: 'F'},
+        {id: 'F4', t: 'I can say no to friends when something feels wrong', type: 'agree', sc: 'F', rev: true},
+        {id: 'P1', t: 'There is no one I can call when I feel low', type: 'freq'}
+      ]},
+      {title: 'Your course and future', items: [
+        {id: 'G1', t: 'I believe my course will lead to a good future', type: 'agree', sc: 'G', rev: true},
+        {id: 'G2', t: 'I worry about placements, jobs or getting into higher studies', type: 'freq', sc: 'G'},
+        {id: 'G3', t: 'I feel I chose the wrong course', type: 'agree', sc: 'G'},
+        {id: 'G4', t: 'I have a clear idea of what I want to do after college', type: 'agree', sc: 'G', rev: true}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.D1 > 0, title: 'Ragging is a crime — you can report it safely', body: 'Call the UGC National Anti-Ragging Helpline <a href="tel:18001805522">1800-180-5522</a> (free, 24×7) or complain on antiragging.in. Your identity can be kept confidential. Save messages and note dates and names.'},
+      {when: a => a.E3 > 0 || a.E4 > 0, title: 'You deserve a relationship that feels safe', body: 'Control, phone-checking, put-downs or pressure for physical closeness are warning signs. Talk to someone you trust. Women Helpline <a href="tel:181">181</a>; your college\'s Internal Committee handles harassment complaints confidentially.'},
+      {when: a => a.D4 >= 3, title: 'Feeling unsafe needs action', body: 'Tell your warden or college authorities which place feels unsafe. In an emergency call <a href="tel:112">112</a>.'}
+    ],
+    tracker: ['Went to every class', 'Talked to someone new', 'Called home', '30 minutes of exercise', '7+ hours of sleep'],
+    plans: {
+      low: ['You are settling in well — keep building on your friendships and clubs.', 'Try one new activity each semester.', 'Retake next semester.'],
+      mild: ['21-day Settle-In plan: join one club or society and attend three times.', 'Form a study group for your toughest subject.', 'One fixed call home each week.', 'Visit the campus counsellor once, just to know them.', 'Retake in 4–6 weeks.'],
+      mod: ['Start the 21-day Settle-In plan above.', 'Book BMA coaching (paid) on social confidence, relationships or study skills.', 'If you feel you chose the wrong course, take Career Compass.', 'Retake in 4 weeks.'],
+      high: ['Please talk to someone this week — the campus counsellor or a paid BMA counsellor session.', 'If ragging or harassment is involved, use the helplines above — you can stay anonymous.', 'Share how you feel with your family; a guided family conversation can help.', 'Retake after 4 weeks of support.']
+    },
+    resources: [['Helpline', 'UGC Anti-Ragging Helpline 1800-180-5522 (free, 24×7)', 'Confidential complaints about ragging.'], ['Helpline', 'Women Helpline 181', 'For harassment, abuse or feeling unsafe.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'For loneliness, stress or low mood.'], ['BMA', 'Career Compass', 'If you feel you are in the wrong course.'], ['Book', 'Lost Connections — Johann Hari', 'Why we feel lonely, and how to reconnect.']],
+    routes: [['digital', 'Late-night scrolling and comparison often grow in hostels.'], ['habits', 'If parties and peer pressure involve alcohol, vapes or betting.']]
+  },
+
+  workplace: {
+    title: 'Workplace Stress Check', short: 'Workplace Stress', color: '#ea580c', ages: 'Ages 21–28', mins: 9, youth: true,
+    pitch: 'First job feeling heavy? Measure burnout, workload, fairness, your manager and team, harassment, work–life boundary and meaning — out of 100, with a recharge plan.',
+    minorAge: [], pair: ['A2', 'P1'],
+    dims: {
+      A: {n: 'Burnout and exhaustion', about: 'End-of-day and morning exhaustion, constant tiredness, no energy left, emotional drain', tip: 'Protect sleep and one full day off a week. Burnout is a signal to change the load, not to try harder.'},
+      B: {n: 'Workload and hours', about: 'Too much work, late nights, unpaid extra hours, unrealistic deadlines', tip: 'List your tasks and ask your manager to rank them — then say which one will move if a new task comes.'},
+      C: {n: 'Recognition and fairness', about: 'Appreciation, fair pay, fair appraisals, giving more than you get', tip: 'Keep a weekly "wins" list with numbers — it makes your appraisal conversation much easier.'},
+      D: {n: 'Manager and team climate', about: 'Safe to speak up, micromanagement, team help, fear of taking leave', tip: 'Ask for a 15-minute weekly check-in with your manager to agree priorities and feedback.'},
+      E: {n: 'Bullying and harassment', about: 'Humiliation, exclusion, sexual harassment, discrimination', tip: 'Write down dates, words and witnesses. Harassment is never part of the job.'},
+      F: {n: 'Work–life boundary', about: 'After-hours messages, lost family time, work on holidays, switching off', tip: 'Set a daily shutdown time: write tomorrow\'s top 3 tasks, then turn off work notifications.'},
+      G: {n: 'Engagement and meaning', about: 'Energy at work, meaning, growth', tip: 'Find one task each week that uses your strengths, and ask for more of that kind of work.'}
+    },
+    sections: [
+      {title: 'About you', note: 'These do not change your score. They help us tailor your plan.', items: [
+        AGE_Q(['21–22', '23–25', '26–28']),
+        {id: 'SECTOR', t: 'Your sector', type: 'choice', opts: ['IT or BPO', 'Finance or banking', 'Healthcare', 'Teaching', 'Sales or marketing', 'Government', 'Startup', 'Gig or delivery', 'Other']},
+        {id: 'HRS', t: 'Average working hours a week', type: 'choice', opts: ['Under 40', '40–48', '49–55', '56–65', 'Over 65']},
+        {id: 'QUIT', t: 'Are you thinking of quitting?', type: 'choice', opts: ['No', 'Sometimes', 'Yes, seriously']}
+      ]},
+      {title: 'Energy and workload — in the last 2 weeks…', items: [
+        {id: 'A1', t: 'I feel worn out at the end of the working day', type: 'freq', sc: 'A'},
+        {id: 'A2', t: 'I feel exhausted in the morning at the thought of another day at work', type: 'freq', sc: 'A'},
+        {id: 'A3', t: 'Every working hour feels tiring', type: 'freq', sc: 'A'},
+        {id: 'A4', t: 'I have enough energy left for family and friends after work', type: 'freq', sc: 'A', rev: true},
+        {id: 'A5', t: 'I feel emotionally drained by my work', type: 'freq', sc: 'A'},
+        {id: 'B1', t: 'I have more work than I can finish in normal hours', type: 'freq', sc: 'B'},
+        {id: 'B2', t: 'I work late nights or weekends to keep up', type: 'freq', sc: 'B'},
+        {id: 'B3', t: 'I work more unpaid extra hours than I would like', type: 'freq', sc: 'B'},
+        {id: 'B4', t: 'My deadlines are unrealistic', type: 'freq', sc: 'B'}
+      ]},
+      {title: 'Fairness, your manager and team', items: [
+        {id: 'C1', t: 'My effort is recognised and appreciated', type: 'freq', sc: 'C', rev: true},
+        {id: 'C2', t: 'My pay is fair for the work I do', type: 'agree', sc: 'C', rev: true},
+        {id: 'C3', t: 'Promotions and appraisals at my workplace are fair', type: 'agree', sc: 'C', rev: true},
+        {id: 'C4', t: 'I put in far more than I get back', type: 'agree', sc: 'C'},
+        {id: 'D1', t: 'I can raise a problem or admit a mistake without fear of punishment', type: 'agree', sc: 'D', rev: true},
+        {id: 'D2', t: 'My manager micromanages me or criticises me in front of others', type: 'freq', sc: 'D'},
+        ATTN,
+        {id: 'D3', t: 'My team helps me when I am stuck', type: 'freq', sc: 'D', rev: true},
+        {id: 'D4', t: 'I cannot take leave, even when unwell, without upsetting my manager', type: 'agree', sc: 'D'}
+      ]},
+      {title: 'Respect at work and your boundaries', note: 'Some of these are hard questions. Your answers stay on this device unless you choose to share your result.', items: [
+        {id: 'E1', t: 'I have been shouted at, insulted or humiliated at work', type: 'freq', sc: 'E'},
+        {id: 'E2', t: 'I have been ignored, left out or given pointless work on purpose', type: 'freq', sc: 'E'},
+        {id: 'E3', t: 'I have faced unwanted comments, messages or touch of a sexual nature at work', type: 'freq', sc: 'E'},
+        {id: 'E4', t: 'I have been treated unfairly because of my gender, caste, religion, region or background', type: 'freq', sc: 'E'},
+        {id: 'F1', t: 'Work messages and calls reach me after working hours', type: 'freq', sc: 'F'},
+        {id: 'F2', t: 'Work stops me from spending time with family or friends', type: 'freq', sc: 'F'},
+        {id: 'F3', t: 'I think about work problems even on holidays', type: 'freq', sc: 'F'},
+        {id: 'F4', t: 'I can switch off from work at a fixed time', type: 'freq', sc: 'F', rev: true}
+      ]},
+      {title: 'Meaning and growth', items: [
+        {id: 'G1', t: 'I feel full of energy when I am working', type: 'freq', sc: 'G', rev: true},
+        {id: 'G2', t: 'I find my work meaningful', type: 'agree', sc: 'G', rev: true},
+        {id: 'G3', t: 'I can see myself growing in this job over the next year', type: 'agree', sc: 'G', rev: true},
+        {id: 'P1', t: 'I dread going to work in the morning', type: 'freq'}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.E3 > 0, title: 'Sexual harassment at work is illegal', body: 'Under the POSH Act 2013 your employer must have an Internal Committee to hear complaints confidentially. You can also complain on the government\'s SHe-Box portal (shebox.wcd.gov.in) or call Women Helpline <a href="tel:181">181</a>. Note dates, messages and witnesses.'},
+      {when: a => a.E1 >= 3, title: 'Being shouted at or humiliated is not normal', body: 'Write down what happened, when and who saw it. Speak to HR or a senior you trust. A paid BMA counsellor session can help you plan your next step.'}
+    ],
+    tracker: ['Logged off on time', 'Took a real lunch break', 'No work messages after 9 pm', '30-minute walk', '7+ hours of sleep'],
+    plans: {
+      low: ['Your work set-up is healthy — keep your recovery habits.', 'Protect your weekends and leave.', 'Retake every 6 months or after a big change at work.'],
+      mild: ['21-day Recharge plan: a daily shutdown ritual at a fixed time.', 'Practise one polite "no" or "not this week" sentence.', 'Take 5-minute breaks every 90 minutes, away from screens.', 'Same sleep and wake time all week.', 'Retake in 4–6 weeks.'],
+      mod: ['Start the 21-day Recharge plan above.', 'Book BMA coaching (paid) on boundaries and talking to your manager.', 'Check whether the job itself fits you with the Career Change Check.', 'Retake in 4 weeks.'],
+      high: ['Please book a paid BMA counsellor session this week, and see a doctor if sleep or health are affected.', 'Use your company\'s employee assistance programme if there is one.', 'Consider medical leave if you need it — your health comes first.', 'Make a plan for change: a talk with your manager, a team move, or a new job.']
+    },
+    resources: [['Portal', 'SHe-Box (Ministry of Women and Child Development)', 'Online complaints about sexual harassment at work.'], ['Helpline', 'Women Helpline 181', 'Support for harassment or abuse.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'For burnout, stress or low mood.'], ['Book', 'Burnout — Emily and Amelia Nagoski', 'Why stress builds up and how to release it.'], ['Book', 'Set Boundaries, Find Peace — Nedra Glover Tawwab', 'Saying no without guilt.']],
+    routes: [['shift', 'If the job itself no longer fits you.'], ['balance', 'For mental noise, energy and recovery.']]
+  },
+
+  money: {
+    title: 'Money Smarts Check', short: 'Money Smarts', color: '#16a34a', ages: 'Ages 18–28', mins: 9, youth: true,
+    pitch: 'Measure money stress and risky money habits — overspending, loan apps, scams, betting and quick-rich trading — plus a short money quiz. Score out of 100 with a money reset plan.',
+    minorAge: [], pair: ['B1', 'P1'],
+    dims: {
+      A: {n: 'Money stress', about: 'Month-end worry, effect on sleep or work, pressure to support family, sense of control', tip: 'Write down every rupee coming in and going out for one month — clarity reduces worry.'},
+      B: {n: 'Spending control', about: 'Impulse buys, overspending on delivery and shopping, lifestyle pressure, tracking', tip: 'Use a 24-hour rule: wait a day before any non-essential purchase over ₹500.'},
+      C: {n: 'Borrowing and debt', about: 'Buy-now-pay-later and EMIs, instant loan apps, missed payments, borrowing to get by', tip: 'List every loan and EMI, then pay off the most expensive one first. Never take loans from unknown apps.'},
+      D: {n: 'Saving and planning', about: 'Regular saving, emergency fund, budget, investment basics', tip: 'Set up an automatic transfer of even ₹500 to savings on salary or stipend day.'},
+      E: {n: 'Scam exposure', about: 'Easy-money offers, OTP or PIN shared, fake job or task fees, checking links', tip: 'Never share an OTP or PIN, never pay to get a job, and never scan a QR code to receive money.'},
+      F: {n: 'Betting and quick-money risk', about: 'Betting, chasing losses, quick-rich trading, borrowing to bet', tip: 'Delete betting apps, and remember: most people who trade futures and options lose money.'},
+      G: {n: 'Money knowledge', about: 'Interest, inflation and spreading risk (quiz)', tip: 'Learn the basics of compounding, inflation and diversification — 10 minutes a week is enough.'}
+    },
+    sections: [
+      {title: 'About you', note: 'These do not change your score. They help us tailor your plan.', items: [
+        AGE_Q(['18–21', '22–25', '26–28']),
+        {id: 'INC', t: 'Your main income', type: 'choice', opts: ['Pocket money', 'Stipend or part-time work', 'Salary', 'Business or freelance', 'No income now']},
+        {id: 'DEP', t: 'Does anyone depend on your income?', type: 'choice', opts: ['No', 'Yes, partly', 'Yes, mostly']}
+      ]},
+      {title: 'Money stress and spending — in the last 3 months…', items: [
+        {id: 'A1', t: 'I worry whether my money will last till the end of the month', type: 'freq', sc: 'A'},
+        {id: 'A2', t: 'Money worries affect my sleep, studies or work', type: 'freq', sc: 'A'},
+        {id: 'A3', t: 'I feel pressure to send money home or support my family', type: 'freq', sc: 'A'},
+        {id: 'A4', t: 'I feel in control of my money', type: 'agree', sc: 'A', rev: true},
+        {id: 'B1', t: 'I buy things on impulse and regret it later', type: 'freq', sc: 'B'},
+        {id: 'B2', t: 'I spend more than I planned on food delivery, shopping or outings', type: 'freq', sc: 'B'},
+        {id: 'B3', t: 'I feel pressure to keep up with friends\' phones, clothes or trips', type: 'freq', sc: 'B'},
+        {id: 'B4', t: 'I track where my money goes each month', type: 'freq', sc: 'B', rev: true}
+      ]},
+      {title: 'Borrowing and saving', items: [
+        {id: 'C1', t: 'I use buy-now-pay-later, a credit card or EMIs for things I cannot afford right now', type: 'freq', sc: 'C'},
+        {id: 'C2', t: 'I have taken a loan from an instant loan app', type: 'freq', sc: 'C'},
+        {id: 'C3', t: 'I have missed or delayed a repayment or EMI', type: 'freq', sc: 'C'},
+        {id: 'C4', t: 'I borrow from friends or family to get through the month', type: 'freq', sc: 'C'},
+        {id: 'D1', t: 'I save some money every month, even a small amount', type: 'freq', sc: 'D', rev: true},
+        ATTN,
+        {id: 'D2', t: 'I have money kept aside for an emergency', type: 'agree', sc: 'D', rev: true},
+        {id: 'D3', t: 'I follow a monthly budget', type: 'agree', sc: 'D', rev: true},
+        {id: 'D4', t: 'I understand basic savings options such as fixed deposits, mutual funds or PPF', type: 'agree', sc: 'D', rev: true}
+      ]},
+      {title: 'Scams, betting and trading — in the last 3 months…', items: [
+        {id: 'E1', t: 'I get calls or messages offering easy money, jobs or prizes', type: 'freq', sc: 'E'},
+        {id: 'E2', t: 'I have shared an OTP, PIN or password with someone and lost money', type: 'freq', sc: 'E'},
+        {id: 'E3', t: 'I have paid a fee for a job, task or investment offer that turned out to be fake', type: 'freq', sc: 'E'},
+        {id: 'E4', t: 'I check before clicking links or scanning QR codes from people I do not know', type: 'freq', sc: 'E', rev: true},
+        {id: 'F1', t: 'I have bet money on cricket, fantasy games or online apps', type: 'freq', sc: 'F'},
+        {id: 'F2', t: 'I have tried to win back lost money by betting more', type: 'freq', sc: 'F'},
+        {id: 'F3', t: 'I have traded stocks, futures and options or crypto hoping to get rich quickly', type: 'freq', sc: 'F'},
+        {id: 'F4', t: 'I have borrowed money or sold something to bet or trade', type: 'freq', sc: 'F'},
+        {id: 'P1', t: 'I buy things I did not plan to buy', type: 'freq'}
+      ]},
+      {title: 'Quick money quiz', note: 'Three short questions. Choose "Don\'t know" if you are not sure — that is fine.', items: [
+        {id: 'G1', t: 'You put ₹1,000 in a savings account at 5% interest a year and never withdraw. After 3 years you will have…', type: 'choice', sc: 'G', opts: ['More than ₹1,150', 'Exactly ₹1,150', 'Less than ₹1,150', 'Don\'t know'], vals: [0, 4, 4, 4]},
+        {id: 'G2', t: 'Prices rise by 6% a year and your savings earn 4%. After a year, your savings will buy…', type: 'choice', sc: 'G', opts: ['More than today', 'The same as today', 'Less than today', 'Don\'t know'], vals: [4, 4, 0, 4]},
+        {id: 'G3', t: 'Putting all your money in one company\'s shares is safer than spreading it across many investments, such as a mutual fund.', type: 'choice', sc: 'G', opts: ['True', 'False', 'Don\'t know'], vals: [4, 0, 4]}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.F4 > 0, title: 'Borrowing to bet or trade is a danger sign', body: 'Losses grow fast when you borrow to win them back. Delete betting and trading apps for now, ask your bank to block gambling payments, and talk to someone you trust. A paid BMA counsellor session can help you plan repayment.'},
+      {when: a => a.C2 > 0, title: 'Be careful with instant loan apps', body: 'Many loan apps are illegal and harass borrowers. Borrow only from banks or RBI-registered lenders. Report illegal lenders on RBI\'s Sachet portal (sachet.rbi.org.in) and harassment on <a href="tel:1930">1930</a>.'},
+      {when: a => a.E2 > 0 || a.E3 > 0, title: 'If you lost money to a scam, report it fast', body: 'Call the cyber-crime helpline <a href="tel:1930">1930</a> or report on cybercrime.gov.in as soon as possible — quick reports give the best chance of freezing the money.'}
+    ],
+    extra: (a) => { const right = [a.G1 === 0, a.G2 === 2, a.G3 === 1].filter(Boolean).length; return `<section class="card"><h3>Your money quiz</h3><p>You got <b>${right} out of 3</b> right.</p><ul><li>₹1,000 at 5% for 3 years grows to about <b>₹1,158</b> — interest earns interest (compounding).</li><li>If prices rise faster than your savings grow, your money buys <b>less</b> — that is inflation.</li><li>Spreading money across many investments is <b>safer</b> than putting it all in one share.</li></ul></section>`; },
+    tracker: ['Tracked every rupee today', 'No impulse buy', 'No food delivery today', 'Saved something today', 'No betting today'],
+    plans: {
+      low: ['You handle money well — start learning to invest (mutual funds, PPF).', 'Build an emergency fund of 3–6 months of expenses.', 'Review your finances once a year.'],
+      mild: ['21-day Money Reset: track every rupee in a notebook or app.', 'Make a 50-30-20 budget: needs 50%, wants 30%, savings 20%.', 'Start an emergency fund, even ₹500 a month.', 'Cancel subscriptions you do not use.', 'Retake in 4–6 weeks.'],
+      mod: ['Start the 21-day Money Reset above.', 'Book a BMA money-coaching session (paid) for a debt payoff plan.', 'Have an honest money conversation with your family about expectations.', 'Retake in 4 weeks.'],
+      high: ['Please talk to someone this week — a paid BMA counsellor session, or a trusted family member.', 'Stop all betting and trading; block the apps.', 'List every debt and contact lenders about a repayment plan before payments are missed.', 'Report any scam losses on 1930.']
+    },
+    resources: [['Helpline', 'Cyber-crime helpline 1930 · cybercrime.gov.in', 'Report scams and online fraud quickly.'], ['Portal', 'RBI Sachet portal', 'Report illegal lenders and deposit schemes.'], ['Learning', 'SEBI investor education and NCFE', 'Free, trustworthy money basics.'], ['Book', 'Let\'s Talk Money — Monika Halan', 'Simple personal finance for Indians.'], ['Book', 'The Psychology of Money — Morgan Housel', 'Why money decisions are about behaviour.']],
+    routes: [['habits', 'If betting has become hard to control.'], ['jobready', 'If money stress comes from job hunting.']]
+  },
+
+  family: {
+    title: 'Family & Expectations Check', short: 'Family & Expectations', color: '#9333ea', ages: 'Ages 16–28', mins: 9, youth: true,
+    pitch: 'Caught between your own choices and your family\'s expectations? Measure career pressure, conflict, freedom, communication, marriage pressure, guilt and gender roles — out of 100, with a bridge plan.',
+    minorAge: [0], pair: ['C1', 'P1'],
+    dims: {
+      A: {n: 'Career and study expectations', about: '"Respectable" careers, never good enough, comparison with cousins, support for an unusual path', tip: 'Bring evidence to career talks — a Career Compass report helps parents see your strengths objectively.'},
+      B: {n: 'Family conflict', about: 'Upset after arguments, topics of disagreement, shouting or silent treatment, generation gap', tip: 'Pick calm times for hard talks, never in the middle of an argument or late at night.'},
+      C: {n: 'Autonomy and control', about: 'Decisions made for you, hiding your life, phone and location checks, freedom to learn from mistakes', tip: 'Ask for freedom in small steps and show responsibility with each — trust grows step by step.'},
+      D: {n: 'Communication openness', about: 'Someone to talk to, being heard, safe disagreement, talking about feelings', tip: 'Use "I feel… when… I need…" sentences — they lower defensiveness on both sides.'},
+      E: {n: 'Marriage and relationship pressure', about: 'Pressure to marry, family say in partner, fear of non-acceptance, tension', tip: 'Agree on a timeline you can both live with, and involve an elder who understands you.'},
+      F: {n: 'Duty and guilt', about: 'Guilt for your own wishes, responsibility for family reputation, sacrificing dreams', tip: 'Caring for your family and following your dreams are not opposites — look for paths that honour both.'},
+      G: {n: 'Gender-role pressure', about: 'Different rules by gender, limits on career after marriage, "be the earner, hide feelings"', tip: 'Talk to family members who support you, and find role models who live the life you want.'}
+    },
+    sections: [
+      {title: 'About you', note: 'These do not change your score. They help us tailor your plan.', items: [
+        AGE_Q(['16–17', '18–19', '20–22', '23–25', '26–28']),
+        {id: 'FTYPE', t: 'Your family', type: 'choice', opts: ['Joint family', 'Nuclear family', 'Single parent', 'Other']},
+        {id: 'LIVE', t: 'Do you live with your family?', type: 'choice', opts: ['Yes', 'No, away for studies or work']}
+      ]},
+      {title: 'Expectations and conflict', items: [
+        {id: 'A1', t: 'My parents expect me to choose a career they see as respectable (doctor, engineer, government job)', type: 'agree', sc: 'A'},
+        {id: 'A2', t: 'I feel I can never do well enough to satisfy my family', type: 'agree', sc: 'A'},
+        {id: 'A3', t: 'My marks or salary are compared with my siblings\', cousins\' or neighbours\' children\'s', type: 'freq', sc: 'A'},
+        {id: 'A4', t: 'My family supports the course or career I want, even if it is unusual', type: 'agree', sc: 'A', rev: true},
+        {id: 'B1', t: 'Arguments at home leave me upset for hours', type: 'freq', sc: 'B'},
+        {id: 'B2', t: 'My parents and I disagree about my career, friends, clothes or phone use', type: 'freq', sc: 'B'},
+        {id: 'B3', t: 'Disagreements at home turn into shouting or the silent treatment', type: 'freq', sc: 'B'},
+        {id: 'B4', t: 'I feel my family does not understand the world my generation lives in', type: 'agree', sc: 'B'}
+      ]},
+      {title: 'Freedom and communication', items: [
+        {id: 'C1', t: 'My parents decide things for me that I should decide myself', type: 'freq', sc: 'C'},
+        {id: 'C2', t: 'I hide parts of my life (friends, relationships, plans) from my family to avoid trouble', type: 'freq', sc: 'C'},
+        {id: 'C3', t: 'My parents check my phone or track where I am more than I think is reasonable', type: 'freq', sc: 'C'},
+        {id: 'C4', t: 'I am allowed to make my own choices and learn from my mistakes', type: 'agree', sc: 'C', rev: true},
+        {id: 'D1', t: 'I can talk to at least one parent about things that really bother me', type: 'agree', sc: 'D', rev: true},
+        ATTN,
+        {id: 'D2', t: 'My family listens to my point of view before deciding', type: 'agree', sc: 'D', rev: true},
+        {id: 'D3', t: 'I can disagree with my parents respectfully without being punished', type: 'agree', sc: 'D', rev: true},
+        {id: 'D4', t: 'At home we talk openly about feelings, not only marks and money', type: 'agree', sc: 'D', rev: true}
+      ]},
+      {title: 'Marriage and relationships', when: a => a.AGE >= 2, items: [
+        {id: 'E1', t: 'My family pressures me to marry sooner than I want', type: 'freq', sc: 'E'},
+        {id: 'E2', t: 'My family expects a say in whom I date or marry', type: 'agree', sc: 'E'},
+        {id: 'E3', t: 'I fear my family will not accept the person I choose because of caste, religion or region', type: 'agree', sc: 'E'},
+        {id: 'E4', t: 'Talk of my marriage causes tension at home', type: 'freq', sc: 'E'}
+      ]},
+      {title: 'Duty, roles and support', items: [
+        {id: 'F1', t: 'I feel guilty when I put my own wishes before my family\'s', type: 'freq', sc: 'F'},
+        {id: 'F2', t: 'I feel responsible for my family\'s happiness and reputation', type: 'agree', sc: 'F'},
+        {id: 'F3', t: 'I feel I must give up my dreams to fulfil family duties', type: 'agree', sc: 'F'},
+        {id: 'F4', t: 'I want to care for my parents because I love them, not because I have to', type: 'agree', sc: 'F', rev: true},
+        {id: 'G1', t: 'Different rules apply to me because of my gender (going out, career, housework)', type: 'agree', sc: 'G'},
+        {id: 'G2', t: 'I am expected to give up or limit my career after marriage', type: 'agree', sc: 'G'},
+        {id: 'G3', t: 'I am expected to hide my feelings, or to be the main earner, because of my gender', type: 'agree', sc: 'G'},
+        {id: 'SU1', t: 'My family tries hard to help me', type: 'agree'},
+        {id: 'SU2', t: 'I get emotional support from my family when I need it', type: 'agree'},
+        {id: 'SU3', t: 'My family helps me with big decisions', type: 'agree'},
+        {id: 'P1', t: 'Important decisions about my life are made without asking me', type: 'freq'},
+        {id: 'HIT', t: 'Has anyone at home hit you, hurt you or threatened to hurt you?', type: 'choice', opts: ['No', 'Yes']}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.HIT === 1, title: 'You have a right to be safe at home', body: 'Being hit, hurt or threatened is never acceptable, even by family. Under 18: call CHILDLINE <a href="tel:1098">1098</a> (free, 24×7). Women Helpline <a href="tel:181">181</a>. In danger right now: <a href="tel:112">112</a>. Tell a teacher, relative or friend you trust.'}
+    ],
+    extra: (a) => { const v = Math.round(((+a.SU1 || 0) + (+a.SU2 || 0) + (+a.SU3 || 0)) / 12 * 100); return `<section class="card"><h3>Family support (a strength)</h3><p>Your family support score: <b>${v} out of 100</b> — higher means more support. ${v >= 67 ? 'You have real support at home. Use it: share your plans and worries early.' : v >= 40 ? 'Some support is there. Notice who in the family understands you best and talk to them first.' : 'Support at home feels low right now. Build support around you too — a teacher, mentor, relative, friends or a counsellor.'}</p><p class="bn">Shown beside your intensity score, not inside it.</p></section>`; },
+    plans: {
+      low: ['Your family relationships are on strong ground — keep the conversations going.', 'Share your plans early, before decisions are due.', 'Retake once a year.'],
+      mild: ['21-day Bridge plan: one calm 20-minute family talk each week.', 'Fill an "expectations map": what they expect, what you want, where they overlap.', 'Practise "I feel… when… I need…" sentences.', 'Retake in 4–6 weeks.'],
+      mod: ['Start the 21-day Bridge plan above.', 'Book a guided BMA family session (paid) — a neutral person helps both sides listen.', 'If career is the main issue, a Career Compass report brings evidence into the talk.', 'Ask your parents to take the Parenting Check.', 'Retake in 4 weeks.'],
+      high: ['Please talk to someone this week — a paid BMA counsellor session, or a teacher, relative or friend you trust.', 'If you are not safe at home, use the helplines shown above.', 'A guided family session can lower the temperature when talks keep breaking down.', 'Retake after 4 weeks of support.']
+    },
+    resources: [['Helpline', 'CHILDLINE 1098 (free, 24×7)', 'For anyone under 18 who needs help.'], ['Helpline', 'Women Helpline 181', 'For abuse, threats or forced marriage.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'For stress, guilt or low mood.'], ['BMA', 'Career Compass', 'Objective evidence for career conversations at home.'], ['Book', 'Difficult Conversations — Stone, Patton and Heen', 'How to discuss what matters most.']],
+    routes: [['compass', 'Evidence for career conversations with your parents.'], ['parent', 'A check your parents can take to understand you better.']]
+  },
+
   habits: {
     title: 'Habits Self-Check', short: 'Habits', color: '#0d9488', ages: 'Ages 14–28 · private', mins: 6, youth: true, zeroSkipped: true, noSend: true,
     pitch: 'A private, no-judgement check on tobacco, vaping, alcohol, drugs and betting. Nothing is sent anywhere. Get your risk out of 100, a cut-down plan and a free 30-day habit tracker.',
@@ -1853,7 +2160,7 @@ function home() {
         <h1>Clarity for <span class="rot" aria-live="polite">${roles[0]}</span><br>at every stage of life</h1>
         <p class="lead">Free self-checks with instant, practical plans — and a BMA counsellor whenever you want a human.</p>
         <div class="cta"><a class="btn amber" href="#/check">Start the 3-minute Life Check</a><a class="btn ghost" href="#explore">Explore by age ↓</a></div>
-        <ul class="stats"><li><b data-count="9">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>12–16</b><span>minutes each</span></li></ul></div>
+        <ul class="stats"><li><b data-count="13">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>12–16</b><span>minutes each</span></li></ul></div>
       <div class="orbit" aria-hidden="true"><div class="core">🧭</div>${['🌱', '🎯', '🌊', '🤝', '🚀', '🌅'].map((e, i) => `<span class="sat" style="--i:${i}">${e}</span>`).join('')}</div>
     </section>
 
@@ -1878,7 +2185,7 @@ function home() {
 
     <section class="sec sopaan"><p class="kicker">From Brain &amp; Mind Academy · Sopaan Hub</p><h2>One complete learning hub, one step at a time</h2><p class="lead">Preparation for international and Indian exams — online courses, live 1-to-1 classes, tests and parent reports, all in one place.</p><div class="sgrid"><div><b>🎥 Live 1-to-1 classes</b><span>Personal online classes with an expert teacher, at your pace.</span></div><div><b>📚 Complete online courses</b><span>Theory, worked examples and practice — step by step.</span></div><div><b>⏱️ Timed tests with score estimates</b><span>Real exam-style tests that predict your likely score.</span></div><div><b>📝 Homework and practice</b><span>Regular assignments to build speed and accuracy.</span></div><div><b>👨‍👩‍👧 Parent reports</b><span>Parents see progress, scores and what to work on next.</span></div><div><b>🪜 One step at a time</b><span>A clear learning path from basics to exam-ready.</span></div></div><div class="schips"><span>SAT</span><span>PSAT</span><span>ACT</span><span>IB Maths AA & AI (SL/HL)</span><span>AP Calculus & Statistics</span><span>IGCSE Maths</span><span>A Level Maths</span><span>CBSE Maths</span><span>JEE Main</span></div><div class="scta"><a class="btn amber" href="${SOPAAN}" target="_blank" rel="noopener">Try a free demo lesson</a><a class="btn ghost" href="${SOPAAN}" target="_blank" rel="noopener">Visit Sopaan Hub ↗</a></div></section>
 
-    <section class="sec soft"><p class="kicker">New · for ages 12–28</p><h2>Youth tools — measure it out of 100</h2><p class="lead">Built on internationally validated questionnaires, written for Indian students and young professionals. Each gives an intensity score out of 100, what is driving it, and a step-by-step plan.</p><div class="mods" id="ymods">${['digital', 'aspirant', 'jobready', 'habits'].map(modCard).join('')}</div><p class="center"><a class="btn ghost" href="#/tracker">🎁 Free gift: 30-day habit tracker calendar</a></p></section>
+    <section class="sec soft"><p class="kicker">New · for ages 12–28</p><h2>Youth tools — measure it out of 100</h2><p class="lead">Built on internationally validated questionnaires, written for Indian students and young professionals. Each gives an intensity score out of 100, what is driving it, and a step-by-step plan.</p><div class="mods" id="ymods">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'habits'].map(modCard).join('')}</div><p class="center"><a class="btn ghost" href="#/tracker">🎁 Free gift: 30-day habit tracker calendar</a></p></section>
 
     <section class="sec"><p class="kicker">All checks</p><h2>Choose a check</h2><div class="mods" id="mods">${['focus', 'parent', 'balance', 'shift', 'encore', 'early'].map(modCard).join('')}
       <a class="mod" data-mod="compass" href="${COMPASS.snapshot}" target="_blank" rel="noopener" style="--c:#1d4ed8"><span class="tag">Class 8 to college · 10 min</span><h3>Career Compass</h3><p>Stream selection, best-fit careers, entrance exams and colleges. Start with the free 10-minute Snapshot.</p><span class="go">Open Career Compass →</span></a></div></section>
@@ -1971,7 +2278,7 @@ function lifeCheck(step) {
     if (g) { const n = +g.dataset.go; if (n > 3) { location.hash = '#/check/result'; } else lifeCheck(n); }
   };
 }
-const AGE_OK = {habits: ['a14', 'a17', 'a19', 'a26'], digital: ['a11', 'a14', 'a17', 'a19', 'a26'], aspirant: ['a14', 'a17', 'a19', 'a26'], jobready: ['a19', 'a26'], focus: ['a11', 'a14', 'a17', 'a19'], early: ['a5'], balance: ['a19', 'a26', 'a41', 'a56'], shift: ['a19', 'a26', 'a41', 'a56'], encore: ['a56'], compass: ['a11', 'a14', 'a17', 'a19'], parent: ['a5', 'a11', 'a14', 'a17']};
+const AGE_OK = {college: ['a17', 'a19'], workplace: ['a19', 'a26'], money: ['a19', 'a26'], family: ['a14', 'a17', 'a19', 'a26'], habits: ['a14', 'a17', 'a19', 'a26'], digital: ['a11', 'a14', 'a17', 'a19', 'a26'], aspirant: ['a14', 'a17', 'a19', 'a26'], jobready: ['a19', 'a26'], focus: ['a11', 'a14', 'a17', 'a19'], early: ['a5'], balance: ['a19', 'a26', 'a41', 'a56'], shift: ['a19', 'a26', 'a41', 'a56'], encore: ['a56'], compass: ['a11', 'a14', 'a17', 'a19'], parent: ['a5', 'a11', 'a14', 'a17']};
 function lifeResult() {
   if (!lc.who || !lc.age) { location.hash = '#/check'; return; }
   const band = AGE_BANDS.find(a => a.id === lc.age), recs = [], seen = new Set();
