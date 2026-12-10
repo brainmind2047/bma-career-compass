@@ -9,4 +9,4 @@ window.BMA_FIREBASE = {
   appId: "1:913403802378:web:eb50e4f382bf564db980f3"
 };
 // Mobile OTP by SMS: set to true once the Phone provider is enabled in Firebase (Authentication → Sign-in method → Phone).
-window.BMA_PHONE_OTP = false;
+window.BMA_PHONE_OTP = true;

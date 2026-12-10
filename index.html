@@ -3218,16 +3218,23 @@ function loginPage() {
   const fail = e => { er.textContent = /popup|cancel/i.test(String(e && (e.code || e.message))) ? 'Sign-in was closed. Please try again.' : /invalid-verification|code/i.test(String(e && e.code)) ? 'That code is not right. Please check and try again.' : (e && e.message) || 'Something went wrong. Please try again.'; go.disabled = false; };
   document.getElementById('lgoogle').onclick = () => { er.textContent = ''; fb().then(a => a.signInWithPopup(new (window.firebase ? firebase.auth.GoogleAuthProvider : Object)())).then(r => signedIn(r.user, 'google'), fail); };
   document.getElementById('lguest').onclick = () => { store.set('user', {uid: 'G-' + rid(10), login: 'guest', verified: false}); location.hash = '#/profile'; };
+  const mobileOnly = mob => { const old = me() || {}; store.set('user', Object.assign(old.phone === mob ? old : {}, {uid: 'U-' + mob.slice(0, 2) + rid(8), login: 'mobile', verified: false, phone: mob})); location.hash = '#/profile'; };
+  const offerNoCode = (mob, e2) => {
+    const c = String(e2 && (e2.code || e2.message) || '');
+    if (/invalid-phone-number/.test(c)) return;
+    er.innerHTML = (/quota|too-many|billing|operation-not-allowed|captcha|network|internal/i.test(c) ? 'We could not send an SMS code right now.' : 'The code could not be sent.') + ' You can continue with your mobile number without a code, or use Google.';
+    if (!document.getElementById('lnocode')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.id = 'lnocode'; b.textContent = 'Continue without a code'; b.onclick = () => mobileOnly(mob); go.after(b); }
+  };
   document.getElementById('lphone').onsubmit = e => {
     e.preventDefault(); er.textContent = '';
     const mob = document.getElementById('lmob').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
     if (!/^[6-9]\d{9}$/.test(mob)) { er.textContent = 'Please enter a valid 10-digit mobile number.'; return; }
-    if (!OTP()) { const old = me() || {}; store.set('user', Object.assign(old.phone === mob ? old : {}, {uid: 'U-' + mob.slice(0, 2) + rid(8), login: 'mobile', verified: false, phone: mob})); location.hash = '#/profile'; return; }
+    if (!OTP()) { mobileOnly(mob); return; }
     go.disabled = true;
     if (!conf) {
       go.textContent = 'Sending…';
       fb().then(a => { const v = window.BMA_FB_MOCK ? null : new firebase.auth.RecaptchaVerifier('recap', {size: 'invisible'}); return a.signInWithPhoneNumber('+91' + mob, v); })
-        .then(c => { conf = c; document.getElementById('lotpbox').hidden = false; go.disabled = false; go.textContent = 'Verify and continue'; document.getElementById('lotp').focus(); }, e2 => { fail(e2); go.textContent = 'Send OTP'; });
+        .then(c => { conf = c; document.getElementById('lotpbox').hidden = false; go.disabled = false; go.textContent = 'Verify and continue'; document.getElementById('lotp').focus(); setTimeout(() => { if (location.hash.startsWith('#/login') && !document.getElementById('lnocode')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.id = 'lnocode'; b.textContent = 'Code not arriving? Continue without a code'; b.onclick = () => mobileOnly(mob); go.after(b); } }, 45000); }, e2 => { fail(e2); go.textContent = 'Send OTP'; offerNoCode(mob, e2); });
     } else {
       const code = document.getElementById('lotp').value.replace(/\D/g, '');
       if (code.length !== 6) { er.textContent = 'Please enter the 6-digit code.'; go.disabled = false; return; }
