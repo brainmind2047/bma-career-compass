@@ -151,6 +151,73 @@ details.act summary span{color:var(--mut);font-size:14px;font-weight:700;white-s
 .hday{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;padding:6px 2px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
 .hday small{font-size:11px;color:var(--mut)}.hday b{font-size:18px}.hday.v1{background:#dcfce7;border-color:#16a34a;color:#166534}.hday.v2{background:#fee2e2;border-color:#dc2626;color:#991b1b}.hday.fut{opacity:.45;cursor:default}
 @media(max-width:520px){.trkgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* ===== calm redesign (Dec 2026) ===== */
+.calm{--sage:#6b9080;--teal:#0f766e;--mist:light-dark(#eef7f4,#0f1f1c);--lav:light-dark(#f3f0ff,#1b1830)}
+.calm .sec.soft,.tabsec{background:var(--mist)}
+.btn.calmbtn{background:#0f766e;color:#fff;box-shadow:0 8px 22px rgba(15,118,110,.28)}.btn.calmbtn:hover{background:#115e59}
+.hero3{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;padding:clamp(28px,5vw,64px) max(4vw,18px) clamp(24px,4vw,48px);max-width:1200px;margin:0 auto}
+.hero3 .kicker{color:#0f766e}.hero3 h1{font-size:clamp(34px,5.2vw,58px);line-height:1.06;margin:.2em 0 .35em;letter-spacing:-.02em}.hero3 h1 span{color:#0f766e}
+.hero3 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut)}.trust{color:var(--mut);font-size:15px;margin-top:14px}
+.heroart{width:100%;height:auto;border-radius:36px;box-shadow:0 20px 50px rgba(15,118,110,.15)}
+@media(max-width:860px){.hero3{grid-template-columns:1fr}.h3r{order:-1;max-width:460px;margin:0 auto}}
+/* revolving circle */
+.orbsec{text-align:center}.orbsec h2{margin-bottom:8px}
+.orbwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center;max-width:1100px;margin:22px auto 0;text-align:left}
+.orb{--S:460px;--R:178px;--B:86px;position:relative;width:var(--S);height:var(--S);border-radius:50%;background:radial-gradient(circle,light-dark(#ffffff,#13231f) 0 34%,light-dark(#e6f4ef,#10201c) 35% 64%,light-dark(#f3f0ff,#18162b) 65%)}
+.orb::before{content:'';position:absolute;inset:calc(50% - var(--R));border:2px dashed light-dark(#b9dcd2,#2b4a42);border-radius:50%}
+.orbhub{position:absolute;inset:calc(50% - 78px);border-radius:50%;background:#0f766e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 30px rgba(15,118,110,.35);padding:10px}
+.orbhub span{font-size:30px}.orbhub b{font-size:17px;line-height:1.2}.orbhub small{opacity:.85;font-size:13px}
+.ring{position:absolute;inset:0;animation:orbspin 70s linear infinite}
+.oi{position:absolute;left:50%;top:50%;width:var(--B);height:var(--B);margin:calc(var(--B)/-2) 0 0 calc(var(--B)/-2);border-radius:50%;border:2px solid light-dark(#cfe7df,#2b4a42);background:var(--paper);color:var(--ink);cursor:pointer;padding:0;
+  transform:rotate(calc(360deg / var(--n) * var(--i))) translateY(calc(var(--R) * -1)) rotate(calc(-360deg / var(--n) * var(--i)));box-shadow:0 6px 16px rgba(15,23,42,.08);transition:box-shadow .2s,border-color .2s}
+.oii{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;animation:orbspin 70s linear infinite reverse}
+.oic{font-size:26px;line-height:1}.oil{font-size:11.5px;font-weight:800;line-height:1.15;margin-top:3px;padding:0 4px}
+.oi:hover,.oi:focus-visible,.oi.on{border-color:#0f766e;box-shadow:0 0 0 4px rgba(15,118,110,.18),0 8px 20px rgba(15,118,110,.2)}.oi.on{background:light-dark(#e6f4ef,#123029)}
+.orb.paused .ring,.orb.paused .oii,.orb.hover .ring,.orb.hover .oii,.orb:focus-within .ring,.orb:focus-within .oii,.orb.still .ring,.orb.still .oii{animation-play-state:paused}
+.orb.still .ring,.orb.still .oii{animation:none}
+@keyframes orbspin{to{transform:rotate(360deg)}}
+.orbout{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:0 10px 30px rgba(15,23,42,.06);min-height:220px}
+.orbout h3{font-size:20px;line-height:1.35;margin:.2em 0 .5em}
+@media(max-width:900px){.orbwrap{grid-template-columns:1fr;justify-items:center}.orbout{width:100%}}
+@media(max-width:520px){.orb{--S:330px;--R:128px;--B:64px}.orbhub{inset:calc(50% - 58px)}.orbhub span{font-size:22px}.orbhub b{font-size:14px}.orbhub small{font-size:11px}.oic{font-size:20px}.oil{font-size:9.5px}}
+@media(max-width:360px){.orb{--S:300px;--R:116px;--B:58px}}
+/* chips and tabs */
+.gchips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.gchip{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--c);text-decoration:none;color:var(--ink);min-width:200px;flex:1 1 200px;max-width:340px;transition:transform .15s,box-shadow .15s}
+.gchip:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08)}.gchip b{font-size:16px}.gchip span{font-size:13.5px;color:var(--mut)}
+.tabbar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;max-width:1100px;margin:0 auto}
+.tabb{flex:0 0 auto;font:inherit;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tabb.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.tabpanel{max-width:1100px;margin:10px auto 0;background:var(--paper);border-radius:24px;padding:22px clamp(16px,3vw,28px);border:1px solid var(--line)}
+.tabpanel .agebox{margin:0}
+/* team */
+.team{display:grid;gap:18px}.tm{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;padding:16px;border-radius:20px;background:var(--mist);border:1px solid var(--line)}
+.tm img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid var(--paper);box-shadow:0 8px 20px rgba(15,23,42,.12)}
+.tm h3{margin:4px 0 2px}.trole{color:#0f766e;font-weight:800;margin:0 0 4px}.tm details summary{cursor:pointer;font-weight:800;color:#0f766e}
+@media(max-width:560px){.tm{grid-template-columns:1fr;text-align:center}.tm img{margin:0 auto}.tm ul{text-align:left}}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gift2{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:20px;background:var(--lav);text-decoration:none;color:var(--ink);border:1px solid var(--line)}.gift2 span{font-size:30px}.gift2 small{color:var(--mut);font-size:14px}
+.calmfinal{text-align:center;background:linear-gradient(180deg,var(--mist),transparent)}
+.calmhead{background:linear-gradient(135deg,light-dark(#e6f4ef,#0f1f1c),light-dark(#f3f0ff,#18162b));border-radius:24px;padding:24px}
+/* tiers, steps, link maker */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 12px}.tiers>div{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}.tiers span{font-size:14.5px;color:var(--mut)}
+.t1{background:light-dark(#dcfce7,#12351f)}.t2{background:light-dark(#fef3c7,#3a2c0c)}.t3{background:light-dark(#fee2e2,#3b1414)}
+@media(max-width:640px){.tiers{grid-template-columns:1fr}}
+.steps3{display:grid;gap:10px;padding-left:22px}.steps3 li{display:grid;gap:2px}.steps3 span{color:var(--mut)}
+.linkgen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.linkgen label{display:grid;gap:4px;font-weight:700;font-size:14.5px}
+.linkgen input,.linkgen select{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:46px}
+@media(max-width:640px){.linkgen{grid-template-columns:1fr}}.linkout code{word-break:break-all;font-size:13.5px;background:var(--soft);padding:6px 8px;border-radius:8px;display:inline-block}
+.schoolnote{background:light-dark(#e6f4ef,#123029);color:light-dark(#115e59,#99f6e4);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14.5px}
+/* readiness + wheel + research */
+.stagec{border-left:5px solid #6b9080}.stages{display:flex;gap:6px;margin-top:8px}.stages span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;color:var(--mut)}.stages span.on{background:#0f766e;color:#fff}
+.wheelc{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;align-items:center;border-top:6px solid #0d9488}
+@media(max-width:700px){.wheelc{grid-template-columns:1fr;text-align:center}}
+.radar{width:100%;height:auto}.rring{fill:none;stroke:var(--line)}.raxis{stroke:var(--line)}.rarea{fill:rgba(13,148,136,.28);stroke:#0d9488;stroke-width:2.5}.rlab{font:700 11.5px Figtree,system-ui,sans-serif;fill:var(--ink)}
+.research{border-left:5px solid #7c3aed}
+.pdfwrap .rlab{fill:#0f1b2d}.pdfwrap .rring,.pdfwrap .raxis{stroke:#dfe6f0}
+.calm .kicker{color:#0f766e}.btn.calmbtn{border-color:#0f766e}
+#tabs{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -1593,6 +1660,116 @@ const YOUTH = {
     routes: [['compass', 'Evidence for career conversations with your parents.'], ['parent', 'A check your parents can take to understand you better.']]
   },
 
+
+  move: {
+    title: 'Move & Body Check', short: 'Move & Body', color: '#059669', ages: 'Ages 11–28', mins: 7, youth: true,
+    pitch: 'How active, rested and comfortable in your body are you? Measure movement, sitting time, sleep, food habits and body confidence — out of 100, with a gentle activity plan.',
+    minorAge: [0, 1], pair: ['A1', 'P1'], tracker: ['60 minutes of activity', 'Played a sport or danced', 'Walked or cycled somewhere', 'In bed on time', 'Drank enough water'],
+    dims: {
+      A: {n: 'Low activity', about: 'Daily movement, getting out of breath, strength activities, active travel', tip: 'Aim for some movement every day — WHO suggests about an hour a day for ages 5–17. Start with a 15-minute walk after dinner.'},
+      B: {n: 'Sitting and screens', about: 'Long sitting, screen hours, few movement breaks', tip: 'Stand up and stretch every 45 minutes while studying or working.'},
+      C: {n: 'Sleep', about: 'Hours, regular times, waking up rested', tip: 'Keep the same sleep and wake time every day, even on Sundays.'},
+      D: {n: 'Food and energy', about: 'Breakfast, regular meals, packaged snacks, water', tip: 'Never skip breakfast, and keep a water bottle with you.'},
+      E: {n: 'Body confidence', about: 'Enjoying movement, confidence trying sports, feeling judged about your body', tip: 'Choose movement you enjoy — dance, cricket, cycling, yoga. Enjoyment matters more than how you look.'}
+    },
+    sections: [
+      {title: 'About you', note: 'These do not change your score.', items: [
+        AGE_Q(['11–13', '14–17', '18–21', '22–25', '26–28']),
+        {id: 'SPORT', t: 'Do you play any sport or do regular exercise?', type: 'choice', opts: ['No', 'Sometimes', 'Yes, regularly']}
+      ]},
+      {title: 'Movement — in the last 2 weeks, how often…', items: [
+        {id: 'A1', t: 'I was physically active (walking, sport, dance, cycling, yoga) for an hour or more in a day', type: 'freq', sc: 'A', rev: true},
+        {id: 'A2', t: 'I did something that made me breathe hard and sweat', type: 'freq', sc: 'A', rev: true},
+        {id: 'A3', t: 'I did strength activities (push-ups, climbing, carrying, gym, surya namaskar)', type: 'freq', sc: 'A', rev: true},
+        {id: 'A4', t: 'I walked or cycled to school, college, work or the market', type: 'freq', sc: 'A', rev: true},
+        {id: 'B1', t: 'I sat for more than 2 hours at a stretch without moving', type: 'freq', sc: 'B'},
+        {id: 'B2', t: 'I spent more than 3 hours a day on screens outside study or work', type: 'freq', sc: 'B'},
+        {id: 'B3', t: 'I took short movement breaks while studying or working', type: 'freq', sc: 'B', rev: true},
+        ATTN
+      ]},
+      {title: 'Sleep, food and how you feel in your body', items: [
+        {id: 'C1', t: 'I slept enough to wake up feeling rested', type: 'freq', sc: 'C', rev: true},
+        {id: 'C2', t: 'I went to bed and woke up at about the same time each day', type: 'freq', sc: 'C', rev: true},
+        {id: 'C3', t: 'I felt sleepy or tired during the day', type: 'freq', sc: 'C'},
+        {id: 'D1', t: 'I ate breakfast', type: 'freq', sc: 'D', rev: true},
+        {id: 'D2', t: 'I had packaged snacks, sweets or soft drinks instead of a meal', type: 'freq', sc: 'D'},
+        {id: 'D3', t: 'I drank enough water through the day', type: 'freq', sc: 'D', rev: true},
+        {id: 'E1', t: 'I enjoy moving my body — sport, dance, play or exercise', type: 'agree', sc: 'E', rev: true},
+        {id: 'E2', t: 'I feel confident trying a new sport or physical activity', type: 'agree', sc: 'E', rev: true},
+        {id: 'E3', t: 'I avoid sport or exercise because I feel judged about my body', type: 'agree', sc: 'E'},
+        {id: 'E4', t: 'I skip meals or exercise a lot to change my weight or shape', type: 'freq'},
+        {id: 'P1', t: 'I was active for at least an hour on most days', type: 'freq', rev: true}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.E4 >= 3, title: 'Your relationship with food and your body matters', body: 'You said you often skip meals or exercise a lot to change your weight or shape. Please talk to someone you trust — a parent, doctor or counsellor. Tele-MANAS <a href="tel:14416">14416</a> (free, 24×7) can help you find support.'}
+    ],
+    plans: {
+      low: ['You move, sleep and eat well — keep it up.', 'Try one new activity this season to keep it fun.', 'Retake in 3 months.'],
+      mild: ['21-day Move Plan: a daily 15–20 minute walk, cycle or dance — at a fixed time.', 'Stand and stretch every 45 minutes while studying or working.', 'Same bedtime and wake time all week.', 'Breakfast every day, and a water bottle with you.', 'Use the free tracker below.'],
+      mod: ['Start the 21-day Move Plan above.', 'Find a movement buddy — a friend, sibling or parent — for 3 sessions a week.', 'Join a sport, yoga or dance class you enjoy.', 'Book BMA coaching (paid) if you want help building the habit.', 'Retake in 4 weeks.'],
+      high: ['Start very small: 10 minutes of walking a day this week, then add 5 minutes each week.', 'Get a health check-up with a doctor before intense exercise.', 'If body image or food worries are part of this, please talk to a doctor or counsellor.', 'Use the free tracker below to count every active day.']
+    },
+    resources: [['Guide', 'WHO guidelines on physical activity', 'About an hour a day for ages 5–17; at least 150 minutes a week for adults.'], ['Programme', 'Fit India Movement', 'Free activity ideas and challenges for schools and families.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'For stress, low mood, food or body worries.'], ['Book', 'Spark — John Ratey', 'How exercise improves learning, mood and focus.'], ['Book', 'Why We Sleep — Matthew Walker', 'Why sleep matters so much for young people.']],
+    routes: [['digital', 'Screens often take the place of movement and sleep.'], ['wheel', 'See your whole wellbeing in one picture.']]
+  },
+
+  wheel: {
+    title: 'Wellbeing Wheel', short: 'Wellbeing Wheel', color: '#0d9488', ages: 'Ages 12+', mins: 6, wheel: true,
+    pitch: 'A gentle, strengths-first check across the 8 areas of wellbeing — body, feelings, mind, people, learning, meaning, surroundings and money. See your wheel and where to begin.',
+    minorAge: [0], pair: ['B2', 'P1'],
+    dims: {
+      PHY: {n: 'Physical', icon: '🌿', about: 'Sleep, movement and food', go: ['move', 'habits']},
+      EMO: {n: 'Emotional', icon: '💗', about: 'Naming and calming feelings, positive days, bouncing back', go: ['balance', 'focus']},
+      PSY: {n: 'Mind and self', icon: '🧠', about: 'Self-worth, confidence in handling challenges, a calm mind', go: ['focus', 'aspirant']},
+      SOC: {n: 'Social', icon: '🤝', about: 'People to count on, belonging, getting along', go: ['college', 'family']},
+      INT: {n: 'Learning', icon: '📚', about: 'Curiosity, healthy challenge, time to think and create', go: ['focus', 'compass']},
+      SPI: {n: 'Meaning', icon: '🪷', about: 'Purpose, quiet reflection, living by your values', go: ['balance', 'encore']},
+      ENV: {n: 'Surroundings', icon: '🏡', about: 'Feeling safe, a calm space, time in nature', go: ['family', 'digital']},
+      FIN: {n: 'Money', icon: '🪙', about: 'Basic needs met, spending wisely, feeling secure', go: ['money']}
+    },
+    sections: [
+      {title: 'About you', note: 'There are no right or wrong answers. Think about the last 2 weeks.', items: [
+        AGE_Q(['12–17', '18–25', '26–40', '41–55', '56+'])
+      ]},
+      {title: 'Body, feelings and mind', items: [
+        {id: 'A1', t: 'I get enough sleep to feel rested', type: 'agree', sc: 'PHY'},
+        {id: 'A2', t: 'I move my body (walk, sport, yoga, dance) for at least 30 minutes on most days', type: 'agree', sc: 'PHY'},
+        {id: 'A3', t: 'I eat regular, healthy meals', type: 'agree', sc: 'PHY'},
+        {id: 'B1', t: 'I can name my feelings and calm myself when I am upset', type: 'agree', sc: 'EMO'},
+        {id: 'B2', t: 'I feel more positive than negative on most days', type: 'agree', sc: 'EMO'},
+        {id: 'B3', t: 'I bounce back after a bad day', type: 'agree', sc: 'EMO'},
+        {id: 'C1', t: 'I feel good about who I am', type: 'agree', sc: 'PSY'},
+        {id: 'C2', t: 'I believe I can handle the challenges in front of me', type: 'agree', sc: 'PSY'},
+        {id: 'C3', t: 'I can focus on what I am doing without my mind racing', type: 'agree', sc: 'PSY'}
+      ]},
+      {title: 'People, learning and meaning', items: [
+        {id: 'D1', t: 'I have people I can count on', type: 'agree', sc: 'SOC'},
+        {id: 'D2', t: 'I feel I belong — at home, school, college or work', type: 'agree', sc: 'SOC'},
+        {id: 'D3', t: 'I get along with most people around me', type: 'agree', sc: 'SOC'},
+        {id: 'E1', t: 'I enjoy learning new things', type: 'agree', sc: 'INT'},
+        {id: 'E2', t: 'My studies or work challenge me in a good way', type: 'agree', sc: 'INT'},
+        ATTN,
+        {id: 'E3', t: 'I make time to read, think or create', type: 'agree', sc: 'INT'},
+        {id: 'F1', t: 'I feel my life has meaning and direction', type: 'agree', sc: 'SPI'},
+        {id: 'F2', t: 'I take quiet time for prayer, meditation or reflection', type: 'agree', sc: 'SPI'},
+        {id: 'F3', t: 'I live by values that matter to me', type: 'agree', sc: 'SPI'}
+      ]},
+      {title: 'Surroundings and money', items: [
+        {id: 'G1', t: 'I feel safe at home and where I study or work', type: 'agree', sc: 'ENV'},
+        {id: 'G2', t: 'I have a calm space where I can rest or study', type: 'agree', sc: 'ENV'},
+        {id: 'G3', t: 'I spend some time in nature or fresh air each week', type: 'agree', sc: 'ENV'},
+        {id: 'H1', t: 'My basic needs are met without constant money worry', type: 'agree', sc: 'FIN'},
+        {id: 'H2', t: 'I spend money (or pocket money) wisely', type: 'agree', sc: 'FIN'},
+        {id: 'H3', t: 'I feel secure about money for the near future', type: 'agree', sc: 'FIN'},
+        {id: 'P1', t: 'Most days, I feel hopeful', type: 'agree'}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [], plans: {}, resources: [], routes: []
+  },
+
   habits: {
     title: 'Habits Self-Check', short: 'Habits', color: '#0d9488', ages: 'Ages 14–28 · private', mins: 6, youth: true, zeroSkipped: true, noSend: true,
     pitch: 'A private, no-judgement check on tobacco, vaping, alcohol, drugs and betting. Nothing is sent anywhere. Get your risk out of 100, a cut-down plan and a free 30-day habit tracker.',
@@ -1677,7 +1854,68 @@ const YOUTH = {
     routes: [['digital', 'Gaming and screens can work like any other habit.'], ['balance', 'If you use substances to cope with stress.']]
   }
 };
+
+// Readiness to change (Stages of Change, Prochaska and DiClemente) — added to every youth tool before the mood check.
+const STAGE_SECTION = {title: 'Your next step', note: 'There is no right answer. This helps us shape your plan to where you are right now.', items: [
+  {id: 'STAGE', t: 'Which sentence fits you best right now?', type: 'choice', opts: ['I am not ready to change anything yet', 'I am thinking about making a change', 'I am getting ready — I would like a plan', 'I have already started making changes', 'I have kept healthy changes going for months']}
+]};
+const STAGE_TXT = [
+  ['Not ready yet — and that is okay', 'No pressure. For now, just notice: when does this area feel hardest, and what does it cost you? Try one small experiment from the plan for 3 days and see how it feels.'],
+  ['Thinking about it', 'Write down two reasons to change and two reasons it feels hard. Then choose the single easiest step from the plan below.'],
+  ['Ready for a plan', 'Use the six steps: know your reason, name your need, set one goal, pick 2–3 steps from the plan, write it down, and review it every Sunday.'],
+  ['Already changing', 'Well done. Keep going with the plan below, use the tracker to count good days, and plan ahead for difficult days.'],
+  ['Keeping it going', 'Protect what works. Watch for old triggers, celebrate your progress, and consider helping a friend who is starting out.']
+];
+Object.keys(YOUTH).forEach(k => { const m = YOUTH[k]; if (m.youth) m.sections.splice(m.sections.length - 1, 0, STAGE_SECTION); });
 Object.assign(MODULES, YOUTH);
+
+// School Wellbeing Self-Evaluation (for principals / wellbeing leads). Framework: four key areas and a continuum of support
+// (support for all / some / few), adapted from the Irish Department of Education Wellbeing Policy Statement and Framework for Practice (2018–2023),
+// written in BMA's own words for Indian schools (NEP 2020 holistic development; CBSE health and wellness guidance).
+MODULES.schoolaudit = {
+  title: 'School Wellbeing Self-Evaluation', short: 'School Self-Evaluation', color: '#0f766e', ages: 'For principals and wellbeing leads', mins: 8, audit: true,
+  pitch: 'A 20-statement review of how your school supports student wellbeing across four key areas, with a score out of 100 for each area and a priority action plan.',
+  dims: {
+    CUL: {n: 'Culture and environment', about: 'Belonging and safety, anti-bullying, student voice, staff wellbeing', act: 'Run a short anonymous student belonging survey each term and share what you will change.'},
+    CUR: {n: 'Teaching and learning', about: 'Life-skills lessons, daily physical activity, balanced workload, encouraging assessment', act: 'Timetable one weekly life-skills or social-emotional learning period for every class.'},
+    POL: {n: 'Policy and planning', about: 'Written wellbeing and crisis policy, named lead and counsellor, yearly review, referral pathway', act: 'Write a one-page crisis and referral protocol and train every teacher on it.'},
+    REL: {n: 'Relationships and partnerships', about: 'Parents involved, teachers who listen and signpost, outside professionals, individual support plans', act: 'Hold a parent wellbeing workshop each term and list trusted outside professionals and helplines.'}
+  },
+  sections: [
+    {title: 'About your school', note: 'For the principal or wellbeing lead. Answer for the school as it is today.', items: [
+      {id: 'SIZE', t: 'Number of students', type: 'choice', opts: ['Under 300', '300–800', '800–1,500', 'Over 1,500']},
+      {id: 'BOARD', t: 'Board', type: 'choice', opts: ['CBSE', 'ICSE / ISC', 'State board', 'IB / Cambridge', 'Other']}
+    ]},
+    {title: 'Culture and environment — our school…', items: [
+      {id: 'C1', t: 'Is a place where students feel safe and that they belong', type: 'agree', sc: 'CUL'},
+      {id: 'C2', t: 'Has a clear, well-known process for reporting and stopping bullying (including cyberbullying)', type: 'agree', sc: 'CUL'},
+      {id: 'C3', t: 'Hears student voice (council, surveys, suggestion boxes) and acts on it', type: 'agree', sc: 'CUL'},
+      {id: 'C4', t: 'Looks after staff wellbeing, not only student wellbeing', type: 'agree', sc: 'CUL'},
+      {id: 'C5', t: 'Celebrates many kinds of success — sport, arts, kindness, effort — not only marks', type: 'agree', sc: 'CUL'}
+    ]},
+    {title: 'Teaching and learning — our school…', items: [
+      {id: 'T1', t: 'Gives every class regular life-skills or social-emotional learning lessons', type: 'agree', sc: 'CUR'},
+      {id: 'T2', t: 'Gives students physical activity every day (PE, sport, yoga, play)', type: 'agree', sc: 'CUR'},
+      {id: 'T3', t: 'Reviews homework, test and tuition load so students are not overloaded', type: 'agree', sc: 'CUR'},
+      {id: 'T4', t: 'Uses encouraging, fair assessment and avoids publicly ranking or shaming students', type: 'agree', sc: 'CUR'},
+      {id: 'T5', t: 'Teaches digital safety and healthy screen use', type: 'agree', sc: 'CUR'}
+    ]},
+    {title: 'Policy and planning — our school…', items: [
+      {id: 'P1', t: 'Has a written wellbeing and mental-health policy, including what to do in a crisis', type: 'agree', sc: 'POL'},
+      {id: 'P2', t: 'Has a named wellbeing lead and access to a trained counsellor', type: 'agree', sc: 'POL'},
+      {id: 'P3', t: 'Reviews student wellbeing data (surveys, attendance, referrals) at least once a year', type: 'agree', sc: 'POL'},
+      {id: 'P4', t: 'Has a clear pathway to refer students who need more support, inside and outside school', type: 'agree', sc: 'POL'},
+      {id: 'P5', t: 'Includes wellbeing goals in the school development plan', type: 'agree', sc: 'POL'}
+    ]},
+    {title: 'Relationships and partnerships — our school…', items: [
+      {id: 'R1', t: 'Involves parents through regular workshops or meetings about wellbeing', type: 'agree', sc: 'REL'},
+      {id: 'R2', t: 'Has teachers who know how to listen to a worried student and signpost them to help', type: 'agree', sc: 'REL'},
+      {id: 'R3', t: 'Works with outside professionals — counsellors, doctors, helplines, NGOs', type: 'agree', sc: 'REL'},
+      {id: 'R4', t: 'Makes individual support plans for students with more complex needs', type: 'agree', sc: 'REL'},
+      {id: 'R5', t: 'Builds links with the local community (alumni, local organisations, service projects)', type: 'agree', sc: 'REL'}
+    ]}
+  ]
+};
 
 </script>
 <script>
@@ -2042,6 +2280,7 @@ function youthResult(id, st) {
   html += card('Your score in each area', '<p class="bn">Higher = more difficulty. Bands: <span class="band yb-low">Low 0–24</span> <span class="band yb-mild">Mild 25–49</span> <span class="band yb-mod">Moderate 50–74</span> <span class="band yb-high">High 75–100</span></p>' + dimRows);
   if (r.drivers.length) html += card('What is driving your score most', '<p class="bn">Your strongest answers:</p>' + list(r.drivers.map(x => `"${esc(x.it.t)}" <span class="bn">— ${esc(m.dims[x.it.sc].n)}</span>`)));
   html += card('Strengths and focus areas', `<div class="sg"><div class="sgs"><h4>Strengths</h4>${low.length ? list(low.map(k => `<b>${esc(m.dims[k].n)}</b> — low difficulty`)) : '<p class="bn">No area is fully clear yet — that is common. Start with one step below.</p>'}</div><div class="sgg"><h4>Focus first on</h4>${top.length ? list(top.map(k => `<b>${esc(m.dims[k].n)}</b> — ${esc(m.dims[k].tip)}`)) : '<p class="bn">Nothing stands out — well done.</p>'}</div></div>`);
+  if (ans.STAGE != null && STAGE_TXT[ans.STAGE]) html += `<section class="card stagec"><p class="gift">Your readiness</p><h3>${esc(STAGE_TXT[ans.STAGE][0])}</h3><p>${esc(STAGE_TXT[ans.STAGE][1])}</p><div class="stages">${STAGE_TXT.map((x, i) => `<span class="${i === ans.STAGE ? 'on' : ''}">${i + 1}</span>`).join('')}</div></section>`;
   html += card('Your plan', `<p><b>${b[1]} band — next steps:</b></p><ol>${m.plans[b[2]].map(x => `<li>${esc(x)}</li>`).join('')}</ol>${b[2] === 'mod' || b[2] === 'high' || strong ? `<p><a class="btn amber" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I took the ' + m.title + ' (score ' + pct(r.index) + '/100) and would like to book a counsellor session.'))}">Book a BMA counsellor session (paid) on WhatsApp</a></p>` : ''}`);
   if (m.tracker) { trkPresets[id] = m.tracker; html += trackerCard(id, m.tracker); }
   if (m.extra) html += m.extra(ans, r, minor);
@@ -2129,10 +2368,103 @@ function trackerPage() {
   app.oninput = e => { trackerInput(e); };
 }
 
+
+// ---------------- Wellbeing Wheel (strengths-first, 8 dimensions) ----------------
+const WBANDS = [[75, 'Thriving', '#0d9488'], [50, 'Doing okay', '#65a30d'], [25, 'Needs care', '#d97706'], [0, 'Needs support', '#dc2626']];
+const wbandOf = v => WBANDS.find(b => v >= b[0]);
+function radar(dims, keys, m) {
+  const N = keys.length, cx = 160, cy = 160, R = 110, pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [cx + R * v / 100 * Math.cos(a), cy + R * v / 100 * Math.sin(a)]; };
+  const rings = [25, 50, 75, 100].map(v => `<polygon points="${keys.map((_, i) => pt(i, v).join(',')).join(' ')}" class="rring"/>`).join('');
+  const axes = keys.map((_, i) => `<line x1="${cx}" y1="${cy}" x2="${pt(i, 100)[0]}" y2="${pt(i, 100)[1]}" class="raxis"/>`).join('');
+  const poly = `<polygon points="${keys.map((k, i) => pt(i, Math.max(6, dims[k])).join(',')).join(' ')}" class="rarea"/>`;
+  const dots = keys.map((k, i) => { const [x, y] = pt(i, Math.max(6, dims[k])); return `<circle cx="${x}" cy="${y}" r="4.5" fill="${wbandOf(dims[k])[2]}"/>`; }).join('');
+  const labels = keys.map((k, i) => { const [x, y] = pt(i, 128); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" class="rlab">${m.dims[k].icon} ${esc(m.dims[k].n)}</text>`; }).join('');
+  return `<svg class="radar" viewBox="-30 0 380 330" role="img" aria-label="Wellbeing wheel: ${keys.map(k => m.dims[k].n + ' ' + pct(dims[k])).join(', ')}">${rings}${axes}${poly}${dots}${labels}</svg>`;
+}
+function wheelResult(id, st) {
+  const m = MODULES[id], ans = st.ans, sf = safety(ans), minor = (m.minorAge || []).includes(ans.AGE);
+  const dims = scaleScores(m, ans), keys = Object.keys(m.dims), index = keys.reduce((a, k) => a + dims[k], 0) / keys.length, b = wbandOf(index);
+  const phq = ['Q1', 'Q2', 'Q3', 'Q4'].reduce((a, k) => a + (+ans[k] || 0), 0);
+  const sorted = keys.slice().sort((x, y) => dims[y] - dims[x]), strong = sorted.slice(0, 3), care = sorted.slice().reverse().filter(k => dims[k] < 60).slice(0, 3);
+  let html = safetyCard(sf, minor);
+  if (phq >= 9 && !(sf && sf.concern)) html += `<section class="card safety"><h3>Your mood answers need attention</h3><p>Your mood check score is ${phq} out of 12. Please talk to a counsellor or doctor soon, and someone you trust today. Tele-MANAS <a href="tel:14416">14416</a> is free, 24×7.</p></section>`;
+  html += `<section class="card wheelc"><div class="wheelwrap">${radar(dims, keys, m)}</div><div><p class="kicker">Your overall wellbeing</p><h2 style="color:${b[2]}">${pct(index)} · ${b[1]}</h2><p>Longer spokes mean stronger wellbeing in that area. Every wheel has strong and softer areas — that is human. Start with one area, not all eight.</p></div></section>`;
+  html += card('Your wheel, area by area', '<p class="bn">Higher = stronger. <span class="band yb-low">Thriving 75+</span> <span class="band yb-mild">Doing okay 50–74</span> <span class="band yb-mod">Needs care 25–49</span> <span class="band yb-high">Needs support under 25</span></p>' +
+    sorted.map(k => { const v = dims[k], bb = wbandOf(v); return `<div class="prow"><div class="ph"><b>${m.dims[k].icon} ${esc(m.dims[k].n)}</b><span class="pnum">${pct(v)}</span></div><div class="bt"><i style="width:${Math.max(3, pct(v))}%;background:${bb[2]}"></i></div><p>${esc(m.dims[k].about)} · <b>${bb[1]}</b></p></div>`; }).join(''));
+  html += card('Your strengths', '<p>These are working for you. Lean on them when other areas feel hard.</p>' + list(strong.map(k => `<b>${m.dims[k].icon} ${esc(m.dims[k].n)}</b> — ${pct(dims[k])}`)));
+  const goCards = []; care.forEach(k => (m.dims[k].go || []).forEach(g => { if (!goCards.find(x => x[0] === g)) goCards.push([g, k]); }));
+  html += card('Where to begin', care.length ? `<p>Your softer areas: ${care.map(k => `<b>${esc(m.dims[k].n)}</b>`).join(', ')}. These checks look deeper and give you a plan:</p><div class="routes">${goCards.slice(0, 4).map(([g, k]) => { const ext = g === 'compass', href = ext ? COMPASS.snapshot : '#/m/' + g, nm = ext ? 'Career Compass (free Snapshot)' : MODULES[g].title; return `<a class="route" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${esc(nm)}</b><span>For your ${esc(m.dims[k].n.toLowerCase())} area</span></a>`; }).join('')}</div>` : '<p>All eight areas look steady. Keep doing what works, and retake the wheel every 3 months.</p>');
+  html += trackerCard(id, ['30 minutes of movement', '7+ hours of sleep', 'Called a friend or family member', '10 minutes of quiet time', 'Time outdoors']);
+  trkPresets[id] = ['30 minutes of movement', '7+ hours of sleep', 'Called a friend or family member', '10 minutes of quiet time', 'Time outdoors'];
+  html += card('Mood check (PHQ-4)', `<p>Your score: <b>${phq} out of 12</b> — ${phq >= 9 ? 'severe' : phq >= 6 ? 'moderate' : phq >= 3 ? 'mild' : 'in the normal range'}.</p><p class="bn">A short screening, not a diagnosis.</p>`);
+  html += card('About the Wellbeing Wheel', '<p class="bn">The eight areas are the dimensions most often used in wellbeing research (for example Norozi, 2023), including the physical, psychological, social and spiritual areas of the Indian 2P2S model (Barman). Questions are BMA\'s own wording. Screening and guidance, not diagnosis.</p>');
+  const tier = (sf && sf.concern) || phq >= 9 || index < 25 ? 'few' : index < 50 ? 'some' : 'all';
+  st.lastR = {index, dims, band: b[1], tier, phq, flag: (sf && sf.concern) || phq >= 9};
+  const hs = store.get('yhist-' + id, []), today = new Date().toISOString().slice(0, 10); if (!hs.length || hs[hs.length - 1].d !== today) hs.push({d: today, v: pct(index)}); else hs[hs.length - 1].v = pct(index); store.set('yhist-' + id, hs.slice(-12));
+  return {html, summary: m.title + ': ' + pct(index) + '/100 (' + b[1] + '). ' + keys.map(k => m.dims[k].n + ' ' + pct(dims[k])).join(', ') + '. PHQ-4 ' + phq + '/12.', safety: st.lastR.flag ? {concern: true} : sf, minor, research: st.lastR};
+}
+
+// ---------------- School self-evaluation report ----------------
+function auditResult(id, st) {
+  const m = MODULES[id], ans = st.ans, dims = scaleScores(m, ans), keys = Object.keys(m.dims), index = keys.reduce((a, k) => a + dims[k], 0) / keys.length, b = wbandOf(index);
+  const weak = keys.slice().sort((x, y) => dims[x] - dims[y]);
+  const lvl = v => v >= 75 ? 'Embedded' : v >= 50 ? 'Developing' : v >= 25 ? 'Emerging' : 'Starting';
+  let html = `<section class="card wheelc"><div class="wheelwrap">${radar(dims, keys, {dims: Object.fromEntries(keys.map(k => [k, {n: m.dims[k].n.split(' ')[0], icon: ''}]))})}</div><div><p class="kicker">School wellbeing practice</p><h2 style="color:${b[2]}">${pct(index)} out of 100 · ${lvl(index)}</h2><p>This reflects how fully wellbeing promotion is built into your school across the four key areas. Use it to choose one or two priorities for this year, then review again next year.</p></div></section>`;
+  html += card('Your four key areas', keys.map(k => { const v = dims[k], bb = wbandOf(v); return `<div class="prow"><div class="ph"><b>${esc(m.dims[k].n)}</b><span class="band yb-${v >= 75 ? 'low' : v >= 50 ? 'mild' : v >= 25 ? 'mod' : 'high'}">${lvl(v)}</span><span class="pnum">${pct(v)}</span></div><div class="bt"><i style="width:${Math.max(3, pct(v))}%;background:${bb[2]}"></i></div><p>${esc(m.dims[k].about)}.</p></div>`; }).join(''));
+  html += card('Your priority actions this year', '<ol>' + weak.slice(0, 2).map(k => `<li><b>${esc(m.dims[k].n)}:</b> ${esc(m.dims[k].act)}</li>`).join('') + '<li><b>Measure student wellbeing:</b> run BMA class surveys (Wellbeing Wheel and youth tools) with your school code to see support needs by class.</li></ol>');
+  html += card('A continuum of support', `<div class="tiers"><div class="t1"><b>Support for all</b><span>Whole-school culture, life-skills lessons, daily activity, parent workshops.</span></div><div class="t2"><b>Support for some</b><span>Early help for students at risk: small groups, mentoring, coaching.</span></div><div class="t3"><b>Support for a few</b><span>Individual plans and referral to counsellors or doctors for complex needs.</span></div></div><p class="bn">BMA class surveys sort students into these three tiers anonymously, so you can plan support without naming anyone.</p>`);
+  html += card('How BMA can help your school', `<p>Anonymous class surveys with a school report, teacher training to listen and signpost, parent workshops, and paid counselling for students who need more. <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, our school scored ' + pct(index) + '/100 on the School Wellbeing Self-Evaluation. We would like to discuss the school programme.'))}">Talk to BMA on WhatsApp</a> · <a href="#/schools">See the school programme</a></p>`);
+  html += card('About this self-evaluation', '<p class="bn">The four key areas and the continuum of support are adapted, in BMA\'s own words, from the Irish Department of Education\'s Wellbeing Policy Statement and Framework for Practice (2018–2023), and aligned with NEP 2020\'s focus on holistic development.</p>');
+  return {html, summary: m.title + ': ' + pct(index) + '/100. ' + keys.map(k => m.dims[k].n + ' ' + pct(dims[k])).join(', '), safety: null, minor: false};
+}
+
+// ---------------- anonymous research sharing ----------------
+function researchCard(id) {
+  const sch = store.get('school', null), sent = store.get('rsent-' + id, '') === new Date().toISOString().slice(0, 10);
+  return `<section class="card research"><h3>${sch && sch.sc ? 'Add your answers to your class survey' : 'Help us improve these tools'}</h3>
+    <p>${sch && sch.sc ? `Your school (${esc(sch.sc)}) will only see totals for your class — never your name or your own answers.` : 'Share your answers anonymously for research. No name, no phone number — just your answers and age group, used to check and improve BMA tools.'}</p>
+    ${sent ? '<p class="ok"><b>Thank you — shared anonymously.</b></p>' : `<label class="chk"><input type="checkbox" id="rcons"><span>I agree to share my answers anonymously.</span></label><label class="chk"><input type="checkbox" id="rpar"><span>I am 18 or older, or my parent/guardian agrees.</span></label><p class="err" id="rerr" role="alert"></p><button class="btn ghost" id="rshare">Share anonymously</button>`}</section>`;
+}
+function shareResearch(id, r, btn) {
+  const er = document.getElementById('rerr');
+  if (!document.getElementById('rcons').checked || !document.getElementById('rpar').checked) { er.textContent = 'Please tick both boxes to share.'; return; }
+  const m = MODULES[id], st = store.get('ans-' + id, {ans: {}}), ans = st.ans, sch = store.get('school', null) || {};
+  let rr = r.research;
+  if (!rr) { const y = yScore(m, st), bb = ybandOf(y.index); rr = {index: y.index, dims: y.dims, band: bb[1], tier: bb[2] === 'high' || r.safety && r.safety.concern ? 'few' : bb[2] === 'mod' ? 'some' : 'all', phq: y.phq, flag: !!(r.safety && r.safety.concern)}; }
+  const ageItem = allItems(m).find(it => it.id === 'AGE'), keep = {}; Object.keys(ans).forEach(k => { if (!/^(S2|S3)$/.test(k)) keep[k] = ans[k]; });
+  const data = {kind: 'research', tool: id, age: ageItem && ans.AGE != null ? ageItem.opts[ans.AGE] : '', school: sch.sc || '', cls: sch.cl || '', index: Math.round(rr.index), band: rr.band, tier: rr.tier,
+    dims: JSON.stringify(Object.fromEntries(Object.keys(rr.dims).map(k => [k, Math.round(rr.dims[k])]))), phq: rr.phq, flag: rr.flag ? '1' : '0', stage: ans.STAGE != null ? ans.STAGE : '', ans: JSON.stringify(keep), sig: id + '-' + (st.t1 || Date.now()), website: ''};
+  btn.disabled = true; btn.textContent = 'Sharing…';
+  fetch(GAS_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(data)}).then(() => { store.set('rsent-' + id, new Date().toISOString().slice(0, 10)); btn.closest('.research').innerHTML = '<h3>Thank you</h3><p class="ok"><b>Shared anonymously.</b> You are helping make these tools better for young people across India.</p>'; }, () => { er.textContent = 'Could not share right now — please try again later.'; btn.disabled = false; btn.textContent = 'Share anonymously'; });
+}
+
+// ---------------- School Wellbeing Programme page ----------------
+function schoolsPage() {
+  if (window.BMASound) BMASound.setContext('browse');
+  const base = location.href.split('#')[0];
+  app.innerHTML = nav('schools') + `<main class="report" style="--c:#0f766e"><section class="rhead calmhead"><p class="kicker">For schools and colleges</p><h1>BMA School Wellbeing Programme</h1><p class="lead">Every student deserves to feel safe, seen and supported. We help schools understand how their students are really doing — anonymously — and build support that reaches every child.</p></section>
+    ${card('How it works', `<ol class="steps3"><li><b>Self-evaluate</b><span>The principal or wellbeing lead completes a 20-statement review across four key areas (8 minutes).</span></li><li><b>Listen to students</b><span>Each class takes the Wellbeing Wheel and chosen youth tools with your school code. No names are collected.</span></li><li><b>Plan support</b><span>BMA's school report shows needs by class in three tiers — support for all, for some, for a few — with a priority action plan.</span></li><li><b>Train and review</b><span>Teacher training to listen and signpost, parent workshops, and a yearly review to see progress.</span></li></ol>`)}
+    ${card('Start with the self-evaluation (free)', `<p>Four key areas: <b>culture and environment</b>, <b>teaching and learning</b>, <b>policy and planning</b>, <b>relationships and partnerships</b>. You get a score out of 100 for each, and your two priority actions.</p><p><a class="btn amber" href="#/m/schoolaudit">Start the school self-evaluation</a></p>`)}
+    ${card('Create class survey links', `<p>Enter your school code (agreed with BMA) and a class. Share the link in the class group or open it on school devices. Students' answers are anonymous; groups under 5 students are never reported.</p>
+      <div class="linkgen"><label>School code<input id="lsc" maxlength="20" placeholder="e.g. DPS-SITAPUR"></label><label>Class<input id="lcl" maxlength="12" placeholder="e.g. 11A"></label><label>Tool<select id="ltool">${['wheel', 'digital', 'aspirant', 'move', 'family', 'college'].map(k => `<option value="${k}">${esc(MODULES[k].title)}</option>`).join('')}</select></label></div>
+      <p><button class="btn ghost" id="lmake">Make link</button></p><p class="linkout" id="lout" aria-live="polite"></p>`)}
+    ${card('A continuum of support', `<div class="tiers"><div class="t1"><b>Support for all</b><span>Most students: whole-school culture, life-skills lessons, daily activity.</span></div><div class="t2"><b>Support for some</b><span>Students at risk: early help in small groups, mentoring and coaching.</span></div><div class="t3"><b>Support for a few</b><span>Complex needs: individual plans and referral to counsellors or doctors.</span></div></div>`)}
+    ${card('Coming soon: BMA Wellbeing Coach training', `<p>A practical course for teachers and school counsellors — coaching ethics and boundaries, listening skills, mindfulness, reframing, goal setting and progress tracking — so your own staff can deliver "support for some".</p><p><a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I am interested in the Wellbeing Coach training for teachers.'))}">Register interest on WhatsApp</a></p>`)}
+    ${card('Fees and proposal', `<p>School programmes start at ₹499 per student (₹399 for 200+ students). <a href="${SITE}#schools">See school fees</a> · <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like a proposal for the School Wellbeing Programme.'))}">Ask for a proposal</a></p><p class="bn">Framework adapted, in our own words, from the Irish Department of Education's Wellbeing Policy Statement and Framework for Practice (2018–2023), aligned with NEP 2020.</p>`)}
+  </main>` + footer();
+  app.onclick = e => {
+    if (e.target.id === 'lmake') { const sc = document.getElementById('lsc').value.toUpperCase().replace(/[^A-Z0-9-]/g, ''), cl = document.getElementById('lcl').value.replace(/[^\w -]/g, ''), tl = document.getElementById('ltool').value, out = document.getElementById('lout');
+      if (!sc) { out.textContent = 'Please enter a school code.'; return; }
+      const link = base + '#/m/' + tl + '?sc=' + encodeURIComponent(sc) + (cl ? '&cl=' + encodeURIComponent(cl) : '');
+      out.innerHTML = `<code>${esc(link)}</code> <button class="btn ghost" id="lcopy">Copy</button>`; out.dataset.link = link; }
+    if (e.target.id === 'lcopy') { const l = document.getElementById('lout').dataset.link; (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => { e.target.textContent = 'Copied ✓'; }, () => { e.target.textContent = 'Select and copy'; }); }
+  };
+}
+
 // ---------------- views ----------------
 function nav(active) {
   return `<header class="top"><a class="brand" href="#/"><img src="${LOGO}" alt="Brain &amp; Mind Academy" height="34"></a>
-    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="${SITE}#schools">Schools</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub ↗</a></nav></header><a class="sopaan-strip" href="${SOPAAN}" target="_blank" rel="noopener"><span class="ss-new">New</span><span><b>Sopaan Hub</b> — online courses &amp; live 1-to-1 classes for SAT, ACT, IB, AP, IGCSE, A Level, CBSE Maths and JEE Main</span><span class="ss-go">Free demo lesson →</span></a>`;
+    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="#/schools" class="${active === 'schools' ? 'on' : ''}">Schools</a><a href="#/team">Our team</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub ↗</a></nav></header><a class="sopaan-strip" href="${SOPAAN}" target="_blank" rel="noopener"><span class="ss-new">New</span><span><b>Sopaan Hub</b> — online courses &amp; live 1-to-1 classes for SAT, ACT, IB, AP, IGCSE, A Level, CBSE Maths and JEE Main</span><span class="ss-go">Free demo lesson →</span></a>`;
 }
 const footer = () => `<footer class="foot"><p><b>Free for now.</b> These checks are guidance for self-reflection, not a medical or psychological diagnosis. Your answers stay on this device unless you choose to send them to BMA.</p><p>If you or someone you know needs to talk to someone now: <b>Tele-MANAS 14416</b> or 1800-891-4416 (free, 24×7). Emergency: 112.</p><p>© ${new Date().getFullYear()} Brain &amp; Mind Academy · <a href="${SITE}#privacy">Privacy</a> · WhatsApp <a href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a></p></footer>`;
 function modCard(id) {
@@ -2151,101 +2483,100 @@ function checkLink(id, label) {
   if (id === 'compass') return `<a class="chipbtn" style="--c:#1d4ed8" href="${COMPASS.snapshot}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
   return `<a class="chipbtn" style="--c:${MODULES[id].color}" href="#/m/${id}">${esc(label)} →</a>`;
 }
+const ORB = [
+  {id: 'career', icon: '🧭', label: 'Career & stream', line: 'Not sure which path is really yours? Together we can find what fits who you are — not just what others expect.', go: ['compass', 'shift']},
+  {id: 'exams', icon: '📖', label: 'Exams & focus', line: 'Pressure, procrastination, going blank in exams — these are common, and they can get better with the right support.', go: ['focus', 'aspirant']},
+  {id: 'phone', icon: '📱', label: 'Phone & habits', line: 'If screens, gaming or a habit feel hard to control, you are not weak — these are built to hook us. Small steps help.', go: ['digital', 'habits', 'tracker']},
+  {id: 'family', icon: '🏡', label: 'Family & parenting', line: 'Love and expectations can pull in different directions. We help families listen to each other again.', go: ['family', 'parent', 'early']},
+  {id: 'college', icon: '🎓', label: 'College life', line: 'New city, new people, missing home, relationships — settling in takes time, and you deserve support while it does.', go: ['college']},
+  {id: 'work', icon: '💼', label: 'Jobs & work', line: 'Waiting for a job or burning out in one can shake your confidence. Let us look at it calmly, step by step.', go: ['jobready', 'workplace']},
+  {id: 'stress', icon: '🌊', label: 'Stress & balance', line: 'When everything feels like too much, a gentle look at your whole life can show where to begin.', go: ['wheel', 'balance']},
+  {id: 'money', icon: '🪙', label: 'Money worries', line: 'Money stress affects sleep, mood and relationships. Clarity and a simple plan bring real relief.', go: ['money']},
+  {id: 'body', icon: '🌿', label: 'Body & movement', line: 'Movement, sleep and food shape how we feel. Small, kind changes add up.', go: ['move']},
+  {id: 'renew', icon: '🌅', label: 'Life after 55', line: 'A new chapter can bring purpose, learning and connection. Your experience still matters deeply.', go: ['encore']}
+];
+const TEAM = [
+  {img: 'img/team-kavita.jpg', name: 'Dr. Kavita Upadhyay', role: 'Head Counsellor', quals: 'M.A. (Psychology), Ph.D. — marital interaction and quality across the marital career',
+    bio: 'For more than 30 years, Dr. Kavita has helped students, couples and families through counselling, life-skills training and applied research, including four years as a Research Assistant at IIM Lucknow. She is known for her warmth, deep knowledge and steady presence in difficult moments.',
+    areas: ['Family and couple relationships', 'Student counselling and stream selection', 'Life skills and gender sensitivity', 'Community wellbeing', 'Building psychological tools']},
+  {img: 'img/team-anurag.jpg', name: 'Anurag Agrawal', role: 'Career & Life Skills Counsellor', quals: 'Postgraduate in Commerce and Psychology · Pranic healer · International Maths teacher (Cuemath)',
+    bio: 'With 25+ years of guiding students, professionals and families — and with BMA since 2016 — Anurag has counselled more than 200 people, including students, doctors, couples and working professionals. He blends psychological insight with practical strategies and calm, caring support.',
+    areas: ['Competitive-exam preparation and concentration', 'Career counselling and life skills', 'Couples and parent–child relationships', 'Pranic healing for emotional balance']},
+  {img: 'img/team-ankit.jpg', name: 'Ankit Agrawal', role: 'Career & Life Skills Counsellor · Wellbeing Coach', quals: 'Postgraduate in Mathematics and Psychology · International Maths teacher (Cuemath)',
+    bio: 'For over two decades, Ankit has worked with learners across CBSE, ICSE, IB and IGCSE — helping them not only with academics but with clarity, confidence and emotional wellbeing. He is known for his empathy and structured, practical guidance.',
+    areas: ['Career and life-skills counselling for students and young professionals', 'Mental and emotional wellbeing coaching', 'Self-awareness and personal growth']}
+];
+function goChip(id) {
+  if (id === 'compass') return `<a class="gchip" href="${COMPASS.snapshot}" target="_blank" rel="noopener" style="--c:#1d4ed8"><b>Career Compass</b><span>Free 10-min Snapshot ↗</span></a>`;
+  if (id === 'tracker') return `<a class="gchip" href="#/tracker" style="--c:#0d9488"><b>🎁 Habit tracker</b><span>Free gift</span></a>`;
+  const m = MODULES[id]; return `<a class="gchip" href="#/m/${id}" style="--c:${m.color}"><b>${esc(m.title)}</b><span>${esc(m.ages)} · ${m.mins} min</span></a>`;
+}
+const HERO_ART = `<svg class="heroart" viewBox="0 0 600 420" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#f0fdf4"/></linearGradient><linearGradient id="hhill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99d5c9"/><stop offset="1" stop-color="#5fb3a1"/></linearGradient></defs>
+  <rect width="600" height="420" rx="36" fill="url(#hsky)"/><circle cx="450" cy="120" r="54" fill="#fde68a" opacity=".9"/><circle cx="450" cy="120" r="80" fill="#fde68a" opacity=".25"/>
+  <path d="M0 300 C120 230 220 250 320 290 S520 330 600 260 V420 H0Z" fill="#c7e9df"/><path d="M0 340 C140 290 260 320 360 345 S540 370 600 330 V420 H0Z" fill="url(#hhill)"/>
+  <path d="M90 150 q12 -10 24 0 q12 -10 24 0" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M160 110 q9 -8 18 0 q9 -8 18 0" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g transform="translate(150 255)"><path d="M0 70 C-6 40 4 18 0 0" stroke="#3f7f6e" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-16" cy="22" rx="18" ry="8" transform="rotate(-30 -16 22)" fill="#4f9d86"/><ellipse cx="16" cy="10" rx="18" ry="8" transform="rotate(30 16 10)" fill="#6bb79f"/><ellipse cx="-10" cy="48" rx="16" ry="7" transform="rotate(-20 -10 48)" fill="#6bb79f"/></g>
+  <g transform="translate(300 220)"><circle cx="0" cy="0" r="17" fill="#f8d9c0"/><path d="M-22 70 q0 -48 22 -48 q22 0 22 48z" fill="#7c9cc9"/><circle cx="60" cy="10" r="15" fill="#e9c2a6"/><path d="M40 70 q0 -44 20 -44 q20 0 20 44z" fill="#b8a3d9"/><path d="M18 46 q20 -14 30 0" stroke="#7c9cc9" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <path d="M470 330 q30 -40 60 0" stroke="#3f7f6e" stroke-width="4" fill="none"/><circle cx="500" cy="300" r="18" fill="#a7d7c5"/></svg>`;
 function home() {
-  const hs = store.get('home', {age: 15, needs: [], pulse: {energy: 6, focus: 6, calm: 6, connect: 6}});
-  const roles = ['students', 'parents', 'young professionals', 'leaders', 'life after 55'];
-  app.innerHTML = nav('home') + `<main class="home">
-    <section class="hero2">
-      <div class="h2l"><p class="kicker">Brain &amp; Mind Academy</p>
-        <h1>Clarity for <span class="rot" aria-live="polite">${roles[0]}</span><br>at every stage of life</h1>
-        <p class="lead">Free self-checks with instant, practical plans — and a BMA counsellor whenever you want a human.</p>
-        <div class="cta"><a class="btn amber" href="#/check">Start the 3-minute Life Check</a><a class="btn ghost" href="#explore">Explore by age ↓</a></div>
-        <ul class="stats"><li><b data-count="13">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>12–16</b><span>minutes each</span></li></ul></div>
-      <div class="orbit" aria-hidden="true"><div class="core">🧭</div>${['🌱', '🎯', '🌊', '🤝', '🚀', '🌅'].map((e, i) => `<span class="sat" style="--i:${i}">${e}</span>`).join('')}</div>
-    </section>
+  if (window.BMASound) BMASound.setContext('browse');
+  const hs = store.get('home', {age: 15}), tab = store.get('hometab', 'checks');
+  const TABS = [['checks', 'Self-checks'], ['youth', 'Ages 12–28'], ['age', 'By age'], ['schools', 'Schools'], ['team', 'Our counsellors'], ['gifts', 'Free gifts']];
+  const n = ORB.length;
+  app.innerHTML = nav('home') + `<main class="home calm">
+    <section class="hero3"><div class="h3l"><p class="kicker">Brain &amp; Mind Academy · counselling for every stage of life</p>
+      <h1>You don't have to figure it out <span>alone.</span></h1>
+      <p class="lead">Whatever you are carrying — exams, a career choice, family pressure, stress at work — we listen first. Begin with a gentle, private self-check, and talk to a caring counsellor whenever you feel ready.</p>
+      <div class="cta"><a class="btn calmbtn" href="#/m/wheel">Find where to begin</a><a class="btn ghost" href="#/team">Meet our counsellors</a></div>
+      <p class="trust">🌿 30+ years of counselling experience · 🔒 private by design · 💛 free self-checks</p></div>
+      <div class="h3r">${HERO_ART}</div></section>
 
-    <section class="sec" id="explore"><p class="kicker">Explore by age</p><h2>Slide to any age and see what BMA offers</h2>
-      <div class="agebox"><div class="ageread"><span class="agenum" id="agenum">${hs.age}</span><span class="ageyrs">years</span></div>
-        <div class="road"><div class="fill" id="fill"></div><div class="knob" id="knob" aria-hidden="true"></div>${JOURNEY.map((j, i) => `<span class="mile" data-stage="${i}" style="left:${(i + .5) / 8 * 100}%" aria-hidden="true">${STAGE_ICON[i]}<small>${esc(j.ages)}</small></span>`).join('')}
-          <input type="range" id="age" min="0" max="799" value="${posOf(hs.age)}" aria-label="Choose an age" aria-describedby="stagecard"></div>
-        <p class="bn center">Drag along the road, or use the arrow keys</p>
-        <div class="stagecard" id="stagecard" aria-live="polite"></div></div></section>
+    <section class="sec orbsec"><p class="kicker">What's on your mind?</p><h2>Tap a circle — we'll show you where to start</h2>
+      <div class="orbwrap"><div class="orb" id="orb" style="--n:${n}"><div class="orbhub"><span>💬</span><b>How can we help?</b><small>Tap any circle</small></div>
+        <div class="ring">${ORB.map((o, i) => `<button class="oi" type="button" data-orb="${o.id}" style="--i:${i}" aria-label="${esc(o.label)}"><span class="oii"><span class="oic">${o.icon}</span><span class="oil">${esc(o.label)}</span></span></button>`).join('')}</div></div>
+        <div class="orbout" id="orbout" aria-live="polite"><p class="kicker">A gentle start</p><h3>Not sure what you need?</h3><p>That is completely normal. The <b>Wellbeing Wheel</b> takes 6 minutes and shows which areas of life feel strong and which need care.</p><div class="gchips">${goChip('wheel')}<a class="gchip" href="#/check" style="--c:#6b9080"><b>2-minute Life Check</b><span>For any age</span></a></div></div></div></section>
 
-    <section class="sec soft"><p class="kicker">What's on your mind?</p><h2>Tap everything that feels true right now</h2>
-      <div class="needchips">${LIFE_CHECK.needs.map(n => `<button class="need ${hs.needs.includes(n.id) ? 'on' : ''}" data-need="${n.id}" aria-pressed="${hs.needs.includes(n.id)}">${esc(n.label)}</button>`).join('')}</div>
-      <div class="needout" id="needout" aria-live="polite"></div></section>
+    <section class="sec soft tabsec" id="tabs"><div class="tabbar" role="tablist">${TABS.map(([k, l]) => `<button role="tab" type="button" class="tabb ${k === tab ? 'on' : ''}" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}</button>`).join('')}</div>
+      <div class="tabpanel" id="tabpanel" role="tabpanel"></div></section>
 
-    <section class="sec"><p class="kicker">30-second pulse</p><h2>How are you, really?</h2><p class="lead">Move the sliders. Nothing is saved or sent.</p>
-      <div class="pulse"><div class="sliders">${PULSE.map(([k, l, e]) => `<label class="ps"><span>${e} ${l}<b id="pv-${k}">${hs.pulse[k]}</b></span><input type="range" min="1" max="10" value="${hs.pulse[k]}" data-pulse="${k}" aria-label="${l}"></label>`).join('')}</div>
-        <div class="pring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ptrack"/><circle cx="60" cy="60" r="50" class="pmeter" id="pmeter"/></svg><div class="pscore"><b id="pscore">0</b><span>/ 100</span></div></div>
-        <div class="pmsg" id="pmsg" aria-live="polite"></div></div></section>
-
-    <section class="sec soft"><p class="kicker">Four pillars, every age</p><h2>What BMA helps with</h2>
-      <div class="pillars">${[['🧭', 'Direction', 'Career, stream, purpose', 'Career Compass for students, Career Change for adults, Encore after 55.'], ['🎯', 'Learning & Focus', 'Study, skills, attention', 'Beat procrastination, study smarter, stay calm in exams.'], ['🌊', 'Mind & Wellbeing', 'Stress, balance, confidence', 'Spot burnout early and build daily recovery habits.'], ['🤝', 'Relationships & Family', 'Parents, partners, teams', 'Calmer homes, clearer conversations, healthier boundaries.']].map(([e, t, s, b]) => `<button class="flip" aria-label="${esc(t)}: ${esc(b)}"><span class="fi"><span class="ff"><span class="pe">${e}</span><b>${esc(t)}</b><small>${esc(s)}</small><em>Tap to flip</em></span><span class="fb">${esc(b)}</span></span></button>`).join('')}</div></section>
-
-    <section class="sec sopaan"><p class="kicker">From Brain &amp; Mind Academy · Sopaan Hub</p><h2>One complete learning hub, one step at a time</h2><p class="lead">Preparation for international and Indian exams — online courses, live 1-to-1 classes, tests and parent reports, all in one place.</p><div class="sgrid"><div><b>🎥 Live 1-to-1 classes</b><span>Personal online classes with an expert teacher, at your pace.</span></div><div><b>📚 Complete online courses</b><span>Theory, worked examples and practice — step by step.</span></div><div><b>⏱️ Timed tests with score estimates</b><span>Real exam-style tests that predict your likely score.</span></div><div><b>📝 Homework and practice</b><span>Regular assignments to build speed and accuracy.</span></div><div><b>👨‍👩‍👧 Parent reports</b><span>Parents see progress, scores and what to work on next.</span></div><div><b>🪜 One step at a time</b><span>A clear learning path from basics to exam-ready.</span></div></div><div class="schips"><span>SAT</span><span>PSAT</span><span>ACT</span><span>IB Maths AA & AI (SL/HL)</span><span>AP Calculus & Statistics</span><span>IGCSE Maths</span><span>A Level Maths</span><span>CBSE Maths</span><span>JEE Main</span></div><div class="scta"><a class="btn amber" href="${SOPAAN}" target="_blank" rel="noopener">Try a free demo lesson</a><a class="btn ghost" href="${SOPAAN}" target="_blank" rel="noopener">Visit Sopaan Hub ↗</a></div></section>
-
-    <section class="sec soft"><p class="kicker">New · for ages 12–28</p><h2>Youth tools — measure it out of 100</h2><p class="lead">Built on internationally validated questionnaires, written for Indian students and young professionals. Each gives an intensity score out of 100, what is driving it, and a step-by-step plan.</p><div class="mods" id="ymods">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'habits'].map(modCard).join('')}</div><p class="center"><a class="btn ghost" href="#/tracker">🎁 Free gift: 30-day habit tracker calendar</a></p></section>
-
-    <section class="sec"><p class="kicker">All checks</p><h2>Choose a check</h2><div class="mods" id="mods">${['focus', 'parent', 'balance', 'shift', 'encore', 'early'].map(modCard).join('')}
-      <a class="mod" data-mod="compass" href="${COMPASS.snapshot}" target="_blank" rel="noopener" style="--c:#1d4ed8"><span class="tag">Class 8 to college · 10 min</span><h3>Career Compass</h3><p>Stream selection, best-fit careers, entrance exams and colleges. Start with the free 10-minute Snapshot.</p><span class="go">Open Career Compass →</span></a></div></section>
-
-    <section class="sec soft final"><h2>Not sure where to start?</h2><p class="lead">Answer four quick questions and we'll point you to the right check.</p><div class="cta"><a class="btn amber" href="#/check">Start the Life Check</a><a class="btn ghost" href="#/journey">See the whole journey</a></div></section>
+    <section class="sec final calmfinal"><h2>Whenever you're ready, we're here.</h2><p class="lead">Self-checks are free and private. Counselling sessions with our team are paid, unhurried and confidential.</p><div class="cta"><a class="btn calmbtn" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to talk to a counsellor.'))}">Talk to a counsellor (paid)</a><a class="btn ghost" href="#/journey">See the whole journey</a></div><p class="bn">In distress right now? Tele-MANAS <a href="tel:14416">14416</a> is free, 24×7 and confidential.</p></section>
   </main>` + footer();
-  document.querySelectorAll('#mods .mod, #ymods .mod').forEach(m => { if (!m.dataset.mod) m.dataset.mod = m.getAttribute('href').split('/').pop(); });
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // rotating role word
-  let ri = 0; const rot = app.querySelector('.rot');
-  if (!reduce) { clearInterval(window.__rot); window.__rot = setInterval(() => { if (!document.body.contains(rot)) return clearInterval(window.__rot); rot.classList.add('out'); setTimeout(() => { ri = (ri + 1) % roles.length; rot.textContent = roles[ri]; rot.classList.remove('out'); }, 250); }, 2400); }
-  // count-up stats
-  app.querySelectorAll('[data-count]').forEach(el => { const n = +el.dataset.count; if (reduce) { el.textContent = n; return; } let k = 0; const t = setInterval(() => { el.textContent = ++k; if (k >= n) clearInterval(t); }, 90); });
-  // age explorer
-  const ageIn = document.getElementById('age');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, orb = document.getElementById('orb');
+  if (reduce) orb.classList.add('still');
+  const showOrb = id => {
+    const o = ORB.find(x => x.id === id); orb.classList.add('paused');
+    app.querySelectorAll('.oi').forEach(b => b.classList.toggle('on', b.dataset.orb === id));
+    document.getElementById('orbout').innerHTML = `<p class="kicker">${o.icon} ${esc(o.label)}</p><h3>${esc(o.line)}</h3><p class="bn">Start with a free, private check:</p><div class="gchips">${o.go.map(goChip).join('')}</div><p class="bn">Prefer to talk? <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to talk to a counsellor about ' + o.label.toLowerCase() + '.'))}">Book a counsellor session (paid)</a></p>`;
+  };
+  const panel = document.getElementById('tabpanel');
+  const drawTab = k => {
+    store.set('hometab', k);
+    app.querySelectorAll('.tabb').forEach(b => { b.classList.toggle('on', b.dataset.tab === k); b.setAttribute('aria-selected', b.dataset.tab === k); });
+    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><div class="gchips big">${['wheel', 'focus', 'parent', 'balance', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div>`;
+    else if (k === 'youth') panel.innerHTML = `<p class="lead">Built on internationally validated questionnaires and written for Indian students and young professionals. Each gives a score out of 100, what is driving it, and a gentle plan.</p><div class="gchips big">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'move', 'habits'].map(goChip).join('')}</div>`;
+    else if (k === 'age') { panel.innerHTML = `<div class="agebox"><div class="ageread"><span class="agenum" id="agenum">${hs.age}</span><span class="ageyrs">years</span></div><div class="road"><div class="fill" id="fill"></div><div class="knob" id="knob" aria-hidden="true"></div>${JOURNEY.map((j, i) => `<span class="mile" data-stage="${i}" style="left:${(i + .5) / 8 * 100}%" aria-hidden="true">${STAGE_ICON[i]}<small>${esc(j.ages)}</small></span>`).join('')}<input type="range" id="age" min="0" max="799" value="${posOf(hs.age)}" aria-label="Choose an age" aria-describedby="stagecard"></div><p class="bn center">Slide to any age</p><div class="stagecard" id="stagecard" aria-live="polite"></div></div>`; drawAge(); }
+    else if (k === 'schools') panel.innerHTML = `<div class="tiers"><div class="t1"><b>Support for all</b><span>A caring school culture, life-skills lessons and daily activity for every student.</span></div><div class="t2"><b>Support for some</b><span>Early, gentle help for students who are struggling.</span></div><div class="t3"><b>Support for a few</b><span>Individual plans and counselling for complex needs.</span></div></div><p>Anonymous class surveys, a school self-evaluation and a clear action plan — so no child is missed.</p><div class="cta"><a class="btn calmbtn" href="#/schools">Explore the school programme</a><a class="btn ghost" href="#/m/schoolaudit">Free school self-evaluation</a></div>`;
+    else if (k === 'team') panel.innerHTML = `<p class="lead">Real people, decades of experience, and one shared belief: every person can grow when they feel heard.</p><div class="team">${TEAM.map(t => `<article class="tm"><img src="${t.img}" alt="${esc(t.name)}" width="320" height="320" loading="lazy"><div><h3>${esc(t.name)}</h3><p class="trole">${esc(t.role)}</p><p class="bn">${esc(t.quals)}</p><p>${esc(t.bio)}</p><details><summary>Areas of support</summary>${list(t.areas.map(esc))}</details></div></article>`).join('')}</div><p class="center"><a class="btn calmbtn" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to book a counselling session.'))}">Book a session (paid) on WhatsApp</a></p>`;
+    else if (k === 'gifts') panel.innerHTML = `<div class="gifts"><a class="gift2" href="#/tracker"><span>🎁</span><b>30-day habit tracker</b><small>Tick off good days and print your calendar.</small></a><a class="gift2" href="${COMPASS.snapshot}" target="_blank" rel="noopener"><span>🧭</span><b>Career Snapshot</b><small>A free 10-minute look at careers that fit you.</small></a><a class="gift2" href="#/m/wheel"><span>🪷</span><b>Wellbeing Wheel</b><small>Your whole wellbeing in one picture.</small></a><a class="gift2" href="${SOPAAN}" target="_blank" rel="noopener"><span>🪜</span><b>Sopaan Hub demo lesson</b><small>A free online class for SAT, IB, IGCSE, CBSE Maths or JEE.</small></a></div>`;
+  };
   const drawAge = () => {
-    const pos = +ageIn.value, age = ageOf(pos), si = stageOf(age), j = JOURNEY[si], pct = (pos + 50) / 800 * 100;
+    const ageIn = document.getElementById('age'); if (!ageIn) return;
+    const pos = +ageIn.value, age = ageOf(pos), si = stageOf(age), j = JOURNEY[si], pc = (pos + 50) / 800 * 100;
     document.getElementById('agenum').textContent = age === 80 ? '80+' : age;
-    document.getElementById('fill').style.width = pct + '%'; document.getElementById('knob').style.left = pct + '%';
+    document.getElementById('fill').style.width = pc + '%'; document.getElementById('knob').style.left = pc + '%';
     ageIn.setAttribute('aria-valuetext', age + ' years, ' + j.stage + ' stage');
     app.querySelectorAll('.mile').forEach((m, i) => { m.classList.toggle('done', i < si); m.classList.toggle('on', i === si); });
     document.getElementById('stagecard').innerHTML = `<div class="sci">${STAGE_ICON[si]}</div><div><p class="kicker">${esc(j.stage)} · ages ${esc(j.ages)}</p><p class="scq">${STAGE_Q[si]}</p><p class="bn">${esc(j.who)} · ${esc(j.need)}</p><div class="chips">${j.offer.map(([id, label]) => checkLink(id, label)).join('')}</div></div>`;
     hs.age = age; store.set('home', hs);
   };
-  ageIn.addEventListener('input', drawAge); drawAge();
-  // needs
-  const drawNeeds = () => {
-    const ids = new Set(); hs.needs.forEach(n => LIFE_CHECK.needs.find(x => x.id === n).mod.forEach(m => ids.add(m)));
-    app.querySelectorAll('#mods .mod').forEach(m => m.classList.toggle('hl', ids.has(m.dataset.mod)));
-    const out = document.getElementById('needout');
-    out.innerHTML = ids.size ? `<p><b>${ids.size} check${ids.size > 1 ? 's' : ''} match what you tapped:</b></p><div class="chips">${[...ids].map(id => checkLink(id, id === 'compass' ? 'Career Compass' : MODULES[id].title)).join('')}</div>` : '<p class="bn">Tap one or more to see which checks fit.</p>';
-    store.set('home', hs);
-  };
-  drawNeeds();
-  // pulse
-  const drawPulse = () => {
-    const v = hs.pulse, total = Math.round((v.energy + v.focus + v.calm + v.connect - 4) / 36 * 100);
-    PULSE.forEach(([k]) => { document.getElementById('pv-' + k).textContent = v[k]; });
-    const C = 2 * Math.PI * 50, m = document.getElementById('pmeter');
-    m.style.strokeDasharray = C; m.style.strokeDashoffset = C * (1 - total / 100);
-    m.style.stroke = total >= 67 ? '#16a34a' : total >= 40 ? '#f5a524' : '#dc2626';
-    document.getElementById('pscore').textContent = total;
-    const low = PULSE.slice().sort((a, b) => v[a[0]] - v[b[0]])[0], kid = hs.age <= 18;
-    const SUG = {energy: kid ? ['focus', 'Low energy often comes from sleep and screens — the Focus & Exam Check builds a simple reset.'] : ['balance', 'Low energy is an early burnout signal — the Life Balance Check shows what is draining you.'],
-      focus: hs.age <= 25 ? ['focus', 'The Focus & Exam Check finds what is really pulling your attention.'] : ['balance', 'Scattered focus often means mental overload — try the Life Balance Check.'],
-      calm: hs.age <= 25 ? ['focus', 'Exam and study stress? The Focus & Exam Check includes calm tools you can use today.'] : ['balance', 'The Life Balance Check includes a 7-day quiet reset.'],
-      connect: hs.age <= 18 ? ['parent', 'Feeling disconnected at home? Share the Parenting Check with your parents.'] : hs.age >= 56 ? ['encore', 'Connection matters most after 55 — try the Encore Check.'] : ['balance', 'The Life Balance Check looks at relationships and support.']};
-    const [id, why] = SUG[low[0]];
-    document.getElementById('pmsg').innerHTML = total >= 80 ? `<p><b>You're doing well.</b> Keep the habits that got you here — and check in again next month.</p>` : `<p><b>Your lowest area: ${low[2]} ${low[1]}.</b> ${esc(why)}</p>${checkLink(id, MODULES[id].title)}` + (total < 25 ? `<p class="bn">If things feel very hard, talk to someone today — Tele-MANAS <a href="tel:14416">14416</a> (free, 24×7).</p>` : '');
-    store.set('home', hs);
-  };
-  drawPulse();
-  app.oninput = e => { const k = e.target.dataset.pulse; if (k) { hs.pulse[k] = +e.target.value; drawPulse(); } };
+  drawTab(tab);
+  app.oninput = e => { if (e.target.id === 'age') drawAge(); };
   app.onclick = e => {
-    const n = e.target.closest('[data-need]'); if (n) { const id = n.dataset.need, i = hs.needs.indexOf(id); if (i >= 0) hs.needs.splice(i, 1); else hs.needs.push(id); n.classList.toggle('on'); n.setAttribute('aria-pressed', i < 0); drawNeeds(); return; }
-    const f = e.target.closest('.flip'); if (f) { f.classList.toggle('flipped'); return; }
-    const a = e.target.closest('a[href="#explore"]'); if (a) { e.preventDefault(); document.getElementById('explore').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }
+    const o = e.target.closest('[data-orb]'); if (o) { showOrb(o.dataset.orb); return; }
+    const t = e.target.closest('[data-tab]'); if (t) { drawTab(t.dataset.tab); return; }
   };
+  orb.addEventListener('mouseenter', () => orb.classList.add('hover')); orb.addEventListener('mouseleave', () => orb.classList.remove('hover'));
 }
-
 function journey() {
   app.innerHTML = nav('journey') + `<main><section class="sec"><p class="kicker">The BMA journey</p><h1>One companion for every stage of life</h1>
     <p class="lead">Four pillars at every age — <b>Direction</b>, <b>Learning &amp; Focus</b>, <b>Mind &amp; Wellbeing</b> and <b>Relationships &amp; Family</b>. Tap any check to start.</p>
@@ -2321,7 +2652,8 @@ function runner(id, page) {
   };
   if (window.BMASound) BMASound.setContext('assess');
   const missing = sec.items.filter(it => st.ans[it.id] == null || (it.type === 'multi' && !(st.ans[it.id] || []).length));
-  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}"><p class="kicker">${esc(m.title)} · part ${st.page + 1} of ${total}</p><div class="prog"><i style="width:${(st.page + 1) / total * 100}%"></i></div>
+  const sch = store.get('school', null);
+  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}">${sch && sch.sc ? `<p class="schoolnote">🏫 Class survey · ${esc(sch.sc)}${sch.cl ? ' · ' + esc(sch.cl) : ''} · your name is never asked</p>` : ''}<p class="kicker">${esc(m.title)} · part ${st.page + 1} of ${total}</p><div class="prog"><i style="width:${(st.page + 1) / total * 100}%"></i></div>
     <h2>${esc(sec.title)}</h2>${sec.note ? `<p class="bn">${esc(sec.note)}</p>` : ''}${sec.items.map(item).join('')}
     <div class="navb"><button class="btn ghost" data-nav="${st.page - 1}">Back</button><button class="btn amber" data-nav="${st.page + 1}" ${missing.length ? 'disabled' : ''}>${st.page + 1 === total ? 'See my report' : 'Next'}</button></div>
     <p class="bn center">${missing.length ? missing.length + ' question' + (missing.length > 1 ? 's' : '') + ' left on this page' : 'All answered'}</p></section></main>` + footer();
@@ -2340,7 +2672,8 @@ function runner(id, page) {
 function intro(id) {
   if (window.BMASound) BMASound.setContext('browse');
   const m = MODULES[id], st = store.get('ans-' + id, {page: 0, ans: {}}), started = Object.keys(st.ans).length, done = store.get('res-' + id, null);
-  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}"><p class="kicker">${esc(m.ages)} · about ${m.mins} minutes · free</p><h1>${esc(m.title)}</h1><p class="lead">${esc(m.pitch)}</p>
+  const sch0 = store.get('school', null);
+  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}">${sch0 && sch0.sc ? `<p class="schoolnote">🏫 Class survey · ${esc(sch0.sc)}${sch0.cl ? ' · ' + esc(sch0.cl) : ''} · your name is never asked</p>` : ''}<p class="kicker">${esc(m.ages)} · about ${m.mins} minutes · free</p><h1>${esc(m.title)}</h1><p class="lead">${esc(m.pitch)}</p>
     ${list(['Answer how things usually are, not how they should be.', 'There are no right or wrong answers — this is not a test.', 'Your answers stay on this device unless you choose to send your result to BMA.'])}
     <div class="navb"><a class="btn ghost" href="#/">Back</a><span>${done ? `<a class="btn ghost" href="#/r/${id}">See last result</a> ` : ''}<button class="btn amber" id="startm">${started ? 'Continue' : 'Start'}</button></span></div>
     ${started ? '<p class="center"><button class="link" id="resetm">Start again from the beginning</button></p>' : ''}</section></main>` + footer();
@@ -2354,15 +2687,16 @@ function result(id) {
   if (!m || !st) { location.hash = '#/m/' + id; return; }
   const req = secsOf(m, st.ans).flatMap(x => x.items).filter(it => st.ans[it.id] == null);
   if (req.length) { location.hash = '#/m/' + id; return; }
-  const r = m.youth ? youthResult(id, st) : RESULTS[id](st.ans);
+  const r = m.wheel ? wheelResult(id, st) : m.audit ? auditResult(id, st) : m.youth ? youthResult(id, st) : RESULTS[id](st.ans);
   if (window.BMASound) { BMASound.setContext('browse'); BMASound.play('done'); }
-  const dh = m.youth ? '' : deepHtml(id, st.ans), xi = r.html.indexOf('<section class="card xroute">');
+  const dh = (m.youth || m.wheel || m.audit) ? '' : deepHtml(id, st.ans), xi = r.html.indexOf('<section class="card xroute">');
   const body = xi >= 0 ? r.html.slice(0, xi) + dh + r.html.slice(xi) : r.html + dh;
   const msg = 'BMA Life — ' + m.title + '\n' + r.summary + (r.safety && r.safety.concern ? '\nSafety: please follow up' : '');
   app.innerHTML = nav('') + `<main class="report" style="--c:${m.color}"><section class="rhead"><p class="kicker">Your report · ${new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}</p><h1>${esc(m.title)}</h1>
     <div class="pdfbox"><label>Name on the report (optional)<input id="pdfname" maxlength="50" autocomplete="name" value="${esc(store.get('pdfname', ''))}"></label><button class="btn amber" id="pdfbtn">Download PDF report</button></div>
     <div class="ractions"><button class="btn ghost" onclick="window.print()">Print</button><a class="btn ghost" href="#/m/${id}" id="redo">Retake</a></div></section>
     ${body}
+    ${(m.youth || m.wheel) && !m.noSend ? researchCard(id) : ''}
     ${m.noSend ? `<section class="card"><h3>Your privacy</h3><p>This check is never sent to BMA or anyone else. Your answers are stored only in this browser so you can see your result again. Want them gone?</p><button class="btn ghost" id="clearans">Clear my answers from this device</button><p class="bn">Want help? You can book a confidential, paid BMA counsellor session on <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to book a confidential counselling session.'))}">WhatsApp</a> — you choose what to share.</p></section>` : ''}
     <section class="card send"${m.noSend ? ' hidden' : ''}><h3>Talk to a BMA counsellor about this</h3><p>Send your result to BMA and we will message you on WhatsApp with session options and fees. The checks are free; counselling sessions are paid. Optional.</p>
       <form id="sendf" novalidate><div class="row"><label>Name<input id="sn" autocomplete="name" maxlength="60"></label><label>${r.minor ? 'Parent\'s mobile' : 'Mobile'} (WhatsApp)<input id="sm" inputmode="tel" maxlength="14"></label></div>
@@ -2371,6 +2705,7 @@ function result(id) {
   </main>` + footer();
   app.onclick = e => {
     if (trackerClick(e)) return;
+    if (e.target.id === 'rshare') { shareResearch(id, r, e.target); return; }
     if (e.target.id === 'clearans') { store.set('ans-' + id, {page: 0, ans: {}}); localStorage.removeItem('bma-life-res-' + id); localStorage.removeItem('bma-life-yhist-' + id); location.hash = '#/'; return; }
     const d = e.target.closest('.day');
     if (d) { const days = store.get('tracker-focus', []); const i = +d.dataset.day; days[i] = !days[i]; store.set('tracker-focus', days); d.classList.toggle('on'); d.setAttribute('aria-pressed', days[i] ? 'true' : 'false'); }
@@ -2393,13 +2728,16 @@ function result(id) {
 
 // ---------------- router ----------------
 function route() {
-  const h = location.hash.replace(/^#\/?/, '');
+  let h = location.hash.replace(/^#\/?/, '');
+  if (h.includes('?')) { const [p0, q] = h.split('?'); const qs = new URLSearchParams(q); if (qs.get('sc')) store.set('school', {sc: qs.get('sc').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20), cl: (qs.get('cl') || '').replace(/[^\w -]/g, '').slice(0, 12)}); if (qs.get('sc') === '') store.set('school', null); h = p0; }
   if (window.BMASound && !/^(m|r)\//.test(h)) BMASound.setContext('browse');
   const [a, b] = h.split('/');
   if (a === 'check' && b === 'result') lifeResult();
   else if (a === 'check') lifeCheck(0);
   else if (a === 'journey') journey();
   else if (a === 'tracker') trackerPage();
+  else if (a === 'schools') schoolsPage();
+  else if (a === 'team') { home(); setTimeout(() => { const t = document.querySelector('[data-tab="team"]'); if (t) t.click(); const el = document.getElementById('tabs'); if (el) el.scrollIntoView(); }, 30); return; }
   else if (a === 'm' && MODULES[b]) runner(b);
   else if (a === 'r' && MODULES[b]) result(b);
   else home();
