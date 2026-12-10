@@ -254,6 +254,13 @@ details.act summary span{color:var(--mut);font-size:14px;font-weight:700;white-s
 @media(max-width:760px){.lcrow{grid-template-columns:1fr 1fr}.lcrow b{grid-column:1/-1}.pt3,.cyc,.tkpair,.eis{grid-template-columns:1fr}.moodpick{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-color-scheme:dark){.tkc,.tkmenu a,.chip,.mday,.moodpick button{background:#10223d;border-color:#24406a;color:#e6eef8}.tkw textarea{background:#0b1a30;color:#e6eef8;border-color:#2c4a75}.affirm{background:#0d3b33;color:#a7f3d0}.eis div{color:#0b1f3a}.lcrow{border-top-color:#24406a}}
 .lcrow>*{min-width:0}.lcrow input{min-width:0;width:100%}
+/* tracks + triage */
+.arc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.arc div{background:#ecfdf5;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:3px}.arc b{width:28px;height:28px;border-radius:50%;background:#0f766e;color:#fff;display:flex;align-items:center;justify-content:center}.arc span{font-weight:700}.arc small{color:#475569}
+.track h2{font-size:22px;margin-top:0}.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.subs div{border:1px solid #d7e6e2;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}.subs span{font-size:14px;color:#475569}
+.tri{display:flex;flex-direction:column;gap:10px;margin:16px 0}.tri button{text-align:left;font:inherit;font-weight:600;padding:14px 16px;border:1px solid #c5d6d2;border-radius:14px;background:#fff;cursor:pointer}.tri button:hover{border-color:#0f766e;background:#f0fdfa}
+.bar{height:6px;background:#e2ece9;border-radius:99px;margin:10px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:#0f766e}
+@media(max-width:760px){.arc{grid-template-columns:1fr 1fr}.subs{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){.arc div{background:#0d3b33}.arc small,.subs span{color:#c9d4e6}.subs div{border-color:#24406a}.tri button{background:#10223d;border-color:#24406a;color:#e6eef8}.tri button:hover{background:#0d3b33}}
 </style>
 </head>
 <body>
@@ -2089,6 +2096,208 @@ YOUTH.sel = {
   routes: [['digital', 'Screens and games affect feelings and friendships.'], ['focus', 'For focus and exam worries (ages 11+).']]
 };
 
+const yEsc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+// ---- Blueprint Track 2: Focus & Friction Audit (BMA's own items) ----
+const ROOTS = {PERF: ['Perfectionism and fear of failure', 'You delay because it has to be perfect, or because a poor result feels unbearable.', 'Lower the bar to "a rough first draft". Use the 5-Minute Friction-Free Start and count starts, not marks.'], OVER: ['Overwhelm and unclear tasks', 'You delay because the task feels too big or you are not sure where to begin.', 'Break every task into 10-minute pieces with a clear first action; plan tomorrow\'s first task tonight.'], SCREEN: ['Screen and dopamine pull', 'You delay because the phone or quick rewards keep pulling your attention.', 'Phone in another room during study sprints, notifications off, and a 25/5 sprint timer.'], MEAN: ['Low meaning or burnout', 'You delay because the work feels pointless or you are running on empty.', 'Reconnect each subject to a goal you care about, and protect sleep and rest first.']};
+YOUTH.friction = {
+  title: 'Focus & Friction Audit', short: 'Focus Audit', color: '#0369a1', ages: 'Ages 11–25', mins: 8, youth: true,
+  pitch: 'Why do you put things off? Find your procrastination root cause, your real focus span, how stress shows up in your body and mind, and how efficient your study habits are — with a 21-Day Reset matched to you.',
+  minorAge: [0, 1], pair: ['O1', 'O5'], tracker: ['Phone out of the room for study', 'Did two 25-minute focus sprints', 'Started a task within 5 minutes', 'Tested myself instead of re-reading', 'In bed by 11 pm'],
+  dims: {
+    ROOT: {n: 'Procrastination', about: 'How often you delay what matters', tip: 'Use the 5-Minute Friction-Free Start: agree to do only five minutes. Starting is the hardest part.'},
+    ATT: {n: 'Attention and digital friction', about: 'Phone pull, notifications and broken focus', tip: 'Turn off all non-essential notifications and keep the phone out of reach during study.'},
+    COG: {n: 'Mind under stress', about: 'Racing thoughts, comparison and worst-case thinking', tip: 'Write worries on paper before studying, and question one "worst case" with "what is more likely?"'},
+    BODY: {n: 'Body under stress', about: 'Blank-outs, racing heart, headaches before tests', tip: 'Practise the physiological sigh (two short breaths in, one long breath out) daily, not just on exam day.'},
+    STUDY: {n: 'Study efficiency', about: 'Passive re-reading versus active recall', tip: 'Close the book and test yourself; keep an error log of every mistake and why it happened.'},
+    SLEEP: {n: 'Sleep debt', about: 'Late nights and tiredness that drain focus', tip: 'Fixed wake-up time, screens off an hour before bed — sleep is when memory is stored.'}
+  },
+  sections: [
+    {title: 'About you', items: [
+      AGE_Q(['11–13', '14–17', '18–21', '22–25']),
+      {id: 'LVL', t: 'You are preparing for…', type: 'choice', opts: ['School tests and homework', 'Board exams', 'An entrance exam (JEE, NEET, CUET, CLAT…)', 'College exams', 'A competitive exam (UPSC, CAT, CA, GRE…)']},
+      {id: 'SPAN', t: 'How long can you usually study before you check your phone or drift off?', type: 'choice', opts: ['Under 10 minutes', '10–20 minutes', '20–40 minutes', '40–60 minutes', 'More than an hour']}
+    ]},
+    {title: 'Why I put things off', note: 'Think about the last month.', items: [
+      {id: 'O1', t: 'I put off important work until the last minute', type: 'freq', sc: 'ROOT'},
+      {id: 'R1', t: 'I delay starting because my work has to be perfect', type: 'freq', sc: 'ROOT', root: 'PERF'},
+      {id: 'R2', t: 'I avoid tasks because I am afraid of doing badly', type: 'freq', sc: 'ROOT', root: 'PERF'},
+      {id: 'R3', t: 'I do not know where to begin with big tasks', type: 'freq', sc: 'ROOT', root: 'OVER'},
+      {id: 'R4', t: 'I feel there is too much to do, so I do nothing', type: 'freq', sc: 'ROOT', root: 'OVER'},
+      {id: 'R5', t: 'I open my phone "for a minute" and lose an hour', type: 'freq', sc: 'ROOT', root: 'SCREEN'},
+      {id: 'R6', t: 'Easy, fun things win over study even when I plan otherwise', type: 'freq', sc: 'ROOT', root: 'SCREEN'},
+      {id: 'R7', t: 'I do not see the point of what I am studying', type: 'freq', sc: 'ROOT', root: 'MEAN'},
+      {id: 'R8', t: 'I feel too drained to care about my studies', type: 'freq', sc: 'ROOT', root: 'MEAN'},
+      {id: 'O5', t: 'I leave work until it is almost too late', type: 'freq'},
+      ATTN
+    ]},
+    {title: 'Focus, stress and study habits', items: [
+      {id: 'A1', t: 'My phone is within reach when I study', type: 'freq', sc: 'ATT'},
+      {id: 'A2', t: 'Notifications interrupt me while I study', type: 'freq', sc: 'ATT'},
+      {id: 'A3', t: 'I check my phone when I feel bored or stuck', type: 'freq', sc: 'ATT'},
+      {id: 'C1', t: 'Racing thoughts make it hard to concentrate', type: 'freq', sc: 'COG'},
+      {id: 'C2', t: 'I compare myself with others and feel I am falling behind', type: 'freq', sc: 'COG'},
+      {id: 'C3', t: 'I imagine the worst outcome before tests', type: 'freq', sc: 'COG'},
+      {id: 'B1', t: 'My mind goes blank in tests even when I know the answers', type: 'freq', sc: 'BODY'},
+      {id: 'B2', t: 'My heart races or my hands shake before or during tests', type: 'freq', sc: 'BODY'},
+      {id: 'B3', t: 'I get headaches or stomach aches around exams', type: 'freq', sc: 'BODY'},
+      {id: 'E1', t: 'I study mostly by re-reading or highlighting', type: 'freq', sc: 'STUDY'},
+      {id: 'E2', t: 'I test myself without looking at the book', type: 'freq', sc: 'STUDY', rev: true},
+      {id: 'E3', t: 'I note my mistakes and go back to them', type: 'freq', sc: 'STUDY', rev: true},
+      {id: 'Z1', t: 'I sleep less than 7 hours on school or college nights', type: 'freq', sc: 'SLEEP'},
+      {id: 'Z2', t: 'I feel sleepy or foggy during the day', type: 'freq', sc: 'SLEEP'}
+    ]},
+    {title: 'A few health questions', note: 'These help us suggest the right kind of support.', items: [
+      {id: 'X1', t: 'I lie awake for more than an hour most nights', type: 'freq'},
+      {id: 'X2', t: 'I have sudden panic attacks even when there is no exam', type: 'freq'},
+      {id: 'X3', t: 'Since childhood I have found it very hard to sit still, focus or finish tasks — at home and at school', type: 'freq'}
+    ]},
+    PHQ_SECTION
+  ],
+  flags: [
+    {when: a => a.X1 >= 3, soft: true, title: 'Your sleep needs attention', body: 'Lying awake most nights for over an hour is more than exam stress. Please talk to a doctor; a counsellor can also teach sleep routines that help.'},
+    {when: a => a.X2 >= 2, soft: true, title: 'Panic outside exams', body: 'Panic attacks that come even when there is no exam deserve a proper assessment by a psychologist or doctor. BMA can help you find one.'},
+    {when: a => a.X3 >= 3, soft: true, title: 'Worth checking for attention differences', body: 'Life-long difficulty focusing, sitting still or finishing tasks can be a sign of ADHD or a learning difference. These are common and very manageable — ask BMA for a referral to a clinical psychologist or special educator for an assessment.'}
+  ],
+  plans: {
+    low: ['Your focus system works — keep it.', 'Add one deep-work sprint a day for your hardest subject.', 'Retake before your next exam season.'],
+    mild: ['Start the 21-Day Reset (in your report) at your current focus span.', 'Phone out of the room during sprints.', 'Swap one hour of re-reading for self-testing each day.', 'Use the tracker for 21 days.'],
+    mod: ['Follow the 21-Day Reset closely and keep an error log.', 'Practise the physiological sigh and box breathing daily.', 'Make a 30-minute "bad day" routine so one setback never ruins a week.', 'Consider the BMA 4-week Focus & Resilience sprint (paid).'],
+    high: ['Your focus and stress are both under strain — please do not push through alone.', 'Talk to a counsellor this week (BMA sessions are paid) and to your parents.', 'Sleep and rest come first: fixed wake time, no screens in bed.', 'If you feel hopeless, call Tele-MANAS 14416 (free, 24×7).']
+  },
+  resources: [['Helpline', 'Tele-MANAS 14416', 'Free, 24×7 support.'], ['Toolkit', 'Focus & exam resilience', 'Sprints, active recall, error log and the bad-day routine.'], ['Book', 'Cal Newport — Deep Work', 'On building long, distraction-free focus.']],
+  routes: [['digital', 'If the phone is the main pull, look deeper at screen habits.'], ['aspirant', 'Preparing for an entrance exam? Check exam-season strain.']],
+  extra: a => {
+    const sc = k => { const it = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8'].filter(i => YOUTH.friction.sections[1].items.find(x => x.id === i).root === k); return it.reduce((s, i) => s + (a[i] || 0), 0); };
+    const ranked = Object.keys(ROOTS).sort((x, y) => sc(y) - sc(x)), top = ranked[0], spans = [10, 15, 25, 40, 50], span = spans[a.SPAN == null ? 1 : a.SPAN];
+    const w = [Math.max(10, span), Math.max(15, span + 5), Math.max(20, span + 10)];
+    return `<section class="card"><h3>Your focus archetype: ${yEsc(ROOTS[top][0])}</h3><p>${yEsc(ROOTS[top][1])}</p><p><b>Your first move:</b> ${yEsc(ROOTS[top][2])}</p><p class="bn">Second root cause: ${yEsc(ROOTS[ranked[1]][0])}.</p></section>
+      <section class="card"><h3>Your 21-Day Reset</h3><p>Matched to your focus span of about <b>${span} minutes</b>. Start where you are, not where you wish you were.</p><ol><li><b>Days 1–7:</b> two sprints a day of ${w[0]} minutes focus + 5 minutes break. Phone in another room. One sleep anchor: same wake-up time daily.</li><li><b>Days 8–14:</b> three sprints of ${w[1]} minutes. End each sprint by testing yourself for 3 minutes; start an error log.</li><li><b>Days 15–21:</b> sprints of ${w[2]} minutes, including one timed mock under exam conditions each week. Practise a breathing reset before each mock.</li></ol><p class="bn">Bad day? Do the 30-minute minimum routine — one sprint, one error-log review, one walk — and the streak is still alive.</p></section>`;
+  }
+};
+
+// ---- Blueprint Track 3: Home Climate & Parenting Style Audit (for parents of 10–18-year-olds; BMA's own items) ----
+const SWAPS = [['"How much did you get?"', '"How did the paper feel for you?"'], ['"Look at Sharma ji\'s son…"', '"I can see you\'re working hard. What would help?"'], ['"Because I said so."', '"Here\'s why this matters to me. What do you think is fair?"'], ['"You\'re always on that phone!"', '"Let\'s agree phone times together this weekend."'], ['"Stop crying, it\'s not a big deal."', '"That really upset you. Tell me what happened."'], ['"You\'ll never get anywhere like this."', '"This is hard right now. What\'s one small step for tonight?"']];
+const FLASH = [['FP1', 'Phones and screens'], ['FP2', 'Study and homework'], ['FP3', 'Sleep and bedtime'], ['FP4', 'Tone and backtalk'], ['FP5', 'Friends and social life']];
+YOUTH.homeclimate = {
+  title: 'Home Climate & Parenting Style Audit', short: 'Home Climate', color: '#c2410c', ages: 'Parents of 10–18 year olds', mins: 7, youth: true,
+  pitch: 'A confidential, zero-blame look at how conversations, boundaries and worry shape your home — with your top conflict flashpoints and a quick-swap script sheet you can use tonight.',
+  minorAge: [], pair: ['K1', 'K5'], tracker: ['Did the 90-second pause before reacting', '15 minutes with my child — no marks, no chores', 'Listened without fixing', 'Kept a boundary calmly', 'Said one appreciative thing'],
+  dims: {
+    REACT: {n: 'Reactive conversations', about: 'Lecturing, interrogating about marks, comparing, fixing straight away', tip: 'Retire the four conversation killers: lecturing, interrogating, comparing and unsolicited advice. Ask, then wait.'},
+    CONN: {n: 'Low connection', about: 'Too little relaxed, curious, listening time together', tip: 'Start a 15-minute weekly connection ritual with no talk of marks or chores.'},
+    FLASH: {n: 'Conflict at home', about: 'How often fights happen over screens, study, sleep, tone and friends', tip: 'Choose your top flashpoint and agree a written rule together in a calm moment.'},
+    ANX: {n: 'Parent worry load', about: 'Your own worries about your child\'s future riding on each test', tip: 'Notice when a test score triggers your own fears. Name them to your partner or a counsellor, not to your child.'},
+    BOUND: {n: 'Boundary swings', about: 'Moving between giving in and sudden strictness', tip: 'Fewer rules, kept every time, with consequences agreed in advance — calm and predictable beats strict.'}
+  },
+  sections: [
+    {title: 'About your family', note: 'Answer about one child. Your answers are confidential.', items: [
+      {id: 'CAGE', t: 'Your child\'s age', type: 'choice', opts: ['10–13', '14–16', '17–18']},
+      {id: 'WHO', t: 'You are the child\'s…', type: 'choice', opts: ['Mother', 'Father', 'Grandparent', 'Other guardian']},
+      {id: 'CO', t: 'Do the adults at home agree on rules?', type: 'choice', opts: ['Mostly yes', 'Sometimes', 'Often not — one is strict, one is soft']}
+    ]},
+    {title: 'How we talk', items: [
+      {id: 'K1', t: 'When my child shares a problem, I give advice straight away', type: 'freq', sc: 'REACT'},
+      {id: 'K2', t: 'The first thing I ask after a test is the marks', type: 'freq', sc: 'REACT'},
+      {id: 'K3', t: 'I compare my child with siblings, cousins or classmates', type: 'freq', sc: 'REACT'},
+      {id: 'K4', t: 'Our talks turn into lectures', type: 'freq', sc: 'REACT'},
+      {id: 'L1', t: 'I listen until my child has finished, without interrupting', type: 'freq', sc: 'CONN', rev: true},
+      {id: 'L2', t: 'We spend relaxed time together that is not about studies', type: 'freq', sc: 'CONN', rev: true},
+      {id: 'L3', t: 'My child comes to me when something is wrong', type: 'freq', sc: 'CONN', rev: true},
+      {id: 'K5', t: 'I find myself lecturing when I meant to listen', type: 'freq'},
+      ATTN
+    ]},
+    {title: 'Flashpoints, worry and boundaries', note: 'How often do arguments happen about…', items: [
+      ...FLASH.map(([id, t]) => ({id, t, type: 'freq', sc: 'FLASH'})),
+      {id: 'W1', t: 'I lose sleep worrying about my child\'s future', type: 'freq', sc: 'ANX'},
+      {id: 'W2', t: 'One bad test result makes me fear for my child\'s whole career', type: 'freq', sc: 'ANX'},
+      {id: 'W3', t: 'I worry what relatives and neighbours will think of my child\'s results', type: 'freq', sc: 'ANX'},
+      {id: 'Y1', t: 'I give in to avoid a fight, then later get very strict', type: 'freq', sc: 'BOUND'},
+      {id: 'Y2', t: 'Rules at home change depending on my mood', type: 'freq', sc: 'BOUND'},
+      {id: 'Y3', t: 'Consequences are agreed calmly in advance', type: 'freq', sc: 'BOUND', rev: true}
+    ]},
+    {title: 'Safety', items: [
+      {id: 'H1', t: 'Arguments at home turn into hitting, throwing things or threats', type: 'freq'},
+      {id: 'H2', t: 'My child has talked about self-harm, running away or not wanting to live', type: 'freq'}
+    ]},
+    PHQ_SECTION
+  ],
+  flags: [
+    {when: a => a.H2 >= 1, title: 'Please act on what your child said', body: 'Talk of self-harm, running away or not wanting to live must always be taken seriously. Stay calm, stay close, remove means of harm, and get help today: Tele-MANAS <a href="tel:14416">14416</a>, CHILDLINE <a href="tel:1098">1098</a> or <a href="tel:112">112</a>. A BMA counsellor can see your child urgently (paid).'},
+    {when: a => a.H1 >= 2, title: 'When fights turn physical', body: 'Hitting, throwing things or threats harm everyone at home, especially children. Take a break when anger rises and seek support — a counsellor, the Women Helpline <a href="tel:181">181</a>, CHILDLINE <a href="tel:1098">1098</a> or <a href="tel:112">112</a> in an emergency.'}
+  ],
+  plans: {
+    low: ['Your home climate is warm and steady — keep your connection rituals.', 'Share what works with your partner so you stay aligned.', 'Revisit in 6 months, or when exams or a new phone arrive.'],
+    mild: ['Practise the 90-second pause this week.', 'Use the quick-swap scripts below for your top two phrases.', 'Start a 15-minute weekly connection ritual.'],
+    mod: ['Write a Family Media & Study Agreement together (template in the Toolkit).', 'Agree rules with the other adults at home before talking to your child.', 'Consider the BMA 4-week Mindful Parenting Circle or a private parent session (paid).'],
+    high: ['Things at home are under real strain — you deserve support, not blame.', 'Book a private parent or family session with BMA (paid).', 'Lower the temperature first: pause, fewer rules, more listening.', 'If there is any talk of self-harm or violence, get help today.']
+  },
+  resources: [['Helpline', 'CHILDLINE 1098 · Tele-MANAS 14416', 'Free, 24×7.'], ['Toolkit', 'Mindful parenting', 'The 90-second pause, conversation swaps, the family agreement and weekly ritual.'], ['Book', 'Adele Faber & Elaine Mazlish — How to Talk So Teens Will Listen & Listen So Teens Will Talk', 'Practical scripts for parents of teens.']],
+  routes: [['parent', 'The Parenting check looks at your child\'s needs in more depth.'], ['wheel', 'Ask your teen to take the Wellbeing Wheel side by side with you.']],
+  extra: a => {
+    const fl = FLASH.map(([id, t]) => [t, a[id] || 0]).sort((x, y) => y[1] - x[1]);
+    return `<section class="card"><h3>Your top conflict flashpoints</h3><ol>${fl.slice(0, 3).map(([t, v]) => `<li><b>${yEsc(t)}</b> — ${yEsc(SCALES.freq[v])}</li>`).join('')}</ol><p class="bn">Start with number one. Agree a rule for it together during a calm moment, with the consequence decided in advance.</p></section>
+      <section class="card"><h3>Quick-swap script sheet</h3><p>Phrases that close doors, and calmer ones you can use tonight:</p><div class="tkpair">${SWAPS.map(([x, y]) => `<span>${yEsc(x)}</span><span>${yEsc(y)}</span>`).join('')}</div></section>
+      ${a.CO === 2 ? '<section class="card"><h3>Getting the adults on the same page</h3><p>When one adult is strict and the other soft, children learn to play one against the other and everyone feels unsupported. Sit down together first, agree three house rules and how you will respond, then share them as a team. BMA offers a co-parenting alignment session (paid).</p></section>' : ''}`;
+  }
+};
+
+// ---- Blueprint Track 4: Noise, Energy & Relationships Audit (ages 18–45+; BMA's own items) ----
+const STYLES = [['Avoiding', 'You go quiet or leave to keep the peace. Try: "I need 20 minutes, then I want to come back to this."'], ['Over-explaining', 'You justify and explain at length. Try: say your point once, in one sentence, then ask a question.'], ['Controlling', 'You take charge to feel safe. Try: ask "What would you suggest?" before giving your view.'], ['Absorbing moods', 'You take on others\' feelings as your job to fix. Try: "I can see you\'re upset. What do you need from me?" — and let them answer.']];
+YOUTH.clarity = {
+  title: 'Noise, Energy & Relationships Audit', short: 'Clarity Audit', color: '#4338ca', ages: 'Ages 18–45+', mins: 7, youth: true,
+  pitch: 'Feeling busy but drained, or stuck in the same conflicts? Measure your inner noise and performance pressure, what drains versus fuels your energy, how you react to people under stress, and the support around you.',
+  minorAge: [], pair: ['N1', 'N5'], flags: [], tracker: ['5-minute quiet reflection', 'Said no to one thing', 'An hour fully offline', 'Did one thing just for me', 'Repaired a small conflict'],
+  dims: {
+    NOISE: {n: 'Inner noise and pressure', about: 'Needing approval, perfectionism, worth tied to output', tip: 'Spend 5 quiet minutes each morning before any screen. Notice whose voice your "shoulds" come from.'},
+    DIGI: {n: 'Always-on overload', about: 'Constant messages, scrolling and no switch-off', tip: 'Set two offline blocks a day and one screen-free evening a week.'},
+    DRAIN: {n: 'Energy drain', about: 'Over-commitment, inherited expectations, silent resentment', tip: 'List your commitments; mark which are yours and which you took on to please others. Drop or renegotiate one.'},
+    PEOPLE: {n: 'People friction', about: 'Recurring conflicts and difficulty with certain personalities', tip: 'Before a hard conversation, write the one thing you need and one thing you can offer.'},
+    BAND: {n: 'Low bandwidth and support', about: 'Poor sleep, isolation, nobody to lean on', tip: 'Name two people you can call on a bad day, and tell them so.'}
+  },
+  sections: [
+    {title: 'About you', items: [
+      AGE_Q(['18–22', '23–28', '29–35', '36–45', '46+']),
+      {id: 'ROLE', t: 'Right now you are mainly…', type: 'choice', opts: ['Studying', 'In my first years of work', 'A working professional', 'A leader, founder or educator', 'Between jobs or caring for family']},
+      {id: 'STY', t: 'Under stress with people, I usually…', type: 'choice', opts: STYLES.map(s => s[0] === 'Avoiding' ? 'Avoid or go quiet' : s[0] === 'Over-explaining' ? 'Over-explain and justify' : s[0] === 'Controlling' ? 'Take control' : 'Absorb others\' moods')}
+    ]},
+    {title: 'Noise and energy', items: [
+      {id: 'N1', t: 'I feel my worth depends on how much I achieve', type: 'freq', sc: 'NOISE'},
+      {id: 'N2', t: 'I need others\' approval to feel I did well', type: 'freq', sc: 'NOISE'},
+      {id: 'N3', t: 'Nothing I do feels good enough', type: 'freq', sc: 'NOISE'},
+      {id: 'G1', t: 'I check messages or social media within minutes of waking', type: 'freq', sc: 'DIGI'},
+      {id: 'G2', t: 'I find it hard to switch off from work or study', type: 'freq', sc: 'DIGI'},
+      {id: 'G3', t: 'I feel overstimulated by constant notifications', type: 'freq', sc: 'DIGI'},
+      {id: 'D1', t: 'I say yes to things I do not want to do', type: 'freq', sc: 'DRAIN'},
+      {id: 'D2', t: 'I am living by others\' expectations more than my own', type: 'freq', sc: 'DRAIN'},
+      {id: 'D3', t: 'I carry resentment I have not expressed', type: 'freq', sc: 'DRAIN'},
+      {id: 'N5', t: 'I judge myself mainly by my results', type: 'freq'},
+      ATTN
+    ]},
+    {title: 'People and support', items: [
+      {id: 'P1', t: 'The same conflicts keep coming back with people close to me', type: 'freq', sc: 'PEOPLE'},
+      {id: 'P2', t: 'Some personalities at work or home leave me drained', type: 'freq', sc: 'PEOPLE'},
+      {id: 'P3', t: 'I find it hard to say what I need without guilt', type: 'freq', sc: 'PEOPLE'},
+      {id: 'Q1b', t: 'I sleep well and wake up rested', type: 'freq', sc: 'BAND', rev: true},
+      {id: 'Q2b', t: 'I feel lonely or cut off, even around people', type: 'freq', sc: 'BAND'},
+      {id: 'Q3b', t: 'I have someone I can talk to honestly', type: 'freq', sc: 'BAND', rev: true}
+    ]},
+    PHQ_SECTION
+  ],
+  plans: {
+    low: ['You have good clarity and support — protect your rhythm.', 'Keep one weekly reflection to stay aligned.', 'Retake after big changes (new job, move, relationship).'],
+    mild: ['Try the 7-Day Quiet Reset below.', 'Drop or renegotiate one commitment this week.', 'Use the tracker for 30 days.'],
+    mod: ['Map your energy drains and set two clear boundaries.', 'Practise the script for your stress style before your next hard conversation.', 'Consider the BMA fortnightly well-being circle or a 4-session Clarity & Reset arc (paid).'],
+    high: ['You are carrying a lot — please do not do it alone.', 'Book a private BMA session (paid) and talk to someone you trust this week.', 'Protect sleep and reduce load for the next month.', 'If you feel hopeless, call Tele-MANAS 14416 (free, 24×7).']
+  },
+  resources: [['Helpline', 'Tele-MANAS 14416', 'Free, 24×7.'], ['Toolkit', 'Values & goals · Calm your body', 'Life compass, boundaries and recovery tools.'], ['Book', 'Brené Brown — The Gifts of Imperfection', 'On letting go of perfectionism and people-pleasing.']],
+  routes: [['burnout', 'If exhaustion is the main issue, measure burnout.'], ['couple', 'If conflict is mostly with your partner.'], ['workplace', 'If your job is the main source of strain.']],
+  extra: a => {
+    const st = STYLES[a.STY == null ? 0 : a.STY];
+    return `<section class="card"><h3>Your stress style with people: ${yEsc(st[0])}</h3><p>${yEsc(st[1])}</p></section>
+      <section class="card"><h3>7-Day Quiet Reset</h3><p>Five minutes a day, before your first screen:</p><ol><li>What is taking up the most space in my head today?</li><li>Which of my commitments are truly mine — and which did I inherit?</li><li>Where did I say yes when I meant no this week?</li><li>Whose approval am I still working for?</li><li>What gives me energy that I have stopped doing?</li><li>Which conversation am I avoiding, and what do I need from it?</li><li>What is one 14-day experiment I will try?</li></ol></section>`;
+  }
+};
+
 Object.keys(YOUTH).forEach(k => { const m = YOUTH[k]; if (m.youth) m.sections.splice(m.sections.length - 1, 0, STAGE_SECTION); });
 Object.assign(MODULES, YOUTH);
 
@@ -2690,7 +2899,7 @@ function schoolsPage() {
 // ---------------- views ----------------
 function nav(active) {
   return `<header class="top"><a class="brand" href="#/"><img src="${LOGO}" alt="Brain &amp; Mind Academy" height="34"></a>
-    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="#/schools" class="${active === 'schools' ? 'on' : ''}">Schools</a><a href="#/team">Our team</a><a href="#/toolkit" class="${active === 'toolkit' ? 'on' : ''}">Toolkit</a><a href="#/book" class="${active === 'book' ? 'on' : ''}">Book a session</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub ↗</a>${ready(me()) ? `<a href="#/me" class="mylink ${active === 'me' ? 'on' : ''}">👤 My space</a>` : `<a href="#/login" class="mylink ${active === 'me' ? 'on' : ''}">Log in</a>`}<button class="instbtn" type="button" ${bip ? '' : 'hidden'}>⬇ Install app</button></nav></header>${ready(me()) && dueTools().length && active === 'home' ? `<a class="duebar" href="#/me">🌱 Welcome back${me().name ? ', ' + esc(me().name.split(' ')[0]) : ''} — ${dueTools().length} check-in${dueTools().length > 1 ? 's are' : ' is'} due. See your progress →</a>` : ''}<a class="sopaan-strip" href="${SOPAAN}" target="_blank" rel="noopener"><span class="ss-new">New</span><span><b>Sopaan Hub</b> — online courses &amp; live 1-to-1 classes for SAT, ACT, IB, AP, IGCSE, A Level, CBSE Maths and JEE Main</span><span class="ss-go">Free demo lesson →</span></a>`;
+    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="#/schools" class="${active === 'schools' ? 'on' : ''}">Schools</a><a href="#/team">Our team</a><a href="#/tracks" class="${active === 'tracks' ? 'on' : ''}">Programmes</a><a href="#/toolkit" class="${active === 'toolkit' ? 'on' : ''}">Toolkit</a><a href="#/book" class="${active === 'book' ? 'on' : ''}">Book a session</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub ↗</a>${ready(me()) ? `<a href="#/me" class="mylink ${active === 'me' ? 'on' : ''}">👤 My space</a>` : `<a href="#/login" class="mylink ${active === 'me' ? 'on' : ''}">Log in</a>`}<button class="instbtn" type="button" ${bip ? '' : 'hidden'}>⬇ Install app</button></nav></header>${ready(me()) && dueTools().length && active === 'home' ? `<a class="duebar" href="#/me">🌱 Welcome back${me().name ? ', ' + esc(me().name.split(' ')[0]) : ''} — ${dueTools().length} check-in${dueTools().length > 1 ? 's are' : ' is'} due. See your progress →</a>` : ''}<a class="sopaan-strip" href="${SOPAAN}" target="_blank" rel="noopener"><span class="ss-new">New</span><span><b>Sopaan Hub</b> — online courses &amp; live 1-to-1 classes for SAT, ACT, IB, AP, IGCSE, A Level, CBSE Maths and JEE Main</span><span class="ss-go">Free demo lesson →</span></a>`;
 }
 const footer = () => `<footer class="foot"><p><b>Free for now.</b> These checks are guidance for self-reflection, not a medical or psychological diagnosis. Your answers and results are saved to your BMA account and used without names to improve the tools. <a href="#/privacy">Privacy</a>.</p><p>If you or someone you know needs to talk to someone now: <b>Tele-MANAS 14416</b> or 1800-891-4416 (free, 24×7). Emergency: 112.</p><p>© ${new Date().getFullYear()} Brain &amp; Mind Academy · <a href="#/privacy">Privacy</a> · WhatsApp <a href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a></p></footer>`;
 function modCard(id) {
@@ -2711,12 +2920,12 @@ function checkLink(id, label) {
 }
 const ORB = [
   {id: 'career', icon: '🧭', label: 'Career & stream', line: 'Not sure which path is really yours? Together we can find what fits who you are — not just what others expect.', go: ['compass', 'shift']},
-  {id: 'exams', icon: '📖', label: 'Exams & focus', line: 'Pressure, procrastination, going blank in exams — these are common, and they can get better with the right support.', go: ['focus', 'aspirant']},
+  {id: 'exams', icon: '📖', label: 'Exams & focus', line: 'Pressure, procrastination, going blank in exams — these are common, and they can get better with the right support.', go: ['friction', 'focus', 'aspirant']},
   {id: 'phone', icon: '📱', label: 'Phone & habits', line: 'If screens, gaming or a habit feel hard to control, you are not weak — these are built to hook us. Small steps help.', go: ['digital', 'habits', 'tracker']},
-  {id: 'family', icon: '🏡', label: 'Family & parenting', line: 'Love and expectations can pull in different directions. We help families listen to each other again.', go: ['couple', 'family', 'parent', 'early']},
+  {id: 'family', icon: '🏡', label: 'Family & parenting', line: 'Love and expectations can pull in different directions. We help families listen to each other again.', go: ['homeclimate', 'couple', 'family', 'parent', 'early']},
   {id: 'college', icon: '🎓', label: 'College life', line: 'New city, new people, missing home, relationships — settling in takes time, and you deserve support while it does.', go: ['college']},
   {id: 'work', icon: '💼', label: 'Jobs & work', line: 'Waiting for a job or burning out in one can shake your confidence. Let us look at it calmly, step by step.', go: ['burnout', 'jobready', 'workplace']},
-  {id: 'stress', icon: '🌊', label: 'Stress & balance', line: 'When everything feels like too much, a gentle look at your whole life can show where to begin.', go: ['burnout', 'wheel', 'balance']},
+  {id: 'stress', icon: '🌊', label: 'Stress & balance', line: 'When everything feels like too much, a gentle look at your whole life can show where to begin.', go: ['clarity', 'burnout', 'wheel', 'balance']},
   {id: 'money', icon: '🪙', label: 'Money worries', line: 'Money stress affects sleep, mood and relationships. Clarity and a simple plan bring real relief.', go: ['money']},
   {id: 'body', icon: '🌿', label: 'Body & movement', line: 'Movement, sleep and food shape how we feel. Small, kind changes add up.', go: ['move']},
   {id: 'renew', icon: '🌅', label: 'Life after 55', line: 'A new chapter can bring purpose, learning and connection. Your experience still matters deeply.', go: ['encore']}
@@ -2753,7 +2962,7 @@ function home() {
     <section class="hero3"><div class="h3l"><p class="kicker">Brain &amp; Mind Academy · counselling for every stage of life</p>
       <h1>You don't have to figure it out <span>alone.</span></h1>
       <p class="lead">Whatever you are carrying — exams, a career choice, family pressure, stress at work — we listen first. Begin with a gentle, private self-check, and talk to a caring counsellor whenever you feel ready.</p>
-      <div class="cta"><a class="btn calmbtn" href="#/m/wheel">Find where to begin</a><a class="btn ghost" href="#/team">Meet our counsellors</a></div>
+      <div class="cta"><a class="btn calmbtn" href="#/start">Find where to begin</a><a class="btn ghost" href="#/team">Meet our counsellors</a></div>
       <p class="trust">🌿 30+ years of counselling experience · 🔒 private by design · 💛 free self-checks</p></div>
       <div class="h3r">${HERO_ART}</div></section>
 
@@ -2778,7 +2987,7 @@ function home() {
   const drawTab = k => {
     store.set('hometab', k);
     app.querySelectorAll('.tabb').forEach(b => { b.classList.toggle('on', b.dataset.tab === k); b.setAttribute('aria-selected', b.dataset.tab === k); });
-    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><div class="gchips big">${['wheel', 'focus', 'parent', 'balance', 'burnout', 'couple', 'sel', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div>`;
+    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><div class="gchips big">${['wheel', 'friction', 'focus', 'homeclimate', 'parent', 'balance', 'burnout', 'clarity', 'couple', 'sel', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div>`;
     else if (k === 'youth') panel.innerHTML = `<p class="lead">Built on internationally validated questionnaires and written for Indian students and young professionals. Each gives a score out of 100, what is driving it, and a gentle plan.</p><div class="gchips big">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'move', 'habits'].map(goChip).join('')}</div>`;
     else if (k === 'age') { panel.innerHTML = `<div class="agebox"><div class="ageread"><span class="agenum" id="agenum">${hs.age}</span><span class="ageyrs">years</span></div><div class="road"><div class="fill" id="fill"></div><div class="knob" id="knob" aria-hidden="true"></div>${JOURNEY.map((j, i) => `<span class="mile" data-stage="${i}" style="left:${(i + .5) / 8 * 100}%" aria-hidden="true">${STAGE_ICON[i]}<small>${esc(j.ages)}</small></span>`).join('')}<input type="range" id="age" min="0" max="799" value="${posOf(hs.age)}" aria-label="Choose an age" aria-describedby="stagecard"></div><p class="bn center">Slide to any age</p><div class="stagecard" id="stagecard" aria-live="polite"></div></div>`; drawAge(); }
     else if (k === 'schools') panel.innerHTML = `<div class="tiers"><div class="t1"><b>Support for all</b><span>A caring school culture, life-skills lessons and daily activity for every student.</span></div><div class="t2"><b>Support for some</b><span>Early, gentle help for students who are struggling.</span></div><div class="t3"><b>Support for a few</b><span>Individual plans and counselling for complex needs.</span></div></div><p>Anonymous class surveys, a school self-evaluation and a clear action plan — so no child is missed.</p><div class="cta"><a class="btn calmbtn" href="#/schools">Explore the school programme</a><a class="btn ghost" href="#/m/schoolaudit">Free school self-evaluation</a></div>`;
@@ -3104,6 +3313,7 @@ function mePage() {
   app.innerHTML = nav('me') + `<main class="calm"><section class="sec narrow"><p class="kicker">My space</p><h1>Hello${u.name ? ', ' + esc(u.name.split(' ')[0]) : ''}</h1>
     <p class="lead">${ids.length ? 'Here is how you are doing over time. Small changes add up.' : 'Take your first check — your results and progress will appear here.'}</p>
     ${due.length ? `<section class="card duec"><h3>🌱 Time for your 30-day check-in</h3><p>Retaking shows what has changed since last time: ${due.map(id => `<a href="#/m/${id}" data-redo="${id}">${esc(MODULES[id].title)}</a>`).join(', ')}.</p></section>` : ''}
+    ${outcomeCard()}
     <section class="card"><h3>Your checks</h3>${ids.length ? ids.map(row).join('') : `<div class="routes">${['wheel', 'digital', 'aspirant', 'focus'].map(goChip).join('')}</div>`}<div id="srvhist"></div></section>
     <div class="grid2c"><section class="card"><h3>👨‍👩‍👧 Parent &amp; teen, side by side</h3><p>Both take the Wellbeing Wheel and see where you see things differently — a gentle way to start real conversations.</p><a class="btn ghost" href="#/pair">Start together</a></section>
     <section class="card"><h3>🗓️ Talk to a counsellor</h3><p>Choose a counsellor and a time that suits you. Sessions are paid, unhurried and confidential.</p><a class="btn ghost" href="#/book">Request a session</a></section></div>
@@ -3199,6 +3409,7 @@ function privacyPage() {
     <h3>Who can see it</h3><p>Only BMA's counselling team. We never sell your information or use it for advertising. Login is handled by Google (Firebase); records are kept in BMA's secure Google Workspace.</p>
     <h3>How long we keep it</h3><p>As long as you use BMA, and for the research pilot. Research data is kept only without names. You can ask us to delete your account and records at any time.</p>
     <h3>Your choices</h3>${list(['See, correct or delete your information: message <a target="_blank" rel="noopener" href="' + esc(waLink('Hello BMA, I would like to see / correct / delete my information.')) + '">WhatsApp +91 98387 93949</a> or email brainmindspn@gmail.com.', 'Use the tools as a guest without giving a name.', 'Sign out at any time from My space.'])}
+    <h3>Our commitments</h3>${list(CHARTER)}
     <h3>Important</h3><p>These checks are for guidance and self-reflection. They are not a medical or psychological diagnosis. If you need help now, call <b>Tele-MANAS 14416</b> (free, 24×7) or <b>112</b> in an emergency.</p>
     <p class="bn">Version 1 · ${new Date(2026, 11, 10).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}. This policy will be reviewed with a legal adviser before the full launch.</p></section></main>` + footer();
 }
@@ -3262,6 +3473,12 @@ const TK = {
     tcard('Our strengths', '<p>Tap five strengths you see in your partner, then tell them a memory where they showed each one.</p><div class="chips">' + STRENGTHS.map(s2 => `<button type="button" class="chip ${(store.get('tk-str', []) || []).includes(s2) ? 'on' : ''}" data-str="${esc(s2)}">${esc(s2)}</button>`).join('') + '</div>' + tkBox('cp-mem', 'A memory where my partner showed one of these strengths', 3)) +
     tcard('Map your negative cycle', '<p>Many couples get stuck in the same loop — for example one <b>pushes</b> (criticises, chases) and the other <b>pulls away</b> (goes quiet, leaves). Under the anger or silence there are softer feelings and needs. The cycle is the enemy, not your partner.</p><div class="cyc"><div><b>What I do</b>' + tkBox('cyc-do1', '') + '</div><div><b>What I show (anger, silence…)</b>' + tkBox('cyc-sec1', '') + '</div><div><b>What I feel underneath (hurt, fear, loneliness…)</b>' + tkBox('cyc-pri1', '') + '</div><div><b>What I need (to matter, to feel safe, to be close…)</b>' + tkBox('cyc-need1', '') + '</div></div><p class="bn">Share this with your partner when you are both calm, and ask them to fill in their side.</p>') +
     tcard('Weekly relationship check-in', '<p>Once a week, 15 minutes. Each partner rates 0–3 and shares one thing:</p>' + list(['<b>Communication</b> — open, honest, listening', '<b>Closeness</b> — affection, kindness, quality time', '<b>Money and home</b> — decisions, chores, routines', '<b>Family and friends</b> — time together and apart, in-laws', '<b>Values and goals</b> — where we are going together']) + '<p>End with: "One thing I appreciated this week…" and "One thing that would help next week…"</p>') +
+    tcard('Four patterns that harm relationships — and their antidotes', '<div class="tkpair"><span><b>Criticism</b> — attacking the person ("You never think of anyone but yourself")</span><span><b>Gentle start-up</b> — "I feel… about… I need…"</span><span><b>Defensiveness</b> — excuses, counter-blame</span><span><b>Take responsibility</b> for even a small part</span><span><b>Contempt</b> — mocking, eye-rolling, sarcasm</span><span><b>Build appreciation</b> — notice and say what you value daily</span><span><b>Stonewalling</b> — shutting down, silent treatment</span><span><b>Self-soothe</b> — take a 20-minute break, then come back</span></div><p class="bn">These patterns come from decades of research by John and Julie Gottman. Contempt is the most damaging; appreciation is its cure.</p>') +
+    tcard('Twelve habits that slowly hurt a relationship', list(['Criticising your partner in front of others', 'Ignoring their feelings', 'Brushing off what they say', 'Aggression or sulky, passive-aggressive digs', 'Making big decisions without them', 'Taking each other for granted', 'Staying "neutral" when they are attacked in public', 'Dragging old fights into new ones', 'Forgetting days that matter to them', 'Criticising their family or friends', 'Pulling relatives and friends into your fights', 'Any abuse — emotional, physical, financial or verbal (this needs help, not just exercises)'])) +
+    tcard('Six kinds of closeness', list(['<b>Shared experiences</b> — travelling, cooking, working as a team', '<b>Emotional</b> — sharing feelings and comforting each other', '<b>Intellectual</b> — talking about ideas, books, life goals', '<b>Spiritual</b> — shared values, prayer, meditation, purpose', '<b>Physical</b> — holding hands, a hug, sitting close', '<b>Sexual</b> — mutual, consensual intimacy']) + tkBox('cp-close', 'Which kind of closeness do we want more of?')) +
+    tcard('Thinking traps in couples', '<div class="tkpair"><span>Jumping to conclusions — "Lunch with a colleague? Must be an affair."</span><span>Ask before assuming.</span><span>Mind reading — "They are quiet, they must be angry with me."</span><span>"You seem quiet — is something on your mind?"</span><span>All-or-nothing — "We saved so little, it is useless."</span><span>"We saved something — what is one next step?"</span><span>Labelling — "You have become insensitive."</span><span>Describe the action, not the person.</span></div>') +
+    tcard('How you learned to love', '<p>Our early relationships shape how we connect. People who felt safe tend to be comfortable with closeness and independence. Some crave closeness and fear being left; others value independence and pull back when things get emotional; some want closeness but find it frightening. None of these is a flaw — they are strategies we learned. Knowing yours and your partner\'s helps you respond to the need underneath.</p>' + tkBox('cp-attach', 'When I feel distant from my partner, I usually…')) +
+    tcard('Time-out and time-in', steps(['Agree a signal word for "I need a break" before you need it.', 'Take 20–30 minutes apart — walk, breathe, do not rehearse the argument.', 'Come back at an agreed time (a "time-in") and start with what you each felt.', 'Each person names one small part they own, then agree one next step.', 'If you cannot repair it together, that is a good moment to see a counsellor.'])) +
     tcard('Our story', list(['How did you first meet? What drew you to each other?', 'What were the hardest times you have come through together — and how?', 'What makes your relationship different from your parents\' marriages?', 'What traditions or rituals do you want to keep or create?'])) +
     `<p class="bn">If there is fear, control or violence in the relationship, couple exercises are not safe as a first step — please call the Women Helpline <a href="tel:181">181</a> or 112, or ask BMA for a confidential individual session.</p>`},
   family: {t: 'Family patterns & hurtful relationships', icon: '🌳', d: 'Reflect on the family you grew up in and on relationships that leave you feeling small or confused.', html: () =>
@@ -3270,11 +3487,24 @@ const TK = {
     tcard('Should I stay or go? — a balance sheet', '<p>It is normal to feel pulled both ways. Write honestly, then talk it through with a counsellor.</p><div class="cyc"><div><b>Reasons I stay</b>' + tkBox('bal-stay', '', 4) + '</div><div><b>Reasons I want to leave</b>' + tkBox('bal-go', '', 4) + '</div></div>') +
     tcard('Recognise the cycle', '<p>Hurtful relationships often repeat: <b>idealising</b> (you are wonderful) → <b>devaluing</b> (criticism, silent treatment) → <b>discarding or threats</b> → <b>making up</b>, and round again. Naming the cycle helps you step out of it.</p>') +
     tcard('Further reading', list(['Karyl McBride — <i>Will I Ever Be Good Enough?</i> (adult daughters of narcissistic mothers)', 'Karyl McBride — <i>Will I Ever Be Free of You?</i> (separating from a narcissistic partner)', 'Lundy Bancroft — <i>Why Does He Do That?</i> (controlling and abusive partners)']) + '<p class="bn">Women Helpline <a href="tel:181">181</a> · Emergency 112 · Tele-MANAS 14416.</p>')},
+  focus: {t: 'Focus & exam resilience', icon: '🎯', d: 'Focus sprints, active recall, the error log, exam-hall calm and the bad-day routine.', html: () =>
+    tcard('The 5-Minute Friction-Free Start', '<p>Tell yourself you will do only five minutes — open the book, write the first line, solve one question. Starting is the hardest part; once you begin, you usually keep going. If you stop after five minutes, that still counts.</p>') +
+    tcard('Focus sprints', list(['<b>25/5</b> for beginners or tired days: 25 minutes focus, 5 minutes break.', '<b>40/10</b> once you can hold focus: 40 minutes, then a real break away from screens.', 'Phone in another room — not face down on the desk.', 'Start with your current focus span and add 5 minutes a week.'])) +
+    tcard('Study smarter: active recall and the error log', steps(['Read a section once, close the book, and write or say everything you remember.', 'Check what you missed — that gap is what to study.', 'Space it out: revise after 1 day, 3 days, a week and a month.', 'Keep an error log: question, your answer, the right answer, and <b>why</b> you got it wrong (concept, careless, time).', 'Before each mock, read your error log first.']) + tkBox('focus-err', 'My error log: one mistake and why it happened', 3)) +
+    tcard('Calm in the exam hall', list(['<b>Physiological sigh:</b> two short breaths in through the nose, one long breath out through the mouth. Repeat 2–3 times. It calms the body fast.', '<b>Box breathing:</b> in 4, hold 4, out 4, hold 4.', '<b>60-second grounding:</b> feel your feet on the floor, the pen in your hand, name three things you can see.', 'Blank-out? Skip to a question you know, and come back. Memory returns when the body calms.'])) +
+    tcard('The bad-day routine', '<p>Plan a <b>30-minute minimum routine</b> for low-energy days: one short sprint, one look at your error log, and a walk or stretch. Doing the minimum keeps the habit alive, so one bad day never derails a week.</p>' + tkBox('focus-min', 'My 30-minute minimum routine is…'))},
+  parenting: {t: 'Mindful parenting', icon: '🏡', d: 'The 90-second pause, conversation swaps, a family media and study agreement, and the weekly ritual.', html: () =>
+    tcard('Regulate the room first', '<p>A stressed adult cannot calm a stressed teen. When you feel your voice rising, use the <b>90-second pause</b>: stop talking, breathe slowly, and say "I need a minute — let\'s talk in a bit." Strong feelings pass in about 90 seconds if we do not feed them.</p>') +
+    tcard('Four conversation killers — and what to do instead', '<div class="tkpair"><span>Lecturing</span><span>Ask one question, then wait.</span><span>Interrogating about marks</span><span>"How did it feel?" before "What did you get?"</span><span>Comparing</span><span>Compare your child only with their own past effort.</span><span>Unsolicited advice</span><span>"Do you want ideas, or do you want me to just listen?"</span></div>') +
+    tcard('Family Media & Study Agreement', '<p>Write it together in a calm moment, not after a fight. Everyone signs, including parents.</p>' + tkBox('fam-phone', 'Phone and screen times (school days / weekends)') + tkBox('fam-study', 'Study time and place') + tkBox('fam-sleep', 'Bedtime and where phones sleep at night') + tkBox('fam-cons', 'What happens if the agreement is broken (decided now, calmly)')) +
+    tcard('From manager to mentor', list(['Let your teen make small, safe mistakes and learn from them.', 'Ask "What is your plan?" before offering yours.', 'Keep a 15-minute weekly connection ritual with no talk of marks or chores — a walk, a snack, a game.', 'Praise effort, honesty and kindness, not just results.']) + tkBox('fam-ritual', 'Our weekly ritual will be…')) +
+    tcard('A note on privacy', '<p>Teens need some privacy to grow. If your child works with a BMA counsellor, what they share stays confidential unless there is a safety risk — that trust is what makes counselling work.</p>')},
   parents: {t: 'For parents & teachers', icon: '👩‍🏫', d: 'Eleven common teen struggles — the signs to notice, what helps, and what to avoid.', html: () =>
     '<div class="ptopics">' + PT.map(([t, tool, what, signs, dos, donts], i) => `<details class="tkc"${i ? '' : ' open'}><summary><b>${esc(t)}</b><span class="bn">${esc(what)}</span></summary><div class="pt3"><div><h5>Signs to notice</h5>${list(signs.map(esc))}</div><div><h5>What helps</h5>${list(dos.map(esc))}</div><div><h5>Avoid</h5>${list(donts.map(esc))}</div></div>${MODULES[tool] ? `<p><a href="#/m/${tool}">Related self-check: ${esc(MODULES[tool].title)} →</a></p>` : ''}</details>`).join('') + '</div><p class="bn">Helplines: Tele-MANAS 14416 · CHILDLINE 1098 · Women 181 · Emergency 112.</p>'},
   sel: {t: 'Social-emotional skills in class', icon: '🏫', d: 'The five ISELF skills with simple classroom activities by age.', html: () =>
     '<p>The Indian Social-Emotional Learning Framework (ISELF, The Teacher Foundation, CC BY 4.0) describes five connected skills. Work on all five together, model them yourself, and avoid lecturing — children learn these by practising.</p>' +
     [['Self-awareness', 'Feelings check-in chart at the start of the day; "I am good at…" posters; journals about a time I grew.'], ['Self-management', 'One-minute breathing before tests; a calm corner; goal cards for the week; "pause, breathe, choose" for anger.'], ['Social awareness', 'Read stories and ask "how did this character feel?"; celebrate festivals and languages of every child; kindness challenges.'], ['Relationship skills', 'Rotating group roles; role-play saying sorry and solving a fight; buddy systems for new students.'], ['Responsible decision-making', 'Discuss real dilemmas (copying, online dares); "stop–think–choose" steps; class rules made together.']].map(([t, a]) => tcard(t, `<p>${esc(a)}</p>`)).join('') +
+    tcard('Life-skills activities for class', list(['<b>Good feelings circle:</b> each student names one thing they did well this week and one thing a classmate did well.', '<b>Positive image posters:</b> students draw themselves doing something they are proud of, with three strengths.', '<b>Dealing with anger:</b> role-play a trigger, then practise "stop, breathe, name it, choose".', '<b>Role plays:</b> saying no to peer pressure, standing up for someone being teased, asking for help.', '<b>Extempore and debates:</b> one-minute talks on kindness, screen time or friendship.', '<b>Research projects:</b> groups survey their class on sleep, screen time or breakfast and present findings.', '<b>Safety drills and first aid:</b> evacuation drills and a basic first-aid session each term.']) + '<p class="bn">Adapted from themes in the CBSE Comprehensive School Health Manuals.</p>') +
     tcard('By age', list(['<b>Ages 5–8:</b> naming feelings with faces and colours, turn-taking games, simple breathing ("smell the flower, blow the candle").', '<b>Ages 9–12:</b> feelings vocabulary, teamwork projects, handling teasing, screen-time choices.', '<b>Ages 13–16:</b> stress and exam skills, healthy relationships and consent, peer pressure, online safety, values and goals.', '<b>Ages 17+:</b> career decisions, emotional regulation under pressure, leadership and service.'])) + '<p><a href="#/m/sel">Students can take the Feelings &amp; Friends Skills Check →</a></p>'},
   health: {t: 'Healthy body basics', icon: '🍎', d: 'Daily habits that protect mood and energy — for children, teens and families.', html: () =>
     tcard('Food', list(['Breakfast every day; three regular meals.', 'Half the plate vegetables and fruit; whole grains, dal, eggs, milk or curd for protein.', 'Limit packaged snacks, sugary drinks and late-night eating.', 'Drink water through the day.'])) +
@@ -3283,7 +3513,7 @@ const TK = {
     tcard('Growing up and hygiene', list(['Talk openly about puberty and body changes before they happen.', 'Daily bathing, clean clothes, handwashing before meals and after the toilet.', 'Menstrual hygiene: clean products, changing regularly, no shame or restrictions.'])) +
     tcard('Safety', list(['Teach children their full name, address and a parent\'s number.', 'Good touch / bad touch, and that they can always tell a trusted adult.', 'Road safety, helmets and seat belts; online safety rules at home.']))}
 };
-const TK_MAP = {focus: ['time', 'calm', 'peace'], aspirant: ['time', 'calm', 'peace'], digital: ['time', 'calm'], college: ['calm', 'peace', 'time'], jobready: ['values', 'time', 'peace'], workplace: ['calm', 'time', 'values'], money: ['values', 'time'], family: ['family', 'values', 'calm'], move: ['health', 'calm'], habits: ['calm', 'peace'], burnout: ['calm', 'time', 'values'], wheel: ['values', 'calm', 'peace'], couple: ['couple', 'values', 'calm'], sel: ['calm', 'peace', 'parents'], parent: ['parents', 'family', 'calm'], balance: ['time', 'values', 'calm'], shift: ['values', 'time'], encore: ['values', 'peace', 'health'], early: ['parents', 'health'], schoolaudit: ['sel', 'parents', 'health']};
+const TK_MAP = {friction: ['focus', 'calm', 'time'], homeclimate: ['parenting', 'parents', 'calm'], clarity: ['values', 'calm', 'peace'], focus: ['focus', 'time', 'calm'], aspirant: ['focus', 'calm', 'peace'], digital: ['time', 'focus'], college: ['calm', 'peace', 'time'], jobready: ['values', 'time', 'peace'], workplace: ['calm', 'time', 'values'], money: ['values', 'time'], family: ['family', 'values', 'calm'], move: ['health', 'calm'], habits: ['calm', 'peace'], burnout: ['calm', 'time', 'values'], wheel: ['values', 'calm', 'peace'], couple: ['couple', 'values', 'calm'], sel: ['calm', 'peace', 'parents'], parent: ['parenting', 'parents', 'family'], balance: ['time', 'values', 'calm'], shift: ['values', 'time'], encore: ['values', 'peace', 'health'], early: ['parents', 'health'], schoolaudit: ['sel', 'parents', 'health']};
 function tkCard(id) {
   const ks = TK_MAP[id] || ['calm', 'values']; if (!ks.length) return '';
   return `<section class="card tkfor"><h3>Tools for you</h3><p>Practical exercises from the BMA Toolkit that fit this result:</p><div class="routes">${ks.map(k => `<a class="route" href="#/toolkit/${k}"><b>${TK[k].icon} ${esc(TK[k].t)}</b><span>${esc(TK[k].d)}</span></a>`).join('')}<a class="route" href="#/mood"><b>📅 Mood tracker</b><span>Rate each day 1–5 and see your month.</span></a></div></section>`;
@@ -3326,6 +3556,92 @@ function moodPage(ym) {
 }
 
 
+// ---------------- Hub & four tracks (from the BMA Unified Counselling Platform blueprint) ----------------
+const TRACKS = [
+  {id: 1, icon: '🧭', n: 'Career, Stream & Transition Clarity', who: 'Classes 8–12, parents, undergraduates and mid-career adults', out: 'A data-backed stream, college or career roadmap — with the family on the same page.', subs: [['1A Stream & Foundation', 'Classes 8–10 and parents: choosing Science, Commerce, Humanities or IB/AP subjects'], ['1B College & Profile Launch', 'Classes 11–12 and undergraduates: degrees, entrance routes and a real portfolio'], ['1C Career Pivot & Reinvention', 'Professionals 22–45: switching roles and building AI-resilient skills']], tools: ['compass', 'jobready', 'shift'], sessions: 'Discovery and shortlisting → parent–student alignment and Plan A / Plan B → 30-day check-in'},
+  {id: 2, icon: '🎯', n: 'Focus, Mindset & Exam Resilience', who: 'Classes 6–12, college students and competitive-exam aspirants (11–25)', out: 'Attention habits, active study systems and calm under exam pressure.', subs: [['2A Attention & Habit Foundations', 'Classes 6–10: screen distraction, homework battles, routines'], ['2B High-Stakes Exam Resilience', 'Classes 11–12 and test-takers: blank-outs, mock-test spirals, panic'], ['2C Deep Work & Autonomy Lab', 'College and competitive aspirants: procrastination, overload, self-doubt']], tools: ['friction', 'focus', 'aspirant', 'digital'], sessions: '4-week sprint: stabilise → attention and study systems → nervous-system regulation → bad-day protocol and parent briefing'},
+  {id: 3, icon: '🏡', n: 'Mindful Parenting for the Teen Years', who: 'Parents and co-parents of 10–18 year olds', out: 'A calmer home, conversations that open doors, and agreed screen, study and sleep boundaries.', subs: [['3A The Pre-Teen Bridge', 'Parents of 10–13: first phones, mood shifts, fading openness'], ['3B High-Stakes Teen Years', 'Parents of 14–18: exam clashes, shut doors, comparison traps'], ['3C Co-Parenting & Alignment', 'Couples and grandparents: one set of home rules']], tools: ['homeclimate', 'parent', 'family'], sessions: '4-week arc: regulate the room → open closed doors → co-created boundaries → from manager to mentor'},
+  {id: 4, icon: '🌿', n: 'Life, Work & Relationships', who: 'Young adults and working professionals (18–45+)', out: 'Recovery from burnout, mental clarity and steadier relationships.', subs: [['4A Quarter-Life Grounding', '18–28: identity fog, comparison, first-job overwhelm'], ['4B Work & Sustainable Ambition', '26–45+: performance pressure, always-on fatigue, boundaries'], ['4C Relationships & People Skills', '20+: recurring conflict, people-pleasing, partners and colleagues']], tools: ['clarity', 'burnout', 'workplace', 'couple', 'wheel'], sessions: 'Fortnightly guided circles, or a 4-session 1-on-1 Clarity & Reset arc'}
+];
+const LADDER = [['Free quick check', 'A short self-check with an instant result'], ['Self-serve report', 'Full online diagnostic, detailed report and tools'], ['Group programme', 'Live small-group sessions (10–15 people) over 4 weeks'], ['1-on-1 intensive', 'Private sessions with a BMA counsellor, plus your plan'], ['Ongoing support', 'Regular check-ins across an exam season or a year'], ['Schools & organisations', 'Workshops, class surveys and reports']];
+const CHARTER = ['<b>Guidance, not therapy.</b> BMA offers educational guidance, coaching and emotional well-being support — not clinical treatment. Every check screens for distress, and we refer warmly to psychologists, psychiatrists and helplines when needed.', '<b>Zero commission.</b> We accept no commissions from colleges, universities or coaching institutes, so our advice has no hidden sales bias.', '<b>Your data is never sold.</b> Parents give consent for every under-18. We never sell or share profiles with marketers.', '<b>A confidentiality wall.</b> When a teen and their parent both work with us, we never share the teen\'s session notes with the parent — unless there is a safety risk.', '<b>Measured progress.</b> We record before-and-after scores for clarity, calm or focus on every programme, so you can see what changed.'];
+function goList(ids) { return `<div class="routes">${ids.filter(g => g === 'compass' || MODULES[g]).map(goChip).join('')}</div>`; }
+function tracksPage() {
+  if (window.BMASound) BMASound.setContext('browse');
+  app.innerHTML = nav('tracks') + `<main class="calm"><section class="sec narrow"><p class="kicker">Programmes</p><h1>One academy, four tracks — for every stage of life</h1>
+    <p class="lead">Not sure which fits? <a href="#/start">Take the 3-minute "Find where to begin"</a> and we will point you to the right place.</p>
+    <section class="card"><h3>How every programme works</h3><div class="arc"><div><b>1</b><span>Check first</span><small>An online diagnostic before any session</small></div><div><b>2</b><span>Structured sessions</span><small>Clear goals for each session</small></div><div><b>3</b><span>Something to keep</span><small>A report, script book or roadmap</small></div><div><b>4</b><span>Before &amp; after</span><small>We measure what changed</small></div></div></section>
+    ${TRACKS.map(t => `<section class="card track" id="track${t.id}"><h2>${t.icon} Track ${t.id}: ${esc(t.n)}</h2><p><b>For:</b> ${esc(t.who)}<br><b>Outcome:</b> ${esc(t.out)}</p><div class="subs">${t.subs.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><p class="bn"><b>Sessions:</b> ${esc(t.sessions)}</p><h4>Start with a free check</h4>${goList(t.tools)}</section>`).join('')}
+    <section class="card"><h3>Ways to work with us</h3><div class="pkgs">${LADDER.map(([a, b]) => `<div class="pkg"><b>${esc(a)}</b><span>${esc(b)}</span><em>${a === 'Free quick check' ? 'Free' : 'Fee shared on WhatsApp'}</em></div>`).join('')}</div><div class="navb"><a class="btn amber" href="#/book">Request a session</a><a class="btn ghost" href="#/schools">For schools</a></div></section>
+    <section class="card"><h3>Our commitments</h3>${list(CHARTER)}</section></section></main>` + footer();
+}
+
+// ---- 3-minute "Find where to begin" intake ----
+const TRI_WHO = [['school', 'Me — I am in school (Class 6–12)'], ['college', 'Me — college student or exam aspirant'], ['adult', 'Me — a working adult'], ['parent', 'My child — I am a parent'], ['couple', 'Our relationship — as a couple'], ['org', 'A school or organisation']];
+const TRI_NEED = {
+  school: [['Choosing my stream or career', 1, ['compass', 'wheel']], ['Focus, procrastination or exams', 2, ['friction', 'focus']], ['Stress, worry or feeling low', 2, ['wheel', 'focus']], ['Phone or gaming habits', 2, ['digital', 'friction']], ['Friends, bullying or family', 3, ['sel', 'family']]],
+  college: [['Course, career or first job', 1, ['jobready', 'compass']], ['Focus or competitive exams', 2, ['friction', 'aspirant']], ['Stress, burnout or loneliness', 4, ['burnout', 'clarity', 'college']], ['Money worries', 4, ['money', 'clarity']], ['Relationships or family pressure', 4, ['family', 'couple', 'clarity']]],
+  adult: [['Changing my career', 1, ['shift', 'jobready']], ['Burnout or work stress', 4, ['burnout', 'workplace']], ['Feeling stuck, noisy mind, no clarity', 4, ['clarity', 'wheel']], ['Relationships and people', 4, ['couple', 'clarity']], ['Parenting my child', 3, ['homeclimate', 'parent']]],
+  parent: [['My child\'s stream or career', 1, ['compass', 'parent']], ['My child\'s focus or exams', 2, ['homeclimate', 'focus']], ['Conflict or screens at home', 3, ['homeclimate', 'digital']], ['My child\'s mood or behaviour', 3, ['homeclimate', 'parent']], ['Agreeing rules with my partner', 3, ['homeclimate', 'couple']]]
+};
+function triagePage() {
+  if (window.BMASound) BMASound.setContext('browse');
+  const st = {step: 0};
+  const draw = () => {
+    let body = '';
+    if (st.step === 0) body = `<h2>Who is this for?</h2><div class="tri">${TRI_WHO.map(([k, t]) => `<button type="button" data-who="${k}">${esc(t)}</button>`).join('')}</div>`;
+    else if (st.step === 1) body = `<h2>What would help most right now?</h2><div class="tri">${TRI_NEED[st.who].map(([t], i) => `<button type="button" data-need="${i}">${esc(t)}</button>`).join('')}</div><p><button class="link" data-back>‹ Back</button></p>`;
+    else if (st.step === 2) body = `<h2>Two quick questions about how you have been</h2><p class="bn">${st.who === 'parent' ? 'Answer about yourself, the parent.' : 'This helps us make sure you get the right support.'}</p>
+      <fieldset class="q"><legend>In the last two weeks, how often have you felt down, hopeless or unable to cope?</legend>${SCALES.safe.map((o, i) => `<label class="opt"><input type="radio" name="tq1" value="${i}"><span>${esc(o)}</span></label>`).join('')}</fieldset>
+      <fieldset class="q"><legend>Have you had thoughts of hurting yourself or of not wanting to live?</legend><label class="opt"><input type="radio" name="tq2" value="0"><span>No</span></label><label class="opt"><input type="radio" name="tq2" value="1"><span>Yes</span></label></fieldset>
+      <p class="err" id="terr"></p><div class="navb"><button class="link" data-back>‹ Back</button><button class="btn amber" id="tgo">See where to begin</button></div>`;
+    else {
+      const [need, tr, tools] = TRI_NEED[st.who][st.need], T = TRACKS.find(t => t.id === tr);
+      body = `${st.risk ? `<section class="card safety" role="alert"><h3>Please talk to someone today</h3><p>Thank you for telling us. You do not have to carry this alone. Call <b>Tele-MANAS <a href="tel:14416">14416</a></b> (free, 24×7) or <a href="tel:112">112</a> if you are in danger right now, and tell someone you trust. A BMA counsellor can also talk with you (sessions are paid).</p></section>` : st.low ? '<section class="card"><h3>We noticed things feel heavy</h3><p>You said you have often felt down or unable to cope. Alongside the steps below, please consider talking to a counsellor or doctor soon. Tele-MANAS <a href="tel:14416">14416</a> is free, 24×7.</p></section>' : ''}
+        <p class="kicker">Your starting point</p><h2>${T.icon} Track ${T.id}: ${esc(T.n)}</h2><p>Because you chose <b>${esc(need)}</b>. ${esc(T.out)}</p>
+        <section class="card"><h3>1. Start with a free check</h3>${goList(tools)}</section>
+        <section class="card"><h3>2. Then, if you want guidance</h3><p>${esc(T.sessions)}.</p><div class="navb"><a class="btn amber" href="#/book">Request a session</a><a class="btn ghost" href="#/tracks#track${T.id}">About this track</a></div></section>
+        <p><button class="link" data-restart>Start again</button></p>`;
+    }
+    app.innerHTML = nav('tracks') + `<main class="calm"><section class="sec narrow"><p class="kicker">Find where to begin · 3 minutes</p><h1>${st.step < 3 ? 'Let\'s find the right place to start' : 'Here is where we suggest you begin'}</h1>${st.step < 3 ? `<div class="bar"><i style="width:${(st.step + 1) * 33}%"></i></div>` : ''}${body}</section></main>` + footer();
+    window.scrollTo(0, 0);
+  };
+  app.onclick = e => {
+    const w = e.target.closest('[data-who]'); if (w) { st.who = w.dataset.who; if (st.who === 'org') { location.hash = '#/schools'; return; } if (st.who === 'couple') { st.need = 0; TRI_NEED.couple = [['Our relationship', 4, ['couple', 'clarity']]]; } st.step = st.who === 'couple' ? 2 : 1; draw(); return; }
+    const n = e.target.closest('[data-need]'); if (n) { st.need = +n.dataset.need; st.step = 2; draw(); return; }
+    if (e.target.closest('[data-back]')) { st.step = st.step === 2 && st.who === 'couple' ? 0 : st.step - 1; draw(); return; }
+    if (e.target.closest('[data-restart]')) { st.step = 0; draw(); return; }
+    if (e.target.id === 'tgo') {
+      const q1 = document.querySelector('[name=tq1]:checked'), q2 = document.querySelector('[name=tq2]:checked');
+      if (!q1 || !q2) { document.getElementById('terr').textContent = 'Please answer both questions.'; return; }
+      st.low = +q1.value >= 2; st.risk = q2.value === '1'; st.step = 3;
+      const u = me() || {}, [need, tr] = TRI_NEED[st.who][st.need];
+      post({kind: 'usage', event: 'done', uid: u.uid || 'G-' + rid(10), login: u.login || 'guest', name: u.name || '', contact: u.phone || u.email || '', age: u.age || '', role: u.role || '', tool: 'triage', index: '', band: 'Track ' + tr, dims: JSON.stringify({who: st.who, need, track: tr}), phq: '', flag: st.risk || +q1.value >= 3 ? '1' : '0', ans: JSON.stringify({who: st.who, need: st.need, q1: +q1.value, q2: +q2.value}), summary: 'Triage: ' + st.who + ' · ' + need + ' → Track ' + tr + (st.risk ? ' · Safety: please follow up' : ''), sig: 'tri-' + Date.now()}).catch(() => {});
+      draw();
+    }
+  };
+  draw();
+}
+
+// ---- before & after scores (blueprint: pre/post clarity, calm and focus) ----
+function outcomeCard() {
+  const o = store.get('outcomes', []) || [], f = o[0], l = o[o.length - 1];
+  const d = (k, u) => f && l && o.length > 1 ? ` <span class="chg ${l[k] - f[k] >= 0 ? 'up' : 'down'}">${l[k] - f[k] >= 0 ? '+' : ''}${l[k] - f[k]}${u || ''} since first</span>` : '';
+  return `<section class="card" id="outc"><h3>📈 Before &amp; after</h3><p>Rate yourself now and again after a few weeks or sessions — it shows what has really changed.</p>
+    <div class="lcomp"><div class="lcrow"><b>Clarity about my next steps</b><label><input type="range" min="1" max="10" value="${l ? l.c : 5}" data-oc="c"><output>${l ? l.c : 5}</output>/10</label>${d('c')}</div>
+    <div class="lcrow"><b>Feeling calm and in control</b><label><input type="range" min="1" max="10" value="${l ? l.k : 5}" data-oc="k"><output>${l ? l.k : 5}</output>/10</label>${d('k')}</div>
+    <div class="lcrow"><b>Longest focus without distraction</b><label><input type="range" min="5" max="90" step="5" value="${l ? l.f : 20}" data-oc="f"><output>${l ? l.f : 20}</output> min</label>${d('f', ' min')}</div></div>
+    <div class="navb"><button class="btn ghost sm" id="ocsave" type="button">Save today's ratings</button><span class="bn" id="ocmsg">${o.length ? o.length + ' rating' + (o.length > 1 ? 's' : '') + ' saved · last ' + new Date(l.t).toLocaleDateString('en-IN') : ''}</span></div></section>`;
+}
+document.addEventListener('input', e => { const r = e.target.closest('[data-oc]'); if (r) r.nextElementSibling.textContent = r.value; });
+document.addEventListener('click', e => {
+  if (e.target.id !== 'ocsave') return;
+  const v = k => +document.querySelector(`[data-oc="${k}"]`).value, rec = {t: Date.now(), c: v('c'), k: v('k'), f: v('f')}, o = store.get('outcomes', []) || [];
+  o.push(rec); store.set('outcomes', o.slice(-50));
+  const u = me() || {}; idToken().then(idt => post({kind: 'usage', event: 'done', idt, uid: u.uid || 'G-' + rid(10), login: u.login || 'guest', name: u.name || '', contact: u.phone || u.email || '', age: u.age || '', role: u.role || '', tool: 'outcomes', index: '', dims: JSON.stringify({clarity: rec.c, calm: rec.k, focusmin: rec.f}), attempt: o.length, sig: 'oc-' + rec.t})).catch(() => {});
+  document.getElementById('ocmsg').textContent = 'Saved. Rate again in a few weeks to see your progress.';
+});
+
 // ---------------- router ----------------
 function route() {
   let h = location.hash.replace(/^#\/?/, '');
@@ -3343,6 +3659,8 @@ function route() {
   else if (a === 'book') bookPage();
   else if (a === 'privacy') privacyPage();
   else if (a === 'toolkit') toolkitPage(b);
+  else if (a === 'tracks') tracksPage();
+  else if (a === 'start') triagePage();
   else if (a === 'mood') moodPage(b);
   else if (a === 'pair' && b === 'join') pairPage(null, String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
   else if (a === 'pair') pairPage(b);
