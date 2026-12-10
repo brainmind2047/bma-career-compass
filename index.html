@@ -123,6 +123,25 @@ details.act summary span{color:var(--mut);font-size:14px;font-weight:700;white-s
 .pabout{padding:12px 4px 4px;color:#55657a;font-size:14px}.wsans{min-height:28px;border-bottom:1px solid #94a3b8;padding:4px 2px;white-space:pre-wrap;font-size:15px}
 @media print{.pdfbox{display:none}details.act{break-inside:avoid}}
 .pbrand{display:flex;align-items:center;gap:10px;margin:0;font-weight:800;font-size:18px;color:#fff}.pbrand span{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#f5a524;color:#0b1f3a;font-size:14px}
+/* youth tools: intensity report */
+.yhero{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;border-top:6px solid var(--yb)}
+.yhero h2{margin:2px 0 6px;color:var(--yb);font-size:30px}.ydial{width:100%;max-width:220px}
+.ytrack{fill:none;stroke:var(--soft);stroke-width:16;stroke-linecap:round}.ymeter{fill:none;stroke-width:16;stroke-linecap:round}
+.ynum{font:800 40px Figtree,system-ui,sans-serif;fill:var(--ink)}.ylab{font:600 12px Figtree,system-ui,sans-serif;fill:var(--mut)}
+.yb-low{background:light-dark(#dcfce7,#12351f);color:light-dark(#166534,#86efac)}.yb-mild{background:light-dark(#fef9c3,#3a330c);color:light-dark(#854d0e,#fde047)}
+.yb-mod{background:light-dark(#ffedd5,#3b220c);color:light-dark(#9a3412,#fdba74)}.yb-high{background:light-dark(#fee2e2,#3b1414);color:light-dark(#991b1b,#fca5a5)}
+@media(max-width:640px){.yhero{grid-template-columns:1fr;text-align:center}.ydial{margin:0 auto}}
+.pdfwrap .ynum{fill:#0f1b2d}.pdfwrap .ytrack{stroke:#eef3fb}
+
+/* Sopaan Hub promo */
+.sopaan-strip{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px max(4vw,18px);background:linear-gradient(90deg,#16264a,#1d4ed8);color:#fff;text-decoration:none;font-size:15px;line-height:1.35;text-align:center}
+.sopaan-strip:hover{filter:brightness(1.12)}.ss-new{background:#f5a524;color:#0b1f3a;font-weight:800;font-size:12px;padding:2px 9px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}.ss-go{font-weight:800;color:#ffd27a;white-space:nowrap}
+.sopaan{background:#16264a;color:#fff}.sopaan .kicker{color:#f5a524}.sopaan h2{color:#fff}.sopaan .lead{color:#c9d4e6}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.sgrid div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}.sgrid b{display:block;font-size:17px;margin-bottom:4px}.sgrid span{font-size:14.5px;color:#c9d4e6}
+.schips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}.schips span{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+.sopaan .btn.ghost{color:#fff;border-color:#fff}.scta{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr 1fr}}@media(max-width:420px){.sgrid{grid-template-columns:1fr}}
+.sec.sopaan .btn.ghost{color:#fff;border-color:#fff}
 </style>
 </head>
 <body>
@@ -316,7 +335,7 @@ const AGE_BANDS = [
 // Journey map: stages × pillars → what BMA offers (module ids link to apps)
 const JOURNEY = [
   {stage: 'Early years', ages: '5–10', who: 'Parents', need: 'Understanding the child, routines, screens, love of learning',
-    offer: [['early', 'Early Years Check (for parents)'], ['parent', 'Parenting Check']]},
+    offer: [['jobready', 'Job Readiness Check'], ['jobready', 'Job Readiness Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['early', 'Early Years Check (for parents)'], ['parent', 'Parenting Check']]},
   {stage: 'Discover', ages: '11–13', who: 'Student + parents', need: 'Interests, study habits, first phone, mood changes',
     offer: [['focus', 'Focus & Exam Check'], ['parent', 'Parenting Check'], ['compass', 'Career Snapshot']]},
   {stage: 'Decide', ages: '14–16', who: 'Student + parents', need: 'Stream choice, board-exam pressure, home friction',
@@ -632,6 +651,9 @@ const LIFE_CHECK = {
     {id: 'stress', label: 'Stress, burnout or feeling stuck', mod: ['balance']},
     {id: 'rel', label: 'Relationships at home or work', mod: ['balance']},
     {id: 'change', label: 'Changing my career', mod: ['shift']},
+    {id: 'phone', label: 'Phone, social media or gaming', mod: ['digital']},
+    {id: 'aspirant', label: 'Competitive exam pressure (JEE, NEET, UPSC…)', mod: ['aspirant']},
+    {id: 'job', label: 'Finding a job', mod: ['jobready']},
     {id: 'purpose', label: 'Purpose after retirement', mod: ['encore']}
   ]
 };
@@ -1014,6 +1036,248 @@ const DEEP = {
   }
 };
 
+// BMA Youth Assessment Suite — tools 1, 2, 4 of the blueprint (Digital Wellbeing, Aspirant Check, Job Readiness).
+// Items are BMA's own wording modelled on validated scales (see blueprint). PHQ-4 is used word for word (free to use).
+// Scoring: every scored item 0–4 (reverse items flipped); dimension intensity 0–100; index = mean of shown dimensions.
+// NOTE: keep two slashes in a row out of this file (Google Apps Script strips them inside templates).
+const PHQ_SECTION = {title: 'Over the last 2 weeks, how often have you been bothered by…', note: 'A short, standard mood check (PHQ-4) used in every BMA youth tool. Your answers stay private.', items: [
+  {id: 'Q1', t: 'Feeling nervous, anxious or on edge', type: 'safe'},
+  {id: 'Q2', t: 'Not being able to stop or control worrying', type: 'safe'},
+  {id: 'Q3', t: 'Little interest or pleasure in doing things', type: 'safe'},
+  {id: 'Q4', t: 'Feeling down, depressed or hopeless', type: 'safe'},
+  {id: 'S2', t: 'Thoughts that you would be better off not here, or of hurting yourself', type: 'safe'},
+  {id: 'S3', t: 'Finding it hard to manage daily things (studies or work, eating, sleep) because of how you feel', type: 'safe'}
+]};
+const ATTN = {id: 'AT', t: 'To show you are reading carefully, please choose "Sometimes" for this question', type: 'freq', attn: 2};
+const AGE_Q = (opts) => ({id: 'AGE', t: 'Your age', type: 'choice', opts});
+
+const YOUTH = {
+  digital: {
+    title: 'Digital Wellbeing Check', short: 'Digital Wellbeing', color: '#0ea5e9', ages: 'Ages 12–28', mins: 9, youth: true,
+    pitch: 'How strongly are your phone, social media and games affecting your mood, focus, sleep and safety? Get a score out of 100 and a digital diet plan.',
+    minorAge: [0, 1], pair: ['A3', 'P1'],
+    dims: {
+      A: {n: 'Compulsive use', about: 'Always on your mind, needing more, using it to escape moods, failing to cut down, restless without it', tip: 'Park your phone in another room during study or work, and turn off all non-essential notifications.'},
+      B: {n: 'Gaming pull', about: 'Losing control of time, giving up other things, carrying on despite problems, regretted spending', tip: 'Set a fixed gaming window with a timer, and keep consoles and gaming phones out of the bedroom.'},
+      C: {n: 'Comparison and FOMO', about: 'Feeling worse after scrolling, comparing looks and lifestyle, fear of missing out, mood tied to likes', tip: 'Unfollow accounts that make you feel "not enough", and hide like counts where you can.'},
+      D: {n: 'Sleep, focus and life', about: 'Phone in bed, night checking, short attention, less time offline', tip: 'Charge your phone outside the bedroom and keep the last hour before sleep screen-free.'},
+      E: {n: 'Cyberbullying experienced', about: 'Insults, rumours, being left out, identity-based abuse, impersonation', tip: 'Do not reply to bullies. Screenshot, block, report — and tell someone you trust.'},
+      F: {n: 'Online safety risk', about: 'Oversharing with strangers, meeting online contacts, requests for private images, blackmail', tip: 'Keep accounts private, never share personal details or photos with people you know only online.'}
+    },
+    sections: [
+      {title: 'About you', note: 'These do not change your score. They help us tailor your plan.', items: [
+        AGE_Q(['12–14', '15–17', '18–21', '22–25', '26–28']),
+        {id: 'HRS', t: 'On a usual day, how many hours do you spend on your phone or screens (not counting study or work)?', type: 'choice', opts: ['Under 2', '2–4', '4–6', '6–8', 'More than 8']},
+        {id: 'GAME', t: 'Do you play video or mobile games?', type: 'choice', opts: ['No', 'Sometimes', 'Most days']}
+      ]},
+      {title: 'In the last 3 months, how often…', items: [
+        {id: 'A1', t: 'I spend a lot of time thinking about social media or planning when I will use it', type: 'freq', sc: 'A'},
+        {id: 'A2', t: 'I feel an urge to use my phone more and more', type: 'freq', sc: 'A'},
+        {id: 'A3', t: 'I use my phone to forget about personal problems or a bad mood', type: 'freq', sc: 'A'},
+        {id: 'A4', t: 'I have tried to cut down my phone use but could not', type: 'freq', sc: 'A'},
+        {id: 'A5', t: 'I become restless or irritated when I cannot check my phone', type: 'freq', sc: 'A'},
+        {id: 'A6', t: 'My phone use has caused problems with my studies, work or family', type: 'freq', sc: 'A'}
+      ]},
+      {title: 'Gaming — in the last 3 months, how often…', when: a => a.GAME > 0, items: [
+        {id: 'B1', t: 'I play much longer than I planned and lose track of time', type: 'freq', sc: 'B'},
+        {id: 'B2', t: 'Gaming is what I look forward to most in my day', type: 'freq', sc: 'B'},
+        {id: 'B3', t: 'I have given up hobbies, sport or meeting friends to game', type: 'freq', sc: 'B'},
+        {id: 'B4', t: 'I keep gaming even when it causes problems with marks, sleep or family', type: 'freq', sc: 'B'},
+        {id: 'B5', t: 'I have spent money on games, skins or in-app purchases that I later regretted', type: 'freq', sc: 'B'}
+      ]},
+      {title: 'How you feel online, and your sleep and focus', items: [
+        {id: 'C1', t: 'After scrolling, I feel my life is worse than other people\'s', type: 'freq', sc: 'C'},
+        {id: 'C2', t: 'I compare my looks, body or lifestyle with people online', type: 'freq', sc: 'C'},
+        {id: 'C3', t: 'I worry that my friends are having fun without me', type: 'freq', sc: 'C'},
+        {id: 'C4', t: 'Likes, views or followers change my mood', type: 'freq', sc: 'C'},
+        {id: 'C5', t: 'I feel good about myself even after seeing other people\'s posts', type: 'agree', sc: 'C', rev: true},
+        {id: 'D1', t: 'I use my phone in bed after the lights are off', type: 'freq', sc: 'D'},
+        {id: 'D2', t: 'I wake up at night to check messages', type: 'freq', sc: 'D'},
+        {id: 'D3', t: 'I find it hard to focus on one task for 20 minutes without checking my phone', type: 'freq', sc: 'D'},
+        ATTN,
+        {id: 'D4', t: 'Screens leave me less time outdoors or with family than I would like', type: 'freq', sc: 'D'},
+        {id: 'D5', t: 'I keep screen-free times in my day, such as meals or the hour before sleep', type: 'freq', sc: 'D', rev: true}
+      ]},
+      {title: 'Your safety online — in the last 3 months, how often…', note: 'Some of these are hard questions. Answer honestly; this stays on your device.', items: [
+        {id: 'E1', t: 'Someone sent or posted mean, insulting or threatening messages to me', type: 'freq', sc: 'E'},
+        {id: 'E2', t: 'Someone spread rumours, or embarrassing photos or videos of me, online', type: 'freq', sc: 'E'},
+        {id: 'E3', t: 'I was left out of a group chat or online group on purpose', type: 'freq', sc: 'E'},
+        {id: 'E4', t: 'Someone mocked my caste, religion, region, skin colour, body or gender online', type: 'freq', sc: 'E'},
+        {id: 'E5', t: 'Someone pretended to be me online or took over my account', type: 'freq', sc: 'E'},
+        {id: 'F1', t: 'I have shared my phone number, address or school or college details with someone I know only online', type: 'freq', sc: 'F'},
+        {id: 'F2', t: 'I have met, or planned to meet, someone I know only online', type: 'freq', sc: 'F'},
+        {id: 'F3', t: 'Someone online asked me for private photos or videos', type: 'freq', sc: 'F'},
+        {id: 'F4', t: 'Someone threatened to share my photos or chats unless I paid or did something', type: 'freq', sc: 'F'},
+        {id: 'F5', t: 'I know how to block, report and keep my accounts private', type: 'agree', sc: 'F', rev: true},
+        {id: 'K1', t: 'I have posted or shared something mean about someone', type: 'freq'},
+        {id: 'K2', t: 'I have forwarded a hurtful post or video about someone', type: 'freq'},
+        {id: 'P1', t: 'When I feel sad or bored, I reach for my phone', type: 'freq'}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.F3 > 0 || a.F4 > 0, title: 'Someone asking for private photos, or threatening you, is a crime', body: 'It is not your fault. Do not pay, do not send anything more, and do not delete the chats — take screenshots. Report it on the cyber-crime helpline <a href="tel:1930">1930</a> or at cybercrime.gov.in. Under 18? Tell a parent or teacher today, or call CHILDLINE <a href="tel:1098">1098</a>.'},
+      {when: a => ['E1', 'E2', 'E3', 'E4', 'E5'].some(k => a[k] >= 3), title: 'You are being bullied online — you deserve support', body: 'Screenshot the messages, block and report the accounts, and tell someone you trust. Bullying that includes threats or sexual content can be reported on <a href="tel:1930">1930</a>.'},
+      {when: a => (a.K1 >= 2 || a.K2 >= 2), soft: true, title: 'A kindness check', body: 'You mentioned sometimes posting or forwarding hurtful content. Before you share, ask: would I say this to their face? Small choices make the internet safer for everyone.'}
+    ],
+    plans: {
+      low: ['Keep your screen-free meals and bedtime habits.', 'Review your app time once a month in your phone\'s Digital Wellbeing or Screen Time settings.', 'Retake this check in 3 months.'],
+      mild: ['21-day Digital Diet: turn off all non-essential notifications today.', 'Phone parked outside the study room and bedroom; charge it in the living room.', 'Set app timers on your two most-used apps.', 'Switch your screen to grayscale in the evenings.', 'One screen-free meal every day.', 'Retake in 4–6 weeks.'],
+      mod: ['Start the 21-day Digital Diet above.', 'Agree a family media plan: screen-free bedrooms and meals for everyone.', 'Sleep reset: same wake-up time all 7 days, no phone in bed.', 'Book 4 weekly BMA coaching check-ins to stay on track.', 'Retake in 4 weeks.'],
+      high: ['Please talk to a BMA counsellor this week — screens are strongly affecting your life.', 'Start the Digital Diet with a family member as your partner.', 'For serious gaming or internet problems, NIMHANS in Bengaluru runs the SHUT clinic (Service for Healthy Use of Technology).', 'Retake after 4 weeks of support.']
+    },
+    resources: [['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Talk about stress, low mood or anything worrying you.'], ['Helpline', 'Cyber-crime helpline 1930 · cybercrime.gov.in', 'Report blackmail, harassment or online fraud.'], ['Helpline', 'CHILDLINE 1098', 'For anyone under 18 who needs help.'], ['Book', 'Digital Minimalism — Cal Newport', 'Taking back your attention from screens.'], ['Book', 'Stolen Focus — Johann Hari', 'Why we cannot concentrate, and what helps.']],
+    routes: [['focus', 'Phone pull often shows up as procrastination and exam stress.'], ['balance', 'For mental noise, comparison and recovery.']]
+  },
+
+  aspirant: {
+    title: 'Aspirant Check', short: 'Aspirant', color: '#e11d48', ages: 'Ages 15–28', mins: 10, youth: true,
+    pitch: 'Preparing for JEE, NEET, CUET, CA, UPSC, SSC or a state exam? Measure the pressure out of 100 — study load, exam anxiety, family expectations, burnout and your Plan B.',
+    minorAge: [0], pair: ['B3', 'P1'],
+    dims: {
+      A: {n: 'Study load and pressure', about: 'Workload, falling behind, mood tied to mock scores, "must clear this time"', tip: 'Plan three priorities a day and judge yourself by tasks done, not hours or mock ranks.'},
+      B: {n: 'Exam anxiety', about: 'Body signs before tests, going blank, imagining failure, staying calm', tip: 'Practise box breathing daily (in 4, hold 4, out 4, hold 4) so it works automatically in the exam hall.'},
+      C: {n: 'Family expectations', about: 'Money spent, exam chosen by family, fear of disappointing them, relatives\' questions', tip: 'Have one calm conversation with your parents about your plan and what support helps.'},
+      D: {n: 'Rank comparison', about: 'Daily comparison, feeling worthless, toppers on social media', tip: 'Compare yourself only with your own last mock. Mute results and topper posts.'},
+      E: {n: 'Burnout and hopelessness', about: 'Tiredness, lost interest, wasted effort, hopelessness', tip: 'Protect 7–8 hours of sleep and one half-day off a week — rest is part of preparation.'},
+      F: {n: 'Isolation and coaching climate', about: 'Loneliness in the coaching city, no one to talk to, harsh ranking culture', tip: 'Fix a weekly call home and one weekly activity with friends that has nothing to do with the exam.'},
+      G: {n: 'Plan B clarity', about: 'Other paths known, attempt limit decided, family support for a change', tip: 'Write down two other good paths and decide your attempt limit now, while you are calm.'},
+      H: {n: 'Lifestyle basics', about: 'Sleep, meals, movement', tip: 'Sleep 7+ hours, eat three proper meals and step outside every day.'}
+    },
+    sections: [
+      {title: 'About you', note: 'These do not change your score. They help us tailor your plan.', items: [
+        AGE_Q(['15–17', '18–21', '22–25', '26–28']),
+        {id: 'EXAM', t: 'Which exam are you preparing for?', type: 'choice', opts: ['JEE', 'NEET', 'CUET / university entrance', 'CLAT / law', 'CA / CS / CMA', 'UPSC', 'SSC / banking / railways', 'State PSC', 'Other']},
+        {id: 'ATT', t: 'Which attempt is this?', type: 'choice', opts: ['First', 'Second', 'Third', 'Fourth or more']},
+        {id: 'AWAY', t: 'Where are you preparing?', type: 'choice', opts: ['Living at home', 'Away from home (hostel, PG or coaching city)']}
+      ]},
+      {title: 'Study and exams', items: [
+        {id: 'A1', t: 'I have more to study than I can manage', type: 'freq', sc: 'A'},
+        {id: 'A2', t: 'I study long hours but still feel I am falling behind', type: 'freq', sc: 'A'},
+        {id: 'A3', t: 'My mock or test result decides my mood for the whole day', type: 'freq', sc: 'A'},
+        {id: 'A4', t: 'I feel I must get selected this time, no matter what', type: 'agree', sc: 'A'},
+        {id: 'B1', t: 'Before a test my heart races, my hands sweat or my stomach gets upset', type: 'freq', sc: 'B'},
+        {id: 'B2', t: 'In the exam I go blank, even on topics I know', type: 'freq', sc: 'B'},
+        {id: 'B3', t: 'I keep imagining what will happen if I fail', type: 'freq', sc: 'B'},
+        {id: 'B4', t: 'I stay calm and think clearly during a mock test', type: 'freq', sc: 'B', rev: true}
+      ]},
+      {title: 'Family and comparison', items: [
+        {id: 'C1', t: 'My family has spent a lot on my preparation, and I feel I must repay them with a selection', type: 'agree', sc: 'C'},
+        {id: 'C2', t: 'My family chose the exam or career I am aiming for', type: 'agree', sc: 'C'},
+        {id: 'C3', t: 'I fear disappointing my family more than failing the exam itself', type: 'agree', sc: 'C'},
+        {id: 'C4', t: 'Questions from relatives or neighbours about my results make me anxious', type: 'freq', sc: 'C'},
+        {id: 'D1', t: 'I compare my rank or score with others every day', type: 'freq', sc: 'D'},
+        {id: 'D2', t: 'I feel worthless when others get better ranks', type: 'freq', sc: 'D'},
+        ATTN,
+        {id: 'D3', t: 'Toppers\' and results posts on social media make me feel worse', type: 'freq', sc: 'D'}
+      ]},
+      {title: 'Energy and support', items: [
+        {id: 'E1', t: 'I feel tired even after sleeping', type: 'freq', sc: 'E'},
+        {id: 'E2', t: 'I have lost interest in subjects I used to enjoy', type: 'freq', sc: 'E'},
+        {id: 'E3', t: 'I feel all my effort is going to waste', type: 'freq', sc: 'E'},
+        {id: 'E4', t: 'I feel hopeless about my future', type: 'freq', sc: 'E'},
+        {id: 'F1', t: 'I feel lonely where I am staying (hostel, PG or coaching city)', type: 'freq', sc: 'F'},
+        {id: 'F2', t: 'I have no one I can talk to honestly about my stress', type: 'freq', sc: 'F'},
+        {id: 'F3', t: 'The coaching culture of tests, ranks and batch changes feels harsh to me', type: 'freq', sc: 'F'},
+        {id: 'F4', t: 'I make time for friends, family or a hobby each week', type: 'freq', sc: 'F', rev: true}
+      ]},
+      {title: 'Plan B and daily life', items: [
+        {id: 'G1', t: 'I know at least two other good career paths if this exam does not work out', type: 'agree', sc: 'G', rev: true},
+        {id: 'G2', t: 'I have decided how many more attempts I will take', type: 'agree', sc: 'G', rev: true},
+        {id: 'G3', t: 'My family would support me if I chose a different path', type: 'agree', sc: 'G', rev: true},
+        {id: 'G4', t: 'I feel my life will be a failure without this one exam', type: 'agree', sc: 'G'},
+        {id: 'H1', t: 'I sleep at least 7 hours on most nights', type: 'freq', sc: 'H', rev: true},
+        {id: 'H2', t: 'I skip meals or eat mostly junk food because of studying', type: 'freq', sc: 'H'},
+        {id: 'H3', t: 'I do some physical activity or go outdoors each day', type: 'freq', sc: 'H', rev: true},
+        {id: 'P1', t: 'I picture myself failing the exam', type: 'freq'}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.E4 >= 3 || (a.G4 >= 4 && a.E4 >= 2), title: 'Your future is bigger than one exam', body: 'You said you often feel hopeless, or that life would be a failure without this exam. Many successful people took a different road after an exam did not work out. Please talk to someone you trust this week — a BMA counsellor, a parent, a teacher — or call Tele-MANAS <a href="tel:14416">14416</a> (free, 24×7) or Manodarpan <a href="tel:8448440632">8448440632</a>.'}
+    ],
+    plans: {
+      low: ['Keep your routine — it is working.', 'Do a short Plan B review once a year, so you always have options.', 'Retake this check before your next big exam.'],
+      mild: ['21-day Calm Aspirant plan: a fixed wake-up and sleep time every day.', 'After each mock, write three mistakes to fix — and nothing about others\' ranks.', 'A 10-minute "worry window" each evening: write worries and one action for each.', 'One honest call home every week.', 'Fill the attempt-limit worksheet: how many attempts, and what you will do next.', 'Retake in 4–6 weeks.'],
+      mod: ['Start the 21-day Calm Aspirant plan above.', 'Take BMA Career Compass to map a real Plan B with data — it calms the "all or nothing" feeling.', 'A guided BMA family conversation about expectations, money and attempts.', '4 weekly BMA coaching check-ins.', 'Retake in 4 weeks.'],
+      high: ['Please talk to a BMA counsellor this week — the pressure is affecting your health and hope.', 'Involve your family: a guided family session helps them support you better.', 'Take a short, planned break (2–3 days) to rest — it will not ruin your preparation.', 'Retake after 4 weeks of support.']
+    },
+    resources: [['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Talk about exam stress, low mood or anything worrying you.'], ['Helpline', 'Manodarpan 8448440632 (Ministry of Education)', 'Free psychological support for students.'], ['BMA', 'Career Compass', 'Find two or three strong Plan B careers that fit you.'], ['Book', 'Mindset — Carol Dweck', 'Why setbacks do not define your ability.'], ['Book', 'Make It Stick — Brown, Roediger and McDaniel', 'Study methods that work in less time.']],
+    routes: [['compass', 'See which other careers fit you — a real Plan B.'], ['focus', 'For focus, procrastination and exam technique.']]
+  },
+
+  jobready: {
+    title: 'Job Readiness Check', short: 'Job Readiness', color: '#7c3aed', ages: 'Ages 20–28', mins: 9, youth: true,
+    pitch: 'Finding a job, or a better one? Measure your readiness gap out of 100 — skills, job-search confidence, adaptability, network, AI-readiness — and the strain of waiting.',
+    minorAge: [], pair: ['B4', 'P1'],
+    dims: {
+      A: {n: 'Skills gap', about: 'Practical skills, spoken English, proof of work, degree–job mismatch, computer basics', tip: 'Build one small portfolio project in your field in the next 30 days — proof beats certificates.'},
+      B: {n: 'Job-search confidence', about: 'Finding openings, CV, interviews, coping with rejection, telling your story', tip: 'Rewrite your CV around 3 achievements with numbers, and do two mock interviews.'},
+      C: {n: 'Career adaptability', about: 'Thinking ahead, owning your career, exploring options, learning fast', tip: 'Spend one hour a week exploring a new role or industry — read job posts, watch a "day in the life".'},
+      D: {n: 'Waiting strain', about: 'No routine, shame, family pressure, money worry, "wasted years"', tip: 'Give your day a structure: fixed wake-up time, 3 hours of job search or skill work, exercise, and time with people.'},
+      E: {n: 'Network and visibility', about: 'Contacts in the field, asking for referrals, online profile, avoiding networking', tip: 'Message three people in your target role this week and ask for a 15-minute chat about their work.'},
+      F: {n: 'Future and AI readiness', about: 'Using AI tools, fear of automation, learning plan, lasting skills', tip: 'Learn one AI tool that speeds up work in your field, and build skills that need human judgement.'}
+    },
+    sections: [
+      {title: 'About you', note: 'These do not change your score. They help us tailor your plan.', items: [
+        AGE_Q(['20–22', '23–25', '26–28']),
+        {id: 'STATUS', t: 'What best describes you now?', type: 'choice', opts: ['Final-year student', 'Graduate, looking for a job', 'Working, looking for a better job', 'Preparing for government exams', 'Freelance or gig work', 'Working full-time, not looking']},
+        {id: 'MON', t: 'How long have you been looking?', type: 'choice', opts: ['Not looking yet', 'Under 3 months', '3–6 months', '6–12 months', 'Over a year']}
+      ]},
+      {title: 'Your skills and job search', items: [
+        {id: 'A1', t: 'I have the practical skills employers in my field ask for', type: 'agree', sc: 'A', rev: true},
+        {id: 'A2', t: 'I can speak clearly in English in an interview or meeting', type: 'agree', sc: 'A', rev: true},
+        {id: 'A3', t: 'I have internships, projects or work that prove my skills', type: 'agree', sc: 'A', rev: true},
+        {id: 'A4', t: 'I feel my degree did not teach me what jobs need', type: 'agree', sc: 'A'},
+        {id: 'A5', t: 'I use computers and common work software (spreadsheets, email, presentations) well', type: 'agree', sc: 'A', rev: true},
+        {id: 'B1', t: 'I know where and how to find suitable job openings', type: 'agree', sc: 'B', rev: true},
+        {id: 'B2', t: 'I can write a CV that gets shortlisted', type: 'agree', sc: 'B', rev: true},
+        {id: 'B3', t: 'I freeze or do badly in interviews or group discussions', type: 'freq', sc: 'B'},
+        ATTN,
+        {id: 'B4', t: 'Rejections make me want to stop applying', type: 'freq', sc: 'B'},
+        {id: 'B5', t: 'I can explain my strengths with real examples', type: 'agree', sc: 'B', rev: true}
+      ]},
+      {title: 'Your direction and network', items: [
+        {id: 'C1', t: 'I think about how my career will look in 3–5 years', type: 'agree', sc: 'C', rev: true},
+        {id: 'C2', t: 'I take responsibility for building my own career', type: 'agree', sc: 'C', rev: true},
+        {id: 'C3', t: 'I explore different roles and industries that could suit me', type: 'agree', sc: 'C', rev: true},
+        {id: 'C4', t: 'I learn new skills quickly when a job needs them', type: 'agree', sc: 'C', rev: true},
+        {id: 'E1', t: 'I know people who work in the field I want to join', type: 'agree', sc: 'E', rev: true},
+        {id: 'E2', t: 'In the last 3 months I have asked someone for a referral, advice or a short chat about their job', type: 'freq', sc: 'E', rev: true},
+        {id: 'E3', t: 'My LinkedIn or online profile is up to date', type: 'agree', sc: 'E', rev: true},
+        {id: 'E4', t: 'I avoid networking because asking for help feels awkward', type: 'agree', sc: 'E'},
+        {id: 'P1', t: 'After a rejection I stop applying for a while', type: 'freq'}
+      ]},
+      {title: 'While you wait — in the last 2 weeks, how often…', when: a => a.STATUS !== 2 && a.STATUS !== 5, items: [
+        {id: 'D1', t: 'My days have no structure without a job or regular work', type: 'freq', sc: 'D'},
+        {id: 'D2', t: 'I feel ashamed when people ask what I do', type: 'freq', sc: 'D'},
+        {id: 'D3', t: 'My family pressures or taunts me about getting a job', type: 'freq', sc: 'D'},
+        {id: 'D4', t: 'I worry about money for my basic needs', type: 'freq', sc: 'D'},
+        {id: 'D5', t: 'I feel I am wasting the best years of my life', type: 'freq', sc: 'D'}
+      ]},
+      {title: 'The future of work', items: [
+        {id: 'F1', t: 'I use AI tools to learn or work faster', type: 'freq', sc: 'F', rev: true},
+        {id: 'F2', t: 'I worry that AI or automation will make the job I want disappear', type: 'agree', sc: 'F'},
+        {id: 'F3', t: 'I have a plan to keep learning new skills', type: 'agree', sc: 'F', rev: true},
+        {id: 'F4', t: 'I know which of my skills will stay valuable in the future', type: 'agree', sc: 'F', rev: true}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.D4 >= 4 && a.D5 >= 4, title: 'Waiting for a job is hard — you do not have to carry it alone', body: 'You said money worries and feeling your years are wasted are with you almost always. That is a heavy load. Please talk to someone this week — a BMA counsellor, a friend, or Tele-MANAS <a href="tel:14416">14416</a> (free, 24×7).'}
+    ],
+    plans: {
+      low: ['You are well prepared — keep applying with focus.', 'Refresh your CV and LinkedIn every 6 months.', 'Keep one new skill in progress at all times.'],
+      mild: ['21-day Job-Ready Sprint: rewrite your CV around 3 achievements with numbers.', 'Talk to three people in your target role this month.', 'Build one portfolio project you can show.', 'A daily routine: 2 hours of applications or skill work, at the same time each day.', 'Retake in 4–6 weeks.'],
+      mod: ['Start the 21-day Job-Ready Sprint above.', 'BMA CV and interview preparation, with two mock interviews.', 'A 90-day skills plan using free SWAYAM or NPTEL courses.', 'If you are unsure about the field itself, take Career Compass.', 'Retake in 4 weeks.'],
+      high: ['Please talk to a BMA counsellor this week — the waiting is weighing on you.', 'A simple daily structure plan: wake-up time, job-search hours, exercise, people.', 'A guided family conversation to turn taunts into support.', 'Then start the Job-Ready Sprint at your own pace.']
+    },
+    resources: [['Portal', 'National Career Service — ncs.gov.in', 'Government job portal with counselling and job fairs.'], ['Portal', 'PM Internship Scheme', 'Paid internships with leading companies for young graduates.'], ['Free courses', 'SWAYAM and NPTEL', 'Free online courses with certificates.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Talk about the stress of job hunting.'], ['Book', 'What Color Is Your Parachute? — Richard Bolles', 'The classic guide to finding work that fits.']],
+    routes: [['compass', 'Not sure which field fits you? Career Compass maps it.'], ['balance', 'For stress, energy and boundaries while you search.']]
+  }
+};
+Object.assign(MODULES, YOUTH);
+
 </script>
 <script>
 (function () {
@@ -1022,6 +1286,7 @@ const DEEP = {
 const GAS_URL = 'https:' + '//script.google.com/macros/s/AKfycbxxN6EK7THP1_RXyOCiKKHKeHOfxhHR6a0vMjCINptxoUkcjdBIjndU4GjEUyXP9HrNuQ/exec';
 const SITE = 'https:' + '//brainmind2047.github.io/bma-career-compass/compass.html';
 const WA = '919838793949';
+const SOPAAN = 'https:' + '//brainmind2047.github.io/Sopaan-Hub/';
 const COMPASS = {snapshot: GAS_URL + '?snapshot=1', full: GAS_URL};
 const LOGO = window.BMA_LOGO || 'img/BMA-logo-horizontal-white.svg';
 const app = document.getElementById('app');
@@ -1036,6 +1301,7 @@ const level = p => p >= 67 ? 'High' : p >= 40 ? 'Moderate' : 'Low';
 
 // ---------------- scoring ----------------
 function allItems(mod) { return mod.sections.flatMap(s => s.items); }
+const secsOf = (mod, ans) => mod.sections.filter(s => !s.when || s.when(ans || {}));
 const optsOf = (mid, qid) => allItems(MODULES[mid]).find(it => it.id === qid).opts;
 function scaleScores(mod, ans) {
   const sums = {}, counts = {};
@@ -1328,10 +1594,63 @@ async function lifePdf(id, btn) {
   if (wrap) wrap.remove();
 }
 
+
+// ---------------- youth tools: 0–100 intensity engine ----------------
+const YBANDS = [[75, 'High', 'high', '#dc2626'], [50, 'Moderate', 'mod', '#ea580c'], [25, 'Mild', 'mild', '#ca8a04'], [0, 'Low', 'low', '#16a34a']];
+const ybandOf = v => YBANDS.find(b => v >= b[0]);
+function yScore(m, st) {
+  const ans = st.ans, secs = secsOf(m, ans), items = secs.flatMap(x => x.items);
+  const shown = new Set(items.filter(it => it.sc).map(it => it.sc));
+  const all = scaleScores({sections: secs}, ans), dims = {};
+  Object.keys(m.dims).forEach(k => { if (shown.has(k) && all[k] != null) dims[k] = all[k]; });
+  const keys = Object.keys(dims), index = keys.reduce((a, k) => a + dims[k], 0) / keys.length;
+  const scored = items.filter(it => it.sc).map(it => { const n = it.type === 'agree' || it.type === 'freq' ? 5 : 4; let v = +ans[it.id]; if (it.rev) v = (n - 1) - v; return {it, v}; });
+  const drivers = scored.filter(x => x.v >= 3).sort((a, b) => b.v - a.v).slice(0, 3);
+  const phq = ['Q1', 'Q2', 'Q3', 'Q4'].reduce((a, k) => a + (+ans[k] || 0), 0), anx = (+ans.Q1 || 0) + (+ans.Q2 || 0), dep = (+ans.Q3 || 0) + (+ans.Q4 || 0);
+  const q = [];
+  if (items.some(it => it.attn != null) && ans.AT !== 2) q.push('attention');
+  if (m.pair && ans[m.pair[0]] != null && ans[m.pair[1]] != null && Math.abs(ans[m.pair[0]] - ans[m.pair[1]]) >= 3) q.push('consistency');
+  if (scored.length > 5 && new Set(scored.map(x => +ans[x.it.id])).size === 1) q.push('same answer everywhere');
+  const n = items.length; if (st.t0 && st.t1 && (st.t1 - st.t0) / 1000 / n < 2) q.push('very fast');
+  return {dims, index, drivers, phq, anx, dep, quality: q};
+}
+function yDial(v) {
+  const b = ybandOf(v), a = Math.PI * (1 - v / 100), x = 100 + 80 * Math.cos(a), y = 100 - 80 * Math.sin(a), large = 0;
+  return `<svg class="ydial" viewBox="0 0 200 120" role="img" aria-label="Intensity ${pct(v)} out of 100, ${b[1]}"><path d="M20 100 A80 80 0 0 1 180 100" class="ytrack"/><path d="M20 100 A80 80 0 ${large} 1 ${x.toFixed(1)} ${y.toFixed(1)}" stroke="${b[3]}" class="ymeter"/><text x="100" y="92" text-anchor="middle" class="ynum">${pct(v)}</text><text x="100" y="112" text-anchor="middle" class="ylab">out of 100</text></svg>`;
+}
+function youthResult(id, st) {
+  const m = MODULES[id], ans = st.ans, r = yScore(m, st), b = ybandOf(r.index), sf = safety(ans);
+  const minor = (m.minorAge || []).includes(ans.AGE);
+  const flags = m.flags.filter(f => f.when(ans));
+  const strong = flags.filter(f => !f.soft).length > 0 || r.phq >= 9 || (sf && sf.concern);
+  const bandTxt = {low: 'This area is a strength. Keep protecting it.', mild: 'Early signs. Small, steady changes now will stop it growing.', mod: 'This is clearly affecting your daily life. A plan plus some support will help.', high: 'This is strongly affecting your life. Please take the support steps below this week.'}[b[2]];
+  const dimRows = Object.keys(r.dims).sort((x, y) => r.dims[y] - r.dims[x]).map(k => { const v = r.dims[k], db = ybandOf(v); return `<div class="prow"><div class="ph"><b>${esc(m.dims[k].n)}</b><span class="band yb-${db[2]}">${db[1]}</span><span class="pnum">${pct(v)}</span></div><div class="bt"><i style="width:${Math.max(3, pct(v))}%;background:${db[3]}"></i></div><p>${esc(m.dims[k].about)}.</p></div>`; }).join('');
+  const top = Object.keys(r.dims).filter(k => r.dims[k] >= 25).sort((x, y) => r.dims[y] - r.dims[x]).slice(0, 3);
+  const low = Object.keys(r.dims).filter(k => r.dims[k] < 25);
+  const phqBand = r.phq >= 9 ? 'severe' : r.phq >= 6 ? 'moderate' : r.phq >= 3 ? 'mild' : 'in the normal range';
+  let html = safetyCard(sf, minor);
+  html += flags.map(f => `<section class="card ${f.soft ? '' : 'safety'}"${f.soft ? '' : ' role="alert"'}><h3>${esc(f.title)}</h3><p>${f.body}</p></section>`).join('');
+  if (r.phq >= 9 && !(sf && sf.concern)) html += `<section class="card safety"><h3>Your mood answers need attention</h3><p>Your mood check score is ${r.phq} out of 12. Please talk to a counsellor or doctor soon, and someone you trust today. Tele-MANAS <a href="tel:14416">14416</a> is free, 24×7.</p></section>`;
+  html += `<section class="card yhero" style="--yb:${b[3]}">${yDial(r.index)}<div><p class="kicker">Overall intensity</p><h2>${b[1]}</h2><p>${bandTxt}</p>${r.quality.length >= 2 ? `<p class="bn"><b>Note:</b> some answers looked rushed or inconsistent (${esc(r.quality.join(', '))}). Your result may not reflect you well — consider retaking it slowly.</p>` : ''}</div></section>`;
+  html += card('Your score in each area', '<p class="bn">Higher = more difficulty. Bands: <span class="band yb-low">Low 0–24</span> <span class="band yb-mild">Mild 25–49</span> <span class="band yb-mod">Moderate 50–74</span> <span class="band yb-high">High 75–100</span></p>' + dimRows);
+  if (r.drivers.length) html += card('What is driving your score most', '<p class="bn">Your strongest answers:</p>' + list(r.drivers.map(x => `"${esc(x.it.t)}" <span class="bn">— ${esc(m.dims[x.it.sc].n)}</span>`)));
+  html += card('Strengths and focus areas', `<div class="sg"><div class="sgs"><h4>Strengths</h4>${low.length ? list(low.map(k => `<b>${esc(m.dims[k].n)}</b> — low difficulty`)) : '<p class="bn">No area is fully clear yet — that is common. Start with one step below.</p>'}</div><div class="sgg"><h4>Focus first on</h4>${top.length ? list(top.map(k => `<b>${esc(m.dims[k].n)}</b> — ${esc(m.dims[k].tip)}`)) : '<p class="bn">Nothing stands out — well done.</p>'}</div></div>`);
+  html += card('Your plan', `<p><b>${b[1]} band — next steps:</b></p><ol>${m.plans[b[2]].map(x => `<li>${esc(x)}</li>`).join('')}</ol>${b[2] === 'mod' || b[2] === 'high' || strong ? `<p><a class="btn amber" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I took the ' + m.title + ' (score ' + pct(r.index) + '/100) and would like to book a counsellor session.'))}">Book a BMA counsellor on WhatsApp</a></p>` : ''}`);
+  html += card('Mood check (PHQ-4)', `<p>Your score: <b>${r.phq} out of 12</b> — ${phqBand}.${r.anx >= 3 ? ' Your worry answers suggest a fuller anxiety check with a professional would help.' : ''}${r.dep >= 3 ? ' Your low-mood answers suggest a fuller check with a professional would help.' : ''}</p><p class="bn">PHQ-4 is a short screening, not a diagnosis. It is shown beside your intensity score, not inside it.</p>`);
+  html += card('Books, tools and helplines', '<ul class="res">' + m.resources.map(([t, n2, w]) => `<li><span class="rt">${esc(t)}</span><b>${esc(n2)}</b><span class="bn">${esc(w)}</span></li>`).join('') + '</ul>');
+  html += card('About this tool', `<p class="bn">The questions are BMA's own wording, modelled on internationally validated questionnaires (listed in our methods note), with the PHQ-4 mood screen used as published. Scores are for screening and guidance, not diagnosis. Retake in 4–6 weeks to track change.</p>`);
+  html += crossRoute(m.routes || []);
+  const summary = m.title + ': ' + pct(r.index) + '/100 (' + b[1] + '). ' + Object.keys(r.dims).map(k => m.dims[k].n + ' ' + pct(r.dims[k])).join(', ') + '. PHQ-4 ' + r.phq + '/12.' + (flags.length ? ' Flags: ' + flags.filter(f => !f.soft).map(f => f.title).join('; ') : '');
+  const hs = store.get('yhist-' + id, []); const today = new Date().toISOString().slice(0, 10);
+  if (!hs.length || hs[hs.length - 1].d !== today) hs.push({d: today, v: pct(r.index)}); else hs[hs.length - 1].v = pct(r.index); store.set('yhist-' + id, hs.slice(-12));
+  if (hs.length > 1) html = html.replace('<p class="kicker">Overall intensity</p>', `<p class="kicker">Overall intensity · last time (${esc(hs[hs.length - 2].d)}): ${hs[hs.length - 2].v}</p>`);
+  return {html, summary, safety: strong ? {concern: true} : sf, minor};
+}
+
 // ---------------- views ----------------
 function nav(active) {
   return `<header class="top"><a class="brand" href="#/"><img src="${LOGO}" alt="Brain &amp; Mind Academy" height="34"></a>
-    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="${SITE}#schools">Schools</a></nav></header>`;
+    <nav><a href="#/" class="${active === 'home' ? 'on' : ''}">Home</a><a href="#/check" class="${active === 'check' ? 'on' : ''}">Life Check</a><a href="#/journey" class="${active === 'journey' ? 'on' : ''}">Journey</a><a href="${SITE}">Career Compass</a><a href="${SITE}#schools">Schools</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub ↗</a></nav></header><a class="sopaan-strip" href="${SOPAAN}" target="_blank" rel="noopener"><span class="ss-new">New</span><span><b>Sopaan Hub</b> — online courses &amp; live 1-to-1 classes for SAT, ACT, IB, AP, IGCSE, A Level, CBSE Maths and JEE Main</span><span class="ss-go">Free demo lesson →</span></a>`;
 }
 const footer = () => `<footer class="foot"><p><b>Free for now.</b> These checks are guidance for self-reflection, not a medical or psychological diagnosis. Your answers stay on this device unless you choose to send them to BMA.</p><p>If you or someone you know needs to talk to someone now: <b>Tele-MANAS 14416</b> or 1800-891-4416 (free, 24×7). Emergency: 112.</p><p>© ${new Date().getFullYear()} Brain &amp; Mind Academy · <a href="${SITE}#privacy">Privacy</a> · WhatsApp <a href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a></p></footer>`;
 function modCard(id) {
@@ -1359,7 +1678,7 @@ function home() {
         <h1>Clarity for <span class="rot" aria-live="polite">${roles[0]}</span><br>at every stage of life</h1>
         <p class="lead">Free self-checks with instant, practical plans — and a BMA counsellor whenever you want a human.</p>
         <div class="cta"><a class="btn amber" href="#/check">Start the 3-minute Life Check</a><a class="btn ghost" href="#explore">Explore by age ↓</a></div>
-        <ul class="stats"><li><b data-count="6">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>12–16</b><span>minutes each</span></li></ul></div>
+        <ul class="stats"><li><b data-count="9">0</b><span>free checks</span></li><li><b data-count="8">0</b><span>life stages</span></li><li><b>12–16</b><span>minutes each</span></li></ul></div>
       <div class="orbit" aria-hidden="true"><div class="core">🧭</div>${['🌱', '🎯', '🌊', '🤝', '🚀', '🌅'].map((e, i) => `<span class="sat" style="--i:${i}">${e}</span>`).join('')}</div>
     </section>
 
@@ -1382,12 +1701,16 @@ function home() {
     <section class="sec soft"><p class="kicker">Four pillars, every age</p><h2>What BMA helps with</h2>
       <div class="pillars">${[['🧭', 'Direction', 'Career, stream, purpose', 'Career Compass for students, Career Change for adults, Encore after 55.'], ['🎯', 'Learning & Focus', 'Study, skills, attention', 'Beat procrastination, study smarter, stay calm in exams.'], ['🌊', 'Mind & Wellbeing', 'Stress, balance, confidence', 'Spot burnout early and build daily recovery habits.'], ['🤝', 'Relationships & Family', 'Parents, partners, teams', 'Calmer homes, clearer conversations, healthier boundaries.']].map(([e, t, s, b]) => `<button class="flip" aria-label="${esc(t)}: ${esc(b)}"><span class="fi"><span class="ff"><span class="pe">${e}</span><b>${esc(t)}</b><small>${esc(s)}</small><em>Tap to flip</em></span><span class="fb">${esc(b)}</span></span></button>`).join('')}</div></section>
 
+    <section class="sec sopaan"><p class="kicker">From Brain &amp; Mind Academy · Sopaan Hub</p><h2>One complete learning hub, one step at a time</h2><p class="lead">Preparation for international and Indian exams — online courses, live 1-to-1 classes, tests and parent reports, all in one place.</p><div class="sgrid"><div><b>🎥 Live 1-to-1 classes</b><span>Personal online classes with an expert teacher, at your pace.</span></div><div><b>📚 Complete online courses</b><span>Theory, worked examples and practice — step by step.</span></div><div><b>⏱️ Timed tests with score estimates</b><span>Real exam-style tests that predict your likely score.</span></div><div><b>📝 Homework and practice</b><span>Regular assignments to build speed and accuracy.</span></div><div><b>👨‍👩‍👧 Parent reports</b><span>Parents see progress, scores and what to work on next.</span></div><div><b>🪜 One step at a time</b><span>A clear learning path from basics to exam-ready.</span></div></div><div class="schips"><span>SAT</span><span>PSAT</span><span>ACT</span><span>IB Maths AA & AI (SL/HL)</span><span>AP Calculus & Statistics</span><span>IGCSE Maths</span><span>A Level Maths</span><span>CBSE Maths</span><span>JEE Main</span></div><div class="scta"><a class="btn amber" href="${SOPAAN}" target="_blank" rel="noopener">Try a free demo lesson</a><a class="btn ghost" href="${SOPAAN}" target="_blank" rel="noopener">Visit Sopaan Hub ↗</a></div></section>
+
+    <section class="sec soft"><p class="kicker">New · for ages 12–28</p><h2>Youth tools — measure it out of 100</h2><p class="lead">Built on internationally validated questionnaires, written for Indian students and young professionals. Each gives an intensity score out of 100, what is driving it, and a step-by-step plan.</p><div class="mods" id="ymods">${['digital', 'aspirant', 'jobready'].map(modCard).join('')}</div></section>
+
     <section class="sec"><p class="kicker">All checks</p><h2>Choose a check</h2><div class="mods" id="mods">${['focus', 'parent', 'balance', 'shift', 'encore', 'early'].map(modCard).join('')}
       <a class="mod" data-mod="compass" href="${COMPASS.snapshot}" target="_blank" rel="noopener" style="--c:#1d4ed8"><span class="tag">Class 8 to college · 10 min</span><h3>Career Compass</h3><p>Stream selection, best-fit careers, entrance exams and colleges. Start with the free 10-minute Snapshot.</p><span class="go">Open Career Compass →</span></a></div></section>
 
     <section class="sec soft final"><h2>Not sure where to start?</h2><p class="lead">Answer four quick questions and we'll point you to the right check.</p><div class="cta"><a class="btn amber" href="#/check">Start the Life Check</a><a class="btn ghost" href="#/journey">See the whole journey</a></div></section>
   </main>` + footer();
-  document.querySelectorAll('#mods .mod').forEach(m => { if (!m.dataset.mod) m.dataset.mod = m.getAttribute('href').split('/').pop(); });
+  document.querySelectorAll('#mods .mod, #ymods .mod').forEach(m => { if (!m.dataset.mod) m.dataset.mod = m.getAttribute('href').split('/').pop(); });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // rotating role word
   let ri = 0; const rot = app.querySelector('.rot');
@@ -1473,7 +1796,7 @@ function lifeCheck(step) {
     if (g) { const n = +g.dataset.go; if (n > 3) { location.hash = '#/check/result'; } else lifeCheck(n); }
   };
 }
-const AGE_OK = {focus: ['a11', 'a14', 'a17', 'a19'], early: ['a5'], balance: ['a19', 'a26', 'a41', 'a56'], shift: ['a19', 'a26', 'a41', 'a56'], encore: ['a56'], compass: ['a11', 'a14', 'a17', 'a19'], parent: ['a5', 'a11', 'a14', 'a17']};
+const AGE_OK = {digital: ['a11', 'a14', 'a17', 'a19', 'a26'], aspirant: ['a14', 'a17', 'a19', 'a26'], jobready: ['a19', 'a26'], focus: ['a11', 'a14', 'a17', 'a19'], early: ['a5'], balance: ['a19', 'a26', 'a41', 'a56'], shift: ['a19', 'a26', 'a41', 'a56'], encore: ['a56'], compass: ['a11', 'a14', 'a17', 'a19'], parent: ['a5', 'a11', 'a14', 'a17']};
 function lifeResult() {
   if (!lc.who || !lc.age) { location.hash = '#/check'; return; }
   const band = AGE_BANDS.find(a => a.id === lc.age), recs = [], seen = new Set();
@@ -1504,7 +1827,8 @@ function runner(id, page) {
   const st = store.get('ans-' + id, {page: 0, ans: {}});
   if (page != null) st.page = page;
   if (st.page === -1 || (page == null && !Object.keys(st.ans).length)) return intro(id);
-  const sec = m.sections[st.page], total = m.sections.length;
+  const secs = secsOf(m, st.ans); if (st.page >= secs.length) st.page = secs.length - 1;
+  const sec = secs[st.page], total = secs.length;
   const item = it => {
     const v = st.ans[it.id];
     if (it.type === 'choice') return `<fieldset class="q" data-q="${it.id}"><legend>${esc(it.t)}</legend><div class="opts">${it.opts.map((o, i) => `<button type="button" class="opt ${v === i ? 'on' : ''}" data-a="${i}">${esc(o)}</button>`).join('')}</div></fieldset>`;
@@ -1524,9 +1848,10 @@ function runner(id, page) {
     if (b && q) { const qid = q.dataset.q;
       if (b.dataset.m != null) { const arr = st.ans[qid] || [], i = +b.dataset.m, k = arr.indexOf(i); if (k >= 0) arr.splice(k, 1); else if (arr.length < +b.dataset.max) arr.push(i); st.ans[qid] = arr; }
       else st.ans[qid] = +b.dataset.a;
+      if (!st.t0) st.t0 = Date.now();
       store.set('ans-' + id, st); const y = window.scrollY; runner(id, st.page); window.scrollTo(0, y); return; }
     if (n) { const p = +n.dataset.nav; if (p < 0) { st.page = -1; store.set('ans-' + id, st); intro(id); return; }
-      if (p >= total) { store.set('res-' + id, {at: Date.now()}); location.hash = '#/r/' + id; return; }
+      if (p >= total) { st.t1 = Date.now(); store.set('ans-' + id, st); store.set('res-' + id, {at: Date.now()}); location.hash = '#/r/' + id; return; }
       st.page = p; store.set('ans-' + id, st); runner(id, p); window.scrollTo(0, 0); }
   };
 }
@@ -1545,11 +1870,11 @@ function intro(id) {
 function result(id) {
   const m = MODULES[id], st = store.get('ans-' + id, null);
   if (!m || !st) { location.hash = '#/m/' + id; return; }
-  const req = allItems(m).filter(it => st.ans[it.id] == null);
+  const req = secsOf(m, st.ans).flatMap(x => x.items).filter(it => st.ans[it.id] == null);
   if (req.length) { location.hash = '#/m/' + id; return; }
-  const r = RESULTS[id](st.ans);
+  const r = m.youth ? youthResult(id, st) : RESULTS[id](st.ans);
   if (window.BMASound) { BMASound.setContext('browse'); BMASound.play('done'); }
-  const dh = deepHtml(id, st.ans), xi = r.html.indexOf('<section class="card xroute">');
+  const dh = m.youth ? '' : deepHtml(id, st.ans), xi = r.html.indexOf('<section class="card xroute">');
   const body = xi >= 0 ? r.html.slice(0, xi) + dh + r.html.slice(xi) : r.html + dh;
   const msg = 'BMA Life — ' + m.title + '\n' + r.summary + (r.safety && r.safety.concern ? '\nSafety: please follow up' : '');
   app.innerHTML = nav('') + `<main class="report" style="--c:${m.color}"><section class="rhead"><p class="kicker">Your report · ${new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}</p><h1>${esc(m.title)}</h1>
