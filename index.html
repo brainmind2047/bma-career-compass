@@ -3169,7 +3169,8 @@ function result(id) {
 }
 
 // ---------------- accounts: login (Google / mobile OTP via Firebase, or guest), profile, usage recording ----------------
-const FBC = window.BMA_FIREBASE || null;                       // filled in firebase-config.js once the Firebase project exists
+const FBC = window.BMA_FIREBASE || null;
+const OTP = () => !!window.BMA_FB_MOCK || (!!FBC && window.BMA_PHONE_OTP !== false);                       // filled in firebase-config.js once the Firebase project exists
 const FB_BASE = 'https:' + '//www.gstatic.com/firebasejs/10.12.2/';
 const loadJs = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
 let fbP = null;
@@ -3205,9 +3206,9 @@ function loginPage() {
       <form id="lphone" novalidate><label>Mobile number<div class="mob"><span>+91</span><input id="lmob" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number"></div></label>
         <div id="lotpbox" hidden><label>Enter the 6-digit code sent by SMS<input id="lotp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label></div>
         <p class="err" id="lerr" role="alert"></p>
-        <button class="btn amber" id="lgo" type="submit">${FBC || window.BMA_FB_MOCK ? 'Send OTP' : 'Continue'}</button></form>
+        <button class="btn amber" id="lgo" type="submit">${OTP() ? 'Send OTP' : 'Continue'}</button></form>
       <div id="recap"></div>
-      ${FBC || window.BMA_FB_MOCK ? '' : '<p class="bn">Secure OTP and Google sign-in are being switched on. Until then your mobile number is saved without an OTP.</p>'}
+      ${OTP() ? '' : FBC ? '<p class="bn">SMS codes are being switched on. Until then your mobile number is saved without a code — or use Google for a verified login.</p>' : '<p class="bn">Secure OTP and Google sign-in are being switched on. Until then your mobile number is saved without an OTP.</p>'}
       <p class="center"><button class="link" id="lguest" type="button">Continue as a guest</button></p>
       <p class="bn center">Guests can use every tool. Results are saved on this device and recorded without a name.</p>
     </div>
@@ -3221,7 +3222,7 @@ function loginPage() {
     e.preventDefault(); er.textContent = '';
     const mob = document.getElementById('lmob').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
     if (!/^[6-9]\d{9}$/.test(mob)) { er.textContent = 'Please enter a valid 10-digit mobile number.'; return; }
-    if (!FBC && !window.BMA_FB_MOCK) { const old = me() || {}; store.set('user', Object.assign(old.phone === mob ? old : {}, {uid: 'U-' + mob.slice(0, 2) + rid(8), login: 'mobile', verified: false, phone: mob})); location.hash = '#/profile'; return; }
+    if (!OTP()) { const old = me() || {}; store.set('user', Object.assign(old.phone === mob ? old : {}, {uid: 'U-' + mob.slice(0, 2) + rid(8), login: 'mobile', verified: false, phone: mob})); location.hash = '#/profile'; return; }
     go.disabled = true;
     if (!conf) {
       go.textContent = 'Sending…';
