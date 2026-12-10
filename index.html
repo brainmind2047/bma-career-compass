@@ -142,6 +142,15 @@ details.act summary span{color:var(--mut);font-size:14px;font-weight:700;white-s
 .sopaan .btn.ghost{color:#fff;border-color:#fff}.scta{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.sgrid{grid-template-columns:1fr 1fr}}@media(max-width:420px){.sgrid{grid-template-columns:1fr}}
 .sec.sopaan .btn.ghost{color:#fff;border-color:#fff}
+/* free habit tracker */
+.trk{border-top:5px solid #0d9488}.gift{display:inline-block;margin:0 0 4px;background:#ccfbf1;color:#115e59;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px}
+.trkgoals{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.trkgoals .chipbtn{cursor:pointer;font:inherit;font-size:14.5px;background:transparent;color:var(--ink);border:1px solid var(--line);margin:0}.trkgoals .chipbtn.on{background:#0d9488;color:#fff;border-color:#0d9488}
+.trkown{display:grid;gap:4px;font-weight:700;font-size:15px;max-width:380px;margin:6px 0 10px}.trkown input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:46px}
+.trkstats{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px;color:var(--mut)}.trkstats b{color:var(--ink);font-size:20px}
+.trkgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.hday{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;padding:6px 2px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.hday small{font-size:11px;color:var(--mut)}.hday b{font-size:18px}.hday.v1{background:#dcfce7;border-color:#16a34a;color:#166534}.hday.v2{background:#fee2e2;border-color:#dc2626;color:#991b1b}.hday.fut{opacity:.45;cursor:default}
+@media(max-width:520px){.trkgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -312,7 +321,8 @@ window.BMASound = {play, setContext, suggestMusic, startMusic, stopMusic, prefs:
 const SCALES = {
   agree: ['Strongly disagree', 'Disagree', 'Not sure', 'Agree', 'Strongly agree'],
   freq: ['Never', 'Rarely', 'Sometimes', 'Often', 'Almost always'],
-  safe: ['Not at all', 'Several days', 'More than half the days', 'Nearly every day']
+  safe: ['Not at all', 'Several days', 'More than half the days', 'Nearly every day'],
+  assist: ['Never', 'Once or twice', 'Monthly', 'Weekly', 'Daily or almost daily']
 };
 const SAFETY_ITEMS = [
   {id: 'S1', t: 'Felt down, hopeless, or that things will not get better', type: 'safe'},
@@ -335,7 +345,7 @@ const AGE_BANDS = [
 // Journey map: stages × pillars → what BMA offers (module ids link to apps)
 const JOURNEY = [
   {stage: 'Early years', ages: '5–10', who: 'Parents', need: 'Understanding the child, routines, screens, love of learning',
-    offer: [['jobready', 'Job Readiness Check'], ['jobready', 'Job Readiness Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['early', 'Early Years Check (for parents)'], ['parent', 'Parenting Check']]},
+    offer: [['habits', 'Habits Self-Check'], ['jobready', 'Job Readiness Check'], ['jobready', 'Job Readiness Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['digital', 'Digital Wellbeing Check'], ['aspirant', 'Aspirant Check'], ['digital', 'Digital Wellbeing Check'], ['early', 'Early Years Check (for parents)'], ['parent', 'Parenting Check']]},
   {stage: 'Discover', ages: '11–13', who: 'Student + parents', need: 'Interests, study habits, first phone, mood changes',
     offer: [['focus', 'Focus & Exam Check'], ['parent', 'Parenting Check'], ['compass', 'Career Snapshot']]},
   {stage: 'Decide', ages: '14–16', who: 'Student + parents', need: 'Stream choice, board-exam pressure, home friction',
@@ -654,6 +664,7 @@ const LIFE_CHECK = {
     {id: 'phone', label: 'Phone, social media or gaming', mod: ['digital']},
     {id: 'aspirant', label: 'Competitive exam pressure (JEE, NEET, UPSC…)', mod: ['aspirant']},
     {id: 'job', label: 'Finding a job', mod: ['jobready']},
+    {id: 'habit', label: 'Smoking, vaping, alcohol or betting', mod: ['habits']},
     {id: 'purpose', label: 'Purpose after retirement', mod: ['encore']}
   ]
 };
@@ -1055,7 +1066,7 @@ const YOUTH = {
   digital: {
     title: 'Digital Wellbeing Check', short: 'Digital Wellbeing', color: '#0ea5e9', ages: 'Ages 12–28', mins: 9, youth: true,
     pitch: 'How strongly are your phone, social media and games affecting your mood, focus, sleep and safety? Get a score out of 100 and a digital diet plan.',
-    minorAge: [0, 1], pair: ['A3', 'P1'],
+    minorAge: [0, 1], pair: ['A3', 'P1'], tracker: ['Phone-free study hour', 'No phone in bed', 'Screen-free meal', 'Under 2 hours of social media', 'No gaming after 10 pm'],
     dims: {
       A: {n: 'Compulsive use', about: 'Always on your mind, needing more, using it to escape moods, failing to cut down, restless without it', tip: 'Park your phone in another room during study or work, and turn off all non-essential notifications.'},
       B: {n: 'Gaming pull', about: 'Losing control of time, giving up other things, carrying on despite problems, regretted spending', tip: 'Set a fixed gaming window with a timer, and keep consoles and gaming phones out of the bedroom.'},
@@ -1274,6 +1285,89 @@ const YOUTH = {
     },
     resources: [['Portal', 'National Career Service — ncs.gov.in', 'Government job portal with counselling and job fairs.'], ['Portal', 'PM Internship Scheme', 'Paid internships with leading companies for young graduates.'], ['Free courses', 'SWAYAM and NPTEL', 'Free online courses with certificates.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Talk about the stress of job hunting.'], ['Book', 'What Color Is Your Parachute? — Richard Bolles', 'The classic guide to finding work that fits.']],
     routes: [['compass', 'Not sure which field fits you? Career Compass maps it.'], ['balance', 'For stress, energy and boundaries while you search.']]
+  },
+  habits: {
+    title: 'Habits Self-Check', short: 'Habits', color: '#0d9488', ages: 'Ages 14–28 · private', mins: 6, youth: true, zeroSkipped: true, noSend: true,
+    pitch: 'A private, no-judgement check on tobacco, vaping, alcohol, drugs and betting. Nothing is sent anywhere. Get your risk out of 100, a cut-down plan and a free 30-day habit tracker.',
+    minorAge: [0, 1], pair: ['D2', 'P1'], tracker: ['Tobacco-free day', 'Vape-free day', 'Alcohol-free day', 'No betting today', 'Clean day (no substances)'],
+    minorFloor: a => a.A1 > 0 || a.A2 > 0 || a.B1 > 0 || a.C1 > 0 || a.C2 > 0 || a.E1 > 0,
+    dims: {
+      A: {n: 'Tobacco and vaping', about: 'Tobacco or vape use, urge soon after waking, failed attempts to stop', tip: 'Pick a quit date in the next 2 weeks and call the free National Tobacco Quitline 1800-11-2356.'},
+      B: {n: 'Alcohol (AUDIT-C)', about: 'How often, how much, and heavy-drinking occasions', tip: 'Set alcohol-free days each week and never drink to cope with stress.'},
+      C: {n: 'Cannabis and other drugs', about: 'Cannabis, other drugs, problems caused, others\' concern', tip: 'Talk to a counsellor or doctor confidentially — the National Drug De-addiction Helpline 14446 is free.'},
+      D: {n: 'Risky situations', about: 'Riding with an impaired driver, using to cope or fit in, using alone, memory loss, trouble', tip: 'Never ride with a driver who has been drinking or using — call someone or book a cab.'},
+      E: {n: 'Betting', about: 'Betting on cricket, fantasy or apps, chasing losses, hiding or borrowing', tip: 'Delete betting apps today and ask your bank to block gambling payments.'},
+      F: {n: 'Coping and control', about: 'Using to cope, needing more, feeling unwell without it, money spent', tip: 'List your triggers and one replacement for each — a walk, a call, music, sport.'}
+    },
+    sections: [
+      {title: 'About you', note: 'This check is private. Your answers stay on this device and are never sent to BMA or anyone else.', items: [
+        AGE_Q(['14–15', '16–17', '18–21', '22–25', '26–28']),
+        {id: 'GEN', t: 'Gender (used only to read the alcohol score correctly)', type: 'choice', opts: ['Male', 'Female', 'Other / prefer not to say']}
+      ]},
+      {title: 'Tobacco and vaping — in the last 3 months, how often have you used…', items: [
+        {id: 'A1', t: 'Cigarettes, bidis, gutka, khaini or other tobacco', type: 'assist', sc: 'A'},
+        {id: 'A2', t: 'A vape or e-cigarette', type: 'assist', sc: 'A'}
+      ]},
+      {title: 'More about tobacco or vaping', when: a => a.A1 > 0 || a.A2 > 0, items: [
+        {id: 'A3', t: 'How soon after waking do you feel the urge to use tobacco or vape?', type: 'choice', sc: 'A', opts: ['Not at all', 'After an hour', '31–60 minutes', '6–30 minutes', 'Within 5 minutes']},
+        {id: 'A4', t: 'I have tried to stop tobacco or vaping and could not', type: 'freq', sc: 'A'}
+      ]},
+      {title: 'Alcohol', note: 'One drink is about one small peg (30 ml) of spirits, or a 330 ml can of regular beer. A 650 ml strong-beer bottle is 2–3 drinks.', items: [
+        {id: 'B1', t: 'How often do you have a drink containing alcohol?', type: 'choice', sc: 'B', opts: ['Never', 'Monthly or less', '2–4 times a month', '2–3 times a week', '4 or more times a week']}
+      ]},
+      {title: 'More about alcohol', when: a => a.B1 > 0, items: [
+        {id: 'B2', t: 'How many drinks containing alcohol do you have on a typical day when you are drinking?', type: 'choice', sc: 'B', opts: ['1 or 2', '3 or 4', '5 or 6', '7 to 9', '10 or more']},
+        {id: 'B3', t: 'How often do you have six or more drinks on one occasion?', type: 'choice', sc: 'B', opts: ['Never', 'Less than monthly', 'Monthly', 'Weekly', 'Daily or almost daily']}
+      ]},
+      {title: 'Other substances — in the last 3 months, how often have you used…', items: [
+        {id: 'C1', t: 'Cannabis (ganja, charas, bhang)', type: 'assist', sc: 'C'},
+        {id: 'C2', t: 'Other drugs — pills without a prescription, whitener or other inhalants, cough syrup for a high, MDMA, cocaine or heroin (smack)', type: 'assist', sc: 'C'},
+        ATTN
+      ]},
+      {title: 'More about cannabis or other drugs', when: a => a.C1 > 0 || a.C2 > 0, items: [
+        {id: 'C3', t: 'How often has your use led to health, family, money or legal problems?', type: 'freq', sc: 'C'},
+        {id: 'C4', t: 'Has a friend, relative or anyone else shown concern about your use?', type: 'choice', sc: 'C', opts: ['No', 'Yes, but not in the last 3 months', 'Yes, in the last 3 months'], vals: [0, 2, 4]},
+        {id: 'INJ', t: 'Have you ever injected a drug?', type: 'choice', opts: ['No', 'Yes']}
+      ]},
+      {title: 'Situations and control — in the last 3 months, how often…', when: a => a.A1 > 0 || a.A2 > 0 || a.B1 > 0 || a.C1 > 0 || a.C2 > 0, items: [
+        {id: 'D1', t: 'I have travelled on a bike or in a car whose driver had been drinking or using drugs', type: 'freq', sc: 'D'},
+        {id: 'D2', t: 'I use alcohol, tobacco or drugs to relax, feel better about myself or fit in', type: 'freq', sc: 'D'},
+        {id: 'D3', t: 'I use alcohol or drugs when I am by myself', type: 'freq', sc: 'D'},
+        {id: 'D4', t: 'I cannot remember things I did while drinking or using drugs', type: 'freq', sc: 'D'},
+        {id: 'D5', t: 'My use has got me into trouble at home, college, work or with the police', type: 'freq', sc: 'D'},
+        {id: 'F1', t: 'I use these substances to cope with stress, sadness or loneliness', type: 'freq', sc: 'F'},
+        {id: 'F2', t: 'I need more than before to get the same effect', type: 'freq', sc: 'F'},
+        {id: 'F3', t: 'I feel unwell, shaky or irritable when I do not use', type: 'freq', sc: 'F'},
+        {id: 'F4', t: 'I spend a lot of money on these habits', type: 'freq', sc: 'F'},
+        {id: 'P1', t: 'I use these things to cope with how I feel', type: 'freq'}
+      ]},
+      {title: 'Betting — in the last 3 months, how often…', items: [
+        {id: 'E1', t: 'I have bet money on cricket, fantasy games or online apps', type: 'freq', sc: 'E'},
+        {id: 'E2', t: 'I have tried to win back lost money by betting more', type: 'freq', sc: 'E'},
+        {id: 'E3', t: 'I have hidden betting from my family, or borrowed money to bet', type: 'freq', sc: 'E'}
+      ]},
+      PHQ_SECTION
+    ],
+    flags: [
+      {when: a => a.INJ === 1, title: 'Injecting drugs carries serious health risks', body: 'Please see a doctor soon for a confidential check-up, and never share needles. The National Drug De-addiction Helpline <a href="tel:14446">14446</a> is free and can guide you to treatment near you.'},
+      {when: a => a.C1 === 4 || a.C2 === 4, title: 'Daily drug use needs proper support', body: 'Using every day can cause dependence. Please talk to a doctor or counsellor this week. De-addiction helpline <a href="tel:14446">14446</a> (free); AIIMS New Delhi runs the National Drug Dependence Treatment Centre.'},
+      {when: a => a.E3 > 0, title: 'Hidden betting or betting debt', body: 'Betting losses grow fast when they are hidden. Delete betting apps, ask your bank to block gambling transactions, and tell one person you trust. A counsellor can help you make a repayment plan.'},
+      {when: a => a.D4 >= 3 || a.D5 >= 3, title: 'Blackouts or trouble while using are warning signs', body: 'Memory loss and getting into trouble are signs of risky use. Please talk to a counsellor or doctor soon.'}
+    ],
+    extra: (a, r, minor) => {
+      const f = a.GEN === 0 ? 4 : 3, audit = ['B1', 'B2', 'B3'].reduce((s, k) => s + (+a[k] || 0), 0);
+      const lvl = v => v >= 60 ? ['Higher risk', 'yb-high'] : v >= 25 ? ['Moderate risk', 'yb-mod'] : ['Lower risk', 'yb-low'];
+      const rows = [['Tobacco and vaping', r.dims.A], ['Alcohol', r.dims.B], ['Cannabis and other drugs', r.dims.C], ['Betting', r.dims.E]].map(([n, v]) => { const l = lvl(v || 0); return `<li><b>${n}</b> <span class="band ${l[1]}">${l[0]}</span></li>`; }).join('');
+      return `<section class="card"><h3>Risk by habit</h3><ul>${rows}</ul><p>Alcohol (AUDIT-C) score: <b>${audit} out of 12</b>${a.B1 > 0 ? (audit >= f ? ' — above the safe limit; risky drinking is likely.' : ' — below the usual risk cut-off.') : ' — you do not drink.'}</p>${minor && (a.A1 > 0 || a.A2 > 0 || a.B1 > 0 || a.C1 > 0 || a.C2 > 0 || a.E1 > 0) ? '<p>Because you are under 18, any use carries extra risk for your growing brain. Please consider talking to a parent, teacher or school counsellor you trust — they want to help, not punish.</p>' : ''}<p class="bn">E-cigarettes have been banned in India since 2019, and alcohol is illegal below your state's legal drinking age.</p></section>`;
+    },
+    plans: {
+      low: ['Great — you are keeping yourself safe. Keep it that way.', 'Know your plan for parties: a soft drink in hand, a friend who leaves with you, and a cab number.', 'If friends pressure you, "I have a test / match / family thing tomorrow" is enough.'],
+      mild: ['21-day Cut-Down plan: use the free habit tracker below every day.', 'Write down when and why you use — the time, the place, the people, the feeling.', 'Pick 3 use-free days a week to start, then add more.', 'Replace the habit with something for the same need: a walk, a call, music, sport.', 'Delete betting apps and unfollow accounts that push them.', 'Retake in 4 weeks.'],
+      mod: ['Start the 21-day Cut-Down plan and the habit tracker below.', 'Book a confidential BMA counsellor session (paid) to plan your cut-down or quit.', 'For tobacco, call the free National Tobacco Quitline 1800-11-2356.', 'Retake in 4 weeks.'],
+      high: ['Please get support this week — book a confidential BMA counsellor session (paid), or talk to a doctor.', 'The National Drug De-addiction Helpline 14446 is free and confidential.', 'Under 18? Please involve a parent or a trusted adult.', 'Use the habit tracker below to count every good day.']
+    },
+    resources: [['Helpline', 'National Tobacco Quitline 1800-11-2356 (free)', 'Trained counsellors help you plan your quit.'], ['Helpline', 'National Drug De-addiction Helpline 14446 (free)', 'Confidential advice and treatment near you.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'For stress, low mood or anything worrying you.'], ['Centre', 'National Drug Dependence Treatment Centre, AIIMS New Delhi', 'Specialist treatment for substance use.'], ['Book', 'Atomic Habits — James Clear', 'How to break bad habits and build good ones.']],
+    routes: [['digital', 'Gaming and screens can work like any other habit.'], ['balance', 'If you use substances to cope with stress.']]
   }
 };
 Object.assign(MODULES, YOUTH);
@@ -1303,13 +1397,16 @@ const level = p => p >= 67 ? 'High' : p >= 40 ? 'Moderate' : 'Low';
 function allItems(mod) { return mod.sections.flatMap(s => s.items); }
 const secsOf = (mod, ans) => mod.sections.filter(s => !s.when || s.when(ans || {}));
 const optsOf = (mid, qid) => allItems(MODULES[mid]).find(it => it.id === qid).opts;
+function itemFrac(it, a) {
+  if (it.vals) { const mx = Math.max(...it.vals); return it.vals[+a] / mx; }
+  const n = it.opts ? it.opts.length : (SCALES[it.type] || [0, 0, 0, 0]).length;
+  let v = +a; if (it.rev) v = (n - 1) - v; return v / (n - 1);
+}
 function scaleScores(mod, ans) {
   const sums = {}, counts = {};
   allItems(mod).forEach(it => {
     if (!it.sc || ans[it.id] == null) return;
-    const n = (it.type === 'agree' || it.type === 'freq') ? 5 : 4;
-    let v = +ans[it.id]; if (it.rev) v = (n - 1) - v;
-    sums[it.sc] = (sums[it.sc] || 0) + v / (n - 1); counts[it.sc] = (counts[it.sc] || 0) + 1;
+    sums[it.sc] = (sums[it.sc] || 0) + itemFrac(it, ans[it.id]); counts[it.sc] = (counts[it.sc] || 0) + 1;
   });
   const out = {}; Object.keys(sums).forEach(k => { out[k] = 100 * sums[k] / counts[k]; }); return out;
 }
@@ -1602,10 +1699,11 @@ function yScore(m, st) {
   const ans = st.ans, secs = secsOf(m, ans), items = secs.flatMap(x => x.items);
   const shown = new Set(items.filter(it => it.sc).map(it => it.sc));
   const all = scaleScores({sections: secs}, ans), dims = {};
-  Object.keys(m.dims).forEach(k => { if (shown.has(k) && all[k] != null) dims[k] = all[k]; });
+  if (m.zeroSkipped) { const sm = {}, ct = {}; allItems(m).forEach(it => { if (!it.sc) return; sm[it.sc] = (sm[it.sc] || 0) + (ans[it.id] != null && items.includes(it) ? itemFrac(it, ans[it.id]) : 0); ct[it.sc] = (ct[it.sc] || 0) + 1; }); Object.keys(m.dims).forEach(k => { dims[k] = 100 * (sm[k] || 0) / (ct[k] || 1); }); }
+  else Object.keys(m.dims).forEach(k => { if (shown.has(k) && all[k] != null) dims[k] = all[k]; });
   const keys = Object.keys(dims), index = keys.reduce((a, k) => a + dims[k], 0) / keys.length;
-  const scored = items.filter(it => it.sc).map(it => { const n = it.type === 'agree' || it.type === 'freq' ? 5 : 4; let v = +ans[it.id]; if (it.rev) v = (n - 1) - v; return {it, v}; });
-  const drivers = scored.filter(x => x.v >= 3).sort((a, b) => b.v - a.v).slice(0, 3);
+  const scored = items.filter(it => it.sc).map(it => ({it, v: 4 * itemFrac(it, ans[it.id])}));
+  const drivers = scored.filter(x => x.v >= 2.9).sort((a, b) => b.v - a.v).slice(0, 3);
   const phq = ['Q1', 'Q2', 'Q3', 'Q4'].reduce((a, k) => a + (+ans[k] || 0), 0), anx = (+ans.Q1 || 0) + (+ans.Q2 || 0), dep = (+ans.Q3 || 0) + (+ans.Q4 || 0);
   const q = [];
   if (items.some(it => it.attn != null) && ans.AT !== 2) q.push('attention');
@@ -1619,8 +1717,10 @@ function yDial(v) {
   return `<svg class="ydial" viewBox="0 0 200 120" role="img" aria-label="Intensity ${pct(v)} out of 100, ${b[1]}"><path d="M20 100 A80 80 0 0 1 180 100" class="ytrack"/><path d="M20 100 A80 80 0 ${large} 1 ${x.toFixed(1)} ${y.toFixed(1)}" stroke="${b[3]}" class="ymeter"/><text x="100" y="92" text-anchor="middle" class="ynum">${pct(v)}</text><text x="100" y="112" text-anchor="middle" class="ylab">out of 100</text></svg>`;
 }
 function youthResult(id, st) {
-  const m = MODULES[id], ans = st.ans, r = yScore(m, st), b = ybandOf(r.index), sf = safety(ans);
+  const m = MODULES[id], ans = st.ans, r = yScore(m, st), sf = safety(ans);
   const minor = (m.minorAge || []).includes(ans.AGE);
+  if (minor && m.minorFloor && m.minorFloor(ans)) r.index = Math.max(r.index, 25);
+  const b = ybandOf(r.index);
   const flags = m.flags.filter(f => f.when(ans));
   const strong = flags.filter(f => !f.soft).length > 0 || r.phq >= 9 || (sf && sf.concern);
   const bandTxt = {low: 'This area is a strength. Keep protecting it.', mild: 'Early signs. Small, steady changes now will stop it growing.', mod: 'This is clearly affecting your daily life. A plan plus some support will help.', high: 'This is strongly affecting your life. Please take the support steps below this week.'}[b[2]];
@@ -1635,7 +1735,9 @@ function youthResult(id, st) {
   html += card('Your score in each area', '<p class="bn">Higher = more difficulty. Bands: <span class="band yb-low">Low 0–24</span> <span class="band yb-mild">Mild 25–49</span> <span class="band yb-mod">Moderate 50–74</span> <span class="band yb-high">High 75–100</span></p>' + dimRows);
   if (r.drivers.length) html += card('What is driving your score most', '<p class="bn">Your strongest answers:</p>' + list(r.drivers.map(x => `"${esc(x.it.t)}" <span class="bn">— ${esc(m.dims[x.it.sc].n)}</span>`)));
   html += card('Strengths and focus areas', `<div class="sg"><div class="sgs"><h4>Strengths</h4>${low.length ? list(low.map(k => `<b>${esc(m.dims[k].n)}</b> — low difficulty`)) : '<p class="bn">No area is fully clear yet — that is common. Start with one step below.</p>'}</div><div class="sgg"><h4>Focus first on</h4>${top.length ? list(top.map(k => `<b>${esc(m.dims[k].n)}</b> — ${esc(m.dims[k].tip)}`)) : '<p class="bn">Nothing stands out — well done.</p>'}</div></div>`);
-  html += card('Your plan', `<p><b>${b[1]} band — next steps:</b></p><ol>${m.plans[b[2]].map(x => `<li>${esc(x)}</li>`).join('')}</ol>${b[2] === 'mod' || b[2] === 'high' || strong ? `<p><a class="btn amber" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I took the ' + m.title + ' (score ' + pct(r.index) + '/100) and would like to book a counsellor session.'))}">Book a BMA counsellor on WhatsApp</a></p>` : ''}`);
+  html += card('Your plan', `<p><b>${b[1]} band — next steps:</b></p><ol>${m.plans[b[2]].map(x => `<li>${esc(x)}</li>`).join('')}</ol>${b[2] === 'mod' || b[2] === 'high' || strong ? `<p><a class="btn amber" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I took the ' + m.title + ' (score ' + pct(r.index) + '/100) and would like to book a counsellor session.'))}">Book a BMA counsellor session (paid) on WhatsApp</a></p>` : ''}`);
+  if (m.tracker) { trkPresets[id] = m.tracker; html += trackerCard(id, m.tracker); }
+  if (m.extra) html += m.extra(ans, r, minor);
   html += card('Mood check (PHQ-4)', `<p>Your score: <b>${r.phq} out of 12</b> — ${phqBand}.${r.anx >= 3 ? ' Your worry answers suggest a fuller anxiety check with a professional would help.' : ''}${r.dep >= 3 ? ' Your low-mood answers suggest a fuller check with a professional would help.' : ''}</p><p class="bn">PHQ-4 is a short screening, not a diagnosis. It is shown beside your intensity score, not inside it.</p>`);
   html += card('Books, tools and helplines', '<ul class="res">' + m.resources.map(([t, n2, w]) => `<li><span class="rt">${esc(t)}</span><b>${esc(n2)}</b><span class="bn">${esc(w)}</span></li>`).join('') + '</ul>');
   html += card('About this tool', `<p class="bn">The questions are BMA's own wording, modelled on internationally validated questionnaires (listed in our methods note), with the PHQ-4 mood screen used as published. Scores are for screening and guidance, not diagnosis. Retake in 4–6 weeks to track change.</p>`);
@@ -1645,6 +1747,79 @@ function youthResult(id, st) {
   if (!hs.length || hs[hs.length - 1].d !== today) hs.push({d: today, v: pct(r.index)}); else hs[hs.length - 1].v = pct(r.index); store.set('yhist-' + id, hs.slice(-12));
   if (hs.length > 1) html = html.replace('<p class="kicker">Overall intensity</p>', `<p class="kicker">Overall intensity · last time (${esc(hs[hs.length - 2].d)}): ${hs[hs.length - 2].v}</p>`);
   return {html, summary, safety: strong ? {concern: true} : sf, minor};
+}
+
+
+// ---------------- free gift: 30-day habit tracker calendar ----------------
+const TRK_DEFAULT = ['Phone-free study hour', 'No phone in bed', 'Tobacco-free day', 'Alcohol-free day', 'No betting today', '30 minutes of exercise', '7+ hours of sleep'];
+function trkState(key) { const t = store.get('trk-' + key, null); return t || {goal: '', start: new Date().toISOString().slice(0, 10), days: []}; }
+function trackerCard(key, presets) {
+  const t = trkState(key), start = new Date(t.start + 'T00:00:00'), today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Array.from({length: 30}, (_, i) => { const d = new Date(start); d.setDate(d.getDate() + i); return d; });
+  let streak = 0; for (let i = Math.min(29, Math.floor((today - start) / 864e5)); i >= 0; i--) { if (t.days[i] === 1) streak++; else break; }
+  const done = t.days.filter(x => x === 1).length;
+  const cells = days.map((d, i) => { const v = t.days[i] || 0, fut = d > today; return `<button type="button" class="hday v${v}${fut ? ' fut' : ''}" data-trk="${esc(key)}" data-i="${i}" aria-label="Day ${i + 1}, ${d.toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}: ${v === 1 ? 'done' : v === 2 ? 'slipped' : 'not marked'}"><small>${d.toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}</small><b>${v === 1 ? '✓' : v === 2 ? '✗' : i + 1}</b></button>`; }).join('');
+  return `<section class="card trk" data-trkcard="${esc(key)}"><p class="gift">🎁 Free gift</p><h3>Your 30-day habit tracker</h3><p>Pick one goal. Each evening, tap today: once for ✓ done, twice for ✗ slipped. Saved on this device. Slips are normal — just start again tomorrow.</p>
+    <div class="trkgoals">${(presets || TRK_DEFAULT).map(g => `<button type="button" class="chipbtn ${t.goal === g ? 'on' : ''}" data-trkgoal="${esc(g)}" data-trk="${esc(key)}">${esc(g)}</button>`).join('')}</div>
+    <label class="trkown">Or write your own goal<input maxlength="40" data-trkown="${esc(key)}" value="${esc(t.goal)}" placeholder="e.g. No vape after dinner"></label>
+    <div class="trkstats"><span><b>${done}</b> good days</span><span><b>${streak}</b> day streak</span><span>Started ${start.toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}</span></div>
+    <div class="trkgrid">${cells}</div>
+    <div class="navb"><button type="button" class="btn amber" data-trkpdf="${esc(key)}">Download printable calendar (PDF)</button><button type="button" class="btn ghost" data-trkreset="${esc(key)}">Start a new 30 days</button></div></section>`;
+}
+function trackerClick(e) {
+  const day = e.target.closest('.hday'), goal = e.target.closest('[data-trkgoal]'), pdf = e.target.closest('[data-trkpdf]'), rs = e.target.closest('[data-trkreset]');
+  const key = (day || goal || pdf || rs || {dataset: {}}).dataset.trk || (pdf && pdf.dataset.trkpdf) || (rs && rs.dataset.trkreset);
+  if (!key) return false;
+  const t = trkState(key), card0 = e.target.closest('.trk');
+  if (day) { if (day.classList.contains('fut')) return true; const i = +day.dataset.i; t.days[i] = ((t.days[i] || 0) + 1) % 3; }
+  else if (goal) t.goal = goal.dataset.trkgoal;
+  else if (rs) { if (!confirmReset(card0)) return true; t.days = []; t.start = new Date().toISOString().slice(0, 10); }
+  else if (pdf) { trackerPdf(t, pdf); return true; }
+  store.set('trk-' + key, t);
+  const presets = card0 && card0.dataset.presets ? JSON.parse(card0.dataset.presets) : null;
+  const tmp = document.createElement('div'); tmp.innerHTML = trackerCard(key, presets || trkPresets[key]); card0.replaceWith(tmp.firstElementChild);
+  return true;
+}
+function confirmReset(c) { const b = c && c.querySelector('[data-trkreset]'); if (b && b.dataset.sure) return true; if (b) { b.dataset.sure = '1'; b.textContent = 'Tap again to clear and restart'; } return false; }
+const trkPresets = {};
+function trackerInput(e) { const o = e.target.closest('[data-trkown]'); if (!o) return false; const t = trkState(o.dataset.trkown); t.goal = o.value.slice(0, 40); store.set('trk-' + o.dataset.trkown, t); return true; }
+async function trackerPdf(t, btn) {
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
+  try {
+    await loadLib('jspdf', 'https:' + '//cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const pdf = new window.jspdf.jsPDF({unit: 'mm', format: 'a4'}), W = 210, start = new Date(t.start + 'T00:00:00');
+    pdf.setFillColor(11, 31, 58); pdf.rect(0, 0, W, 34, 'F');
+    pdf.setTextColor(245, 165, 36); pdf.setFontSize(10); pdf.text('BRAIN & MIND ACADEMY  |  FREE GIFT', 14, 12);
+    pdf.setTextColor(255, 255, 255); pdf.setFontSize(22); pdf.text('My 30-day habit tracker', 14, 24);
+    pdf.setTextColor(15, 27, 45); pdf.setFontSize(12);
+    pdf.text('My goal: ' + ((t.goal || '').replace(/[^\x20-\x7e]/g, '') || '______________________________'), 14, 46);
+    pdf.text('Start date: ' + start.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}), 14, 54);
+    pdf.setFontSize(9.5); pdf.setTextColor(85, 101, 122); pdf.text('Each evening: tick the box if you kept your goal, cross it if you slipped. A slip is not failure - start again tomorrow.', 14, 61);
+    const cw = 32.4, ch = 30, x0 = 14, y0 = 68;
+    for (let i = 0; i < 30; i++) {
+      const c = i % 5, rw = Math.floor(i / 5), x = x0 + c * (cw + 2), y = y0 + rw * (ch + 2), d = new Date(start); d.setDate(d.getDate() + i);
+      pdf.setDrawColor(203, 213, 225); pdf.setFillColor(t.days[i] === 1 ? 220 : 248, t.days[i] === 1 ? 252 : 250, t.days[i] === 1 ? 231 : 252); pdf.roundedRect(x, y, cw, ch, 2, 2, 'FD');
+      pdf.setTextColor(11, 31, 58); pdf.setFontSize(13); pdf.text('Day ' + (i + 1), x + 3, y + 7);
+      pdf.setFontSize(8.5); pdf.setTextColor(85, 101, 122); pdf.text(d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}), x + 3, y + 12);
+      pdf.setDrawColor(148, 163, 184); pdf.rect(x + cw / 2 - 5, y + 16, 10, 10);
+      if (t.days[i] === 1) { pdf.setTextColor(22, 101, 52); pdf.setFontSize(14); pdf.text('OK', x + cw / 2 - 3.5, y + 23.5); }
+      if (t.days[i] === 2) { pdf.setTextColor(185, 28, 28); pdf.setFontSize(14); pdf.text('X', x + cw / 2 - 1.8, y + 23.5); }
+    }
+    let y = y0 + 6 * (ch + 2) + 6; pdf.setTextColor(15, 27, 45); pdf.setFontSize(11); pdf.text('Tips that work', 14, y);
+    pdf.setFontSize(9.5); pdf.setTextColor(55, 65, 81);
+    ['Keep this sheet where you will see it every evening (fridge, desk, mirror).', 'Know your triggers - the time, place, people or feeling - and plan a swap for each.', 'Tell one person about your goal. Celebrate every 7-day streak.'].forEach((tip, i) => pdf.text('- ' + tip, 16, y + 6 + i * 5.5));
+    pdf.setFontSize(8.5); pdf.setTextColor(100, 116, 139); pdf.text('WhatsApp BMA: +91 98387 93949  |  Tele-MANAS 14416 (free, 24x7)  |  Tobacco Quitline 1800-11-2356  |  De-addiction 14446', 14, 290);
+    const blob = pdf.output('blob'), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'BMA 30-day habit tracker.pdf'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    btn.textContent = 'Downloaded ✓'; setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 2000);
+  } catch (err) { btn.textContent = old; btn.disabled = false; alert('Could not create the PDF here. Please use Print instead.'); }
+}
+function trackerPage() {
+  if (window.BMASound) BMASound.setContext('browse');
+  app.innerHTML = nav('') + `<main class="report" style="--c:#0d9488"><section class="rhead"><p class="kicker">Free gift from Brain &amp; Mind Academy</p><h1>30-day habit tracker</h1><p class="lead">Build a good habit or break a bad one, one day at a time. Free, private, and printable.</p></section>${trackerCard('free', TRK_DEFAULT)}
+    <section class="card"><h3>Want to understand your habits first?</h3><p>Take the private <a href="#/m/habits">Habits Self-Check</a> (tobacco, vaping, alcohol, betting) or the <a href="#/m/digital">Digital Wellbeing Check</a> — each comes with this tracker.</p></section></main>` + footer();
+  app.onclick = e => { trackerClick(e); };
+  app.oninput = e => { trackerInput(e); };
 }
 
 // ---------------- views ----------------
@@ -1703,7 +1878,7 @@ function home() {
 
     <section class="sec sopaan"><p class="kicker">From Brain &amp; Mind Academy · Sopaan Hub</p><h2>One complete learning hub, one step at a time</h2><p class="lead">Preparation for international and Indian exams — online courses, live 1-to-1 classes, tests and parent reports, all in one place.</p><div class="sgrid"><div><b>🎥 Live 1-to-1 classes</b><span>Personal online classes with an expert teacher, at your pace.</span></div><div><b>📚 Complete online courses</b><span>Theory, worked examples and practice — step by step.</span></div><div><b>⏱️ Timed tests with score estimates</b><span>Real exam-style tests that predict your likely score.</span></div><div><b>📝 Homework and practice</b><span>Regular assignments to build speed and accuracy.</span></div><div><b>👨‍👩‍👧 Parent reports</b><span>Parents see progress, scores and what to work on next.</span></div><div><b>🪜 One step at a time</b><span>A clear learning path from basics to exam-ready.</span></div></div><div class="schips"><span>SAT</span><span>PSAT</span><span>ACT</span><span>IB Maths AA & AI (SL/HL)</span><span>AP Calculus & Statistics</span><span>IGCSE Maths</span><span>A Level Maths</span><span>CBSE Maths</span><span>JEE Main</span></div><div class="scta"><a class="btn amber" href="${SOPAAN}" target="_blank" rel="noopener">Try a free demo lesson</a><a class="btn ghost" href="${SOPAAN}" target="_blank" rel="noopener">Visit Sopaan Hub ↗</a></div></section>
 
-    <section class="sec soft"><p class="kicker">New · for ages 12–28</p><h2>Youth tools — measure it out of 100</h2><p class="lead">Built on internationally validated questionnaires, written for Indian students and young professionals. Each gives an intensity score out of 100, what is driving it, and a step-by-step plan.</p><div class="mods" id="ymods">${['digital', 'aspirant', 'jobready'].map(modCard).join('')}</div></section>
+    <section class="sec soft"><p class="kicker">New · for ages 12–28</p><h2>Youth tools — measure it out of 100</h2><p class="lead">Built on internationally validated questionnaires, written for Indian students and young professionals. Each gives an intensity score out of 100, what is driving it, and a step-by-step plan.</p><div class="mods" id="ymods">${['digital', 'aspirant', 'jobready', 'habits'].map(modCard).join('')}</div><p class="center"><a class="btn ghost" href="#/tracker">🎁 Free gift: 30-day habit tracker calendar</a></p></section>
 
     <section class="sec"><p class="kicker">All checks</p><h2>Choose a check</h2><div class="mods" id="mods">${['focus', 'parent', 'balance', 'shift', 'encore', 'early'].map(modCard).join('')}
       <a class="mod" data-mod="compass" href="${COMPASS.snapshot}" target="_blank" rel="noopener" style="--c:#1d4ed8"><span class="tag">Class 8 to college · 10 min</span><h3>Career Compass</h3><p>Stream selection, best-fit careers, entrance exams and colleges. Start with the free 10-minute Snapshot.</p><span class="go">Open Career Compass →</span></a></div></section>
@@ -1796,7 +1971,7 @@ function lifeCheck(step) {
     if (g) { const n = +g.dataset.go; if (n > 3) { location.hash = '#/check/result'; } else lifeCheck(n); }
   };
 }
-const AGE_OK = {digital: ['a11', 'a14', 'a17', 'a19', 'a26'], aspirant: ['a14', 'a17', 'a19', 'a26'], jobready: ['a19', 'a26'], focus: ['a11', 'a14', 'a17', 'a19'], early: ['a5'], balance: ['a19', 'a26', 'a41', 'a56'], shift: ['a19', 'a26', 'a41', 'a56'], encore: ['a56'], compass: ['a11', 'a14', 'a17', 'a19'], parent: ['a5', 'a11', 'a14', 'a17']};
+const AGE_OK = {habits: ['a14', 'a17', 'a19', 'a26'], digital: ['a11', 'a14', 'a17', 'a19', 'a26'], aspirant: ['a14', 'a17', 'a19', 'a26'], jobready: ['a19', 'a26'], focus: ['a11', 'a14', 'a17', 'a19'], early: ['a5'], balance: ['a19', 'a26', 'a41', 'a56'], shift: ['a19', 'a26', 'a41', 'a56'], encore: ['a56'], compass: ['a11', 'a14', 'a17', 'a19'], parent: ['a5', 'a11', 'a14', 'a17']};
 function lifeResult() {
   if (!lc.who || !lc.age) { location.hash = '#/check'; return; }
   const band = AGE_BANDS.find(a => a.id === lc.age), recs = [], seen = new Set();
@@ -1881,18 +2056,21 @@ function result(id) {
     <div class="pdfbox"><label>Name on the report (optional)<input id="pdfname" maxlength="50" autocomplete="name" value="${esc(store.get('pdfname', ''))}"></label><button class="btn amber" id="pdfbtn">Download PDF report</button></div>
     <div class="ractions"><button class="btn ghost" onclick="window.print()">Print</button><a class="btn ghost" href="#/m/${id}" id="redo">Retake</a></div></section>
     ${body}
-    <section class="card send"><h3>Talk to a BMA counsellor about this — free for now</h3><p>Send your result to BMA and a counsellor will reach out on WhatsApp. Optional.</p>
+    ${m.noSend ? `<section class="card"><h3>Your privacy</h3><p>This check is never sent to BMA or anyone else. Your answers are stored only in this browser so you can see your result again. Want them gone?</p><button class="btn ghost" id="clearans">Clear my answers from this device</button><p class="bn">Want help? You can book a confidential, paid BMA counsellor session on <a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to book a confidential counselling session.'))}">WhatsApp</a> — you choose what to share.</p></section>` : ''}
+    <section class="card send"${m.noSend ? ' hidden' : ''}><h3>Talk to a BMA counsellor about this</h3><p>Send your result to BMA and we will message you on WhatsApp with session options and fees. The checks are free; counselling sessions are paid. Optional.</p>
       <form id="sendf" novalidate><div class="row"><label>Name<input id="sn" autocomplete="name" maxlength="60"></label><label>${r.minor ? 'Parent\'s mobile' : 'Mobile'} (WhatsApp)<input id="sm" inputmode="tel" maxlength="14"></label></div>
       <label class="chk"><input type="checkbox" id="sc"><span>${r.minor ? 'I am the parent/guardian, or I have my parent\'s permission. ' : ''}I agree that BMA may contact me about this result. <a href="${SITE}#privacy" target="_blank" rel="noopener">Privacy policy</a></span></label>
       <p class="err" id="se" role="alert"></p><div class="navb"><button class="btn amber" type="submit">Send to BMA</button><a class="btn ghost" target="_blank" rel="noopener" href="${esc(waLink(msg))}">Share on WhatsApp instead</a></div></form></section>
   </main>` + footer();
   app.onclick = e => {
+    if (trackerClick(e)) return;
+    if (e.target.id === 'clearans') { store.set('ans-' + id, {page: 0, ans: {}}); localStorage.removeItem('bma-life-res-' + id); localStorage.removeItem('bma-life-yhist-' + id); location.hash = '#/'; return; }
     const d = e.target.closest('.day');
     if (d) { const days = store.get('tracker-focus', []); const i = +d.dataset.day; days[i] = !days[i]; store.set('tracker-focus', days); d.classList.toggle('on'); d.setAttribute('aria-pressed', days[i] ? 'true' : 'false'); }
     if (e.target.id === 'redo') { e.preventDefault(); store.set('ans-' + id, {page: 0, ans: {}}); runner(id, 0); }
     if (e.target.id === 'pdfbtn') lifePdf(id, e.target);
   };
-  app.oninput = e => { const t = e.target.closest('[data-ws]'); if (!t) return; const [mid, act, i] = t.dataset.ws.split('|'), w = store.get('ws-' + mid, {}); (w[act] = w[act] || {})[i] = t.value.slice(0, 600); store.set('ws-' + mid, w); };
+  app.oninput = e => { if (trackerInput(e)) return; const t = e.target.closest('[data-ws]'); if (!t) return; const [mid, act, i] = t.dataset.ws.split('|'), w = store.get('ws-' + mid, {}); (w[act] = w[act] || {})[i] = t.value.slice(0, 600); store.set('ws-' + mid, w); };
   document.getElementById('sendf').onsubmit = e => {
     e.preventDefault();
     const nm = document.getElementById('sn').value.trim(), mob = document.getElementById('sm').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''), er = document.getElementById('se');
@@ -1914,6 +2092,7 @@ function route() {
   if (a === 'check' && b === 'result') lifeResult();
   else if (a === 'check') lifeCheck(0);
   else if (a === 'journey') journey();
+  else if (a === 'tracker') trackerPage();
   else if (a === 'm' && MODULES[b]) runner(b);
   else if (a === 'r' && MODULES[b]) result(b);
   else home();
