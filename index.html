@@ -3265,6 +3265,7 @@ function result(id) {
 
 // ---------------- accounts: login (Google / mobile OTP via Firebase, or guest), profile, usage recording ----------------
 const FBC = window.BMA_FIREBASE || null;
+const PHONE_LOGIN = () => window.BMA_PHONE_LOGIN !== false;   // false = mobile login hidden (Google or guest only)
 const OTP = () => !!window.BMA_FB_MOCK || (!!FBC && window.BMA_PHONE_OTP !== false);                       // filled in firebase-config.js once the Firebase project exists
 const FB_BASE = 'https:' + '//www.gstatic.com/firebasejs/10.12.2/';
 const loadJs = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
@@ -3297,15 +3298,15 @@ function loginPage() {
     <p class="lead">Your reports stay in your account, so you can come back, see how you are changing and continue on any phone.</p>
     <div class="lbox">
       <button class="btn gbtn" id="lgoogle" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button>
-      <div class="lor"><span>or use your mobile</span></div>
+      ${PHONE_LOGIN() ? `      <div class="lor"><span>or use your mobile</span></div>
       <form id="lphone" novalidate><label>Mobile number<div class="mob"><span>+91</span><input id="lmob" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number"></div></label>
         <div id="lotpbox" hidden><label>Enter the 6-digit code sent by SMS<input id="lotp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label></div>
         <p class="err" id="lerr" role="alert"></p>
         <button class="btn amber" id="lgo" type="submit">${OTP() ? 'Send OTP' : 'Continue'}</button></form>
       <div id="recap"></div>
-      ${OTP() ? '' : FBC ? '<p class="bn">SMS codes are being switched on. Until then your mobile number is saved without a code — or use Google for a verified login.</p>' : '<p class="bn">Secure OTP and Google sign-in are being switched on. Until then your mobile number is saved without an OTP.</p>'}
+      ${OTP() ? '' : FBC ? '<p class="bn">SMS codes are being switched on. Until then your mobile number is saved without a code — or use Google for a verified login.</p>' : '<p class="bn">Secure OTP and Google sign-in are being switched on. Until then your mobile number is saved without an OTP.</p>'}` : '<p class="err" id="lerr" role="alert"></p><div class="lor"><span>or</span></div>'}
       <p class="center"><button class="link" id="lguest" type="button">Continue as a guest</button></p>
-      <p class="bn center">Guests can use every tool. Results are saved on this device and recorded without a name.</p>
+      <p class="bn center">Guests can use every tool. Results are saved on this device and recorded without a name.${PHONE_LOGIN() ? '' : ' No Google account? Continue as a guest and add your mobile number on the next screen so we can reach you.'}</p>
     </div>
     <p class="bn">By continuing you agree to our <a href="#/privacy">privacy policy</a>. The checks are free; counselling sessions are paid.</p></section></main>` + footer();
   let conf = null;
@@ -3320,7 +3321,7 @@ function loginPage() {
     er.innerHTML = (/quota|too-many|billing|operation-not-allowed|captcha|network|internal/i.test(c) ? 'We could not send an SMS code right now.' : 'The code could not be sent.') + ' You can continue with your mobile number without a code, or use Google.';
     if (!document.getElementById('lnocode')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.id = 'lnocode'; b.textContent = 'Continue without a code'; b.onclick = () => mobileOnly(mob); go.after(b); }
   };
-  document.getElementById('lphone').onsubmit = e => {
+  if (PHONE_LOGIN()) document.getElementById('lphone').onsubmit = e => {
     e.preventDefault(); er.textContent = '';
     const mob = document.getElementById('lmob').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
     if (!/^[6-9]\d{9}$/.test(mob)) { er.textContent = 'Please enter a valid 10-digit mobile number.'; return; }

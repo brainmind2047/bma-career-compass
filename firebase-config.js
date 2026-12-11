@@ -8,5 +8,7 @@ window.BMA_FIREBASE = {
   messagingSenderId: "913403802378",
   appId: "1:913403802378:web:eb50e4f382bf564db980f3"
 };
-// Mobile OTP by SMS: set to true once the Phone provider is enabled in Firebase (Authentication → Sign-in method → Phone).
-window.BMA_PHONE_OTP = true;
+// Mobile login is switched OFF until the pilot (SMS needs the paid Blaze plan). Login = Google or guest.
+// To bring it back: set BMA_PHONE_LOGIN to true (and BMA_PHONE_OTP to true once Blaze billing is on).
+if (window.BMA_PHONE_LOGIN === undefined) window.BMA_PHONE_LOGIN = false;
+if (window.BMA_PHONE_OTP === undefined) window.BMA_PHONE_OTP = false;
