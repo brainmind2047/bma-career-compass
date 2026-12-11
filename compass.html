@@ -253,6 +253,8 @@ footer{background:light-dark(#e9f1ee,#0b1517);color:var(--mut)}
 footer a{color:var(--ink)}footer .help{border-top-color:var(--line)}
 /**/.top .btn{white-space:nowrap}
 footer ul a{display:inline-block;padding:4px 0;min-height:24px}
+.toplogin{color:var(--ink);font-weight:700;text-decoration:none;padding:10px 12px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}.toplogin:hover{background:var(--soft);color:var(--blue)}
+.loginline{margin:14px 0 0;color:var(--mut);font-size:15.5px}.loginline a{color:var(--blue);font-weight:700}
 /* sound buttons out of the way on phones */
 body .bms{right:12px;bottom:12px}
 @media(max-width:700px){body .bms .lbl{display:none}body .bms button{width:44px;min-height:44px;padding:0;justify-content:center}}
@@ -266,6 +268,7 @@ body .bms{right:12px;bottom:12px}
     <a href="./" data-hi="होम">Home</a><a href="#journey" data-hi="यात्रा">Journey</a><a href="./#/check" data-hi="मुफ़्त जाँच">Free checks</a><a href="#assessment" data-hi="मूल्यांकन">Assessment</a><a href="https://brainmind2047.github.io/Sopaan-Hub/" target="_blank" rel="noopener" data-hi="सोपान हब ↗">Sopaan Hub ↗</a><a href="#plans" data-hi="शुल्क">Fees</a><a href="#report" data-hi="रिपोर्ट">Report</a><a href="#schools" data-hi="स्कूलों के लिए">For schools</a><a href="#faq" data-hi="प्रश्न">FAQ</a><a href="#contact" data-hi="संपर्क">Contact</a>
   </nav>
   <button class="lang" id="lang" type="button">हिन्दी</button>
+  <a class="toplogin js-login" href="test.html#login" data-hi="लॉग इन">Log in</a>
   <a class="btn amber js-snap" href="#" data-hi="मुफ़्त स्नैपशॉट">Free Snapshot</a>
   <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></header>
@@ -278,6 +281,7 @@ body .bms{right:12px;bottom:12px}
     <h1 data-hi="वह काम खोजिए जिसके लिए <em>आप बने हैं।</em>">Find the work you are <em>built for.</em></h1>
     <p class="lead" data-hi="BMA Career Compass देखता है कि आपके बच्चे को क्या पसंद है, वह कैसे सोचता है, किन विषयों में मज़बूत है और दबाव कैसे सँभालता है — फिर सही स्ट्रीम, कक्षा 11 के विषय, करियर, कोर्स और कॉलेज सुझाता है। एक साफ़ रिपोर्ट और BMA काउंसलर के साथ बातचीत के साथ।">BMA Career Compass looks at what your child enjoys, how they think, which subjects they are strong in and how they handle pressure — then recommends the right stream, Class 11 subjects, careers, courses and colleges. With a clear report and a conversation with a BMA counsellor.</p>
     <div class="ctas"><a class="btn amber js-snap" href="#" data-hi="मुफ़्त 10 मिनट का स्नैपशॉट लें">Take the free 10-minute Snapshot</a><a class="btn white js-wa" href="#" data-msg="Hello BMA, I would like to book the full Career Compass assessment." data-hi="पूरा मूल्यांकन बुक करें">Book the full assessment</a></div>
+    <p class="loginline"><span data-hi="BMA से Student ID मिल चुकी है?">Already have a Student ID from BMA?</span> <a class="js-login" href="test.html#login" data-hi="लॉग इन करें और टेस्ट शुरू करें">Log in and start your test</a></p>
     <ul class="facts"><li><b>8</b><span data-hi="आयाम मापे जाते हैं">dimensions measured</span></li><li><b>33</b><span data-hi="पृष्ठ की रिपोर्ट">page report</span></li><li><b>8 → UG</b><span data-hi="कक्षा 8 से कॉलेज तक साथ">Class 8 to college, step by step</span></li><li><b>2</b><span data-hi="भाषाएँ: English और हिन्दी">languages: English & हिन्दी</span></li></ul>
   </div>
   <div class="devices" aria-hidden="true">
@@ -624,11 +628,14 @@ body .bms{right:12px;bottom:12px}
   const EXEC = window.BMA_EXEC || '';                       // set automatically when served by Apps Script
   const INGAS = !!(EXEC && window.google && google.script && google.script.run);
   const BASE = EXEC || GAS_URL || 'https://claude.ai/artifact/U1Zd5V55R49rtEnGLn1wPy';
-  const SNAPSHOT_URL = /script\.google(usercontent)?\.com/.test(BASE) ? BASE + '?snapshot=1' : BASE + '#snapshot';
+  const APP = 'test.html';   // the test on BMA's own site: works even when the browser has several Google accounts signed in
+  const SNAPSHOT_URL = INGAS ? BASE + '?snapshot=1' : APP + '#snapshot';
+  const LOGIN_URL = INGAS ? BASE : APP + '#login';
   const SAVES = INGAS || !!GAS_URL;
   const WA = '919838793949';
   const wa = msg => `https:/\/wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-  document.querySelectorAll('.js-snap').forEach(a => { a.href = SNAPSHOT_URL; a.target = INGAS ? '_top' : '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('.js-snap').forEach(a => { a.href = SNAPSHOT_URL; if (INGAS) a.target = '_top'; });
+  document.querySelectorAll('.js-login').forEach(a => { a.href = LOGIN_URL; if (INGAS) a.target = '_top'; });
   document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(a.dataset.msg || 'Hello BMA'); a.target = '_blank'; a.rel = 'noopener'; });
 
   if (SAVES) {
