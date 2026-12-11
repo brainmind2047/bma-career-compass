@@ -8,10 +8,10 @@
 <meta name="keywords" content="career counselling, stream selection class 10, psychometric test, career guidance India, करियर काउंसलिंग, स्ट्रीम चयन, Brain and Mind Academy">
 <meta property="og:type" content="website"><meta property="og:title" content="BMA Career Compass — from school to college, with you at every step">
 <meta property="og:description" content="Stream selection, best-fit careers, entrance exams and colleges for Class 8 to college. Free 10-minute Career Snapshot.">
-<meta property="og:locale" content="en_IN"><meta property="og:locale:alternate" content="hi_IN"><meta name="theme-color" content="#0b1f3a">
+<meta property="og:locale" content="en_IN"><meta property="og:locale:alternate" content="hi_IN"><meta name="theme-color" content="#f7faf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1a1d" media="(prefers-color-scheme: dark)">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Brain & Mind Academy","alternateName":"B&M The Experts","description":"Psychometric career and stream guidance for students from Class 8 to college, with counselling, in English and Hindi.","telephone":"+91-9838793949","email":"brainmindspn@gmail.com","areaServed":"IN","knowsLanguage":["en","hi"],"makesOffer":[{"@type":"Offer","name":"Career Compass Report","price":"999","priceCurrency":"INR"},{"@type":"Offer","name":"Report + Counselling","price":"2499","priceCurrency":"INR"},{"@type":"Offer","name":"Family Mentorship","price":"5999","priceCurrency":"INR"},{"@type":"Offer","name":"Career Snapshot","price":"0","priceCurrency":"INR"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, trustworthy, clear — a counsellor speaking to a parent, not a sales page.
    IDEA: a compass and a printed career report — the site behaves like the report's cover opening into its pages.
@@ -212,11 +212,56 @@ footer .help{margin-top:26px;padding-top:18px;border-top:1px solid #1d2c47;font-
 .schips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}.schips span{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
 .sopaan .btn.ghost{color:#fff;border-color:#fff}.scta{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.sgrid{grid-template-columns:1fr 1fr}}@media(max-width:420px){.sgrid{grid-template-columns:1fr}}
+
+/* ===== Calm theme: "first light over a lake" (Dec 2026), matches the BMA hub ===== */
+:root{--ink:light-dark(#1f3b45,#e4efec);--mut:light-dark(#4d6470,#a9bcc0);--bg:light-dark(#f7faf8,#0e1a1d);--soft:light-dark(#eef4f1,#132226);--paper:light-dark(#ffffff,#152629);--line:light-dark(#d8e5e0,#24393c);--blue:light-dark(#22605e,#8fd3cc);--blue2:light-dark(#e3f0ec,#1b3134);--lake:light-dark(#2e7d7a,#7cc8c2);--dawn:#f2c4a0;--deep:#1d3a40;--navy:#1f3b45;--amber:var(--lake)}
+h1,h2,h3{font-family:Literata,Georgia,'Noto Serif Devanagari',serif;font-weight:600;letter-spacing:-.01em}
+:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{font-family:'Noto Sans Devanagari',Figtree,sans-serif}
+.kicker{color:var(--blue);font-weight:700}
+.btn{border-radius:999px}
+.btn.amber{background:var(--lake);color:light-dark(#fff,#0e1a1d);box-shadow:0 8px 22px rgba(46,125,122,.22)}.btn.amber:hover{background:light-dark(#276b68,#9ad8d2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e07b39;outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#1f3b45;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+/* header: light and quiet */
+.top{background:light-dark(rgba(247,250,248,.92),rgba(14,26,29,.92));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:none;border-bottom:1px solid var(--line)}
+.top nav a{color:var(--ink);white-space:nowrap;padding:10px 9px;font-size:15px;border-radius:999px}.top nav a:hover{background:var(--soft);color:var(--blue)}
+.lang{color:var(--ink);border-color:var(--line);min-height:44px}
+.menu{color:var(--ink)}
+.top nav.open{background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(20,50,60,.14)}
+.top nav.open a{padding:12px 10px}
+@media(max-width:1300px){.top nav{display:none}.menu{display:block}.top nav.open{display:flex}}
+.sopaan-strip{background:light-dark(#ebe8f7,#1f2037);color:light-dark(#3b3567,#d6d2f5)}
+.ss-new{background:#fff;color:#3b3567;text-transform:none;letter-spacing:0;font-size:13px}.ss-go{color:light-dark(#2e2a5a,#e8e4ff)}
+/* hero: dawn over the lake */
+.hero{background:linear-gradient(180deg,light-dark(#fdf1e7,#1b2430) 0%,light-dark(#f6efe9,#152229) 55%,var(--bg) 100%);color:var(--ink)}
+.hero::after{inset:auto -10% -30% 35%;height:70%;background:radial-gradient(closest-side,light-dark(rgba(242,196,160,.55),rgba(242,196,160,.12)),transparent)}
+.hero .kicker{color:var(--blue)}
+.hero h1{color:var(--ink)}.hero h1 em{color:inherit}
+.hero .lead{color:var(--mut)}
+.hero .btn.white{border-color:var(--lake);color:var(--blue)}
+.facts{color:var(--mut)}.facts b{color:var(--ink)}
+.laptop{background:#24494f;box-shadow:0 30px 60px rgba(31,59,69,.28)}.laptop::after{background:linear-gradient(#3a6168,#24494f)}
+.phone{background:#1d3a40;border-color:#3a6168;box-shadow:0 30px 60px rgba(31,59,69,.32)}
+/* deep bands: calm lake-ink instead of navy */
+.lifeband,.sopaan,.schools{background:linear-gradient(160deg,#1d3a40,#24494f);color:#f2f7f5}
+.lifeband .kicker,.sopaan .kicker,.schools .kicker{color:var(--dawn)}
+.lifeband .lead,.sopaan .lead,.schools .lead,.lifegrid span,.schools li span,.schools .sprice li{color:#cfe0dc}
+.lifeband .btn.amber,.sopaan .btn.amber,.schools .btn.amber{background:var(--dawn);color:#1f3b45;box-shadow:none}
+.lifeband a:focus-visible,.sopaan a:focus-visible,.schools a:focus-visible{outline-color:var(--dawn)}
+.node,.steps li::before{background:#1f3b45}.node{box-shadow:0 0 0 3px var(--lake)}
+footer{background:light-dark(#e9f1ee,#0b1517);color:var(--mut)}
+footer a{color:var(--ink)}footer .help{border-top-color:var(--line)}
+/**/.top .btn{white-space:nowrap}
+footer ul a{display:inline-block;padding:4px 0;min-height:24px}
+/* sound buttons out of the way on phones */
+body .bms{right:12px;bottom:12px}
+@media(max-width:700px){body .bms .lbl{display:none}body .bms button{width:44px;min-height:44px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to main content</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./" aria-label="Brain & Mind Academy — home"><img src="img/BMA-logo-horizontal-white.svg" alt="Brain & Mind — B&M The Experts"></a>
+  <a class="logo" href="./" aria-label="Brain & Mind Academy — home"><picture><source srcset="img/BMA-logo-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img src="img/BMA-logo-horizontal.svg" alt="Brain & Mind — B&M The Experts"></picture></a>
   <nav id="nav" aria-label="Main">
     <a href="./" data-hi="होम">Home</a><a href="#journey" data-hi="यात्रा">Journey</a><a href="./#/check" data-hi="मुफ़्त जाँच">Free checks</a><a href="#assessment" data-hi="मूल्यांकन">Assessment</a><a href="https://brainmind2047.github.io/Sopaan-Hub/" target="_blank" rel="noopener" data-hi="सोपान हब ↗">Sopaan Hub ↗</a><a href="#plans" data-hi="शुल्क">Fees</a><a href="#report" data-hi="रिपोर्ट">Report</a><a href="#schools" data-hi="स्कूलों के लिए">For schools</a><a href="#faq" data-hi="प्रश्न">FAQ</a><a href="#contact" data-hi="संपर्क">Contact</a>
   </nav>
@@ -476,7 +521,7 @@ footer .help{margin-top:26px;padding-top:18px;border-top:1px solid #1d2c47;font-
 
 <footer><div class="wrap">
   <div class="grid">
-    <div><img src="img/BMA-logo-horizontal-white.svg" alt="Brain & Mind Academy"><p data-hi="ब्रेन एंड माइंड एकेडमी — छात्रों और परिवारों को आत्म-जागरूकता पर आधारित विषय, पढ़ाई और करियर के फ़ैसले लेने में मदद।">Brain &amp; Mind Academy helps students and families make subject, study and career decisions built on real self-awareness.</p></div>
+    <div><picture><source srcset="img/BMA-logo-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img src="img/BMA-logo-horizontal.svg" alt="Brain & Mind Academy"></picture><p data-hi="ब्रेन एंड माइंड एकेडमी — छात्रों और परिवारों को आत्म-जागरूकता पर आधारित विषय, पढ़ाई और करियर के फ़ैसले लेने में मदद।">Brain &amp; Mind Academy helps students and families make subject, study and career decisions built on real self-awareness.</p></div>
     <div><ul><li><a href="#journey" data-hi="यात्रा">Journey</a></li><li><a href="#assessment" data-hi="मूल्यांकन">Assessment</a></li><li><a href="#plans" data-hi="शुल्क">Fees</a></li><li><a href="#report" data-hi="रिपोर्ट">Report</a></li><li><a href="#schools" data-hi="स्कूलों के लिए">For schools</a></li><li><a href="#faq" data-hi="प्रश्न">FAQ</a></li></ul></div>
     <div><ul><li><a class="js-snap" href="#" data-hi="मुफ़्त स्नैपशॉट">Free Snapshot</a></li><li><a class="js-wa" href="#" data-msg="Hello BMA, I would like to book the full Career Compass assessment." data-hi="मूल्यांकन बुक करें">Book an assessment</a></li><li><a href="mailto:brainmindspn@gmail.com">brainmindspn@gmail.com</a></li><li><a href="#privacy" class="js-pol" data-pol="privacy" data-hi="गोपनीयता नीति">Privacy policy</a></li><li><a href="#terms" class="js-pol" data-pol="terms" data-hi="शर्तें व रिफ़ंड नीति">Terms &amp; refund policy</a></li></ul></div>
   </div>
