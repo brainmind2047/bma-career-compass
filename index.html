@@ -347,6 +347,9 @@ body .bms{right:12px;bottom:12px;gap:6px}body .bms button{min-height:40px;border
 .social{margin-top:14px}.social-h{font-weight:800;color:var(--ink);margin:0 0 8px;font-size:15px}.social-row{display:flex;gap:10px;flex-wrap:wrap}
 .social-row a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--paper,#fff);border:1px solid var(--line);color:var(--ink)}
 .social-row a:hover{color:#fff;background:var(--lake);border-color:var(--lake)}.social-row svg{width:22px;height:22px}
+.followsec{text-align:center}.followsec .social{margin-top:18px}.followsec .social-h{display:none}.followsec .social-row{justify-content:center;gap:14px}
+.followsec .social-row a{width:56px;height:56px}.followsec .social-row svg{width:26px;height:26px}
+.followsec h2,.followsec .lead{margin-left:auto;margin-right:auto;text-align:center}
 </style>
 </head>
 <body>
@@ -3057,6 +3060,7 @@ const HERO_ART = `<svg class="heroart" viewBox="0 0 600 420" aria-hidden="true">
 const VIDS = {about: ['BMA-1-About-BMA', 'About Brain & Mind Academy'], compass: ['BMA-2-Career-Compass', 'How Career Compass works'], checks: ['BMA-3-Free-Self-Checks', 'How the free self-checks work'],
   programmes: ['BMA-4-Toolkit-and-Programmes', 'Our toolkit and programmes'], schools: ['BMA-5-For-Schools', 'The School Wellbeing Programme']};
 const vid = k => `<figure class="vid"><video controls preload="none" playsinline poster="videos/${VIDS[k][0]}.jpg" aria-label="${esc(VIDS[k][1])}, a 30-second video with on-screen text and soft music"><source src="videos/${VIDS[k][0]}.mp4" type="video/mp4"></video><figcaption>${esc(VIDS[k][1])} · 30 seconds</figcaption></figure>`;
+const followBlock = (t, p) => { const h = window.bmaSocialHtml ? bmaSocialHtml('') : ''; return h ? `<section class="sec followsec" aria-labelledby="follow-h"><h2 id="follow-h">${t}</h2><p class="lead">${p}</p>${h}</section>` : ''; };
 let breathT = null;
 document.addEventListener('click', e => {
   const b = e.target.closest('#breathe'); if (!b) return;
@@ -3092,6 +3096,7 @@ function home() {
       <div class="tabpanel" id="tabpanel" role="tabpanel"></div></section>
 
     <section class="sec final calmfinal"><h2>Whenever you're ready, we're here.</h2><p class="lead">Self-checks are free and private. Counselling sessions with our team are paid, unhurried and confidential.</p><div class="cta"><a class="btn calmbtn" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like to talk to a counsellor.'))}">Talk to a counsellor (paid)</a><a class="btn ghost" href="#/journey">See the whole journey</a></div><p class="bn">In distress right now? Tele-MANAS <a href="tel:14416">14416</a> is free, 24×7 and confidential.</p></section>
+    ${followBlock('Follow Brain & Mind Academy', 'Short tips for students, parents and schools, our explainer videos, and news of workshops in Lucknow.')}
   </main>` + footer();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, orb = document.getElementById('orb');
   if (reduce) orb.classList.add('still');
@@ -3515,6 +3520,7 @@ function bookPage() {
       <label class="chk"><input type="checkbox" id="bok"><span>I agree that BMA may contact me on WhatsApp about this request. <a href="#/privacy" target="_blank">Privacy policy</a></span></label>
       <p class="err" id="berr" role="alert"></p><button class="btn amber" type="submit">Send request</button></form>
     <h2 class="mt">Get to know us first</h2><div class="vidone">${vid('about')}</div>
+    ${followBlock('Stay in touch', 'Follow us for tips and updates, or message us on WhatsApp.')}
     <h2 class="mt">Programmes and starting fees</h2><p class="bn">Starting fees in India. Your counsellor confirms the final fee on WhatsApp before you pay. <a href="#/tracks">See all four tracks →</a></p><div class="pkgs">${PACKAGES.map(p => `<div class="pkg"><b>${esc(p[0])}</b><span>${esc(p[1])}</span><em>${p[2] ? esc(priceTxt(p[2])) : 'Fee shared on WhatsApp'}</em></div>`).join('')}</div></section></main>` + footer();
   document.getElementById('bform').onsubmit = e => {
     e.preventDefault(); const g = id => document.getElementById(id).value.trim(), er = document.getElementById('berr');
