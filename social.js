@@ -2,7 +2,7 @@
    Paste each full link between the quotes (for example 'https://www.instagram.com/brainmindacademy/').
    Leave a link empty to hide that icon. When every link is empty, the "Follow us" block stays hidden. */
 window.BMA_SOCIAL = {
-  instagram: '',
+  instagram: 'https://www.instagram.com/brainmindacademy/',
   facebook: '',
   youtube: '',
   linkedin: '',
