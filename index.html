@@ -343,12 +343,17 @@ body .bms{right:12px;bottom:12px;gap:6px}body .bms button{min-height:40px;border
 .vid figcaption{font-size:15px;color:var(--mut);margin-top:10px}
 .vidone{margin:18px 0 24px;max-width:860px}
 @media(max-width:760px){.vidrow{grid-template-columns:1fr}}
+.vidd{margin-top:22px}.vidd summary{cursor:pointer;color:var(--lakeD);font-weight:700;padding:10px 0;min-height:44px}.vidd .vid{margin-top:12px}
+.social{margin-top:14px}.social-h{font-weight:800;color:var(--ink);margin:0 0 8px;font-size:15px}.social-row{display:flex;gap:10px;flex-wrap:wrap}
+.social-row a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--paper,#fff);border:1px solid var(--line);color:var(--ink)}
+.social-row a:hover{color:#fff;background:var(--lake);border-color:var(--lake)}.social-row svg{width:22px;height:22px}
 </style>
 </head>
 <body>
 <a class="skip" href="#app">Skip to main content</a>
 <div id="app" tabindex="-1"><p style="padding:40px;text-align:center">Loading…</p></div>
 <script src="firebase-config.js"></script>
+<script src="social.js"></script>
 <script>
 // BMA Sound — soft UI sounds and generative calm music, synthesised live with the Web Audio API (no audio files).
 // Public API: BMASound.setContext('assess'|'browse'), BMASound.play('tap'|'select'|'next'|'back'|'done'), BMASound.suggestMusic()
@@ -2995,7 +3000,7 @@ const footer = () => `<footer class="foot"><div class="fcols">
   <div><img src="img/BMA-logo-horizontal.svg" alt="" height="40" class="flogo"><p>Counselling, career guidance and well-being for every age and stage. Guidance for self-reflection, not a medical diagnosis.</p></div>
   <nav aria-label="Explore"><h2>Explore</h2><a href="#/start">Find where to begin</a><a href="#/check">Life Check</a><a href="#/journey">Life journey</a><a href="#/tracks">Programmes and fees</a><a href="#/toolkit">Toolkit</a><a href="#/mood">Mood tracker</a></nav>
   <nav aria-label="Work with us"><h2>Work with us</h2><a href="#/book">Book a session</a><a href="#/schools">For schools</a><a href="#/team">Our counsellors</a><a href="${SITE}">Career Compass</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub (new tab)</a></nav>
-  <div><h2>Need to talk now?</h2><p>Tele-MANAS <a class="tel" href="tel:14416">14416</a> or <a class="tel" href="tel:18008914416">1800-891-4416</a> — free, 24×7. Emergency <a class="tel" href="tel:112">112</a>.</p><p>WhatsApp <a class="tel" href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a><br>brainmindspn@gmail.com</p></div></div>
+  <div><h2>Need to talk now?</h2><p>Tele-MANAS <a class="tel" href="tel:14416">14416</a> or <a class="tel" href="tel:18008914416">1800-891-4416</a> — free, 24×7. Emergency <a class="tel" href="tel:112">112</a>.</p><p>WhatsApp <a class="tel" href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a><br>brainmindspn@gmail.com</p>${window.bmaSocialHtml ? bmaSocialHtml() : ''}</div></div>
   <p class="fnote">© ${new Date().getFullYear()} Brain &amp; Mind Academy · <a href="#/privacy">Privacy and your data</a> · Your answers are saved to your account and used without names to improve the tools.</p></footer>`;
 function modCard(id) {
   const m = MODULES[id], done = store.get('res-' + id, null);
@@ -3144,7 +3149,7 @@ function lifeCheck(step) {
   ];
   const can = [lc.who, lc.age, lc.needs.length, lc.feel != null][step];
   app.innerHTML = nav('check') + `<main><section class="runner"><p class="kicker">Life Check · step ${step + 1} of 4</p><div class="prog"><i style="width:${(step + 1) * 25}%"></i></div>${steps[step]()}
-    <div class="navb">${step ? `<button class="btn ghost" data-go="${step - 1}">Back</button>` : '<span></span>'}<button class="btn amber" data-go="${step + 1}" ${can ? '' : 'disabled'}>${step === 3 ? 'See my starting point' : 'Next'}</button></div></section></main>` + footer();
+    <div class="navb">${step ? `<button class="btn ghost" data-go="${step - 1}">Back</button>` : '<span></span>'}<button class="btn amber" data-go="${step + 1}" ${can ? '' : 'disabled'}>${step === 3 ? 'See my starting point' : 'Next'}</button></div>${step ? '' : `<details class="vidd"><summary>New here? Watch a 30-second introduction to BMA</summary>${vid('about')}</details>`}</section></main>` + footer();
   app.onclick = e => {
     const o = e.target.closest('[data-lc]'), g = e.target.closest('[data-go]');
     if (o) { const k = o.dataset.lc, v = o.dataset.v;
@@ -3177,7 +3182,8 @@ function lifeResult() {
     <p class="lead">${lc.who === 'me' ? 'You are' : 'They are'} in the <b>${esc(band.stage)}</b> stage (${esc(band.label)}). Based on what you shared, here is where to begin.</p>
     ${low ? `<section class="card safety"><h3>It sounds like things are hard right now</h3><p>${lc.who === 'me' ? 'Please talk to someone you trust today.' : 'Please make sure they have someone to talk to today.'} <b>Tele-MANAS</b> is free, 24×7 and confidential: call <a href="tel:14416">14416</a>. In an emergency, call <a href="tel:112">112</a>.</p></section>` : ''}
     <div class="recs">${recHtml || '<p>Explore the checks on the home page.</p>'}</div>
-    <div class="navb"><a class="btn ghost" href="#/check">Change answers</a><a class="btn ghost" href="#/journey">See the whole journey</a></div></section></main>` + footer();
+    <div class="navb"><a class="btn ghost" href="#/check">Change answers</a><a class="btn ghost" href="#/journey">See the whole journey</a></div>
+    <h2 class="mt">How the free self-checks work</h2><div class="vidone">${vid('checks')}</div></section></main>` + footer();
 }
 
 // ---------- module runner ----------
@@ -3507,6 +3513,7 @@ function bookPage() {
       <div class="row"><label>Name<input id="bn" maxlength="60" value="${esc(u.name || '')}"></label><label>Mobile (WhatsApp)<input id="bmob" inputmode="numeric" maxlength="10" value="${esc(u.pmobile || u.phone || '')}"></label></div>
       <label class="chk"><input type="checkbox" id="bok"><span>I agree that BMA may contact me on WhatsApp about this request. <a href="#/privacy" target="_blank">Privacy policy</a></span></label>
       <p class="err" id="berr" role="alert"></p><button class="btn amber" type="submit">Send request</button></form>
+    <h2 class="mt">Get to know us first</h2><div class="vidone">${vid('about')}</div>
     <h2 class="mt">Programmes and starting fees</h2><p class="bn">Starting fees in India. Your counsellor confirms the final fee on WhatsApp before you pay. <a href="#/tracks">See all four tracks →</a></p><div class="pkgs">${PACKAGES.map(p => `<div class="pkg"><b>${esc(p[0])}</b><span>${esc(p[1])}</span><em>${p[2] ? esc(priceTxt(p[2])) : 'Fee shared on WhatsApp'}</em></div>`).join('')}</div></section></main>` + footer();
   document.getElementById('bform').onsubmit = e => {
     e.preventDefault(); const g = id => document.getElementById(id).value.trim(), er = document.getElementById('berr');

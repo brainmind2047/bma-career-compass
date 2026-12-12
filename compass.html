@@ -257,6 +257,9 @@ footer ul a{display:inline-block;padding:4px 0;min-height:24px}
 .loginline{margin:14px 0 0;color:var(--mut);font-size:15.5px}.loginline a{color:var(--blue);font-weight:700}
 .vidc{margin:26px 0 30px;max-width:880px}.vidc video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(31,59,69,.12);background:#e9f1ee}.vidc figcaption{font-size:15px;color:var(--mut);margin-top:10px}
 .top nav:not(.open) a.mx{display:none}
+.social{margin-top:14px}.social-h{font-weight:800;color:var(--ink);margin:0 0 8px;font-size:15px}.social-row{display:flex;gap:10px;flex-wrap:wrap}
+.social-row a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--paper,#fff);border:1px solid var(--line);color:var(--ink)}
+.social-row a:hover{color:#fff;background:var(--lake);border-color:var(--lake)}.social-row svg{width:22px;height:22px}
 /* sound buttons out of the way on phones */
 body .bms{right:12px;bottom:12px}
 @media(max-width:700px){body .bms .lbl{display:none}body .bms button{width:44px;min-height:44px;padding:0;justify-content:center}}
@@ -528,7 +531,7 @@ body .bms{right:12px;bottom:12px}
 
 <footer><div class="wrap">
   <div class="grid">
-    <div><picture><source srcset="img/BMA-logo-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img src="img/BMA-logo-horizontal.svg" alt="Brain & Mind Academy"></picture><p data-hi="ब्रेन एंड माइंड एकेडमी — छात्रों और परिवारों को आत्म-जागरूकता पर आधारित विषय, पढ़ाई और करियर के फ़ैसले लेने में मदद।">Brain &amp; Mind Academy helps students and families make subject, study and career decisions built on real self-awareness.</p></div>
+    <div><picture><source srcset="img/BMA-logo-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img src="img/BMA-logo-horizontal.svg" alt="Brain & Mind Academy"></picture><p data-hi="ब्रेन एंड माइंड एकेडमी — छात्रों और परिवारों को आत्म-जागरूकता पर आधारित विषय, पढ़ाई और करियर के फ़ैसले लेने में मदद।">Brain &amp; Mind Academy helps students and families make subject, study and career decisions built on real self-awareness.</p><div data-social=""></div></div>
     <div><ul><li><a href="#journey" data-hi="यात्रा">Journey</a></li><li><a href="#assessment" data-hi="मूल्यांकन">Assessment</a></li><li><a href="#plans" data-hi="शुल्क">Fees</a></li><li><a href="#report" data-hi="रिपोर्ट">Report</a></li><li><a href="#schools" data-hi="स्कूलों के लिए">For schools</a></li><li><a href="#faq" data-hi="प्रश्न">FAQ</a></li></ul></div>
     <div><ul><li><a class="js-snap" href="#" data-hi="मुफ़्त स्नैपशॉट">Free Snapshot</a></li><li><a class="js-wa" href="#" data-msg="Hello BMA, I would like to book the full Career Compass assessment." data-hi="मूल्यांकन बुक करें">Book an assessment</a></li><li><a href="mailto:brainmindspn@gmail.com">brainmindspn@gmail.com</a></li><li><a href="#privacy" class="js-pol" data-pol="privacy" data-hi="गोपनीयता नीति">Privacy policy</a></li><li><a href="#terms" class="js-pol" data-pol="terms" data-hi="शर्तें व रिफ़ंड नीति">Terms &amp; refund policy</a></li></ul></div>
   </div>
@@ -726,5 +729,6 @@ body .bms{right:12px;bottom:12px}
   });
 }
 </script>
+<script src="social.js"></script>
 </body>
 </html>
