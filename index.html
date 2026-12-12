@@ -336,6 +336,13 @@ body .bms{right:12px;bottom:12px;gap:6px}body .bms button{min-height:40px;border
 .strip a{display:inline-block;padding:4px 0;min-height:24px}.foot a.tel{min-width:24px;text-align:center}
 .menu:not([open]) nav{display:none}
 .linkgen label{min-width:0}.linkgen input,.linkgen select{width:100%;min-width:0;max-width:100%}
+/* explainer videos */
+.vidsec{padding-top:clamp(28px,5vw,56px)}
+.vidrow{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.vid{margin:0}.vid video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:18px;background:#e9f1ee;box-shadow:0 18px 40px rgba(31,59,69,.12);border:1px solid var(--line)}
+.vid figcaption{font-size:15px;color:var(--mut);margin-top:10px}
+.vidone{margin:18px 0 24px;max-width:860px}
+@media(max-width:760px){.vidrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2954,6 +2961,7 @@ function schoolsPage() {
   if (window.BMASound) BMASound.setContext('browse');
   const base = location.href.split('#')[0];
   app.innerHTML = nav('schools') + `<main class="report" style="--c:#0f766e"><section class="rhead calmhead"><p class="kicker">For schools and colleges</p><h1>BMA School Wellbeing Programme</h1><p class="lead">Every student deserves to feel safe, seen and supported. We help schools understand how their students are really doing — the school sees class totals, never individual answers — and build support that reaches every child.</p></section>
+    <div class="vidone">${vid('schools')}</div>
     ${card('How it works', `<ol class="steps3"><li><b>Self-evaluate</b><span>The principal or wellbeing lead completes a 20-statement review across four key areas (8 minutes).</span></li><li><b>Listen to students</b><span>Each class takes the Wellbeing Wheel and chosen youth tools with your school code. Students log in (or use guest mode); the school only ever sees class totals.</span></li><li><b>Plan support</b><span>BMA's school report shows needs by class in three tiers — support for all, for some, for a few — with a priority action plan.</span></li><li><b>Train and review</b><span>Teacher training to listen and signpost, parent workshops, and a yearly review to see progress.</span></li></ol>`)}
     ${card('Start with the self-evaluation (free)', `<p>Four key areas: <b>culture and environment</b>, <b>teaching and learning</b>, <b>policy and planning</b>, <b>relationships and partnerships</b>. You get a score out of 100 for each, and your two priority actions.</p><p><a class="btn amber" href="#/m/schoolaudit">Start the school self-evaluation</a></p>`)}
     ${card('Create class survey links', `<p>Enter your school code (agreed with BMA) and a class. Share the link in the class group or open it on school devices. Schools see class totals only — never names or individual answers — and groups under 5 students are never reported.</p>
@@ -3040,6 +3048,9 @@ const HERO_ART = `<svg class="heroart" viewBox="0 0 600 420" aria-hidden="true">
   <g transform="translate(150 255)"><path d="M0 70 C-6 40 4 18 0 0" stroke="#3f7f6e" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-16" cy="22" rx="18" ry="8" transform="rotate(-30 -16 22)" fill="#4f9d86"/><ellipse cx="16" cy="10" rx="18" ry="8" transform="rotate(30 16 10)" fill="#6bb79f"/><ellipse cx="-10" cy="48" rx="16" ry="7" transform="rotate(-20 -10 48)" fill="#6bb79f"/></g>
   <g transform="translate(300 220)"><circle cx="0" cy="0" r="17" fill="#f8d9c0"/><path d="M-22 70 q0 -48 22 -48 q22 0 22 48z" fill="#7c9cc9"/><circle cx="60" cy="10" r="15" fill="#e9c2a6"/><path d="M40 70 q0 -44 20 -44 q20 0 20 44z" fill="#b8a3d9"/><path d="M18 46 q20 -14 30 0" stroke="#7c9cc9" stroke-width="7" fill="none" stroke-linecap="round"/></g>
   <path d="M470 330 q30 -40 60 0" stroke="#3f7f6e" stroke-width="4" fill="none"/><circle cx="500" cy="300" r="18" fill="#a7d7c5"/></svg>`;
+const VIDS = {about: ['BMA-1-About-BMA', 'About Brain & Mind Academy'], compass: ['BMA-2-Career-Compass', 'How Career Compass works'], checks: ['BMA-3-Free-Self-Checks', 'How the free self-checks work'],
+  programmes: ['BMA-4-Toolkit-and-Programmes', 'Our toolkit and programmes'], schools: ['BMA-5-For-Schools', 'The School Wellbeing Programme']};
+const vid = k => `<figure class="vid"><video controls preload="none" playsinline poster="videos/${VIDS[k][0]}.jpg" aria-label="${esc(VIDS[k][1])}, a 30-second video with on-screen text and soft music"><source src="videos/${VIDS[k][0]}.mp4" type="video/mp4"></video><figcaption>${esc(VIDS[k][1])} · 30 seconds</figcaption></figure>`;
 let breathT = null;
 document.addEventListener('click', e => {
   const b = e.target.closest('#breathe'); if (!b) return;
@@ -3065,6 +3076,7 @@ function home() {
         <figcaption><button type="button" class="breathe-btn" id="breathe" aria-pressed="false">Breathe with the sun</button><span id="breathcue" aria-live="polite">In as it grows, out as it settles.</span></figcaption></figure></div>
       <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 96 C240 40 420 40 640 84 S1080 140 1440 70 V160 H0Z"/><path class="h2" d="M0 128 C300 92 520 100 760 124 S1180 150 1440 112 V160 H0Z"/></svg></section>
 
+    <section class="sec vidsec" aria-labelledby="vid-h"><h2 id="vid-h">See how BMA can help</h2><p class="lead">Two short videos: who we are, and how the free self-checks work.</p><div class="vidrow">${vid('about')}${vid('checks')}</div></section>
     <section class="sec orbsec"><p class="kicker">What's on your mind?</p><h2>Tap a circle — we'll show you where to start</h2>
       <div class="orbwrap"><div class="orb" id="orb" style="--n:${n}"><div class="orbhub"><span>💬</span><b>How can we help?</b><small>Tap any circle</small></div>
         <div class="ring">${ORB.map((o, i) => `<button class="oi" type="button" data-orb="${o.id}" style="--i:${i}" aria-label="${esc(o.label)}"><span class="oii"><span class="oic">${o.icon}</span><span class="oil">${esc(o.label)}</span></span></button>`).join('')}</div></div>
@@ -3633,6 +3645,7 @@ function toolkitPage(k) {
   app.innerHTML = nav('toolkit') + `<main class="calm"><section class="sec narrow"><p class="kicker">BMA Toolkit · free</p><h1>${cur ? TK[cur].icon + ' ' + esc(TK[cur].t) : 'Practical tools for everyday life'}</h1><p class="lead">${cur ? esc(TK[cur].d) : 'Short, practical exercises our counsellors use — for calm, focus, relationships and growth. Your notes stay on this device.'}</p>
     <div class="tkmenu">${Object.keys(TK).map(x => `<a href="#/toolkit/${x}" class="${x === cur ? 'on' : ''}">${TK[x].icon} ${esc(TK[x].t)}</a>`).join('')}<a href="#/mood">📅 Mood tracker</a><a href="#/tracker">🎁 Habit tracker</a></div>
     ${cur ? `<div class="tkbody">${TK[cur].html()}</div>` : `<div class="routes">${Object.keys(TK).map(x => `<a class="route" href="#/toolkit/${x}"><b>${TK[x].icon} ${esc(TK[x].t)}</b><span>${esc(TK[x].d)}</span></a>`).join('')}</div>`}
+    ${cur ? '' : `<div class="vidone">${vid('programmes')}</div>`}
     <section class="card"><h3>Want a guide?</h3><p>These tools work best with someone walking beside you. BMA counsellors can tailor them to you or your family (sessions are paid).</p><a class="btn ghost" href="#/book">Request a session</a></section></section></main>` + footer();
   app.oninput = e => {
     const t = e.target.closest('[data-tk]'); if (t) { const all = store.get('tk', {}) || {}; all[t.dataset.tk] = t.value.slice(0, 800); store.set('tk', all); return; }
@@ -3682,6 +3695,7 @@ function tracksPage() {
   if (window.BMASound) BMASound.setContext('browse');
   app.innerHTML = nav('tracks') + `<main class="calm"><section class="sec narrow"><p class="kicker">Programmes</p><h1>One academy, four tracks — for every stage of life</h1>
     <p class="lead">Not sure which fits? <a href="#/start">Take the 3-minute "Find where to begin"</a> and we will point you to the right place.</p>
+    <div class="vidone">${vid('programmes')}</div>
     <section class="card"><h3>How every programme works</h3><div class="arc"><div><b>1</b><span>Check first</span><small>An online diagnostic before any session</small></div><div><b>2</b><span>Structured sessions</span><small>Clear goals for each session</small></div><div><b>3</b><span>Something to keep</span><small>A report, script book or roadmap</small></div><div><b>4</b><span>Before &amp; after</span><small>We measure what changed</small></div></div></section>
     ${TRACKS.map(t => `<section class="card track" id="track${t.id}"><h2>${t.icon} Track ${t.id}: ${esc(t.n)}</h2><p><b>For:</b> ${esc(t.who)}<br><b>Outcome:</b> ${esc(t.out)}</p><div class="subs">${t.subs.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><p class="bn"><b>Sessions:</b> ${esc(t.sessions)}</p><h4>Start with a free check</h4>${goList(t.tools)}<h4>Options and fees</h4><div class="offers">${t.offers.map(o => `<div class="offer"><div><b>${esc(o[0])}</b><span>${esc(o[1])}</span></div><em>${esc(priceTxt(o))}</em></div>`).join('')}</div>${WAITLIST[t.id] ? `<form class="wait" data-wait="${esc(WAITLIST[t.id])}"><b>Next ${esc(WAITLIST[t.id])} batch — join the waitlist</b><div class="row"><input name="n" placeholder="Your name" maxlength="60" value="${esc((me() || {}).name || '')}"><input name="m" placeholder="WhatsApp number" inputmode="numeric" maxlength="10" value="${esc((me() || {}).phone || '')}"><button class="btn ghost sm" type="submit">Join waitlist</button></div><p class="bn wmsg"></p></form>` : ''}</section>`).join('')}
     <section class="card"><h3>Ways to work with us</h3><p class="bn">Prices are starting fees in India, inclusive of the report or materials named. Your counsellor confirms the final fee on WhatsApp before you pay.</p><div class="pkgs">${LADDER.map(([a, b]) => `<div class="pkg"><b>${esc(a)}</b><span>${esc(b)}</span><em>${a === 'Free quick check' ? 'Free' : 'See fees under each track'}</em></div>`).join('')}</div><div class="navb"><a class="btn amber" href="#/book">Request a session</a><a class="btn ghost" href="#/schools">For schools</a></div></section>

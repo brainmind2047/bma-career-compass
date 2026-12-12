@@ -255,6 +255,8 @@ footer a{color:var(--ink)}footer .help{border-top-color:var(--line)}
 footer ul a{display:inline-block;padding:4px 0;min-height:24px}
 .toplogin{color:var(--ink);font-weight:700;text-decoration:none;padding:10px 12px;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}.toplogin:hover{background:var(--soft);color:var(--blue)}
 .loginline{margin:14px 0 0;color:var(--mut);font-size:15.5px}.loginline a{color:var(--blue);font-weight:700}
+.vidc{margin:26px 0 30px;max-width:880px}.vidc video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(31,59,69,.12);background:#e9f1ee}.vidc figcaption{font-size:15px;color:var(--mut);margin-top:10px}
+.top nav:not(.open) a.mx{display:none}
 /* sound buttons out of the way on phones */
 body .bms{right:12px;bottom:12px}
 @media(max-width:700px){body .bms .lbl{display:none}body .bms button{width:44px;min-height:44px;padding:0;justify-content:center}}
@@ -265,7 +267,7 @@ body .bms{right:12px;bottom:12px}
 <header class="top"><div class="wrap">
   <a class="logo" href="./" aria-label="Brain & Mind Academy — home"><picture><source srcset="img/BMA-logo-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img src="img/BMA-logo-horizontal.svg" alt="Brain & Mind — B&M The Experts"></picture></a>
   <nav id="nav" aria-label="Main">
-    <a href="./" data-hi="होम">Home</a><a href="#journey" data-hi="यात्रा">Journey</a><a href="./#/check" data-hi="मुफ़्त जाँच">Free checks</a><a href="#assessment" data-hi="मूल्यांकन">Assessment</a><a href="https://brainmind2047.github.io/Sopaan-Hub/" target="_blank" rel="noopener" data-hi="सोपान हब ↗">Sopaan Hub ↗</a><a href="#plans" data-hi="शुल्क">Fees</a><a href="#report" data-hi="रिपोर्ट">Report</a><a href="#schools" data-hi="स्कूलों के लिए">For schools</a><a href="#faq" data-hi="प्रश्न">FAQ</a><a href="#contact" data-hi="संपर्क">Contact</a>
+    <a class="mx" href="./" data-hi="होम">Home</a><a class="mx" href="#journey" data-hi="यात्रा">Journey</a><a href="./#/check" data-hi="मुफ़्त जाँच">Free checks</a><a href="#assessment" data-hi="मूल्यांकन">Assessment</a><a class="mx" href="https://brainmind2047.github.io/Sopaan-Hub/" target="_blank" rel="noopener" data-hi="सोपान हब ↗">Sopaan Hub ↗</a><a href="#plans" data-hi="शुल्क">Fees</a><a href="#report" data-hi="रिपोर्ट">Report</a><a href="#schools" data-hi="स्कूलों के लिए">For schools</a><a href="#faq" data-hi="प्रश्न">FAQ</a><a class="mx" href="#contact" data-hi="संपर्क">Contact</a>
   </nav>
   <button class="lang" id="lang" type="button">हिन्दी</button>
   <a class="toplogin js-login" href="test.html#login" data-hi="लॉग इन">Log in</a>
@@ -360,6 +362,7 @@ body .bms{right:12px;bottom:12px}
   <p class="kicker" data-hi="एक लिंक, दो संस्करण">One link, two versions</p>
   <h2 data-hi="कक्षा के अनुसार सही मूल्यांकन — अपने आप">The right assessment for each class — chosen automatically</h2>
   <p class="lead" data-hi="छात्र अपनी कक्षा चुनता है, और Career Compass सही संस्करण दिखाता है। दोनों हिन्दी और अंग्रेज़ी में, फ़ोन या लैपटॉप पर।">The student picks their class and Career Compass shows the right version. Both work in Hindi and English, on a phone or a laptop.</p>
+  <figure class="vidc"><video controls preload="none" playsinline poster="videos/BMA-2-Career-Compass.jpg" aria-label="How Career Compass works, a 30-second video with on-screen text and soft music"><source src="videos/BMA-2-Career-Compass.mp4" type="video/mp4"></video><figcaption data-hi="Career Compass कैसे काम करता है · 30 सेकंड का वीडियो">How Career Compass works · 30-second video</figcaption></figure>
   <div class="two">
     <article class="ver"><span class="tag" data-hi="कक्षा 8, 9, 10">Class 8, 9, 10</span><h3 data-hi="स्ट्रीम चयन">Stream Selection</h3>
       <p data-hi="कक्षा 11 में कौन-सी स्ट्रीम और विषय? रुचि और असली क्षमता दोनों के आधार पर।">Which stream and subjects for Class 11 — based on both interest and real ability.</p>
