@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMA DISC Profile</title>
+<meta name="claude:search" content="The BMA DISC Profile is a ten-minute questionnaire from BMA. You rate 32 statements and get a report on your DISC style (D Dominance, I Influence, S Steadiness, C Conscientiousness), your place on a twelve-style circle, how strong your style is, your strengths, blind spots, behaviour under pressure, how others can work with you, and tips for work, study, teaching, sport or family life. It can also be filled in about someone else. Results are saved privately. For growth only, not for hiring or diagnosis.">
+<link rel="icon" href="img/icon-192.png">
+<link rel="canonical" href="https://brainmind2047.github.io/bma-career-compass/disc.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, warm, practical; a coach's questionnaire, not a quiz show.
+   PICTURE: the DISC circle with the person's dot; distance from the centre = strength of style.
+   COLOUR: navy + paper; one colour per style (D red, I amber, S green, C blue). Space Grotesk + Inter. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ec,#10141f);--page:light-dark(#fffdf8,#18202e);--ink:light-dark(#14213d,#eef1f7);--soft:light-dark(#55607a,#a9b3c7);
+--rule:light-dark(#e3dfd4,#2c3547);--acc:light-dark(#14213d,#e8edf7);--accInk:light-dark(#fffdf8,#14213d);
+--D:light-dark(#c3402f,#ff7a68);--I:light-dark(#b97f00,#ffc84d);--S:light-dark(#22865a,#5fd39c);--C:light-dark(#2d64ad,#7fb0ff);
+--tD:light-dark(#fbe7e3,#3a1f1c);--tI:light-dark(#fbf0d6,#3a3016);--tS:light-dark(#dff2e8,#16352a);--tC:light-dark(#e1ebf8,#182a44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--page);padding:0 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--D);outline-offset:2px}
+.btn{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:600}
+.wrap{max-width:840px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+header.top{display:flex;align-items:center;gap:12px;padding:18px 0}
+.logo{display:flex;gap:3px}.logo span{width:12px;height:12px;border-radius:3px}
+.top b{font-family:"Space Grotesk";font-size:18px}.top .sp{flex:1}
+.card{background:var(--page);border:1px solid var(--rule);border-radius:16px;padding:22px;margin:14px 0}
+.hero h1{font-size:clamp(30px,6vw,46px)}.hero p{color:var(--soft);max-width:60ch}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.letters div{border-radius:12px;padding:12px}.letters b{font-family:"Space Grotesk";font-size:26px;display:block}
+.letters small{font-weight:600}
+label.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;margin:6px 0;cursor:pointer}
+label.opt:has(input:checked){border-color:var(--ink);background:var(--bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.grid2,.letters{grid-template-columns:1fr 1fr}}
+input[type=text]{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--page)}
+.prog{height:8px;border-radius:8px;background:var(--rule);overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.q{padding:16px 0;border-top:1px solid var(--rule)}.q:first-child{border-top:0}
+.q p{margin:0 0 10px;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{padding:6px 4px;font-size:13px;line-height:1.2;min-height:52px}
+.scale button[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+.err{color:var(--D);font-weight:600;min-height:1.5em}
+.muted{color:var(--soft)}.small{font-size:14px}
+.res-head{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:center}
+@media(max-width:700px){.res-head{grid-template-columns:1fr}}
+.tag{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.big{font-size:clamp(34px,7vw,54px)}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:150px 1fr 36px;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:var(--rule);overflow:hidden}.bar .t i{display:block;height:100%}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.cols{grid-template-columns:1fr}}
+ul.l{margin:6px 0 0;padding-left:20px}ul.l li{margin:4px 0}
+.box{border-radius:12px;padding:14px 16px}
+.with{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.with{grid-template-columns:1fr 1fr}}
+.with>div{border-radius:12px;padding:12px;font-size:14px}.with b{font-family:"Space Grotesk";font-size:18px}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--rule);padding-left:12px}
+.saved li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.saved ul{list-style:none;margin:0;padding:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+@media print{header.top,.actions,.nav{display:none}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo" aria-hidden="true"><span style="background:var(--D)"></span><span style="background:var(--I)"></span><span style="background:var(--S)"></span><span style="background:var(--C)"></span></div><b>BMA DISC Profile</b><span class="sp"></span><a href="learn.html" style="font-weight:600;color:inherit">Learning Paths</a><a href="index.html" style="font-weight:600;color:inherit">BMA home</a><span class="muted small" id="store"></span></header>
+<main id="app"></main>
+</div>
+<script>
+/* ---------- content: all BMA's own wording ---------- */
+const L={D:'Dominance',I:'Influence',S:'Steadiness',C:'Conscientiousness'};
+const SHORT={D:'Direct and driven',I:'Lively and persuasive',S:'Calm and dependable',C:'Careful and precise'};
+// [scale, first person, third person, reversed]
+const ITEMS=[
+['D','I like to take charge when a group is stuck.','They take charge when a group is stuck.',0],
+['I','I find it easy to start a conversation with a stranger.','They find it easy to start a conversation with a stranger.',0],
+['S','I am patient with people who need more time.','They are patient with people who need more time.',0],
+['C','I check my work carefully before I hand it over.','They check their work carefully before handing it over.',0],
+['D','I say what I think, even if it sounds blunt.','They say what they think, even if it sounds blunt.',0],
+['I','I can get people excited about an idea.','They can get people excited about an idea.',0],
+['S','I like a steady, predictable routine.','They like a steady, predictable routine.',0],
+['C','I want facts and evidence before I agree.','They want facts and evidence before they agree.',0],
+['D','I make decisions quickly.','They make decisions quickly.',0],
+['I','I think out loud and talk ideas through with others.','They think out loud and talk ideas through with others.',0],
+['S','People come to me when they need a calm listener.','People go to them when they need a calm listener.',0],
+['C','I follow rules and procedures closely.','They follow rules and procedures closely.',0],
+['D','Winning matters a lot to me.','Winning matters a lot to them.',0],
+['I','I enjoy being noticed and appreciated.','They enjoy being noticed and appreciated.',0],
+['S','I would rather support the team than stand in front of it.','They would rather support the team than stand in front of it.',0],
+['C','I notice small mistakes that others miss.','They notice small mistakes that others miss.',0],
+['D','I push back when someone blocks my plans.','They push back when someone blocks their plans.',0],
+['I','I stay hopeful even when things look bad.','They stay hopeful even when things look bad.',0],
+['S','I stay loyal to people and groups for a long time.','They stay loyal to people and groups for a long time.',0],
+['C','I like to plan things step by step.','They like to plan things step by step.',0],
+['D','I enjoy a tough challenge more than an easy task.','They enjoy a tough challenge more than an easy task.',0],
+['I','I make friends quickly in a new place.','They make friends quickly in a new place.',0],
+['S','I try to keep the peace when tempers rise.','They try to keep the peace when tempers rise.',0],
+['C','I ask a lot of questions to get things exactly right.','They ask a lot of questions to get things exactly right.',0],
+['D','I prefer to let others lead.','They prefer to let others lead.',1],
+['I','I prefer to work quietly on my own.','They prefer to work quietly on their own.',1],
+['S','Sudden changes of plan excite me.','Sudden changes of plan excite them.',1],
+['C','Rough work is fine with me if the main idea is clear.','Rough work is fine with them if the main idea is clear.',1],
+['D','I avoid arguments, even when I disagree.','They avoid arguments, even when they disagree.',1],
+['I','I find it hard to show enthusiasm in front of others.','They find it hard to show enthusiasm in front of others.',1],
+['S','I get restless when things move slowly.','They get restless when things move slowly.',1],
+['C','I am happy to guess when details are missing.','They are happy to guess when details are missing.',1]];
+const ANS=['Not like me','A little','Somewhat','Mostly','Very like me'];
+const ANS3=['Not like them','A little','Somewhat','Mostly','Very like them'];
+
+const ST={
+D:{gifts:['Moves things forward when others hesitate','Makes clear decisions under time pressure','Takes on hard problems and big goals'],
+ blind:['Can come across as impatient or bossy','May skip listening to get to the answer','Can underrate people’s feelings in the rush to win'],
+ pressure:'Gets more controlling and blunt, pushes harder, and may stop listening.',
+ needs:'Results, challenge, freedom to act and quick decisions.',
+ talk:'Be brief, get to the point, give options, and let me decide.',
+ grow:'Pause and ask one more question before you decide. Say thank you out loud.'},
+I:{gifts:['Brings energy and makes people feel welcome','Persuades and builds support for ideas','Stays positive and lifts the mood'],
+ blind:['Can over-promise and miss details','May talk more than listen','Can lose interest once the excitement fades'],
+ pressure:'Gets louder or more scattered, may exaggerate, and avoids bad news.',
+ needs:'Recognition, people, fun, and room to share ideas.',
+ talk:'Be friendly, give me time to talk, show the big picture, then put the details in writing.',
+ grow:'Write down what you promised and check it off. Let others finish their sentences.'},
+S:{gifts:['Creates calm, trust and a steady team','Listens well and supports others','Follows through reliably, again and again'],
+ blind:['May say yes when they mean no','Can resist change even when it is needed','May hide their own needs to keep the peace'],
+ pressure:'Goes quiet, gives in, and may hold on to hurt without saying it.',
+ needs:'Security, appreciation, time to adjust and a friendly atmosphere.',
+ talk:'Be warm and patient, explain changes early, and ask what I think, as I may not offer it.',
+ grow:'Say one honest “no” this week. Share your view before the decision is made.'},
+C:{gifts:['Delivers accurate, high-quality work','Thinks things through and spots risks','Brings fairness and clear standards'],
+ blind:['Can be slow to decide while waiting for more data','May come across as critical or distant','Can get stuck on getting it perfect'],
+ pressure:'Withdraws, becomes more critical, and asks for more and more detail.',
+ needs:'Clear expectations, time to think, quality and logical reasons.',
+ talk:'Be accurate, give facts and time, put it in writing, and don’t rush me.',
+ grow:'Decide when “good enough” is good enough. Share a draft before it is perfect.'}};
+const WITH={D:'Be brief and direct. Bring solutions, not just problems. Respect their time.',
+I:'Be warm and upbeat. Let them talk. Confirm details in writing afterwards.',
+S:'Slow down and be kind. Explain changes early. Ask their opinion gently.',
+C:'Bring facts and a clear plan. Give time to think. Don’t take questions personally.'};
+const CTX={
+work:{label:'Work and leading',
+ D:['Lead with goals and deadlines, but invite input before deciding.','Give quiet team members a direct question so they can contribute.'],
+ I:['Use your energy to build buy-in, then hand details to a planner.','End meetings with written actions and owners.'],
+ S:['Your steadiness keeps teams together; speak up early when you see a problem.','Ask for advance notice of changes so you can plan.'],
+ C:['Your quality standards are a strength; agree what “done” looks like early.','Share your reasoning, not just your concerns.']},
+student:{label:'Student life',
+ D:['Set clear targets for each study session and race yourself.','In group work, lead but give each person a real part.'],
+ I:['Study with a partner or explain topics out loud to someone.','Use a simple checklist so details don’t slip.'],
+ S:['Keep a steady daily study routine; little and often suits you.','Ask teachers questions early instead of worrying quietly.'],
+ C:['Make notes and plans, but set a time limit so you don’t over-polish.','Practise past papers to turn your accuracy into marks.']},
+teacher:{label:'Teaching',
+ D:['Keep lessons pacey, but slow down for students who need time.','Give choices; strong-willed students respond to ownership.'],
+ I:['Your enthusiasm engages the class; back it with clear structure.','Check quieter students, who may not join in the fun.'],
+ S:['Your calm builds safety; be firm with clear boundaries too.','Prepare students early for changes in routine.'],
+ C:['Clear criteria help students; also praise effort, not only accuracy.','Leave room for creative, messy first drafts.']},
+sport:{label:'Sport and coaching',
+ D:['You bring competitive fire; channel it into team goals, not arguments with officials.','As captain, give clear calls and also listen in the huddle.'],
+ I:['You lift team spirit; keep focus on the game plan during play.','Encourage teammates by name after good moments.'],
+ S:['You are the steady player others rely on; trust yourself in big moments.','Ask your coach for clear roles; you thrive when you know your job.'],
+ C:['You master technique; use video and data to improve.','Don’t over-think in the match; decide your plan before you play.']},
+parent:{label:'Family and parenting',
+ D:['Give clear rules, and also let children make some decisions.','Listen to the full story before you respond.'],
+ I:['Your warmth makes home fun; keep routines consistent too.','Follow through on what you promise, even small things.'],
+ S:['Your patience is a gift; say no when you need to.','Share your own needs so you don’t burn out.'],
+ C:['Your structure helps children feel safe; leave room for mess and play.','Praise the effort before pointing out what to fix.']}};
+const SECT_ANG=[['I',45],['iD',75],['Di',105],['D',135],['DC',165],['CD',195],['C',225],['CS',255],['SC',285],['S',315],['Si',345],['iS',15]];
+const BLEND={D:'Direct and goal-driven',iD:'Bold and persuasive, an energiser who drives action',Di:'Results-driven with a social edge, a natural mobiliser',
+I:'Lively, sociable and inspiring',iS:'Warm, encouraging and people-centred',Si:'Supportive and friendly, a natural encourager',
+S:'Calm, loyal and dependable',SC:'Steady and careful, a reliable steward',CS:'Thorough and patient, quality with kindness',
+C:'Analytical, precise and fair',CD:'Determined and exacting, a strategist',DC:'Challenging and decisive, sets high standards'};
+const COL={D:'var(--D)',I:'var(--I)',S:'var(--S)',C:'var(--C)'};const TINT={D:'var(--tD)',I:'var(--tI)',S:'var(--tS)',C:'var(--tC)'};
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PER=8,NP=ITEMS.length/PER;
+let S={step:'intro',who:'me',name:'',ctx:'work',ans:ITEMS.map(()=>0),page:0,result:null,err:''};
+
+/* ---------- storage: private account, else this device ---------- */
+let saved=new Map(),mode='connecting',col=null;const LS='bma-disc-v1';
+function useLocal(){if(mode!=='connecting')return;mode='local';try{saved=new Map(Object.entries(JSON.parse(localStorage.getItem(LS)||'{}')))}catch(e){}render()}
+async function save(id,obj){obj={...obj,id};saved.set(id,obj);
+ if(mode==='db'){try{await col.doc(id).set(obj)}catch(e){}}else{try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(saved)))}catch(e){}}}
+async function removeSaved(id){saved.delete(id);if(mode==='db'){try{await col.doc(id).delete()}catch(e){}}else{try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(saved)))}catch(e){}}render()}
+(async()=>{const t=setTimeout(useLocal,10000);try{
+ if(!window.claude||!window.claude.use){clearTimeout(t);useLocal();return}
+ const db=await window.claude.use('db'),u=await window.claude.use('user'),uid=u&&await u.id();
+ if(!db||!uid){clearTimeout(t);useLocal();return}
+ if(mode!=='connecting')return;col=db.collection('data/users/'+uid);
+ col.onSnapshot(s=>{if(mode==='local')return;clearTimeout(t);mode='db';saved=new Map(s.docs.map(d=>{const v=d.data();return[v.id||d.id,{...v,id:v.id||d.id}]}));if(S.step==='intro')render()},()=>{clearTimeout(t);useLocal()});
+}catch(e){clearTimeout(t);useLocal()}})();
+
+/* ---------- scoring ---------- */
+function score(ans){
+ const raw={D:0,I:0,S:0,C:0};
+ ITEMS.forEach((it,j)=>{const v=ans[j];raw[it[0]]+=it[3]?6-v:v});          // 8..40 per scale
+ const pct={};for(const k in raw)pct[k]=Math.round((raw[k]-8)/32*100);     // 0..100
+ const m=(raw.D+raw.I+raw.S+raw.C)/4,d={};for(const k in raw)d[k]=raw[k]-m; // relative to own average
+ const x=(d.I+d.S)-(d.D+d.C), y=(d.D+d.I)-(d.S+d.C);
+ let ang=Math.atan2(y,x)*180/Math.PI;if(ang<0)ang+=360;
+ const r=Math.min(1,Math.hypot(x,y)/40);
+ let best=SECT_ANG[0],bd=999;for(const s of SECT_ANG){let dd=Math.abs(((ang-s[1]+540)%360)-180);if(dd<bd){bd=dd;best=s}}
+ const strength=r<0.15?'balanced':r<0.4?'moderate':'strong';
+ const top=['D','I','S','C'].reduce((a,k)=>raw[k]>raw[a]?k:a,'D');
+ const style=strength==='balanced'?top:best[0],primary=style[0].toUpperCase();
+ const vals=ans.slice(),flat=new Set(vals).size===1;
+ return {raw,pct,x,y,ang:Math.round(ang),r:+r.toFixed(2),style,primary,strength,flat};
+}
+
+/* ---------- views ---------- */
+function intro(){
+ const list=[...saved.values()].sort((a,b)=>b.at-a.at);
+ return `<section class="card hero"><span class="tag">10 minutes · 32 statements</span><h1>Discover your DISC style</h1>
+ <p>DISC describes four everyday ways people act and communicate. Everyone uses all four. This profile shows which ones come most naturally to you, and how to work well with people who are different.</p>
+ <div class="letters">${['D','I','S','C'].map(k=>`<div style="background:${TINT[k]}"><b style="color:${COL[k]}">${k}</b><small>${L[k]}</small><div class="small muted">${SHORT[k]}</div></div>`).join('')}</div></section>
+ <section class="card"><h2 style="font-size:22px">Before you start</h2>
+ <p class="muted small">Who is this profile about?</p>
+ <div class="grid2"><label class="opt"><input type="radio" name="who" value="me" ${S.who==='me'?'checked':''}> About me</label><label class="opt"><input type="radio" name="who" value="other" ${S.who==='other'?'checked':''}> About someone I know</label></div>
+ <div id="nameRow" style="${S.who==='other'?'':'display:none'}"><p class="muted small">Their first name</p><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" placeholder="e.g. Riya"></div>
+ <p class="muted small">Which part of life should the tips focus on?</p>
+ <select id="ctx" style="min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;background:var(--page);width:100%">${Object.entries(CTX).map(([k,v])=>`<option value="${k}" ${S.ctx===k?'selected':''}>${v.label}</option>`).join('')}</select>
+ <p class="note">Answer how you usually are, not how you wish to be. There are no right or wrong answers. This profile is for self-understanding and growth only, never for hiring, selection or diagnosis.</p>
+ <div class="nav"><span></span><button class="btn" id="go">Start</button></div></section>
+ ${list.length?`<section class="card saved"><h2 style="font-size:20px">Saved profiles</h2><ul>${list.map(s=>`<li><span><b style="color:${COL[s.result.primary]}">${esc(s.result.style)}</b> · ${s.who==='other'?esc(s.name||'Someone'):'Me'} · <span class="muted small">${new Date(s.at).toLocaleDateString()}</span></span><span><button data-open="${esc(s.id)}">Open</button> <button data-del="${esc(s.id)}" aria-label="Delete">✕</button></span></li>`).join('')}</ul></section>`:''}`;
+}
+function questions(){
+ const a=S.page*PER,b=a+PER,other=S.who==='other',ansL=other?ANS3:ANS;
+ const done=S.ans.filter(v=>v).length;
+ return `<section class="card"><div class="muted small">Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered</div><div class="prog"><i style="width:${done/ITEMS.length*100}%"></i></div>
+ <p class="muted small" style="margin-top:12px">${other?`How well does each statement describe ${esc(S.name||'this person')}?`:'How well does each statement describe you?'}</p>
+ ${ITEMS.slice(a,b).map((it,k)=>{const j=a+k;return `<div class="q"><p>${j+1}. ${esc(other?it[2]:it[1])}</p><div class="scale" role="group" aria-label="Statement ${j+1}">${ansL.map((t,v)=>`<button data-q="${j}" data-v="${v+1}" aria-pressed="${S.ans[j]===v+1}">${t}</button>`).join('')}</div></div>`}).join('')}
+ <div class="err" role="alert">${esc(S.err)}</div>
+ <div class="nav"><button id="back">Back</button><button class="btn" id="next">${S.page===NP-1?'See my profile':'Next'}</button></div></section>`;
+}
+function map(R){
+ const W=280,c=140,rad=118,px=c+Math.cos(R.ang*Math.PI/180)*R.r*rad,py=c-Math.sin(R.ang*Math.PI/180)*R.r*rad;
+ const q=(k,a0)=>{const a1=a0+90,p=a=>[c+Math.cos(a*Math.PI/180)*rad,c-Math.sin(a*Math.PI/180)*rad];const[s1,s2]=p(a0),[e1,e2]=p(a1);return `<path d="M${c},${c} L${s1},${s2} A${rad},${rad} 0 0 0 ${e1},${e2} Z" fill="${TINT[k]}" stroke="var(--page)" stroke-width="2"/>`};
+ const lab=(k,a)=>`<text x="${c+Math.cos(a*Math.PI/180)*rad*.68}" y="${c-Math.sin(a*Math.PI/180)*rad*.68+11}" text-anchor="middle" font-family="Space Grotesk" font-size="34" font-weight="700" fill="${COL[k]}">${k}</text>`;
+ return `<svg viewBox="0 0 ${W} ${W}" width="100%" style="max-width:300px" role="img" aria-label="DISC circle: style ${R.style}, ${R.strength} strength">
+ ${q('I',0)}${q('D',90)}${q('C',180)}${q('S',270)}
+ ${[...Array(12)].map((_,i)=>{const a=i*30;return `<line x1="${c}" y1="${c}" x2="${c+Math.cos(a*Math.PI/180)*rad}" y2="${c-Math.sin(a*Math.PI/180)*rad}" stroke="var(--page)" stroke-width="${i%3?0.8:2}"/>`}).join('')}
+ <circle cx="${c}" cy="${c}" r="${rad*.4}" fill="none" stroke="var(--rule)" stroke-dasharray="3 4"/><circle cx="${c}" cy="${c}" r="${rad*.15}" fill="none" stroke="var(--rule)" stroke-dasharray="3 4"/>
+ ${lab('D',135)}${lab('I',45)}${lab('S',315)}${lab('C',225)}
+ <circle cx="${px}" cy="${py}" r="11" fill="var(--ink)" stroke="var(--page)" stroke-width="3"/></svg>`;
+}
+function report(rec){
+ const R=rec.result,other=rec.who==='other',nm=esc(rec.name||'This person'),P=R.primary,st=ST[P];
+ const sec=R.style.length>1?R.style[1].toUpperCase():null,ctx=CTX[rec.ctx||'work'];
+ const you=other?nm:'You',your=other?`${nm}’s`:'Your';
+ const order=['D','I','S','C'].sort((a,b)=>R.pct[b]-R.pct[a]);
+ return `<section class="card"><div class="res-head"><div>${map(R)}<p class="small muted" style="text-align:center;margin:4px 0 0">Dot further from the centre = a stronger style</p></div>
+ <div><span class="tag">${other?`${nm}’s profile`:'Your profile'} · ${new Date(rec.at).toLocaleDateString()}</span>
+ <h1 class="big" style="color:${COL[P]}">${esc(R.style)}</h1>
+ <p style="font-size:19px;margin:6px 0">${esc(BLEND[R.style])}.</p>
+ <p class="muted">${R.strength==='balanced'?`${you} use all four styles fairly evenly, and can flex easily. Read the tips for each style.`:R.strength==='moderate'?`A clear ${P} style${sec?` with a ${sec} side`:''}, with room to flex.`:`A strong ${P} style${sec?` with a ${sec} side`:''}. Others will notice it quickly.`}</p>
+ <div class="bars">${order.map(k=>`<div class="bar"><span style="color:${COL[k]}">${k} · ${L[k]}</span><span class="t"><i style="width:${R.pct[k]}%;background:${COL[k]}"></i></span><span>${R.pct[k]}</span></div>`).join('')}</div></div></div>
+ ${R.flat?'<p class="note">Every answer was the same, so this result may not be accurate. Try again, taking a little more time on each statement.</p>':''}</section>
+ <section class="card"><div class="cols"><div class="box" style="background:${TINT[P]}"><h3>Strengths</h3><ul class="l">${st.gifts.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+ <div class="box" style="background:var(--bg)"><h3>Blind spots</h3><ul class="l">${st.blind.map(g=>`<li>${g}</li>`).join('')}</ul></div></div>
+ <div class="cols" style="margin-top:14px"><div><h3>Under pressure</h3><p>${st.pressure}</p><h3>What ${other?'they need':'you need'}</h3><p>${st.needs}</p></div>
+ <div><h3>How to communicate with ${other?nm:'me'}</h3><p>“${st.talk}”</p><h3>Growth step</h3><p>${st.grow}</p></div></div></section>
+ <section class="card"><h2 style="font-size:22px">Tips for ${esc(ctx.label.toLowerCase())}</h2><ul class="l">${ctx[P].map(t=>`<li>${t}</li>`).join('')}${sec&&sec!==P?ctx[sec].slice(0,1).map(t=>`<li>${t} <span class="muted small">(${sec} side)</span></li>`).join(''):''}</ul></section>
+ <section class="card"><h2 style="font-size:22px">${other?`How ${nm} can work with each style`:'Working with each style'}</h2><div class="with">${['D','I','S','C'].map(k=>`<div style="background:${TINT[k]}"><b style="color:${COL[k]}">${k}</b><div>${WITH[k]}</div></div>`).join('')}</div>
+ <p class="note" style="margin-top:14px">This is a self-reflection tool for growth, not a test of ability, a diagnosis or a hiring tool. It shows tendencies today; people can and do flex. BMA DISC Profile, pilot version 1.</p></section>
+ <div class="actions"><button class="btn" id="copy">Copy report</button><button id="print">Print / save as PDF</button><button id="home">Back to start</button></div>`;
+}
+function render(){
+ $('#store').textContent=mode==='db'?'Saved to your account':mode==='local'?'Saved on this device':'';
+ const app=$('#app');
+ if(S.step==='intro')app.innerHTML=intro();
+ else if(S.step==='q')app.innerHTML=questions();
+ else app.innerHTML=report(S.result);
+}
+function reportText(rec){const R=rec.result,st=ST[R.primary],ctx=CTX[rec.ctx||'work'];
+ return `BMA DISC Profile${rec.who==='other'?' – '+(rec.name||'someone'):''} (${new Date(rec.at).toLocaleDateString()})
+Style: ${R.style} – ${BLEND[R.style]} (${R.strength})
+Scores: D ${R.pct.D}, I ${R.pct.I}, S ${R.pct.S}, C ${R.pct.C}
+Strengths: ${st.gifts.join('; ')}
+Blind spots: ${st.blind.join('; ')}
+Under pressure: ${st.pressure}
+Needs: ${st.needs}
+Communicate: ${st.talk}
+Growth step: ${st.grow}
+${ctx.label}: ${ctx[R.primary].join(' ')}
+For growth only, not for hiring or diagnosis.`}
+
+document.addEventListener('change',e=>{
+ if(e.target.name==='who'){S.who=e.target.value;$('#nameRow').style.display=S.who==='other'?'':'none'}
+ if(e.target.id==='ctx')S.ctx=e.target.value;
+});
+document.addEventListener('input',e=>{if(e.target.id==='nm')S.name=e.target.value});
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='go'){S={...S,step:'q',page:0,ans:ITEMS.map(()=>0),err:''};render();scrollTo(0,0)}
+ else if(t.dataset.q){const j=+t.dataset.q;S.ans[j]=+t.dataset.v;S.err='';
+   t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));
+   const done=S.ans.filter(v=>v).length;document.querySelector('.prog i').style.width=done/ITEMS.length*100+'%';
+   document.querySelector('.muted.small').textContent=`Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered`;}
+ else if(t.id==='back'){if(S.page===0)S.step='intro';else S.page--;S.err='';render();scrollTo(0,0)}
+ else if(t.id==='next'){const a=S.page*PER,miss=S.ans.slice(a,a+PER).findIndex(v=>!v);
+   if(miss>=0){S.err=`Please answer statement ${a+miss+1}.`;render();return}
+   if(S.page<NP-1){S.page++;S.err='';render();scrollTo(0,0);return}
+   const at=Date.now(),id='disc-'+at;const rec={id,at,who:S.who,name:S.who==='other'?S.name.trim():'',ctx:S.ctx,answers:S.ans.slice(),result:score(S.ans)};
+   S.result=rec;S.step='res';render();scrollTo(0,0);save(id,rec)}
+ else if(t.dataset.open){const r=saved.get(t.dataset.open);if(r){S.result=r;S.step='res';render();scrollTo(0,0)}}
+ else if(t.dataset.del){removeSaved(t.dataset.del)}
+ else if(t.id==='home'){S.step='intro';render();scrollTo(0,0)}
+ else if(t.id==='print')print();
+ else if(t.id==='copy'){try{await navigator.clipboard.writeText(reportText(S.result));t.textContent='Copied ✓'}catch(err){t.textContent='Copy not available'}}
+});
+render();
+</script>
+</body>
+</html>

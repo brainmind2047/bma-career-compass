@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMA Learning Paths and Healing Music</title>
+<meta name="description" content="Guided online programmes from BMA: the DISC Path (30 days) and the Acquiring Styles Path (21 days). A short lesson, one real-life task and a reflection each day, module quizzes, role tracks and a certificate.">
+<meta name="claude:search" content="BMA Learning Paths: two guided daily online programmes, the 30-day DISC Path and the 21-day Acquiring Styles Path. Each has three modules with quizzes, role tracks (student, teacher, parent, working professional, coach), a stepping-stone progress map, streaks and a printable certificate.">
+<meta name="theme-color" content="#1F3B45">
+<link rel="icon" href="img/icon-192.png">
+<link rel="canonical" href="https://brainmind2047.github.io/bma-career-compass/learn.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Matches the BMA website: ink, lake, mist, dawn; Literata headings, Figtree body. */
+:root{--ink:#1F3B45;--lake:#2E7D7A;--mist:#F3F7F5;--dawn:#F2C4A0;--page:#FFFFFF;--soft:#5A6E75;--rule:#DCE6E2;--hue:#2E7D7A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px)}h2{font-size:24px}
+a{color:var(--lake)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+header.top{background:var(--ink);color:#fff}
+header.top .in{max-width:980px;margin:0 auto;padding:14px max(4vw,16px);display:flex;align-items:center;gap:12px}
+header.top a{color:#fff;text-decoration:none;font-weight:700}
+.sun{width:22px;height:22px;border-radius:50%;background:var(--dawn);box-shadow:0 0 0 5px rgba(242,196,160,.25)}
+main{max-width:980px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.hero{padding:20px 0 8px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lake);margin:0 0 8px}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 22px}
+.how div{background:var(--page);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.how span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--dawn);font-weight:700;margin-bottom:6px}
+.how b{display:block}.how p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.progs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.how{grid-template-columns:1fr 1fr}.progs{grid-template-columns:1fr}}
+.prog,.card{background:var(--page);border:1px solid var(--rule);border-radius:18px;padding:22px;margin-bottom:16px}
+.prog{border-top:6px solid var(--hue);display:flex;flex-direction:column;gap:8px}
+.ptop{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:13px;font-weight:700;color:var(--soft)}.tagline{font-family:Literata,Georgia,serif;font-size:18px;margin:0}
+.ring{width:56px;height:56px}
+.mods{margin:4px 0;padding-left:0;list-style:none}.mods li{padding:6px 0;border-top:1px solid var(--rule);font-size:15px}
+.muted{color:var(--soft)}.small{font-size:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}.between{justify-content:space-between}
+.btn,button.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.sm{min-height:40px;font-size:15px;margin-top:8px}
+.ghost{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:600;background:var(--page)}
+:focus-visible{outline:3px solid var(--dawn);outline-offset:2px}h1[tabindex="-1"]:focus{outline:none}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--dawn);padding-left:12px;margin-top:20px}
+.back{display:inline-block;margin:0 0 12px;font-weight:600;text-decoration:none}
+.fld{display:block;font-weight:600;margin:14px 0}.fld input,.fld textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--rule);border-radius:12px;padding:12px;font:inherit;background:var(--mist)}
+.lbl{font-weight:700;margin:16px 0 6px}
+.roles{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;padding:11px 14px;border:1px solid var(--rule);border-radius:12px;cursor:pointer;background:var(--page)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--mist)}
+.err{color:#B3261E;font-weight:600;min-height:1.4em}.ok{color:var(--lake);font-weight:700}
+.pathhead{border-top:6px solid var(--hue);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:var(--soft)}.stats b{color:var(--ink);font-size:20px}
+.mod{margin-bottom:6px}.modh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 4px}
+.mapc svg{width:100%;height:auto;display:block}
+.stone{cursor:pointer}.stone.cur circle,.stone.cur rect{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{stroke-width:5}}
+.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lg{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}.lgq{border-radius:3px;transform:rotate(45deg);background:var(--page)}
+.day{border-top:6px solid var(--hue)}.lesson{font-size:19px;line-height:1.65;margin:14px 0}
+.task{background:var(--mist);border-left:5px solid var(--dawn);border-radius:12px;padding:14px 18px;margin:16px 0}.task .lbl{margin:0 0 4px}.task p{margin:0}
+.quiz{border:1px solid var(--rule);border-radius:14px;padding:16px;margin:16px 0}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;margin-bottom:6px}fieldset .opt{margin:6px 0}
+.opt.right{border-color:var(--lake);background:#E3F2EF}.opt.wrong{border-color:#B3261E;background:#FBEAE8}.why{font-size:14px;color:var(--soft);margin:4px 0 0}
+.certificate{background:var(--page);border:10px solid var(--ink);border-radius:6px;padding:10px;margin:10px auto;max-width:860px;text-align:center}
+.cin{border:2px solid var(--dawn);padding:44px 30px}.cs{font-family:Literata,Georgia,serif;font-size:22px;margin:6px 0 18px}
+.cname{font-size:clamp(32px,6vw,52px);margin:8px 0;color:var(--lake)}.certificate h2{margin:6px 0}
+.csig{display:flex;justify-content:center;gap:60px;margin:28px 0 14px}.csig div{display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:6px;min-width:180px}.csig span{font-size:13px;color:var(--soft)}
+.tnav{margin-left:auto;display:flex;gap:16px}@media(max-width:600px){header.top .in{flex-wrap:wrap;row-gap:6px}.tnav{margin-left:0;width:100%;gap:18px;font-size:15px}.tnav a{white-space:nowrap}}.tnav a{font-weight:600;opacity:.9}
+.progs{grid-template-columns:1fr 1fr}.musiccard .mini{display:flex;gap:6px;margin-top:6px}.musiccard .mini span{width:34px;height:34px;border-radius:50%}
+.musichead{background:linear-gradient(160deg,#1F3B45,#2E5A63);color:#fff;border:0}.musichead h1{color:#fff}.musichead .muted{color:#D6E4E2}.musichead .eyebrow{color:var(--dawn)}
+.player{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin-top:14px}.player .muted{color:#D6E4E2}
+.ctrls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px}.ctrls label{display:flex;gap:8px;align-items:center;font-weight:600}
+.ctrls select{min-height:40px;border-radius:10px;border:0;padding:0 8px;font:inherit}.ctrls input[type=range]{accent-color:var(--dawn)}
+.musichead .ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}@media(max-width:760px){.tracks{grid-template-columns:1fr 1fr}}@media(max-width:480px){.tracks{grid-template-columns:1fr}}
+.track{text-align:left;display:flex;flex-direction:column;gap:4px;background:var(--page);border:1px solid var(--rule);border-radius:16px;padding:16px;font:inherit;color:var(--ink);cursor:pointer;min-height:150px}
+.track .tdot{width:40px;height:40px;border-radius:50%;background:var(--tc);margin-bottom:4px}.track .tuse{font-size:14px;font-weight:600;color:var(--lake)}
+.track[aria-pressed=true]{border:2px solid var(--ink);box-shadow:0 0 0 4px rgba(242,196,160,.45)}.track[aria-pressed=true] .tdot{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.breath{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}@media(max-width:700px){.breath{grid-template-columns:1fr}}
+.bwrap{display:flex;flex-direction:column;align-items:center;gap:10px}.bcircle{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F7DCC6,#2E7D7A);transform:scale(.6);transition:transform 1.5s ease}
+#blabel{font-weight:700;font-size:20px;margin:0}
+.calmrate{background:var(--mist);border-radius:12px;padding:12px 16px;margin:12px 0}.crow{display:flex;gap:8px;align-items:center;margin:6px 0}.crow span{width:60px;font-weight:600}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--page);font:inherit;font-weight:700;cursor:pointer}.cbtn[aria-pressed=true]{background:var(--lake);color:#fff;border-color:var(--lake)}
+@media print{header.top,.noprint,.back{display:none!important}body{background:#fff}main{padding:0}.certificate{margin-top:40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top"><div class="in"><a href="index.html" aria-label="Brain &amp; Mind Academy, home"><img src="img/BMA-logo-horizontal-white.svg" alt="Brain &amp; Mind Academy" height="34"></a><nav class="tnav"><a href="#/">Learning Paths</a><a href="#/music">Healing Music</a><a href="index.html">BMA home</a></nav></div></header>
+<main id="app"></main>
+<script>
+/* BMA Learning Paths: content. All BMA's own wording. */
+const ROLES={student:'Student',teacher:'Teacher',parent:'Parent',pro:'Working professional',coach:'Coach or trainer'};
+const LINKS={discTest:'disc.html',acqTest:'learning-style.html'};
+
+const PROGRAMMES={
+disc:{id:'disc',name:'DISC Path',full:'BMA DISC Path',days:30,tag:'Know your style. Work well with everyone.',
+ blurb:'Thirty short days to understand the four DISC styles, read people kindly, flex how you communicate and handle conflict in your own world.',
+ hue:'#C3402F',test:'discTest',
+ modules:[
+  {name:'Basics',sub:'Know the four styles',from:1,to:10,quiz:[
+   {q:'Which two questions place someone on the DISC map?',o:['Age and experience','Pace (fast or steady) and focus (task or people)','Introvert and extrovert only','Strengths and weaknesses'],a:1,why:'Pace and focus together give D, I, S and C.'},
+   {q:'A person who is steady, reserved and people-first is most likely…',o:['D','I','S','C'],a:2,why:'Steady plus people-first is Steadiness.'},
+   {q:'What does the distance of your dot from the centre of the circle show?',o:['How good you are','How strong your style is','Your IQ','How old you are'],a:1,why:'Near the edge is a strong style; near the centre is balanced.'},
+   {q:'Under pressure, a C style often becomes…',o:['Loud and dramatic','Controlling','Critical and withdrawn','Silent and giving in'],a:2,why:'Carefulness turned up too high becomes criticism and withdrawal.'}]},
+  {name:'Practice',sub:'Read and flex',from:11,to:20,quiz:[
+   {q:'Someone speaks early, decides fast and talks about goals. Your best guess?',o:['D','I','S','C'],a:0,why:'Fast and task-first.'},
+   {q:'To flex towards an S, you should…',o:['Get straight to the bottom line','Slow down, be warm and explain changes early','Add more data','Make it exciting and loud'],a:1,why:'S values security, harmony and time to adjust.'},
+   {q:'Flexing your style means…',o:['Becoming a different person','Changing the packaging so the other person can hear you','Agreeing with everyone','Manipulating people'],a:1,why:'You keep the message and adapt the way you deliver it.'},
+   {q:'Why should you watch people in more than one setting before guessing a style?',o:['It is more polite','Role, culture and situation can hide a style','Styles change every day','It is a rule of DISC'],a:1,why:'A quiet student may be showing respect, not their style.'}]},
+  {name:'Apply',sub:'Your role, conflict and ethics',from:21,to:30,quiz:[
+   {q:'In conflict, an S person often…',o:['Argues to win','Goes quiet and agrees on the surface','Argues with facts','Talks a lot then moves on'],a:1,why:'S protects harmony, so the hurt is often hidden.'},
+   {q:'What is the first step of REPAIR?',o:['Reconnect','Recognise your own pattern','Explain your side','Identify one change'],a:1,why:'Repair starts with noticing what you did.'},
+   {q:'Which use of DISC is NOT acceptable?',o:['Improving team meetings','Understanding a family member','Choosing whom to hire','Planning a conversation'],a:2,why:'DISC does not measure ability; never use it for hiring or selection.'},
+   {q:'A healthy team needs…',o:['Only D leaders','All four energies: drive, buy-in, follow-through and quality','Everyone with the same style','No conflict ever'],a:1,why:'Any person can play a missing energy on purpose.'}]}],
+ day:[
+ null,
+ {t:'Take your DISC Profile',l:'DISC describes four everyday ways people act and communicate. Everyone uses all four; your profile shows which come most naturally. Take it now. It takes about ten minutes.',task:'Take the BMA DISC Profile and note your style, your strength (strong, moderate or balanced) and your four scores.',link:'test',r:'Which line in your report surprised you?'},
+ {t:'Two questions',l:'Pace: are you fast and outspoken, or steady and reserved? Focus: do you look first at the task or at people? Put them together and you get D (fast, task), I (fast, people), S (steady, people) and C (steady, task).',task:'Ask the two questions about five people you know and write a letter next to each name.',r:'Which person was hardest to place, and why?'},
+ {t:'D · Dominance',l:'The driver. Direct, decisive and results-first. D people move things forward when others hesitate. Their blind spot is impatience and not listening.',task:'Notice one D moment today, in yourself or someone else. What did it get done, and what did it cost?',r:'When is your D side useful?'},
+ {t:'I · Influence',l:'The energiser. Lively, persuasive and people-first. I people bring energy and make others feel welcome. Their blind spot is over-promising and missing details.',task:'Notice one I moment today. Who lifted the mood, and how?',r:'When do you need more I energy?'},
+ {t:'S · Steadiness',l:'The anchor. Calm, loyal and patient. S people keep teams and families together. Their blind spot is saying yes when they mean no.',task:'Thank one steady person in your life for something they do quietly.',r:'Where do you hold back your real opinion?'},
+ {t:'C · Conscientiousness',l:'The analyst. Careful, precise and fair. C people get it right and spot risks early. Their blind spot is perfectionism and slow decisions.',task:'Ask one careful person in your life for their honest view on something you are planning.',r:'What did their care add that you would have missed?'},
+ {t:'Blends and the circle',l:'Most people lead with one style and lean towards a neighbour. The profile places you on a circle of twelve styles. Opposites (D and S, I and C) clash the most and also complete each other the most.',task:'Find your place on the circle. Read the two styles on either side of yours.',r:'Which neighbour do you slide into when tired?'},
+ {t:'Your gifts',l:'Every style is a gift to the people around you. Knowing your gift helps you offer it on purpose instead of by accident.',task:'Ask two people: “What do I bring that you value?” Write their exact words.',r:'Did their answers match your profile?'},
+ {t:'Under pressure',l:'Pressure turns your style’s volume up. D gets controlling, I gets scattered, S goes silent, C gets critical. Your early warning sign helps you catch it.',task:'Write your early warning sign and what helps you. Share it with one person close to you.',r:'What did you do too much of on your last bad day?'},
+ {t:'Basics review',l:'You now know the two questions, the four styles, blends and your pressure pattern. Take the quiz to unlock Practice.',task:'Take the Basics quiz below.',quiz:0},
+ {t:'Fast or steady?',l:'Listen for one or two minutes. Fast people speak early, decide quickly and fill silences. Steady people listen first, ask what you think and are comfortable with silence.',task:'In three conversations today, decide: fast or steady? Note one clue each time.',r:'Which clue was most reliable?'},
+ {t:'Task or people?',l:'Task-first people talk about goals, facts and plans and get to business quickly. People-first people start with stories, feelings and small talk.',task:'In three conversations, decide: task or people? Note one clue each time.',r:'Did anyone surprise you?'},
+ {t:'Read five people',l:'Combine both questions. Look for patterns, not one clue. Remember that role, age and culture can hide a style.',task:'Guess the style of five people. Then ask one of them to take the profile and compare.',r:'Where were you wrong, and what misled you?'},
+ {t:'Flex towards D',l:'With a D: be brief, get to the point, bring options and let them decide. Do less small talk and long explanation.',task:'Plan and have one short, direct conversation with a D.',r:'What changed in their response?'},
+ {t:'Flex towards I',l:'With an I: be warm and upbeat, let them talk, show the big picture, then confirm details in writing.',task:'Plan and have one friendly, energetic conversation with an I.',r:'Did you get more buy-in?'},
+ {t:'Flex towards S',l:'With an S: slow down, be kind, explain changes early and ask their opinion gently, because they may not offer it.',task:'Ask one S person, privately and gently, what they really think about something.',r:'What did you hear that you usually miss?'},
+ {t:'Flex towards C',l:'With a C: bring facts and a clear plan, be accurate, give time to think and don’t take their questions personally.',task:'Bring one C person a written plan and ask for their questions.',r:'Which question improved your plan?'},
+ {t:'Same message, four ways',l:'The same request can land four ways. Change the packaging, not the gift: short for D, warm for I, gentle for S, factual for C.',task:'Write one real message you need to send this week in four versions.',r:'Which version was hardest to write?'},
+ {t:'Your opposite',l:'Flexing towards your opposite style is hardest and pays off most. D↔S and I↔C.',task:'Have one conversation with someone opposite you on the circle, using the flex guide.',r:'What did they bring that you lack?'},
+ {t:'Practice review',l:'You can now read styles and flex. Take the quiz to unlock Apply.',task:'Take the Practice quiz below.',quiz:1},
+ {t:'Your world map',l:'Map the people you spend most time with on the DISC circle. Patterns appear quickly: which style is everywhere, and which is missing?',task:'',role:{student:'Map your class group or friend circle.',teacher:'Map your class or department.',parent:'Map your family, including grandparents.',pro:'Map your team and your manager.',coach:'Map your team or batch of learners.'},r:'Which energy is missing around you?'},
+ {t:'Communicate in your role',l:'Every role has a daily conversation where style matters most. Plan it once with the flex guide.',task:'',role:{student:'Plan how to ask a teacher for help, flexed to their style.',teacher:'Plan how you give instructions so all four styles follow them.',parent:'Plan your evening homework talk for your child’s style.',pro:'Plan a status update for your manager’s style.',coach:'Plan your pre-match or pre-session talk for each style.'},r:'What will you say differently?'},
+ {t:'Routines that work for all',l:'A shared routine can include all four styles: a plan (C), a warm start (I and S), and a clear decision (D).',task:'',role:{student:'Run your next group-study session with roles for each style.',teacher:'Start your next class with one minute of connection, then the plan.',parent:'Agree one family routine that includes everyone’s need.',pro:'Run one meeting with an agenda, a warm start and written actions.',coach:'Plan a training session with a challenge, fun, routine and technique.'},r:'Who joined in more than usual?'},
+ {t:'Feedback by style',l:'Give D feedback briefly with the bottom line, I feedback warmly with recognition first, S feedback privately and gently, C feedback with specific facts.',task:'',role:{student:'Give one classmate helpful feedback in their style.',teacher:'Give feedback on work to one student of each style.',parent:'Correct one behaviour in your child’s style, praising effort first.',pro:'Give one colleague feedback in their style.',coach:'Correct one player’s mistake in their style.'},r:'How did they take it?'},
+ {t:'Motivation by style',l:'D is motivated by challenge, I by recognition, S by appreciation and security, C by quality and clear standards.',task:'',role:{student:'Choose a study reward that fits your own style.',teacher:'Use one motivator per style in today’s class.',parent:'Motivate your child for one task using their style.',pro:'Recognise one teammate in the way their style values.',coach:'Set one goal per player that fits their style.'},r:'What worked best?'},
+ {t:'How each style fights',l:'D pushes to win, I gets emotional then moves on, S goes quiet and holds hurt, C argues with facts or withdraws. Each is protecting something.',task:'',role:{student:'Think of a recent fight with a friend: what was each of you protecting?',teacher:'Recall a recent clash with a student or colleague and name both styles.',parent:'Recall a recent family argument and name each person’s style.',pro:'Recall a workplace disagreement and name the styles involved.',coach:'Recall a team conflict and name the styles involved.'},r:'What did the other person need?'},
+ {t:'REPAIR',l:'Recognise your pattern, Explain calmly, Pause and listen, Acknowledge what was hard for them, Identify one change each, Reconnect.',task:'',role:{student:'Repair one small hurt with a friend or sibling.',teacher:'Repair one relationship with a student or colleague.',parent:'Repair one recent argument at home, starting with your part.',pro:'Repair one tense working relationship.',coach:'Repair one relationship with a player after a hard moment.'},r:'Which step was hardest?'},
+ {t:'Balance the group',l:'Teams, classes and families need drive, buy-in, follow-through and quality. Anyone can play a missing energy on purpose.',task:'',role:{student:'Play the missing energy in your next group project.',teacher:'Assign roles by style in one group task.',parent:'Share family jobs so each energy is covered.',pro:'Name the missing energy in your team and who will play it.',coach:'Pick captains and roles that cover all four energies.'},r:'What changed?'},
+ {t:'Use DISC well',l:'DISC is for understanding, never for hiring, admissions, grading, diagnosis or labelling. Ask people about their style; don’t decide for them.',task:'Read the five promises and choose the one you most need to keep.',r:'Have you ever been labelled unfairly?'},
+ {t:'Look back',l:'Retake the profile and compare with Day 1. Then write a short letter to yourself about what has changed in how you work with people.',task:'Retake the BMA DISC Profile, then take the final quiz.',link:'test',quiz:2,r:'What will you keep doing after today?'}]},
+
+acq:{id:'acq',name:'Learning Style Path',full:'BMA Acquiring Styles Path',days:21,tag:'Learn how you learn best.',
+ blurb:'Twenty-one short days to understand your acquiring style, build the eight study habits that work for everyone, and apply them in your own role.',
+ hue:'#2D64AD',test:'acqTest',
+ modules:[
+  {name:'Basics',sub:'Know the four acquiring styles',from:1,to:7,quiz:[
+   {q:'A learner who prefers to research and work things out alone is mainly…',o:['Cognitive','Affective','Reverse Thinker','Reflective'],a:0,why:'Cognitive learners are independent and analytical.'},
+   {q:'Which learner learns best by watching, discussing and copying good models?',o:['Cognitive','Affective','Reverse Thinker','Reflective'],a:1,why:'Affective learners learn with and through people.'},
+   {q:'What does the BMA profile NOT measure?',o:['Learning preferences','Study habits','Intelligence or ability','Situations that suit you'],a:2,why:'Styles are preferences, not ability.'},
+   {q:'Can fingerprint patterns show a child’s learning style?',o:['Yes, accurately','Only for some children','No, there is no scientific evidence','Only with a palm reading'],a:2,why:'BMA uses questions about real learning behaviour, never fingerprints.'}]},
+  {name:'Habits',sub:'Eight habits for every style',from:8,to:14,quiz:[
+   {q:'Which habit means recalling from memory before checking the answer?',o:['Spacing','Self-testing','Planning','Highlighting'],a:1,why:'Pulling knowledge out strengthens memory more than re-reading.'},
+   {q:'Spacing means…',o:['Studying one topic for three hours once','Short sessions on the same topic over several days','Leaving space in your notebook','Taking long breaks'],a:1,why:'Forgetting a little and recalling again makes memories last.'},
+   {q:'How much sleep do teenagers usually need?',o:['5–6 hours','6–7 hours','8–10 hours','12 hours'],a:2,why:'Sleep helps the brain store what you learned.'},
+   {q:'Your style decides…',o:['Whether you need the habits','How you practise the habits','Your marks','Your intelligence'],a:1,why:'The habits help everyone; style shapes how you do them.'}]},
+  {name:'Apply',sub:'Your role and situation',from:15,to:21,quiz:[
+   {q:'The four doors of a mixed lesson are…',o:['Read, write, listen, speak','Steps, story, solo, stretch','Easy, medium, hard, test','Morning, noon, evening, night'],a:1,why:'One lesson with four ways in reaches every style.'},
+   {q:'Under exam pressure, a Reflective learner often…',o:['Rebels against revision','Becomes anxious when anything is unclear','Studies alone for too long','Seeks comfort from friends'],a:1,why:'Clear plans and model answers help them.'},
+   {q:'Research on matching teaching only to a learner’s style shows…',o:['Strong proof it works','Little good evidence that it improves results','It doubles marks','It works only for children'],a:1,why:'Use styles for how to practise; rely on habits for what works.'},
+   {q:'Which use of the profile is acceptable?',o:['Admissions','Streaming students','Choosing study strategies','Diagnosing dyslexia'],a:2,why:'It is for growth only.'}]}],
+ day:[
+ null,
+ {t:'Take your Acquiring Style Profile',l:'Everyone takes in new knowledge in their own way. The profile scores four acquiring styles and eight study habits. It takes about ten minutes.',task:'Take the BMA Acquiring Style Profile. Note your top two styles and your habits score.',link:'test',r:'Did your result match how you think you learn?'},
+ {t:'Four ways to learn',l:'Cognitive learns alone by analysing. Affective learns with people. Reverse Thinker learns by questioning and experimenting. Reflective learns with clear guidance and steps.',task:'Think of the last thing you learned well. Which of the four ways did you use?',r:'Which style do you use least?'},
+ {t:'Cognitive and Affective',l:'Cognitive learners want quiet time, books and freedom; they may not ask for help. Affective learners want partners, stories and a trusted teacher; they may chat more than study.',task:'Spend 20 minutes learning something in the style you use less: alone or with a partner.',r:'How did it feel?'},
+ {t:'Reverse Thinker and Reflective',l:'Reverse Thinkers want open problems and experiments; they may skip basics. Reflective learners want clear steps and checks; they may wait for instructions.',task:'Solve one problem two ways: once by the taught method and once by your own.',r:'Which way did you trust more?'},
+ {t:'Clear, blend or balanced',l:'A clear result means one style leads. A blend means two are close. Balanced means all four are close. Your habits score is separate: it shows how well you are studying now.',task:'Write your result type and habits score. Ask someone who has seen you learn if they agree.',r:'Does your style change by subject?'},
+ {t:'Myths to drop',l:'There is no evidence that fingerprints show learning style or career. Left-brain and right-brain learners is a myth. Every learner can learn in all four ways.',task:'Share one myth you used to believe with a friend or family member, and what you now know.',r:'Which myth surprised you?'},
+ {t:'Basics review',l:'You now know the four acquiring styles and what the profile does and doesn’t measure. Take the quiz to unlock Habits.',task:'Take the Basics quiz below.',quiz:0},
+ {t:'Self-testing',l:'Close the book and recall before checking. Use questions, flashcards and past papers. Re-reading feels easy but builds weak memory.',task:'',role:{student:'Test yourself on today’s lesson with five questions.',teacher:'End today’s class with a three-question self-test.',parent:'Ask your child to teach you one thing from school without notes.',pro:'Recall the key points of your last training without looking.',coach:'Ask learners to demonstrate a skill from memory before you show it.'},r:'What did you forget?'},
+ {t:'Spacing',l:'Study a topic for 20–30 minutes on three different days rather than three hours once. Forgetting a little and recalling again makes memory last.',task:'Put one topic on three different days in your planner this week.',r:'Was the second session easier?'},
+ {t:'Weekly planning',l:'Every week, decide what you will learn and when. A plan turns good intentions into time.',task:'Write next week’s plan: three topics and when you will cover them.',r:'What usually breaks your plan?'},
+ {t:'Mistakes notebook',l:'Mistakes show exactly where understanding is missing. Write the question, why you got it wrong and the right method.',task:'Start a mistakes notebook with three recent mistakes.',r:'Do your mistakes have a pattern?'},
+ {t:'Phone away, sleep enough',l:'Even a silent phone nearby pulls attention. Sleep helps the brain store learning: about 8–10 hours for teens, 7–9 for adults.',task:'Study one block today with the phone in another room. Go to bed 30 minutes earlier tonight.',r:'What difference did you notice?'},
+ {t:'Ask and check',l:'Ask for help within a day of getting stuck. Before moving on, explain the topic in three sentences without notes.',task:'Ask one question you have been avoiding, and explain one topic aloud without notes.',r:'What stopped you asking before?'},
+ {t:'Habits review',l:'You now know the eight habits that help every style. Take the quiz to unlock Apply.',task:'Take the Habits quiz below.',quiz:1},
+ {t:'Your situation card',l:'Every situation has its own challenge: exams, a new job, a class to teach, a child to guide. Your style decides which tip fits.',task:'',role:{student:'Read the school, board-year or competitive-exam card in the book and pick your tip.',teacher:'Read the teacher card and pick one change for your class.',parent:'Read the parent card and pick one change at home.',pro:'Read the new-job and online-learning cards and pick your tip.',coach:'Read the trainer and sports cards and pick one change.'},r:'What will you do differently this week?'},
+ {t:'Pressure plan',l:'Under pressure, Cognitive learners withdraw, Affective learners seek comfort, Reverse Thinkers rebel and Reflective learners get anxious. Notice your sign early.',task:'',role:{student:'Write your exam pressure plan and share it at home.',teacher:'List the pressure signs to watch for in your students before exams.',parent:'Agree with your child what helps them before exams.',pro:'Write your deadline pressure plan.',coach:'Plan how you will support each style before a big event.'},r:'Who will you tell if it gets heavy?'},
+ {t:'Spot how others learn',l:'Watch what people do when something new arrives: research alone, turn to others, ask why, or ask for steps. Then ask them.',task:'',role:{student:'Guess how two friends learn, then ask them.',teacher:'Guess the style of three students, then ask them.',parent:'Guess how each child learns, then ask them.',pro:'Guess how two colleagues learn, then ask them.',coach:'Guess the style of three learners, then ask them.'},r:'Who surprised you?'},
+ {t:'Four doors',l:'One lesson, four ways in: Steps (Reflective), Story (Affective), Solo (Cognitive) and Stretch (Reverse Thinker). Close with a self-test.',task:'',role:{student:'Study one topic using all four doors.',teacher:'Plan your next lesson with all four doors.',parent:'Help with one homework topic using all four doors.',pro:'Learn one new work skill using all four doors.',coach:'Plan your next session with all four doors.'},r:'Which door worked best?'},
+ {t:'Stretch into another style',l:'Good learners stretch. Cognitive learners try a study partner, Affective learners try solo focus, Reverse Thinkers try structure, Reflective learners try experimenting.',task:'Spend one study or learning session in the style opposite to yours.',r:'What did you learn about yourself?'},
+ {t:'Habit check',l:'Look at your habits. Which one improved most in three weeks? Which still needs work?',task:'Pick one habit to keep for the next 21 days and write when you will practise it.',r:'What helped the habit stick?'},
+ {t:'Look back',l:'Retake the profile and compare your habits score with Day 1. Then write a short letter to yourself about how you learn now.',task:'Retake the BMA Acquiring Style Profile, then take the final quiz.',link:'test',quiz:2,r:'What will you keep doing after today?'}]}
+};
+
+PROGRAMMES.calm={id:'calm',name:'Calm Path',full:'BMA Calm Path',days:14,tag:'Ten quiet minutes a day.',calm:true,
+ blurb:'Fourteen days of short listening sessions, simple breathing and rest habits, using BMA Healing Music. Rate how calm you feel before and after each day and watch it change.',
+ hue:'#2E7D7A',test:null,
+ modules:[{name:'Arrive',sub:'Learn to settle',from:1,to:5,quiz:null},{name:'Breathe',sub:'Simple breathing practices',from:6,to:10,quiz:null},{name:'Rest',sub:'Wind down and sleep better',from:11,to:14,quiz:null}],
+ day:[null,
+ {t:'Arrive',l:'Sit comfortably, feet on the floor. Play the soundscape and simply listen. When your mind wanders, and it will, gently come back to the sound.',task:'Listen to Morning Tanpura for 10 minutes.',listen:['tanpura',10],r:'What did you notice in your body?'},
+ {t:'Body scan with rain',l:'Move your attention slowly from your feet to your head. Notice each part without trying to change it. Tight areas often soften when noticed.',task:'Listen to Gentle Rain for 10 minutes while you scan your body.',listen:['rain',10],r:'Where do you hold tension?'},
+ {t:'Soft eyes, slow waves',l:'Let your gaze rest softly on one spot, or close your eyes. The waves rise and fall about six times a minute; let your breath follow them if it wants to.',task:'Listen to Ocean Waves for 10 minutes.',listen:['ocean',10],r:'Did your breathing slow down?'},
+ {t:'Three good things',l:'After listening, write three small things that went well today and why. Noticing good moments is a simple habit that lifts mood over time.',task:'Listen to Singing Bowls for 10 minutes, then write three good things.',listen:['bowls',10],r:'What were your three good things?'},
+ {t:'What helps you settle',l:'You have tried four soundscapes. Different sounds suit different people and moments.',task:'Choose your favourite soundscape and listen for 10 minutes.',listen:[null,10],r:'Which sound settles you most, and when will you use it?'},
+ {t:'Calm breathing 4–6',l:'Breathe in for 4, out for 6. A longer out-breath is one of the simplest ways to help the body slow down.',task:'Follow the Calm 4–6 breathing guide for 5 minutes with Ocean Waves.',listen:['ocean',10],breath:'calm',r:'How did the longer out-breath feel?'},
+ {t:'Box breathing',l:'In for 4, hold for 4, out for 4, hold for 4. Many people use this before exams, interviews and matches.',task:'Follow the Box 4–4–4–4 guide for 5 minutes.',listen:['rain',10],breath:'box',r:'Where could you use this in a stressful moment?'},
+ {t:'Humming breath',l:'Breathe in through the nose, then hum softly on the out-breath, like a gentle bee. Feel the vibration in your face and chest.',task:'Follow the Humming 4–8 guide with Deep Om Hum for 5 minutes.',listen:['om',10],breath:'hum',r:'What did the humming feel like?'},
+ {t:'Breathing walk',l:'Walk slowly for ten minutes, matching your steps to your breath: four steps in, six steps out. Notice sounds, air and light around you.',task:'Take a 10-minute breathing walk, without your phone if you can.',r:'What did you notice on your walk?'},
+ {t:'Your breathing tool',l:'You now have three breathing practices. Pick the one that fits you best and decide when you will use it.',task:'Use your chosen breathing practice once today in a real stressful moment.',listen:[null,10],r:'Which practice will you keep?'},
+ {t:'Screen-free wind-down',l:'Screens and news late at night keep the mind alert. Try 30 minutes without screens before bed, with soft music instead.',task:'Put screens away 30 minutes before bed and play Evening Pentatonic with a 20-minute timer.',listen:['evening',20],r:'How was falling asleep?'},
+ {t:'A worry window',l:'Set ten minutes earlier in the day to write down worries and one next step for each. At night, if a worry comes, remind yourself it has a time.',task:'Write your worry list at a fixed time today, then listen to Singing Bowls for 10 minutes.',listen:['bowls',10],r:'Did writing worries down help at night?'},
+ {t:'Sleep routine',l:'A regular sleep and wake time, a cool dark room and a calm last half hour help the body learn when to rest.',task:'Choose a fixed bedtime and wake time for the next week. Fall asleep to Gentle Rain with a 30-minute timer.',listen:['rain',30],r:'What will your routine be?'},
+ {t:'Look back',l:'Compare your calm ratings from Day 1 and today. Choose the soundscape, breathing practice and rest habit you will keep.',task:'Listen to your favourite soundscape for 10 minutes and write your calm plan.',listen:[null,10],r:'What is your calm plan for the next month?'}]};
+
+/* BMA Healing Music: original soundscapes generated live with Web Audio. No recordings, no copyrighted music. */
+const TRACKS=[
+ {id:'tanpura',name:'Morning Tanpura',use:'Calm start, meditation',desc:'A slow, warm drone in the style of the tanpura, tuned to Sa and Pa.',col:'#F2C4A0'},
+ {id:'rain',name:'Gentle Rain',use:'Focus, study, unwinding',desc:'Soft, steady rain to cover background noise.',col:'#9DBFC9'},
+ {id:'ocean',name:'Ocean Waves',use:'Slow breathing, relaxing',desc:'Waves that rise and fall about six times a minute, a calm breathing pace.',col:'#7FB3B0'},
+ {id:'bowls',name:'Singing Bowls',use:'Mindfulness, pause',desc:'Bowls struck every few breaths, ringing slowly into silence.',col:'#C9B6E0'},
+ {id:'evening',name:'Evening Pentatonic',use:'Winding down, sleep',desc:'Soft, slow notes on a five-note scale with a deep echo.',col:'#2E7D7A'},
+ {id:'om',name:'Deep Om Hum',use:'Grounding, humming practice',desc:'A low, steady hum to breathe and hum along with.',col:'#B5A27A'}];
+
+const MUSIC={ctx:null,master:null,rev:null,timers:[],nodes:[],playing:null,endAt:0,tick:null,vol:.7};
+function mctx(){if(!MUSIC.ctx){const C=window.AudioContext||window.webkitAudioContext;MUSIC.ctx=new C();
+ MUSIC.master=MUSIC.ctx.createGain();MUSIC.master.gain.value=0;MUSIC.master.connect(MUSIC.ctx.destination);
+ const c=MUSIC.ctx,len=c.sampleRate*3.5,ir=c.createBuffer(2,len,c.sampleRate);
+ for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+ MUSIC.rev=c.createConvolver();MUSIC.rev.buffer=ir;const rg=c.createGain();rg.gain.value=.55;MUSIC.rev.connect(rg);rg.connect(MUSIC.master)}
+ return MUSIC.ctx}
+function noiseBuf(kind){const c=MUSIC.ctx,len=c.sampleRate*4,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);let last=0;
+ for(let i=0;i<len;i++){const w=Math.random()*2-1;if(kind==='brown'){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w}return b}
+function noiseSrc(kind){const s=MUSIC.ctx.createBufferSource();s.buffer=noiseBuf(kind);s.loop=true;s.start();MUSIC.nodes.push(s);return s}
+function out(dry,wet){const g=MUSIC.ctx.createGain();g.connect(MUSIC.master);if(wet){const w=MUSIC.ctx.createGain();w.gain.value=wet;g.connect(w);w.connect(MUSIC.rev)}if(dry!=null)g.gain.value=dry;return g}
+function later(fn,ms){const t=setTimeout(()=>{const i=MUSIC.timers.indexOf(t);if(i>-1)MUSIC.timers.splice(i,1);fn()},ms);MUSIC.timers.push(t)}
+function tone(freq,dur,peak,dest,type,attack){const c=MUSIC.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+ if(type&&type.real){o.setPeriodicWave(c.createPeriodicWave(type.real,type.imag))}else o.type=type||'sine';
+ o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+(attack||.02));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.1)}
+const BUILD={
+ tanpura(){const sa=138.6,dest=out(.9,.5),n=24,real=new Float32Array(n),imag=new Float32Array(n);
+  for(let k=1;k<n;k++){imag[k]=(k%2?1:.7)/Math.pow(k,.9)*(k>5&&k<14?1.6:1)}
+  const lp=MUSIC.ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.connect(dest);
+  const notes=[sa*.75,sa,sa,sa/2];// Pa, Sa, Sa, lower Sa
+  let i=0;const pluck=()=>{tone(notes[i%4]*(1+(Math.random()-.5)*.002),5.5,.32,lp,{real,imag},.03);i++;later(pluck,1150)};pluck()},
+ rain(){const s=noiseSrc('white'),hp=MUSIC.ctx.createBiquadFilter(),lp=MUSIC.ctx.createBiquadFilter(),g=out(.0,.15);
+  hp.type='highpass';hp.frequency.value=900;lp.type='lowpass';lp.frequency.value=6500;s.connect(hp);hp.connect(lp);lp.connect(g);g.gain.value=.32;
+  const b=noiseSrc('brown'),bl=MUSIC.ctx.createBiquadFilter();bl.type='lowpass';bl.frequency.value=400;const bg=out(.35);b.connect(bl);bl.connect(bg);
+  const drop=()=>{tone(1800+Math.random()*2400,.08,.03+Math.random()*.03,g,'sine',.002);later(drop,60+Math.random()*260)};drop()},
+ ocean(){const s=noiseSrc('brown'),lp=MUSIC.ctx.createBiquadFilter(),g=out(0,.2);lp.type='lowpass';lp.frequency.value=700;s.connect(lp);lp.connect(g);
+  const c=MUSIC.ctx,lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=0.1;lg.gain.value=.45;lfo.connect(lg);lg.connect(g.gain);g.gain.value=.55;lfo.start();MUSIC.nodes.push(lfo);
+  const lfo2=c.createOscillator(),l2=c.createGain();lfo2.frequency.value=0.1;l2.gain.value=350;lfo2.connect(l2);l2.connect(lp.frequency);lfo2.start();MUSIC.nodes.push(lfo2)},
+ bowls(){const dest=out(.7,.6),bases=[196,233.1,261.6,293.7];
+  const strike=()=>{const f=bases[Math.floor(Math.random()*bases.length)];[[1,.26],[2.71,.1],[5.15,.04]].forEach(([r,a])=>{tone(f*r,14,a,dest,'sine',.01);tone(f*r*1.003,14,a*.6,dest,'sine',.01)});later(strike,7000+Math.random()*6000)};strike()},
+ evening(){const dest=out(.6,.85),scale=[220,246.9,277.2,329.6,370,440,493.9,554.4];
+  const pad=MUSIC.ctx.createGain();pad.gain.value=.08;pad.connect(dest);[110,164.8].forEach(f=>{const o=MUSIC.ctx.createOscillator();o.type='sine';o.frequency.value=f;o.connect(pad);o.start();MUSIC.nodes.push(o)});
+  const note=()=>{const f=scale[Math.floor(Math.random()*scale.length)];tone(f,4.5,.2,dest,'triangle',.08);if(Math.random()<.3)tone(f*1.5,4,.08,dest,'sine',.1);later(note,1800+Math.random()*2600)};later(note,600)},
+ om(){const dest=out(.8,.4),c=MUSIC.ctx,lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(dest);
+  [[110,.2,'sawtooth'],[110.6,.12,'sawtooth'],[55,.25,'sine'],[220,.05,'sine']].forEach(([f,a,t])=>{const o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.value=a;o.connect(g);g.connect(lp);o.start();MUSIC.nodes.push(o)});
+  const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.07;lg.gain.value=250;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();MUSIC.nodes.push(lfo)}
+};
+function stopMusic(fade=1.5){if(!MUSIC.ctx||!MUSIC.playing)return;const c=MUSIC.ctx,t=c.currentTime;MUSIC.master.gain.cancelScheduledValues(t);MUSIC.master.gain.setValueAtTime(MUSIC.master.gain.value,t);MUSIC.master.gain.linearRampToValueAtTime(0,t+fade);
+ const nodes=MUSIC.nodes.slice(),timers=MUSIC.timers.slice();MUSIC.nodes=[];MUSIC.timers=[];timers.forEach(clearTimeout);
+ setTimeout(()=>{nodes.forEach(n=>{try{n.stop()}catch(e){}});},fade*1000+100);
+ // disconnect old graph by replacing master
+ const old=MUSIC.master;setTimeout(()=>{try{old.disconnect()}catch(e){}},fade*1000+150);
+ const g=c.createGain();g.gain.value=0;g.connect(c.destination);MUSIC.master=g;const len=MUSIC.rev.buffer;MUSIC.rev=c.createConvolver();MUSIC.rev.buffer=len;const rg=c.createGain();rg.gain.value=.55;MUSIC.rev.connect(rg);rg.connect(g);
+ MUSIC.playing=null;MUSIC.endAt=0;clearInterval(MUSIC.tick);updatePlayer()}
+function playTrack(id,mins){mctx();if(MUSIC.ctx.state==='suspended')MUSIC.ctx.resume();if(MUSIC.playing)stopMusic(.4);
+ setTimeout(()=>{BUILD[id]();MUSIC.playing=id;const t=MUSIC.ctx.currentTime;MUSIC.master.gain.setValueAtTime(0,t);MUSIC.master.gain.linearRampToValueAtTime(MUSIC.vol,t+3);
+  MUSIC.endAt=mins?Date.now()+mins*60000:0;clearInterval(MUSIC.tick);MUSIC.tick=setInterval(()=>{if(MUSIC.endAt&&Date.now()>=MUSIC.endAt-30000&&MUSIC.playing){stopMusic(30);try{logListen(id,mins)}catch(e){}}updatePlayer()},1000);updatePlayer()},MUSIC.playing?450:0)}
+function setVol(v){MUSIC.vol=v;if(MUSIC.ctx&&MUSIC.playing){const t=MUSIC.ctx.currentTime;MUSIC.master.gain.cancelScheduledValues(t);MUSIC.master.gain.setTargetAtTime(v,t,.2)}}
+function updatePlayer(){const el=document.getElementById('nowplaying');if(!el)return;
+ if(!MUSIC.playing){el.innerHTML='<span class="muted">Choose a soundscape to begin.</span>';document.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed','false'));return}
+ const tr=TRACKS.find(t=>t.id===MUSIC.playing),left=MUSIC.endAt?Math.max(0,Math.round((MUSIC.endAt-Date.now())/1000)):null;
+ el.innerHTML=`<b>Now playing: ${tr.name}</b> <span class="muted">${left!=null?`· ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} left, fades out gently`:'· no timer'}</span>`;
+ document.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===MUSIC.playing)))}
+/* breathing guide */
+const BREATH={calm:{name:'Calm 4–6',steps:[['Breathe in',4],['Breathe out',6]]},box:{name:'Box 4–4–4–4',steps:[['Breathe in',4],['Hold',4],['Breathe out',4],['Hold',4]]},hum:{name:'Humming 4–8',steps:[['Breathe in',4],['Hum softly',8]]}};
+let BR={t:null,on:false};
+function breathe(kind){clearTimeout(BR.t);const el=document.getElementById('bcircle'),lab=document.getElementById('blabel');if(!el)return;
+ if(!kind){BR.on=false;el.style.transition='transform 1.5s ease';el.style.transform='scale(.6)';lab.textContent='Press start';return}
+ BR.on=true;const pat=BREATH[kind].steps;let i=0;const step=()=>{if(!BR.on||!document.getElementById('bcircle'))return;const [w,s]=pat[i%pat.length];
+  const big=/in/.test(w)||(w==='Hold'&&/in/.test(pat[(i-1+pat.length)%pat.length][0]));el.style.transition=`transform ${s}s ease-in-out`;el.style.transform=`scale(${big?1:.6})`;lab.textContent=`${w} · ${s}`;i++;BR.t=setTimeout(step,s*1000)};step()}
+function logListen(id,mins){const s=DB.music||(DB.music={sessions:[]});s.sessions.push({id,mins,at:today()});persist()}
+
+function musicView(sel){const s=DB.music||{sessions:[]};const mins=s.sessions.reduce((a,x)=>a+(x.mins||0),0);
+ return `<a class="back" href="#/">← Learning Paths</a>
+ <section class="card musichead"><p class="eyebrow">BMA Healing Music</p><h1>Peaceful music for calm, focus and sleep</h1>
+ <p class="muted">Six original soundscapes made live in your browser, a breathing guide and a gentle sleep timer. Use headphones or a speaker at a low, comfortable volume.</p>
+ <div class="player"><div id="nowplaying" aria-live="polite"></div>
+ <div class="ctrls"><label>Timer <select id="mtimer">${[0,10,20,30,45,60].map(m=>`<option value="${m}" ${m===20?'selected':''}>${m?m+' min':'No timer'}</option>`).join('')}</select></label>
+ <label>Volume <input type="range" id="mvol" min="0" max="1" step="0.05" value="${MUSIC.vol}"></label>
+ <button class="ghost" data-act="mstop">Stop</button></div></div></section>
+ <div class="tracks">${TRACKS.map(t=>`<button class="track${sel===t.id?' sel':''}" data-track="${t.id}" aria-pressed="${MUSIC.playing===t.id}" style="--tc:${t.col}"><span class="tdot"></span><b>${t.name}</b><span class="tuse">${t.use}</span><span class="muted small">${t.desc}</span></button>`).join('')}</div>
+ <section class="card breath"><div><p class="eyebrow">Breathing guide</p><h2>Breathe with the circle</h2><p class="muted">Follow the circle for two to five minutes. Breathe through your nose if you can, and never strain.</p>
+ <div class="row">${Object.entries(BREATH).map(([k,v])=>`<button class="ghost" data-breath="${k}">${v.name}</button>`).join('')}<button class="ghost" data-breath="">Stop</button></div></div>
+ <div class="bwrap"><div id="bcircle" class="bcircle"></div><p id="blabel" aria-live="polite">Press start</p></div></section>
+ <section class="card"><h2>Your listening</h2><p class="muted">${s.sessions.length?`${s.sessions.length} timed sessions · ${mins} minutes in total`:'Finish a timed session and it will be counted here.'}</p>
+ <p class="note">This music is for relaxation and wellbeing. It is not a medical treatment. Don’t use sleep sounds while driving or operating machinery. If stress, low mood or sleep problems continue, please talk to a professional; in India, Tele-MANAS is free at any hour on 14416.</p></section>`}
+
+/* BMA Learning Paths: app */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS='bma-learn-v1';
+let DB={};try{DB=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const st=id=>DB[id]||(DB[id]={name:'',role:'',pace:'daily',done:{},notes:{},quiz:{},started:null});
+const P=id=>PROGRAMMES[id];
+const modOf=(p,n)=>p.modules.findIndex(m=>n>=m.from&&n<=m.to);
+const doneCount=s=>Object.keys(s.done).length;
+const isDone=(s,n)=>!!s.done[n];
+function unlocked(id,n){
+ const p=P(id),s=st(id);if(n===1)return true;
+ const prev=p.day[n-1];if(!s.done[n-1])return false;
+ if(prev.quiz!=null&&!(s.quiz[prev.quiz]&&s.quiz[prev.quiz].passed))return false;
+ if(s.pace==='daily'&&s.done[n-1]===today()&&!s.done[n])return 'tomorrow';
+ return true;
+}
+function current(id){const p=P(id),s=st(id);for(let n=1;n<=p.days;n++)if(!s.done[n])return n;return p.days}
+function streak(s){const ds=new Set(Object.values(s.done));let c=0,d=new Date();
+ const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+ if(!ds.has(key(d)))d.setDate(d.getDate()-1);while(ds.has(key(d))){c++;d.setDate(d.getDate()-1)}return c}
+const allQuizzes=(id)=>P(id).modules.every((m,i)=>!m.quiz||(st(id).quiz[i]&&st(id).quiz[i].passed));
+const finished=id=>doneCount(st(id))>=P(id).days&&allQuizzes(id);
+
+/* ---------- views ---------- */
+function home(){
+ const card=id=>{const p=P(id),s=st(id),dc=doneCount(s),pct=Math.round(dc/p.days*100);
+  return `<article class="prog" style="--hue:${p.hue}"><div class="ptop"><span class="tag">${p.days} days · 3 modules${p.modules[0].quiz?' with quizzes':''} · certificate</span>${ring(pct)}</div>
+  <h2>${esc(p.full)}</h2><p class="tagline">${esc(p.tag)}</p><p class="muted">${esc(p.blurb)}</p>
+  <ol class="mods">${p.modules.map((m,i)=>`<li><b>${i+1}. ${m.name}</b> <span class="muted">days ${m.from}–${m.to} · ${m.sub}</span></li>`).join('')}</ol>
+  <div class="row"><a class="btn" href="#/p/${id}${s.started?'':'/start'}">${s.started?(finished(id)?'View certificate':`Continue · day ${current(id)}`):'Start the path'}</a>
+  ${p.test?`<a class="ghost" href="${LINKS[p.test]}" >Take the profile</a>`:`<a class="ghost" href="#/music">Healing music</a>`}</div></article>`};
+ return `<section class="hero"><p class="eyebrow">BMA Learning Paths · Healing Music</p><h1>Small steps. Every day. Real change.</h1>
+ <p class="lead">Three guided online programmes in BMA’s own method: a short lesson, one real-life task and a moment of reflection each day, a quiz at the end of each module, and a certificate when you finish.</p></section>
+ <div class="how">${[['1','Choose a path and your role','Student, teacher, parent, working professional, or coach and trainer.'],['2','One day, ten minutes','Read, try one task in real life, write one line.'],['3','Pass each module','A four-question quiz unlocks the next module.'],['4','Earn your certificate','Retake the profile and see what changed.']].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join('')}</div>
+ <div class="progs">${card('disc')}${card('acq')}${card('calm')}
+ <article class="prog musiccard" style="--hue:#F2C4A0"><span class="tag">Free · any time</span><h2>BMA Healing Music</h2><p class="tagline">Peaceful music for calm, focus and sleep.</p><p class="muted">Six original soundscapes, a breathing guide and a gentle sleep timer.</p><div class="mini">${TRACKS.map(t=>`<span style="background:${t.col}"></span>`).join('')}</div><div class="row"><a class="btn" href="#/music">Listen now</a></div></article></div>
+ <p class="note">For growth only. Not for hiring, admissions, grading or diagnosis. Your progress is saved on this device.</p>`;
+}
+function ring(pct){const r=22,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 56 56" role="img" aria-label="${pct}% complete"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--rule)" stroke-width="6"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--hue)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}" transform="rotate(-90 28 28)"/><text x="28" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${pct}%</text></svg>`}
+function start(id){const p=P(id),s=st(id);
+ return `<a class="back" href="#/">← All paths</a><section class="card"><p class="eyebrow">${esc(p.full)}</p><h1>Set up your path</h1>
+ <label class="fld">Your name, for the certificate<input id="nm" maxlength="50" value="${esc(s.name)}" placeholder="e.g. Riya Sharma"></label>
+ <p class="lbl">Your role</p><div class="roles">${Object.entries(ROLES).map(([k,v])=>`<label class="opt"><input type="radio" name="role" value="${k}" ${s.role===k?'checked':''}> ${v}</label>`).join('')}</div>
+ <p class="lbl">Pace</p><div class="roles"><label class="opt"><input type="radio" name="pace" value="daily" ${s.pace!=='self'?'checked':''}> One day at a time <span class="muted small">(recommended: a new day opens each morning)</span></label><label class="opt"><input type="radio" name="pace" value="self" ${s.pace==='self'?'checked':''}> Self-paced <span class="muted small">(for workshops and facilitators)</span></label></div>
+ <div class="err" id="err"></div><button class="btn" data-act="begin" data-id="${id}">Begin day 1</button></section>`}
+function path(id){const p=P(id),s=st(id),cur=current(id),dc=doneCount(s);
+ return `<a class="back" href="#/">← All paths</a>
+ <section class="card pathhead" style="--hue:${p.hue}"><div><p class="eyebrow">${esc(p.full)} · ${esc(ROLES[s.role]||'')}</p><h1>${esc(s.name||'Your')}${s.name?'’s':''} path</h1>
+ <div class="stats"><span><b>${dc}</b> of ${p.days} days</span><span><b>${streak(s)}</b> day streak</span>${p.calm?calmSummary(s):`<span><b>${p.modules.filter((m,i)=>s.quiz[i]&&s.quiz[i].passed).length}</b> of 3 modules passed</span>`}</div></div>
+ <div class="row">${finished(id)?`<a class="btn" href="#/p/${id}/cert">Your certificate</a>`:`<a class="btn" href="#/p/${id}/d/${cur}">Go to day ${cur}</a>`}<a class="ghost" href="#/p/${id}/start">Settings</a></div></section>
+ ${map(id)}`}
+function map(id){const p=P(id),s=st(id),cur=current(id);
+ return `<section class="card mapc" style="--hue:${p.hue}">${p.modules.map((m,i)=>{const n=m.to-m.from+1,W=760,pad=40,gap=(W-2*pad)/(Math.max(n,2)-1);
+  const pts=[];for(let k=0;k<n;k++){const x=pad+k*gap,y=50+Math.sin(k*0.9+i)*16;pts.push([x,y])}
+  const d='M'+pts.map(q=>q.join(' ')).join(' L');const pass=s.quiz[i]&&s.quiz[i].passed;
+  return `<div class="mod"><div class="modh"><b>Module ${i+1} · ${m.name}</b><span class="muted small">${m.sub}${pass?` · quiz passed ${s.quiz[i].score}/4`:''}</span></div>
+  <svg viewBox="0 0 760 100" role="img" aria-label="Module ${i+1} days ${m.from} to ${m.to}"><path d="${d}" fill="none" stroke="var(--rule)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+  ${pts.map((q,k)=>{const dn=m.from+k,done=isDone(s,dn),u=unlocked(id,dn),isq=p.day[dn].quiz!=null,isCur=dn===cur&&!done;
+   const fill=done?'var(--hue)':isCur?'var(--dawn)':'var(--page)',stroke=done?'var(--hue)':u?'var(--ink)':'var(--rule)';
+   return `<a href="#/p/${id}/d/${dn}" aria-label="Day ${dn}: ${esc(p.day[dn].t)}${done?', done':u===true?', open':', locked'}"><g class="stone${isCur?' cur':''}">${isq?`<rect x="${q[0]-19}" y="${q[1]-19}" width="38" height="38" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="2.5" transform="rotate(45 ${q[0]} ${q[1]})"/>`:`<circle cx="${q[0]}" cy="${q[1]}" r="19" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`}
+   <text x="${q[0]}" y="${q[1]+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${done?'#fff':u?'var(--ink)':'var(--soft)'}">${dn}</text></g></a>`}).join('')}</svg></div>`}).join('')}
+ <p class="muted small legend"><span class="lg" style="background:var(--hue)"></span> done <span class="lg" style="background:var(--dawn)"></span> today ${p.modules[0].quiz?'<span class="lg lgq"></span> quiz day':''}</p></section>`}
+function dayView(id,n){const p=P(id),s=st(id),d=p.day[n];if(!d)return path(id);
+ const u=unlocked(id,n),mi=modOf(p,n),m=p.modules[mi];
+ if(!u)return `<a class="back" href="#/p/${id}">← Path</a><section class="card"><h1>Day ${n} is locked</h1><p class="muted">Finish day ${n-1}${p.day[n-1]&&p.day[n-1].quiz!=null?' and pass its quiz':''} first.</p><a class="btn" href="#/p/${id}/d/${current(id)}">Go to day ${current(id)}</a></section>`;
+ if(u==='tomorrow')return `<a class="back" href="#/p/${id}">← Path</a><section class="card"><p class="eyebrow">Day ${n}</p><h1>See you tomorrow</h1><p class="muted">You finished today’s step. Day ${n} opens tomorrow morning, which gives today’s task time to work in real life. You can switch to self-paced in Settings.</p><a class="btn" href="#/p/${id}">Back to your path</a></section>`;
+ const task=d.role?d.role[s.role]||d.role.student:d.task;const done=isDone(s,n);
+ const q=d.quiz!=null?quizBlock(id,d.quiz):'';
+ return `<a class="back" href="#/p/${id}">← Path</a>
+ <article class="card day" style="--hue:${p.hue}"><p class="eyebrow">Day ${n} of ${p.days} · Module ${mi+1}: ${m.name}</p><h1>${esc(d.t)}</h1>
+ <p class="lesson">${esc(d.l)}</p>
+ <div class="task"><p class="lbl">Today’s task${d.role?` · ${esc(ROLES[s.role]||'')}`:''}</p><p>${esc(task)}</p>${d.link?`<a class="btn sm" href="${LINKS[p.test]}" >Open the profile</a>`:''}${d.listen?`<div class="row">${d.listen[0]?`<button class="btn sm" data-act="listen" data-t="${d.listen[0]}" data-m="${d.listen[1]}">▶ Play ${TRACKS.find(t=>t.id===d.listen[0]).name} · ${d.listen[1]} min</button>`:''}<a class="ghost" href="#/music">${d.listen[0]?'Open the music room':'Choose your soundscape'}</a>${MUSIC.playing?'<button class="ghost" data-act="mstop">Stop music</button>':''}</div>`:''}${d.breath?`<p class="small muted" style="margin-top:8px">Breathing guide: ${BREATH[d.breath].name}, in the music room.</p>`:''}</div>
+ ${p.calm?calmRate(id,n):''}
+ ${q}
+ ${d.r?`<label class="fld">Reflect: ${esc(d.r)}<textarea id="note" rows="3" placeholder="One or two lines are enough">${esc(s.notes[n]||'')}</textarea></label>`:''}
+ <div class="err" id="err"></div>
+ <div class="row between"><span>${n>1?`<a class="ghost" href="#/p/${id}/d/${n-1}">← Day ${n-1}</a>`:''}</span>
+ ${done?`<span class="ok">Done ✓</span>${n<p.days?` <a class="btn" href="#/p/${id}/d/${n+1}">Day ${n+1} →</a>`:` <a class="btn" href="#/p/${id}/cert">Certificate →</a>`}`:`<button class="btn" data-act="done" data-id="${id}" data-n="${n}">Mark day ${n} done</button>`}</div></article>`}
+function calmRate(id,n){const s=st(id),c=(s.calm||{})[n]||{};const row=(k,lab)=>`<div class="crow"><span>${lab}</span>${[1,2,3,4,5].map(v=>`<button class="cbtn" data-act="calm" data-id="${id}" data-n="${n}" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${v}</button>`).join('')}</div>`;
+ return `<div class="calmrate"><p class="lbl">How calm do you feel? <span class="muted small">1 = very tense, 5 = very calm</span></p>${row('b','Before')}${row('a','After')}</div>`}
+function calmSummary(s){const c=s.calm||{},ks=Object.keys(c).filter(k=>c[k].b&&c[k].a);if(!ks.length)return '';const avg=f=>(ks.reduce((a,k)=>a+c[k][f],0)/ks.length).toFixed(1);return `<span><b>${avg('b')} → ${avg('a')}</b> average calm before → after</span>`}
+function quizBlock(id,mi){const p=P(id),s=st(id),m=p.modules[mi],r=s.quiz[mi];
+ return `<section class="quiz"><p class="lbl">Module ${mi+1} quiz · pass with 3 of 4</p>${m.quiz.map((q,i)=>`<fieldset><legend>${i+1}. ${esc(q.q)}</legend>${q.o.map((o,j)=>`<label class="opt${r&&r.shown?(j===q.a?' right':r.ans[i]===j?' wrong':''):''}"><input type="radio" name="q${i}" value="${j}" ${r&&r.ans[i]===j?'checked':''}> ${esc(o)}</label>`).join('')}${r&&r.shown?`<p class="why">${esc(q.why)}</p>`:''}</fieldset>`).join('')}
+ ${r&&r.shown?`<p class="${r.passed?'ok':'err'}">${r.passed?`Passed with ${r.score} of 4.`:`${r.score} of 4. Read the explanations and try again.`}</p>`:''}
+ ${r&&r.passed?'':`<button class="btn" data-act="quiz" data-id="${id}" data-m="${mi}">${r?'Try again':'Check my answers'}</button>`}</section>`}
+function cert(id){const p=P(id),s=st(id);
+ if(!finished(id))return `<a class="back" href="#/p/${id}">← Path</a><section class="card"><h1>Almost there</h1><p class="muted">Finish all ${p.days} days${p.modules[0].quiz?' and pass the three module quizzes':''} to unlock your certificate. You have done ${doneCount(s)} days.</p><a class="btn" href="#/p/${id}/d/${current(id)}">Continue</a></section>`;
+ if(!s.code){s.code='BMA-'+id.toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();s.finishedAt=today();persist()}
+ return `<a class="back noprint" href="#/p/${id}">← Path</a>
+ <section class="certificate" style="--hue:${p.hue}"><div class="cin"><p class="eyebrow">Brain Mind Academy · BMA</p><p class="cs">Certificate of completion</p>
+ <p class="muted">This certifies that</p><h1 class="cname">${esc(s.name||'Learner')}</h1>
+ <p class="muted">has completed the</p><h2>${esc(p.full)}</h2><p class="muted">${p.days} days · 3 modules${p.modules[0].quiz?' with quizzes':''} · ${esc(ROLES[s.role]||'')} track</p>
+ <div class="csig"><div><b>${new Date(s.finishedAt).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</b><span>Date</span></div><div><b>${s.code}</b><span>Certificate code</span></div></div>
+ <p class="small muted">A certificate of participation in a personal-growth programme. It is not a professional qualification.</p></div></section>
+ <div class="row noprint"><button class="btn" data-act="print">Print or save as PDF</button></div>`}
+
+/* ---------- router and actions ---------- */
+function render(){const h=location.hash.slice(1)||'/',parts=h.split('/').filter(Boolean),app=$('#app');let html;
+ if(parts[0]==='p'&&PROGRAMMES[parts[1]]){const id=parts[1];
+  if(parts[2]==='start')html=start(id);else if(!st(id).started)html=start(id);
+  else if(parts[2]==='d')html=dayView(id,+parts[3]);else if(parts[2]==='cert')html=cert(id);else html=path(id);
+ }else if(parts[0]==='music')html=musicView(parts[1]);else html=home();
+ app.innerHTML=html;window.scrollTo(0,0);updatePlayer();if(BR.on&&!document.getElementById('bcircle'))BR.on=false;const h1=app.querySelector('h1');if(h1){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}}
+addEventListener('hashchange',render);
+document.addEventListener('click',e=>{const tb=e.target.closest('[data-track]');if(tb){playTrack(tb.dataset.track,+($('#mtimer')||{value:20}).value);return}
+ const bb=e.target.closest('[data-breath]');if(bb){breathe(bb.dataset.breath);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,act=b.dataset.act;
+ if(act==='begin'){const s=st(id),nm=$('#nm').value.trim(),role=(document.querySelector('input[name=role]:checked')||{}).value,pace=(document.querySelector('input[name=pace]:checked')||{}).value;
+  if(!role){$('#err').textContent='Please choose your role.';return}
+  s.name=nm;s.role=role;s.pace=pace||'daily';if(!s.started)s.started=today();persist();location.hash=s.done[1]?`#/p/${id}`:`#/p/${id}/d/1`}
+ if(act==='done'){const n=+b.dataset.n,s=st(id),d=P(id).day[n];const note=$('#note');if(note)s.notes[n]=note.value.trim();
+  if(d.quiz!=null&&!(s.quiz[d.quiz]&&s.quiz[d.quiz].passed)){$('#err').textContent='Pass the quiz above to finish this day.';return}
+  s.done[n]=today();persist();render()}
+ if(act==='quiz'){const mi=+b.dataset.m,qs=P(id).modules[mi].quiz,ans=qs.map((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);return c?+c.value:null});
+  if(ans.includes(null)){b.insertAdjacentHTML('beforebegin','<p class="err">Please answer all four questions.</p>');return}
+  const score=ans.filter((a,i)=>a===qs[i].a).length,s=st(id),note=$('#note');if(note)s.notes[location.hash.split('/').pop()]=note.value.trim();
+  s.quiz[mi]={ans,score,passed:score>=3,shown:true,at:today()};persist();render()}
+ if(act==='print')print();
+ if(act==='listen'){playTrack(b.dataset.t,+b.dataset.m);setTimeout(render,500)}
+ if(act==='mstop'){stopMusic();setTimeout(()=>{if(!location.hash.startsWith('#/music'))render()},50)}
+ if(act==='calm'){const s=st(id);s.calm=s.calm||{};const n=b.dataset.n;s.calm[n]=s.calm[n]||{};s.calm[n][b.dataset.k]=+b.dataset.v;persist();b.parentNode.querySelectorAll('.cbtn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
+});
+document.addEventListener('input',e=>{if(e.target.id==='mvol')setVol(+e.target.value);if(e.target.id==='note'){const n=+location.hash.split('/').pop(),id=location.hash.split('/')[2];if(id&&n){st(id).notes[n]=e.target.value;persist()}}});
+render();
+
+</script>
+</body>
+</html>

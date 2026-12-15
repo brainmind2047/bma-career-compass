@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMA Acquiring Style Profile</title>
+<meta name="claude:search" content="The BMA Acquiring Style Profile is a ten-minute questionnaire from BMA about how a person prefers to learn. It scores four acquiring styles (Cognitive, Affective, Reverse Thinker, Reflective) and eight study habits that research shows help everyone, and gives tips for school, college and exams, workplace learning, teaching, parenting and training. It can be filled in about a student or child. No fingerprints are used. For growth only.">
+<link rel="icon" href="img/icon-192.png">
+<link rel="canonical" href="https://brainmind2047.github.io/bma-career-compass/learning-style.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, warm, practical; a coach's questionnaire, not a quiz show.
+   PICTURE: the DISC circle with the person's dot; distance from the centre = strength of style.
+   COLOUR: navy + paper; one colour per style (D red, I amber, S green, C blue). Space Grotesk + Inter. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ec,#10141f);--page:light-dark(#fffdf8,#18202e);--ink:light-dark(#14213d,#eef1f7);--soft:light-dark(#55607a,#a9b3c7);
+--rule:light-dark(#e3dfd4,#2c3547);--acc:light-dark(#14213d,#e8edf7);--accInk:light-dark(#fffdf8,#14213d);
+--G:light-dark(#2d64ad,#7fb0ff);--A:light-dark(#c24a2c,#ff8a6b);--R:light-dark(#6d45a8,#b493ff);--F:light-dark(#1d7f70,#5fd3c0);--H:light-dark(#14213d,#e8edf7);
+--tG:light-dark(#e1ebf8,#182a44);--tA:light-dark(#fbe6df,#3a1f18);--tR:light-dark(#ece4f8,#2a2040);--tF:light-dark(#dcf1ed,#153430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--page);padding:0 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--A);outline-offset:2px}
+.btn{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:600}
+.wrap{max-width:840px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+header.top{display:flex;align-items:center;gap:12px;padding:18px 0}
+.logo{display:flex;gap:3px}.logo span{width:12px;height:12px;border-radius:3px}
+.top b{font-family:"Space Grotesk";font-size:18px}.top .sp{flex:1}
+.card{background:var(--page);border:1px solid var(--rule);border-radius:16px;padding:22px;margin:14px 0}
+.hero h1{font-size:clamp(30px,6vw,46px)}.hero p{color:var(--soft);max-width:60ch}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.letters div{border-radius:12px;padding:12px}.letters b{font-family:"Space Grotesk";font-size:26px;display:block}
+.letters small{font-weight:600}
+label.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;margin:6px 0;cursor:pointer}
+label.opt:has(input:checked){border-color:var(--ink);background:var(--bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:620px){.grid2,.letters{grid-template-columns:1fr 1fr}}
+input[type=text]{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;background:var(--page)}
+.prog{height:8px;border-radius:8px;background:var(--rule);overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.q{padding:16px 0;border-top:1px solid var(--rule)}.q:first-child{border-top:0}
+.q p{margin:0 0 10px;font-weight:600}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{padding:6px 4px;font-size:13px;line-height:1.2;min-height:52px}
+.scale button[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+.err{color:var(--A);font-weight:600;min-height:1.5em}
+.muted{color:var(--soft)}.small{font-size:14px}
+.res-head{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:center}
+@media(max-width:700px){.res-head{grid-template-columns:1fr}}
+.tag{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.big{font-size:clamp(34px,7vw,54px)}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:150px 1fr 36px;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:var(--rule);overflow:hidden}.bar .t i{display:block;height:100%}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.cols{grid-template-columns:1fr}}
+ul.l{margin:6px 0 0;padding-left:20px}ul.l li{margin:4px 0}
+.box{border-radius:12px;padding:14px 16px}
+.with{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.with{grid-template-columns:1fr 1fr}}
+.with>div{border-radius:12px;padding:12px;font-size:14px}.with b{font-family:"Space Grotesk";font-size:18px}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--rule);padding-left:12px}
+.saved li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.saved ul{list-style:none;margin:0;padding:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+@media print{header.top,.actions,.nav{display:none}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo" aria-hidden="true"><span style="background:var(--G)"></span><span style="background:var(--A)"></span><span style="background:var(--R)"></span><span style="background:var(--F)"></span></div><b>BMA Acquiring Style Profile</b><span class="sp"></span><a href="learn.html" style="font-weight:600;color:inherit">Learning Paths</a><a href="index.html" style="font-weight:600;color:inherit">BMA home</a><span class="muted small" id="store"></span></header>
+<main id="app"></main>
+</div>
+<script>
+/* ---------- content: all BMA's own wording ---------- */
+const KEYS=['G','A','R','F'];
+const NAME={G:'Cognitive',A:'Affective',R:'Reverse Thinker',F:'Reflective'};
+const HIN={G:'स्व-ज्ञानात्मक',A:'भावनात्मक',R:'उल्टा विचारक',F:'चिंतनशील'};
+const SHORT={G:'Learns by thinking it through alone',A:'Learns with and through people',R:'Learns by questioning and experimenting',F:'Learns best with clear guidance and steps'};
+const COL={G:'var(--G)',A:'var(--A)',R:'var(--R)',F:'var(--F)'};const TINT={G:'var(--tG)',A:'var(--tA)',R:'var(--tR)',F:'var(--tF)'};
+// [scale, first person, third person, reversed]
+const ITEMS=[
+['G','I like to work out a new topic on my own before anyone explains it.','They like to work out a new topic on their own before anyone explains it.',0],
+['A','I learn best when I study with friends or in a group.','They learn best when they study with friends or in a group.',0],
+['R','I question rules and “the usual way” of doing things.','They question rules and “the usual way” of doing things.',0],
+['F','I like clear instructions before I start.','They like clear instructions before they start.',0],
+['G','I enjoy researching a question until I fully understand it.','They enjoy researching a question until they fully understand it.',0],
+['A','I pick up skills quickly by watching how others do them.','They pick up skills quickly by watching how others do them.',0],
+['R','I like finding unusual answers that nobody else thought of.','They like finding unusual answers that nobody else thought of.',0],
+['F','I learn best with a step-by-step plan.','They learn best with a step-by-step plan.',0],
+['G','I learn best from books, notes and my own analysis.','They learn best from books, notes and their own analysis.',0],
+['A','I understand a topic better when I talk it through with someone.','They understand a topic better when they talk it through with someone.',0],
+['R','I get bored when I have to follow fixed steps.','They get bored when they have to follow fixed steps.',0],
+['F','I like to know exactly what will come in the test.','They like to know exactly what will come in the test.',0],
+['G','I like to break a big problem into parts and solve it logically.','They like to break a big problem into parts and solve it logically.',0],
+['A','I work harder for a teacher or trainer I like.','They work harder for a teacher or trainer they like.',0],
+['R','I enjoy debating and taking the other side.','They enjoy debating and taking the other side.',0],
+['F','I feel more confident when someone checks my work regularly.','They feel more confident when someone checks their work regularly.',0],
+['G','I set my own learning goals.','They set their own learning goals.',0],
+['A','Stories and real people’s experiences help me remember.','Stories and real people’s experiences help them remember.',0],
+['R','I learn by experimenting, even if I make mistakes.','They learn by experimenting, even if they make mistakes.',0],
+['F','I prefer familiar methods to new experiments.','They prefer familiar methods to new experiments.',0],
+['G','I prefer to decide for myself how to study.','They prefer to decide for themselves how to study.',0],
+['A','I enjoy helping others learn.','They enjoy helping others learn.',0],
+['R','I often find a different method from the one I was shown.','They often find a different method from the one they were shown.',0],
+['F','I follow the study timetable I am given.','They follow the study timetable they are given.',0],
+['G','I find it hard to learn without someone guiding me.','They find it hard to learn without someone guiding them.',1],
+['A','I would rather study alone than with others.','They would rather study alone than with others.',1],
+['R','I prefer to stick to the method I was taught.','They prefer to stick to the method they were taught.',1],
+['F','I am comfortable starting a task without any instructions.','They are comfortable starting a task without any instructions.',1],
+['H','I test myself (questions, flashcards, past papers) instead of only re-reading.','They test themselves (questions, flashcards, past papers) instead of only re-reading.',0],
+['H','I spread my study over several days instead of cramming.','They spread their study over several days instead of cramming.',0],
+['H','I plan what I will study each week.','They plan what they will study each week.',0],
+['H','I go back over my mistakes and learn from them.','They go back over their mistakes and learn from them.',0],
+['H','I keep my phone away while I study.','They keep their phone away while they study.',0],
+['H','I get enough sleep before an exam or important day.','They get enough sleep before an exam or important day.',0],
+['H','I ask for help when I am stuck.','They ask for help when they are stuck.',0],
+['H','I check how well I understand a topic before moving on.','They check how well they understand a topic before moving on.',0]];
+const HABIT=['Self-testing','Spacing study out','Weekly planning','Learning from mistakes','Phone away','Enough sleep','Asking for help','Checking understanding'];
+const HABIT_TIP=['Close the book and write or say what you remember, then check. Use past papers and flashcards.','Study a topic for 20–30 minutes on three different days instead of three hours once.','Every Sunday, write the three topics you will cover and when.','Keep a mistakes notebook: the question, why you got it wrong, the right method.','Put the phone in another room for each study block. Check it only in breaks.','Aim for 8–10 hours as a teenager and 7–9 as an adult. Sleep helps memory settle.','Write down your question and ask a teacher, friend or colleague within a day.','After each topic, explain it in three sentences without notes. If you can’t, review it once more.'];
+const ANS=['Not like me','A little','Somewhat','Mostly','Very like me'];
+const ANS3=['Not like them','A little','Somewhat','Mostly','Very like them'];
+
+const ST={
+G:{best:'Quiet time to read, research and work things out alone, with freedom to choose how to study.',
+ gifts:['Deep understanding and independent research','Strong logical problem-solving','Sets and follows their own goals'],
+ watch:['May avoid asking for help for too long','Can find group work frustrating','May overlook people and feelings in a task'],
+ pressure:'Withdraws further, studies alone for long hours and may refuse help.',
+ strat:['Make your own summary notes and mind maps','Solve problems before looking at worked answers','Teach yourself one new topic a week from a good book or course'],
+ help:'Give them space, good resources and challenging problems. Check in briefly; don’t over-supervise.'},
+A:{best:'Study groups, discussion, a trusted teacher, and real-life stories and examples.',
+ gifts:['Learns quickly by watching and copying good models','Strong communication and teamwork','Motivates and helps others learn'],
+ watch:['May chat more than study in groups','Can struggle with long solo study','Mood and relationships affect their learning a lot'],
+ pressure:'Looks for comfort from others and may stop studying if relationships go wrong.',
+ strat:['Study with one focused partner and quiz each other','Explain each topic aloud to someone','Link facts to stories, people and examples'],
+ help:'Build a warm relationship, use pair and group work, and praise effort in front of others.'},
+R:{best:'Freedom to question, experiment and find new ways, with problems that have more than one answer.',
+ gifts:['Creative and original thinking','Brave about trying new methods','Spots what others take for granted'],
+ watch:['May ignore instructions that matter','Can find routine practice boring','May argue rather than learn the basics first'],
+ pressure:'Rebels against rules or switches off completely when forced into fixed steps.',
+ strat:['Ask “why” and “what if” about each topic, then check the standard answer','Turn practice into a challenge: find two methods for each problem','Do projects, experiments and debates'],
+ help:'Explain the reason behind rules, offer choices and open problems, and agree which basics are non-negotiable.'},
+F:{best:'Clear instructions, a step-by-step plan, regular checks and a calm, predictable routine.',
+ gifts:['Careful and dependable','Follows a plan through to the end','Strong in exams with a clear syllabus'],
+ watch:['May wait for instructions instead of starting','Can feel anxious with open or surprise tasks','May avoid trying new methods'],
+ pressure:'Becomes anxious and stuck when instructions are unclear or the plan changes.',
+ strat:['Ask for the marking scheme and syllabus first','Use a fixed timetable and checklists','Practise past papers in timed conditions'],
+ help:'Give clear steps, examples of good work and regular feedback. Introduce changes early and gently.'}};
+const CTX={
+school:{label:'School student',
+ G:['Choose one subject to study ahead on your own each week.','In group projects, offer to do the research part.'],
+ A:['Form a study pair with a focused friend before exams.','Teach younger students or siblings what you learned.'],
+ R:['Find a project, quiz or olympiad that lets you explore.','Learn the basics first; creativity works best on strong foundations.'],
+ F:['Ask your teacher for a clear plan for each chapter.','Use a checklist and tick off each topic as you finish it.']},
+college:{label:'College and competitive exams',
+ G:['Plan your own preparation, but join one test series to check your level.','Use standard textbooks and solve problems before reading solutions.'],
+ A:['Join a serious study group and keep it to exam topics.','Choose a coaching class or mentor you trust and connect with.'],
+ R:['Learn shortcuts and multiple methods, but practise the standard method too.','Analyse each mock test: where did your own approach work or fail?'],
+ F:['Follow a structured course and a fixed daily timetable.','Take full-length mock tests regularly to reduce exam anxiety.']},
+work:{label:'Workplace learning',
+ G:['Ask for reading material and time to learn new tools on your own.','Set yourself a monthly learning goal and track it.'],
+ A:['Learn by shadowing a skilled colleague.','Join communities of practice or peer-learning circles.'],
+ R:['Volunteer for pilot projects and improvement ideas.','Check your new method with your manager before changing a process.'],
+ F:['Ask for clear SOPs, checklists and a training plan.','Request a buddy or regular check-ins during your first months.']},
+teacher:{label:'Teaching this learner',
+ G:['Give extension work and freedom to research.','Let them work alone sometimes; check understanding with short questions.'],
+ A:['Use pair work, discussion and stories.','Build the relationship; praise effort in front of others.'],
+ R:['Explain why, offer choices and open-ended problems.','Agree which steps are non-negotiable and why.'],
+ F:['Give clear instructions, examples and marking criteria.','Warn them before changes and give regular feedback.']},
+parent:{label:'Parenting this learner',
+ G:['Provide a quiet study space and good books.','Ask what they are learning rather than checking every page.'],
+ A:['Let them study with a friend or explain lessons to you.','Keep home relationships calm before exams.'],
+ R:['Encourage hobbies, experiments and questions.','Explain the reasons behind rules instead of “because I said so”.'],
+ F:['Help them make a timetable and stick to it.','Reassure them when plans change, and praise steady effort.']},
+trainer:{label:'Training and coaching adults',
+ G:['Share pre-reading and self-paced modules.','Give case studies to analyse independently.'],
+ A:['Use group activities, role plays and peer coaching.','Open with stories and real examples.'],
+ R:['Use challenges, “break the process” exercises and design tasks.','Invite them to suggest improvements.'],
+ F:['Give a clear agenda, handouts and step-by-step demos.','Check understanding after each step.']}};
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAGES=[[0,7],[7,14],[14,21],[21,28],[28,36]],NP=PAGES.length;
+let S={step:'intro',who:'me',name:'',ctx:'school',ans:ITEMS.map(()=>0),page:0,result:null,err:''};
+const sel=document.createElement('style');sel.textContent='.prof{display:grid;gap:10px;margin-top:12px}.bar{grid-template-columns:170px 1fr 36px}.habits{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}@media(max-width:620px){.habits{grid-template-columns:1fr}}.hb{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;font-size:14px}.dots{display:flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--rule)}.dots i.on{background:var(--H)}';document.head.appendChild(sel);
+
+/* ---------- storage: private account, else this device ---------- */
+let saved=new Map(),mode='connecting',col=null;const LS='bma-acq-v1';
+function useLocal(){if(mode!=='connecting')return;mode='local';try{saved=new Map(Object.entries(JSON.parse(localStorage.getItem(LS)||'{}')))}catch(e){}render()}
+async function save(id,obj){obj={...obj,id};saved.set(id,obj);
+ if(mode==='db'){try{await col.doc(id).set(obj)}catch(e){}}else{try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(saved)))}catch(e){}}}
+async function removeSaved(id){saved.delete(id);if(mode==='db'){try{await col.doc(id).delete()}catch(e){}}else{try{localStorage.setItem(LS,JSON.stringify(Object.fromEntries(saved)))}catch(e){}}render()}
+(async()=>{const t=setTimeout(useLocal,10000);try{
+ if(!window.claude||!window.claude.use){clearTimeout(t);useLocal();return}
+ const db=await window.claude.use('db'),u=await window.claude.use('user'),uid=u&&await u.id();
+ if(!db||!uid){clearTimeout(t);useLocal();return}
+ if(mode!=='connecting')return;col=db.collection('data/users/'+uid);
+ col.onSnapshot(s=>{if(mode==='local')return;clearTimeout(t);mode='db';saved=new Map(s.docs.map(d=>{const v=d.data();return[v.id||d.id,{...v,id:v.id||d.id}]}));if(S.step==='intro')render()},()=>{clearTimeout(t);useLocal()});
+}catch(e){clearTimeout(t);useLocal()}})();
+
+/* ---------- scoring ---------- */
+function score(ans){
+ const raw={G:0,A:0,R:0,F:0,H:0},n={G:0,A:0,R:0,F:0,H:0},hab=[];
+ ITEMS.forEach((it,j)=>{const v=it[3]?6-ans[j]:ans[j];raw[it[0]]+=v;n[it[0]]++;if(it[0]==='H')hab.push(v)});
+ const pct={};for(const k in raw)pct[k]=Math.round((raw[k]-n[k])/(4*n[k])*100);
+ const order=KEYS.slice().sort((a,b)=>pct[b]-pct[a]);
+ const top=order[0],second=order[1],gap=pct[top]-pct[second];
+ const spread=pct[top]-pct[order[3]];
+ const type=spread<12?'balanced':gap<=8?'blend':'clear';
+ return {pct,order,top,second,type,hab,flat:new Set(ans).size===1};
+}
+
+/* ---------- views ---------- */
+function intro(){
+ const list=[...saved.values()].sort((a,b)=>b.at-a.at);
+ return `<section class="card hero"><span class="tag">10 minutes · 36 statements</span><h1>How do you learn best?</h1>
+ <p>Everyone takes in new knowledge in their own way. This profile looks at four <b>acquiring styles</b> and eight study habits, and gives practical tips for school, exams, work, teaching and parenting.</p>
+ <div class="letters">${KEYS.map(k=>`<div style="background:${TINT[k]}"><b style="color:${COL[k]};font-size:20px">${NAME[k]}</b><small class="muted">${HIN[k]}</small><div class="small muted">${SHORT[k]}</div></div>`).join('')}</div></section>
+ <section class="card"><h2 style="font-size:22px">Before you start</h2>
+ <p class="muted small">Who is this profile about?</p>
+ <div class="grid2"><label class="opt"><input type="radio" name="who" value="me" ${S.who==='me'?'checked':''}> About me</label><label class="opt"><input type="radio" name="who" value="other" ${S.who==='other'?'checked':''}> About a student, child or trainee</label></div>
+ <div id="nameRow" style="${S.who==='other'?'':'display:none'}"><p class="muted small">Their first name</p><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" placeholder="e.g. Aarav"></div>
+ <p class="muted small">Which situation should the tips focus on?</p>
+ <select id="ctx" style="min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;background:var(--page);width:100%">${Object.entries(CTX).map(([k,v])=>`<option value="${k}" ${S.ctx===k?'selected':''}>${v.label}</option>`).join('')}</select>
+ <p class="note">Answer how you usually learn, not how you think you should. This profile describes learning preferences and habits. It does not measure intelligence or ability, and it uses no fingerprints or other physical tests. For growth only, never for admissions, streaming or selection.</p>
+ <div class="nav"><span></span><button class="btn" id="go">Start</button></div></section>
+ ${list.length?`<section class="card saved"><h2 style="font-size:20px">Saved profiles</h2><ul>${list.map(s=>`<li><span><b style="color:${COL[s.result.top]}">${NAME[s.result.top]}</b> · ${s.who==='other'?esc(s.name||'Someone'):'Me'} · <span class="muted small">${new Date(s.at).toLocaleDateString()}</span></span><span><button data-open="${esc(s.id)}">Open</button> <button data-del="${esc(s.id)}" aria-label="Delete">✕</button></span></li>`).join('')}</ul></section>`:''}`;
+}
+function questions(){
+ const [a,b]=PAGES[S.page],other=S.who==='other',ansL=other?ANS3:ANS;
+ const done=S.ans.filter(v=>v).length;
+ return `<section class="card"><div class="muted small" id="cnt">Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered</div><div class="prog"><i style="width:${done/ITEMS.length*100}%"></i></div>
+ <p class="muted small" style="margin-top:12px">${S.page===NP-1?(other?'Last page: their study habits.':'Last page: your study habits.'):(other?`How well does each statement describe ${esc(S.name||'this learner')}?`:'How well does each statement describe you?')}</p>
+ ${ITEMS.slice(a,b).map((it,k)=>{const j=a+k;return `<div class="q"><p>${j+1}. ${esc(other?it[2]:it[1])}</p><div class="scale" role="group" aria-label="Statement ${j+1}">${ansL.map((t,v)=>`<button data-q="${j}" data-v="${v+1}" aria-pressed="${S.ans[j]===v+1}">${t}</button>`).join('')}</div></div>`}).join('')}
+ <div class="err" role="alert">${esc(S.err)}</div>
+ <div class="nav"><button id="back">Back</button><button class="btn" id="next">${S.page===NP-1?'See the profile':'Next'}</button></div></section>`;
+}
+function report(rec){
+ const R=rec.result,other=rec.who==='other',nm=esc(rec.name||'This learner'),T=R.top,st=ST[T],sec=R.second,ctx=CTX[rec.ctx||'school'];
+ const you=other?nm:'You';
+ const low=R.hab.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).slice(0,3).filter(x=>x[0]<=3);
+ const headline=R.type==='balanced'?`${you} use all four styles fairly evenly`:R.type==='blend'?`${NAME[T]} with a strong ${NAME[sec]} side`:`Mainly ${NAME[T]}`;
+ return `<section class="card"><span class="tag">${other?`${nm}’s profile`:'Your profile'} · ${new Date(rec.at).toLocaleDateString()}</span>
+ <h1 class="big" style="color:${COL[T]};margin-top:6px">${NAME[T]} <span style="font-size:.45em;color:var(--soft)">${HIN[T]}</span></h1>
+ <p style="font-size:19px;margin:6px 0">${headline}.</p><p class="muted">${R.type==='balanced'?'A balanced profile means flexible learning. Use the tips for your top two styles and build the habits below.':`${other?'They learn':'You learn'} best with: ${st.best}`}</p>
+ <div class="bars prof">${R.order.map(k=>`<div class="bar"><span style="color:${COL[k]}">${NAME[k]}</span><span class="t"><i style="width:${R.pct[k]}%;background:${COL[k]}"></i></span><span>${R.pct[k]}</span></div>`).join('')}</div>
+ ${R.flat?'<p class="note">Every answer was the same, so this result may not be accurate. Try again with a little more time on each statement.</p>':''}</section>
+ <section class="card"><div class="cols"><div class="box" style="background:${TINT[T]}"><h3>Strengths</h3><ul class="l">${st.gifts.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+ <div class="box" style="background:var(--bg)"><h3>Watch out for</h3><ul class="l">${st.watch.map(g=>`<li>${g}</li>`).join('')}</ul></div></div>
+ <div class="cols" style="margin-top:14px"><div><h3>Study strategies that suit ${other?'them':'you'}</h3><ul class="l">${st.strat.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+ <div><h3>Under exam or deadline pressure</h3><p>${st.pressure}</p><h3>How teachers, parents and trainers can help</h3><p>${st.help}</p></div></div></section>
+ <section class="card"><h2 style="font-size:22px">Tips for: ${esc(ctx.label.toLowerCase())}</h2><ul class="l">${ctx[T].map(t=>`<li>${t}</li>`).join('')}${R.type!=='clear'?ctx[sec].slice(0,1).map(t=>`<li>${t} <span class="muted small">(${NAME[sec]} side)</span></li>`).join(''):''}</ul></section>
+ <section class="card"><h2 style="font-size:22px">Study habits: ${R.pct.H} out of 100</h2>
+ <p class="muted small">These habits help every learner, whatever their style. Five dots = always.</p>
+ <div class="habits">${HABIT.map((h,i)=>`<div class="hb"><span>${h}</span><span class="dots" aria-label="${R.hab[i]} of 5">${[1,2,3,4,5].map(d=>`<i class="${d<=R.hab[i]?'on':''}"></i>`).join('')}</span></div>`).join('')}</div>
+ ${low.length?`<h3 style="margin-top:16px">${other?'Habits to build with them':'Habits to build next'}</h3><ul class="l">${low.map(([v,i])=>`<li><b>${HABIT[i]}:</b> ${HABIT_TIP[i]}</li>`).join('')}</ul>`:'<p style="margin-top:12px"><b>Strong habits.</b> Keep them going, especially before exams.</p>'}
+ <p class="note" style="margin-top:14px">Acquiring styles describe preferences, not ability. Research has not shown that teaching only in a learner’s preferred style improves results, so use your style to choose <i>how</i> you practise, and use the study habits for <i>what</i> works. This profile uses no fingerprints, palm prints or other physical tests. BMA Acquiring Style Profile, pilot version 1.</p></section>
+ <div class="actions"><button class="btn" id="copy">Copy report</button><button id="print">Print / save as PDF</button><button id="home">Back to start</button></div>`;
+}
+function render(){
+ $('#store').textContent=mode==='db'?'Saved to your account':mode==='local'?'Saved on this device':'';
+ const app=$('#app');
+ if(S.step==='intro')app.innerHTML=intro();else if(S.step==='q')app.innerHTML=questions();else app.innerHTML=report(S.result);
+}
+function reportText(rec){const R=rec.result,st=ST[R.top],ctx=CTX[rec.ctx||'school'];
+ return `BMA Acquiring Style Profile${rec.who==='other'?' – '+(rec.name||'learner'):''} (${new Date(rec.at).toLocaleDateString()})
+Main style: ${NAME[R.top]} (${R.type}); second: ${NAME[R.second]}
+Scores: ${R.order.map(k=>NAME[k]+' '+R.pct[k]).join(', ')}
+Learns best with: ${st.best}
+Strengths: ${st.gifts.join('; ')}
+Watch out for: ${st.watch.join('; ')}
+Strategies: ${st.strat.join('; ')}
+${ctx.label}: ${ctx[R.top].join(' ')}
+Study habits: ${R.pct.H}/100 (${HABIT.map((h,i)=>h+' '+R.hab[i]).join(', ')})
+Preferences, not ability. For growth only.`}
+
+document.addEventListener('change',e=>{
+ if(e.target.name==='who'){S.who=e.target.value;$('#nameRow').style.display=S.who==='other'?'':'none'}
+ if(e.target.id==='ctx')S.ctx=e.target.value;
+});
+document.addEventListener('input',e=>{if(e.target.id==='nm')S.name=e.target.value});
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='go'){S={...S,step:'q',page:0,ans:ITEMS.map(()=>0),err:''};render();scrollTo(0,0)}
+ else if(t.dataset.q){const j=+t.dataset.q;S.ans[j]=+t.dataset.v;S.err='';
+   t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));
+   const done=S.ans.filter(v=>v).length;document.querySelector('.prog i').style.width=done/ITEMS.length*100+'%';
+   $('#cnt').textContent=`Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered`;}
+ else if(t.id==='back'){if(S.page===0)S.step='intro';else S.page--;S.err='';render();scrollTo(0,0)}
+ else if(t.id==='next'){const [a,b]=PAGES[S.page],miss=S.ans.slice(a,b).findIndex(v=>!v);
+   if(miss>=0){S.err=`Please answer statement ${a+miss+1}.`;render();return}
+   if(S.page<NP-1){S.page++;S.err='';render();scrollTo(0,0);return}
+   const at=Date.now(),id='acq-'+at;const rec={id,at,who:S.who,name:S.who==='other'?S.name.trim():'',ctx:S.ctx,answers:S.ans.slice(),result:score(S.ans)};
+   S.result=rec;S.step='res';render();scrollTo(0,0);save(id,rec)}
+ else if(t.dataset.open){const r=saved.get(t.dataset.open);if(r){S.result=r;S.step='res';render();scrollTo(0,0)}}
+ else if(t.dataset.del){removeSaved(t.dataset.del)}
+ else if(t.id==='home'){S.step='intro';render();scrollTo(0,0)}
+ else if(t.id==='print')print();
+ else if(t.id==='copy'){try{await navigator.clipboard.writeText(reportText(S.result));t.textContent='Copied ✓'}catch(err){t.textContent='Copy not available'}}
+});
+render();
+
+</script>
+</body>
+</html>
