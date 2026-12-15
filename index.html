@@ -3400,7 +3400,7 @@ function profilePage() {
     Object.assign(u, {name: nm, age: a, role: g('pr'), school: sc, cls: cl, pname: minor ? g('ppn') : '', pmobile: minor ? pm : '', pok: !!minor, profile: true, consent: 'v1 ' + new Date().toISOString().slice(0, 16) + (minor ? ' +parent' : '')});
     if (mob) u.phone = mob;
     if (sc) store.set('school', {sc, cl}); store.set('user', u); syncUser();
-    const nx = store.get('next', '#/me'); store.set('next', '#/me'); location.hash = nx;
+    const nx = store.get('next', '#/me'); store.set('next', '#/me'); if (/^(learn|disc|learning-style)\.html(#[\w/.-]*)?$/.test(nx)) { location.href = nx; return; } location.hash = nx;
   };
 }
 function signOut() { fb().then(a => a.signOut()).catch(() => {}); localStorage.removeItem('bma-life-user'); location.hash = '#/'; }

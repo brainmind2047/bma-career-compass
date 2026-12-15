@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icon-192.png">
 <link rel="canonical" href="https://brainmind2047.github.io/bma-career-compass/learning-style.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: plain, warm, practical; a coach's questionnaire, not a quiz show.
    PICTURE: the DISC circle with the person's dot; distance from the centre = strength of style.
@@ -20,7 +20,7 @@
 --tG:light-dark(#e1ebf8,#182a44);--tA:light-dark(#fbe6df,#3a1f18);--tR:light-dark(#ece4f8,#2a2040);--tF:light-dark(#dcf1ed,#153430)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--page);padding:0 16px}
@@ -67,11 +67,15 @@ ul.l{margin:6px 0 0;padding-left:20px}ul.l li{margin:4px 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 @media print{header.top,.actions,.nav{display:none}.card{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--page);font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:6px}
+header.top{flex-wrap:wrap}
 </style>
+<script src="firebase-config.js"></script>
+<script src="bmalink.js"></script>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="logo" aria-hidden="true"><span style="background:var(--G)"></span><span style="background:var(--A)"></span><span style="background:var(--R)"></span><span style="background:var(--F)"></span></div><b>BMA Acquiring Style Profile</b><span class="sp"></span><a href="learn.html" style="font-weight:600;color:inherit">Learning Paths</a><a href="index.html" style="font-weight:600;color:inherit">BMA home</a><span class="muted small" id="store"></span></header>
+<header class="top"><div class="logo" aria-hidden="true"><span style="background:var(--G)"></span><span style="background:var(--A)"></span><span style="background:var(--R)"></span><span style="background:var(--F)"></span></div><b>BMA Acquiring Style Profile</b><span class="sp"></span><a href="learn.html" id="nl1" style="font-weight:600;color:inherit">Learning Paths</a><a href="index.html" id="nl2" style="font-weight:600;color:inherit">BMA home</a><span id="lang"></span><span id="acct"></span><span class="muted small" id="store"></span></header>
 <main id="app"></main>
 </div>
 <script>
@@ -181,6 +185,78 @@ trainer:{label:'Training and coaching adults',
  R:['Use challenges, “break the process” exercises and design tasks.','Invite them to suggest improvements.'],
  F:['Give a clear agenda, handouts and step-by-step demos.','Check understanding after each step.']}};
 
+/* Hindi for the BMA Acquiring Style Profile (BMA's own wording) */
+const ACQ_HI={
+SHORT:{G:'अकेले सोच-समझकर सीखते हैं',A:'लोगों के साथ और उनके ज़रिए सीखते हैं',R:'सवाल और प्रयोग करके सीखते हैं',F:'स्पष्ट मार्गदर्शन और कदमों से सबसे अच्छा सीखते हैं'},
+ITEMS:[
+['किसी के समझाने से पहले मुझे नया विषय खुद समझना अच्छा लगता है।','किसी के समझाने से पहले उन्हें नया विषय खुद समझना अच्छा लगता है।'],
+['मैं दोस्तों या समूह के साथ पढ़कर सबसे अच्छा सीखता/सीखती हूँ।','वे दोस्तों या समूह के साथ पढ़कर सबसे अच्छा सीखते हैं।'],
+['मैं नियमों और "आम तरीके" पर सवाल उठाता/उठाती हूँ।','वे नियमों और "आम तरीके" पर सवाल उठाते हैं।'],
+['शुरू करने से पहले मुझे स्पष्ट निर्देश अच्छे लगते हैं।','शुरू करने से पहले उन्हें स्पष्ट निर्देश अच्छे लगते हैं।'],
+['किसी सवाल को पूरी तरह समझने तक खोजबीन करना मुझे अच्छा लगता है।','किसी सवाल को पूरी तरह समझने तक खोजबीन करना उन्हें अच्छा लगता है।'],
+['दूसरों को करते देखकर मैं जल्दी कौशल सीख लेता/लेती हूँ।','दूसरों को करते देखकर वे जल्दी कौशल सीख लेते हैं।'],
+['मुझे ऐसे अनोखे उत्तर ढूँढना पसंद है जो किसी ने न सोचे हों।','उन्हें ऐसे अनोखे उत्तर ढूँढना पसंद है जो किसी ने न सोचे हों।'],
+['मैं कदम-दर-कदम योजना से सबसे अच्छा सीखता/सीखती हूँ।','वे कदम-दर-कदम योजना से सबसे अच्छा सीखते हैं।'],
+['मैं किताबों, नोट्स और अपने विश्लेषण से सबसे अच्छा सीखता/सीखती हूँ।','वे किताबों, नोट्स और अपने विश्लेषण से सबसे अच्छा सीखते हैं।'],
+['किसी से बात करके मैं विषय बेहतर समझता/समझती हूँ।','किसी से बात करके वे विषय बेहतर समझते हैं।'],
+['तय कदमों पर चलना पड़े तो मैं ऊब जाता/जाती हूँ।','तय कदमों पर चलना पड़े तो वे ऊब जाते हैं।'],
+['मुझे ठीक-ठीक जानना अच्छा लगता है कि परीक्षा में क्या आएगा।','उन्हें ठीक-ठीक जानना अच्छा लगता है कि परीक्षा में क्या आएगा।'],
+['मुझे बड़ी समस्या को हिस्सों में तोड़कर तर्क से हल करना अच्छा लगता है।','उन्हें बड़ी समस्या को हिस्सों में तोड़कर तर्क से हल करना अच्छा लगता है।'],
+['जिस शिक्षक या ट्रेनर को मैं पसंद करता/करती हूँ, उसके लिए ज़्यादा मेहनत करता/करती हूँ।','जिस शिक्षक या ट्रेनर को वे पसंद करते हैं, उसके लिए ज़्यादा मेहनत करते हैं।'],
+['मुझे बहस करना और दूसरा पक्ष लेना अच्छा लगता है।','उन्हें बहस करना और दूसरा पक्ष लेना अच्छा लगता है।'],
+['कोई मेरा काम नियमित जाँचे तो मुझे ज़्यादा भरोसा रहता है।','कोई उनका काम नियमित जाँचे तो उन्हें ज़्यादा भरोसा रहता है।'],
+['मैं अपने सीखने के लक्ष्य खुद तय करता/करती हूँ।','वे अपने सीखने के लक्ष्य खुद तय करते हैं।'],
+['कहानियाँ और असली लोगों के अनुभव मुझे याद रखने में मदद करते हैं।','कहानियाँ और असली लोगों के अनुभव उन्हें याद रखने में मदद करते हैं।'],
+['मैं प्रयोग करके सीखता/सीखती हूँ, भले ही गलतियाँ हों।','वे प्रयोग करके सीखते हैं, भले ही गलतियाँ हों।'],
+['मैं नए प्रयोगों से ज़्यादा जाने-पहचाने तरीके पसंद करता/करती हूँ।','वे नए प्रयोगों से ज़्यादा जाने-पहचाने तरीके पसंद करते हैं।'],
+['कैसे पढ़ना है, यह मैं खुद तय करना पसंद करता/करती हूँ।','कैसे पढ़ना है, यह वे खुद तय करना पसंद करते हैं।'],
+['दूसरों को सीखने में मदद करना मुझे अच्छा लगता है।','दूसरों को सीखने में मदद करना उन्हें अच्छा लगता है।'],
+['मैं अक्सर दिखाए गए तरीके से अलग तरीका ढूँढ लेता/लेती हूँ।','वे अक्सर दिखाए गए तरीके से अलग तरीका ढूँढ लेते हैं।'],
+['मुझे जो पढ़ाई का टाइमटेबल दिया जाता है, मैं उसका पालन करता/करती हूँ।','उन्हें जो पढ़ाई का टाइमटेबल दिया जाता है, वे उसका पालन करते हैं।'],
+['बिना किसी के मार्गदर्शन के सीखना मुझे कठिन लगता है।','बिना किसी के मार्गदर्शन के सीखना उन्हें कठिन लगता है।'],
+['मैं दूसरों के साथ की बजाय अकेले पढ़ना पसंद करता/करती हूँ।','वे दूसरों के साथ की बजाय अकेले पढ़ना पसंद करते हैं।'],
+['मैं जो तरीका सिखाया गया, उसी पर टिके रहना पसंद करता/करती हूँ।','वे जो तरीका सिखाया गया, उसी पर टिके रहना पसंद करते हैं।'],
+['बिना निर्देश के काम शुरू करने में मैं सहज हूँ।','बिना निर्देश के काम शुरू करने में वे सहज हैं।'],
+['मैं सिर्फ़ दोबारा पढ़ने की बजाय खुद की परीक्षा लेता/लेती हूँ (सवाल, फ़्लैशकार्ड, पिछले प्रश्नपत्र)।','वे सिर्फ़ दोबारा पढ़ने की बजाय खुद की परीक्षा लेते हैं (सवाल, फ़्लैशकार्ड, पिछले प्रश्नपत्र)।'],
+['मैं रटने की बजाय पढ़ाई को कई दिनों में बाँटता/बाँटती हूँ।','वे रटने की बजाय पढ़ाई को कई दिनों में बाँटते हैं।'],
+['मैं हर हफ़्ते तय करता/करती हूँ कि क्या पढ़ूँगा/पढ़ूँगी।','वे हर हफ़्ते तय करते हैं कि क्या पढ़ेंगे।'],
+['मैं अपनी गलतियों को दोबारा देखकर उनसे सीखता/सीखती हूँ।','वे अपनी गलतियों को दोबारा देखकर उनसे सीखते हैं।'],
+['पढ़ते समय मैं फ़ोन दूर रखता/रखती हूँ।','पढ़ते समय वे फ़ोन दूर रखते हैं।'],
+['परीक्षा या ज़रूरी दिन से पहले मैं पूरी नींद लेता/लेती हूँ।','परीक्षा या ज़रूरी दिन से पहले वे पूरी नींद लेते हैं।'],
+['अटकने पर मैं मदद माँगता/माँगती हूँ।','अटकने पर वे मदद माँगते हैं।'],
+['आगे बढ़ने से पहले मैं जाँचता/जाँचती हूँ कि विषय कितना समझ आया।','आगे बढ़ने से पहले वे जाँचते हैं कि विषय कितना समझ आया।']],
+HABIT:['स्वयं-परीक्षण','पढ़ाई में अंतराल','साप्ताहिक योजना','गलतियों से सीखना','फ़ोन दूर','पूरी नींद','मदद माँगना','समझ की जाँच'],
+HABIT_TIP:['किताब बंद करें, जो याद है लिखें या बोलें, फिर जाँचें। पिछले प्रश्नपत्र और फ़्लैशकार्ड अपनाएँ।','एक विषय तीन अलग दिनों पर 20–30 मिनट पढ़ें, एक बार तीन घंटे नहीं।','हर रविवार अगले हफ़्ते के तीन विषय और उनका समय लिखें।','गलतियों की कॉपी रखें: सवाल, गलती का कारण, सही तरीका।','हर पढ़ाई सत्र में फ़ोन दूसरे कमरे में रखें। सिर्फ़ ब्रेक में देखें।','किशोरों के लिए 8–10 घंटे और वयस्कों के लिए 7–9 घंटे। नींद स्मृति को पक्का करती है।','अपना सवाल लिखें और एक दिन के भीतर शिक्षक, दोस्त या सहकर्मी से पूछें।','हर विषय के बाद उसे बिना कॉपी के तीन वाक्यों में समझाएँ। न हो सके तो एक बार और दोहराएँ।'],
+ANS:['मेरे जैसा नहीं','थोड़ा','कुछ हद तक','ज़्यादातर','बिल्कुल मेरे जैसा'],
+ANS3:['उनके जैसा नहीं','थोड़ा','कुछ हद तक','ज़्यादातर','बिल्कुल उनके जैसा'],
+ST:{
+G:{best:'पढ़ने, खोजने और अकेले समझने का शांत समय, और कैसे पढ़ें यह चुनने की आज़ादी।',gifts:['गहरी समझ और स्वतंत्र खोज','मज़बूत तार्किक समस्या-समाधान','अपने लक्ष्य खुद तय करते और निभाते हैं'],watch:['बहुत देर तक मदद न माँगना','समूह-कार्य से झुँझलाहट','काम में लोगों और भावनाओं को अनदेखा करना'],pressure:'और अलग-थलग हो जाते हैं, बहुत देर तक अकेले पढ़ते हैं और मदद से मना कर सकते हैं।',strat:['अपने सारांश नोट्स और माइंड मैप बनाएँ','हल किए उदाहरण देखने से पहले सवाल खुद हल करें','हर हफ़्ते किसी अच्छी किताब या कोर्स से एक नया विषय खुद सीखें'],help:'उन्हें जगह, अच्छे संसाधन और चुनौती भरे सवाल दें। थोड़ी देर हाल-चाल लें; ज़्यादा निगरानी न करें।'},
+A:{best:'अध्ययन समूह, चर्चा, भरोसेमंद शिक्षक, और असल ज़िंदगी की कहानियाँ और उदाहरण।',gifts:['अच्छे उदाहरण देखकर और नकल करके जल्दी सीखते हैं','अच्छा संवाद और टीमवर्क','दूसरों को सीखने के लिए प्रेरित करते हैं'],watch:['समूह में पढ़ाई से ज़्यादा बातें','लंबी अकेली पढ़ाई कठिन लगना','मूड और रिश्ते सीखने पर बहुत असर डालते हैं'],pressure:'दूसरों से सहारा ढूँढते हैं और रिश्ते बिगड़ें तो पढ़ाई छोड़ सकते हैं।',strat:['एक ध्यान देने वाले साथी के साथ पढ़ें और एक-दूसरे से सवाल पूछें','हर विषय किसी को ज़ोर से समझाएँ','तथ्यों को कहानियों, लोगों और उदाहरणों से जोड़ें'],help:'गर्मजोशी भरा रिश्ता बनाएँ, जोड़ी और समूह-कार्य कराएँ, और सबके सामने मेहनत की तारीफ़ करें।'},
+R:{best:'सवाल पूछने, प्रयोग करने और नए तरीके खोजने की आज़ादी, और एक से ज़्यादा उत्तर वाले सवाल।',gifts:['रचनात्मक और मौलिक सोच','नए तरीके आज़माने का साहस','जो दूसरे मान लेते हैं, उसे पहचान लेते हैं'],watch:['ज़रूरी निर्देश अनदेखा करना','नियमित अभ्यास से ऊब','बुनियाद सीखने की बजाय बहस करना'],pressure:'तय कदमों पर मजबूर किए जाने पर नियमों का विरोध करते हैं या पूरी तरह ध्यान हटा लेते हैं।',strat:['हर विषय पर "क्यों" और "अगर ऐसा हो तो" पूछें, फिर मानक उत्तर जाँचें','अभ्यास को चुनौती बनाएँ: हर सवाल के दो तरीके खोजें','प्रोजेक्ट, प्रयोग और बहस करें'],help:'नियमों के पीछे का कारण बताएँ, विकल्प और खुले सवाल दें, और तय करें कि कौन-सी बुनियादी बातें ज़रूरी हैं।'},
+F:{best:'स्पष्ट निर्देश, कदम-दर-कदम योजना, नियमित जाँच और शांत, अनुमानित दिनचर्या।',gifts:['सावधान और भरोसेमंद','योजना को अंत तक निभाते हैं','स्पष्ट पाठ्यक्रम वाली परीक्षा में मज़बूत'],watch:['शुरू करने की बजाय निर्देशों का इंतज़ार','खुले या अचानक कामों में चिंता','नए तरीके आज़माने से बचना'],pressure:'निर्देश अस्पष्ट हों या योजना बदले तो चिंतित होकर अटक जाते हैं।',strat:['पहले अंक-योजना और पाठ्यक्रम माँगें','तय टाइमटेबल और चेकलिस्ट अपनाएँ','समय बाँधकर पिछले प्रश्नपत्र हल करें'],help:'स्पष्ट कदम, अच्छे काम के उदाहरण और नियमित प्रतिक्रिया दें। बदलाव पहले से और धीरे से बताएँ।'}},
+CTX:{
+school:['स्कूल विद्यार्थी',{G:['हर हफ़्ते एक विषय में खुद आगे पढ़ें।','समूह-प्रोजेक्ट में खोजबीन का हिस्सा लें।'],A:['परीक्षा से पहले एक ध्यान देने वाले दोस्त के साथ पढ़ाई की जोड़ी बनाएँ।','जो सीखा वह छोटे विद्यार्थियों या भाई-बहनों को सिखाएँ।'],R:['खोजबीन करने देने वाला प्रोजेक्ट, क्विज़ या ओलंपियाड ढूँढें।','पहले बुनियाद सीखें; रचनात्मकता मज़बूत नींव पर सबसे अच्छी चलती है।'],F:['हर अध्याय के लिए शिक्षक से स्पष्ट योजना माँगें।','चेकलिस्ट रखें और पूरा होने पर हर विषय पर निशान लगाएँ।']}],
+college:['कॉलेज और प्रतियोगी परीक्षाएँ',{G:['अपनी तैयारी खुद बनाएँ, पर स्तर जाँचने के लिए एक टेस्ट सीरीज़ लें।','मानक पुस्तकें अपनाएँ और हल पढ़ने से पहले सवाल हल करें।'],A:['एक गंभीर अध्ययन समूह से जुड़ें और उसे परीक्षा विषयों तक रखें।','ऐसी कोचिंग या मार्गदर्शक चुनें जिन पर भरोसा हो और जिनसे जुड़ाव हो।'],R:['शॉर्टकट और कई तरीके सीखें, पर मानक तरीका भी अभ्यास करें।','हर मॉक टेस्ट का विश्लेषण करें: आपका तरीका कहाँ चला और कहाँ नहीं?'],F:['एक व्यवस्थित कोर्स और तय रोज़ का टाइमटेबल अपनाएँ।','परीक्षा की चिंता घटाने के लिए नियमित रूप से पूरे मॉक टेस्ट दें।']}],
+work:['काम पर सीखना',{G:['नए टूल अकेले सीखने के लिए सामग्री और समय माँगें।','हर महीने एक सीखने का लक्ष्य तय करें और उस पर नज़र रखें।'],A:['किसी कुशल सहकर्मी के साथ रहकर सीखें।','सीखने वाले समूहों या साथियों के मंडल से जुड़ें।'],R:['पायलट प्रोजेक्ट और सुधार के विचारों के लिए आगे आएँ।','प्रक्रिया बदलने से पहले अपना नया तरीका मैनेजर से जाँचें।'],F:['स्पष्ट SOP, चेकलिस्ट और प्रशिक्षण योजना माँगें।','पहले महीनों में एक साथी या नियमित बातचीत माँगें।']}],
+teacher:['इस सीखने वाले को पढ़ाना',{G:['अतिरिक्त काम और खोजबीन की आज़ादी दें।','कभी-कभी अकेले काम करने दें; छोटे सवालों से समझ जाँचें।'],A:['जोड़ी-कार्य, चर्चा और कहानियाँ अपनाएँ।','रिश्ता बनाएँ; सबके सामने मेहनत की तारीफ़ करें।'],R:['कारण बताएँ, विकल्प और खुले सवाल दें।','तय करें कि कौन-से कदम ज़रूरी हैं और क्यों।'],F:['स्पष्ट निर्देश, उदाहरण और अंक-मापदंड दें।','बदलाव से पहले बताएँ और नियमित प्रतिक्रिया दें।']}],
+parent:['इस सीखने वाले का पालन-पोषण',{G:['शांत पढ़ने की जगह और अच्छी किताबें दें।','हर पन्ना जाँचने की बजाय पूछें कि क्या सीख रहे हैं।'],A:['उन्हें किसी दोस्त के साथ पढ़ने दें या पाठ आपको समझाने दें।','परीक्षा से पहले घर के रिश्ते शांत रखें।'],R:['शौक, प्रयोग और सवालों को बढ़ावा दें।','"क्योंकि मैंने कहा" की बजाय नियमों के कारण समझाएँ।'],F:['टाइमटेबल बनाने और उस पर चलने में मदद करें।','योजना बदले तो भरोसा दें, और लगातार मेहनत की तारीफ़ करें।']}],
+trainer:['वयस्कों का प्रशिक्षण और कोचिंग',{G:['पहले से पढ़ने की सामग्री और अपनी गति वाले मॉड्यूल दें।','अकेले विश्लेषण के लिए केस स्टडी दें।'],A:['समूह गतिविधियाँ, रोल-प्ले और साथियों की कोचिंग अपनाएँ।','कहानियों और असली उदाहरणों से शुरुआत करें।'],R:['चुनौतियाँ, "प्रक्रिया तोड़ें" अभ्यास और डिज़ाइन कार्य दें।','उन्हें सुधार सुझाने के लिए आमंत्रित करें।'],F:['स्पष्ट एजेंडा, हैंडआउट और कदम-दर-कदम प्रदर्शन दें।','हर कदम के बाद समझ जाँचें।']}]}
+};
+
+let LANG=(()=>{try{return localStorage.getItem('bma-learn-lang')||'en'}catch(e){return 'en'}})();
+const T=(en,h)=>LANG==='hi'?h:en;
+const _EN=JSON.parse(JSON.stringify({SHORT,ITEMS,HABIT,HABIT_TIP,ANS,ANS3,ST,CTX}));
+function applyLang(){const H=ACQ_HI,E=_EN,hi=LANG==='hi';
+ for(const k in SHORT)SHORT[k]=hi?H.SHORT[k]:E.SHORT[k];
+ ITEMS.forEach((it,i)=>{it[1]=hi?H.ITEMS[i][0]:E.ITEMS[i][1];it[2]=hi?H.ITEMS[i][1]:E.ITEMS[i][2]});
+ HABIT.splice(0,8,...(hi?H.HABIT:E.HABIT));HABIT_TIP.splice(0,8,...(hi?H.HABIT_TIP:E.HABIT_TIP));
+ ANS.splice(0,5,...(hi?H.ANS:E.ANS));ANS3.splice(0,5,...(hi?H.ANS3:E.ANS3));
+ for(const k in ST)Object.assign(ST[k],hi?H.ST[k]:E.ST[k]);
+ for(const k in CTX){if(hi){CTX[k].label=H.CTX[k][0];Object.assign(CTX[k],H.CTX[k][1])}else Object.assign(CTX[k],E.CTX[k])}
+ document.documentElement.lang=hi?'hi':'en'}
+function langBtn(){const n1=document.getElementById('nl1'),n2=document.getElementById('nl2');if(n1){n1.textContent=T('Learning Paths','लर्निंग पाथ');n2.textContent=T('BMA home','BMA होम')}const el=document.getElementById('lang');if(el)el.innerHTML=`<button class="chip" id="langb">${LANG==='hi'?'English':'हिंदी'}</button>`;
+ const a=document.getElementById('acct');if(a&&window.BMALink){const x=BMALink.status();a.innerHTML=x.on?`<span class="chip">✓ ${esc((x.name||'').split(' ')[0]||T('Signed in','लॉग इन'))}</span>`:`<button class="chip" id="loginb">${T('Log in to save results','परिणाम सहेजने के लिए लॉग इन')}</button>`}}
+applyLang();
 /* ---------- state ---------- */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -217,52 +293,52 @@ function score(ans){
 /* ---------- views ---------- */
 function intro(){
  const list=[...saved.values()].sort((a,b)=>b.at-a.at);
- return `<section class="card hero"><span class="tag">10 minutes · 36 statements</span><h1>How do you learn best?</h1>
- <p>Everyone takes in new knowledge in their own way. This profile looks at four <b>acquiring styles</b> and eight study habits, and gives practical tips for school, exams, work, teaching and parenting.</p>
+ return `<section class="card hero"><span class="tag">${T('10 minutes · 36 statements','10 मिनट · 36 कथन')}</span><h1>${T('How do you learn best?','आप सबसे अच्छा कैसे सीखते हैं?')}</h1>
+ <p>${T('Everyone takes in new knowledge in their own way. This profile looks at four <b>acquiring styles</b> and eight study habits, and gives practical tips for school, exams, work, teaching and parenting.','हर व्यक्ति नया ज्ञान अपने तरीके से लेता है। यह प्रोफ़ाइल चार <b>ग्रहण शैलियों</b> और आठ पढ़ाई की आदतों को देखती है, और स्कूल, परीक्षा, काम, पढ़ाने और पालन-पोषण के लिए व्यावहारिक सुझाव देती है।')}</p>
  <div class="letters">${KEYS.map(k=>`<div style="background:${TINT[k]}"><b style="color:${COL[k]};font-size:20px">${NAME[k]}</b><small class="muted">${HIN[k]}</small><div class="small muted">${SHORT[k]}</div></div>`).join('')}</div></section>
- <section class="card"><h2 style="font-size:22px">Before you start</h2>
- <p class="muted small">Who is this profile about?</p>
- <div class="grid2"><label class="opt"><input type="radio" name="who" value="me" ${S.who==='me'?'checked':''}> About me</label><label class="opt"><input type="radio" name="who" value="other" ${S.who==='other'?'checked':''}> About a student, child or trainee</label></div>
- <div id="nameRow" style="${S.who==='other'?'':'display:none'}"><p class="muted small">Their first name</p><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" placeholder="e.g. Aarav"></div>
- <p class="muted small">Which situation should the tips focus on?</p>
+ <section class="card"><h2 style="font-size:22px">${T('Before you start','शुरू करने से पहले')}</h2>
+ <p class="muted small">${T('Who is this profile about?','यह प्रोफ़ाइल किसके बारे में है?')}</p>
+ <div class="grid2"><label class="opt"><input type="radio" name="who" value="me" ${S.who==='me'?'checked':''}> ${T('About me','मेरे बारे में')}</label><label class="opt"><input type="radio" name="who" value="other" ${S.who==='other'?'checked':''}> ${T('About a student, child or trainee','किसी विद्यार्थी, बच्चे या प्रशिक्षु के बारे में')}</label></div>
+ <div id="nameRow" style="${S.who==='other'?'':'display:none'}"><p class="muted small">${T('Their first name','उनका पहला नाम')}</p><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" placeholder="e.g. Aarav"></div>
+ <p class="muted small">${T('Which situation should the tips focus on?','सुझाव किस स्थिति पर हों?')}</p>
  <select id="ctx" style="min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;background:var(--page);width:100%">${Object.entries(CTX).map(([k,v])=>`<option value="${k}" ${S.ctx===k?'selected':''}>${v.label}</option>`).join('')}</select>
- <p class="note">Answer how you usually learn, not how you think you should. This profile describes learning preferences and habits. It does not measure intelligence or ability, and it uses no fingerprints or other physical tests. For growth only, never for admissions, streaming or selection.</p>
- <div class="nav"><span></span><button class="btn" id="go">Start</button></div></section>
- ${list.length?`<section class="card saved"><h2 style="font-size:20px">Saved profiles</h2><ul>${list.map(s=>`<li><span><b style="color:${COL[s.result.top]}">${NAME[s.result.top]}</b> · ${s.who==='other'?esc(s.name||'Someone'):'Me'} · <span class="muted small">${new Date(s.at).toLocaleDateString()}</span></span><span><button data-open="${esc(s.id)}">Open</button> <button data-del="${esc(s.id)}" aria-label="Delete">✕</button></span></li>`).join('')}</ul></section>`:''}`;
+ <p class="note">${T('Answer how you usually learn, not how you think you should. This profile describes learning preferences and habits. It does not measure intelligence or ability, and it uses no fingerprints or other physical tests. For growth only, never for admissions, streaming or selection.','जैसे आप आमतौर पर सीखते हैं वैसे उत्तर दें, जैसा होना चाहिए वैसे नहीं। यह प्रोफ़ाइल सीखने की पसंद और आदतें बताती है। यह बुद्धि या क्षमता नहीं मापती, और इसमें उँगलियों के निशान या कोई शारीरिक परीक्षण नहीं होता। केवल विकास के लिए, प्रवेश, धारा-विभाजन या चयन के लिए कभी नहीं।')}</p>
+ <div class="nav"><span></span><button class="btn" id="go">${T('Start','शुरू करें')}</button></div></section>
+ ${list.length?`<section class="card saved"><h2 style="font-size:20px">${T('Saved profiles','सहेजी गई प्रोफ़ाइलें')}</h2><ul>${list.map(s=>`<li><span><b style="color:${COL[s.result.top]}">${NAME[s.result.top]}</b> · ${s.who==='other'?esc(s.name||T('Someone','कोई')):T('Me','मैं')} · <span class="muted small">${new Date(s.at).toLocaleDateString()}</span></span><span><button data-open="${esc(s.id)}">${T('Open','खोलें')}</button> <button data-del="${esc(s.id)}" aria-label="Delete">✕</button></span></li>`).join('')}</ul></section>`:''}`;
 }
 function questions(){
  const [a,b]=PAGES[S.page],other=S.who==='other',ansL=other?ANS3:ANS;
  const done=S.ans.filter(v=>v).length;
- return `<section class="card"><div class="muted small" id="cnt">Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered</div><div class="prog"><i style="width:${done/ITEMS.length*100}%"></i></div>
- <p class="muted small" style="margin-top:12px">${S.page===NP-1?(other?'Last page: their study habits.':'Last page: your study habits.'):(other?`How well does each statement describe ${esc(S.name||'this learner')}?`:'How well does each statement describe you?')}</p>
+ return `<section class="card"><div class="muted small" id="cnt">${T(`Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered`,`पृष्ठ ${S.page+1} / ${NP} · ${done} / ${ITEMS.length} उत्तर दिए`)}</div><div class="prog"><i style="width:${done/ITEMS.length*100}%"></i></div>
+ <p class="muted small" style="margin-top:12px">${S.page===NP-1?(other?T('Last page: their study habits.','आखिरी पृष्ठ: उनकी पढ़ाई की आदतें।'):T('Last page: your study habits.','आखिरी पृष्ठ: आपकी पढ़ाई की आदतें।')):(other?T(`How well does each statement describe ${esc(S.name||'this learner')}?`,`हर कथन ${esc(S.name||'इस सीखने वाले')} का कितना सही वर्णन करता है?`):T('How well does each statement describe you?','हर कथन आपका कितना सही वर्णन करता है?'))}</p>
  ${ITEMS.slice(a,b).map((it,k)=>{const j=a+k;return `<div class="q"><p>${j+1}. ${esc(other?it[2]:it[1])}</p><div class="scale" role="group" aria-label="Statement ${j+1}">${ansL.map((t,v)=>`<button data-q="${j}" data-v="${v+1}" aria-pressed="${S.ans[j]===v+1}">${t}</button>`).join('')}</div></div>`}).join('')}
  <div class="err" role="alert">${esc(S.err)}</div>
- <div class="nav"><button id="back">Back</button><button class="btn" id="next">${S.page===NP-1?'See the profile':'Next'}</button></div></section>`;
+ <div class="nav"><button id="back">${T('Back','पीछे')}</button><button class="btn" id="next">${S.page===NP-1?T('See the profile','प्रोफ़ाइल देखें'):T('Next','आगे')}</button></div></section>`;
 }
 function report(rec){
- const R=rec.result,other=rec.who==='other',nm=esc(rec.name||'This learner'),T=R.top,st=ST[T],sec=R.second,ctx=CTX[rec.ctx||'school'];
+ const R=rec.result,other=rec.who==='other',nm=esc(rec.name||'This learner'),TP=R.top,st=ST[TP],sec=R.second,ctx=CTX[rec.ctx||'school'];
  const you=other?nm:'You';
  const low=R.hab.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).slice(0,3).filter(x=>x[0]<=3);
- const headline=R.type==='balanced'?`${you} use all four styles fairly evenly`:R.type==='blend'?`${NAME[T]} with a strong ${NAME[sec]} side`:`Mainly ${NAME[T]}`;
- return `<section class="card"><span class="tag">${other?`${nm}’s profile`:'Your profile'} · ${new Date(rec.at).toLocaleDateString()}</span>
- <h1 class="big" style="color:${COL[T]};margin-top:6px">${NAME[T]} <span style="font-size:.45em;color:var(--soft)">${HIN[T]}</span></h1>
- <p style="font-size:19px;margin:6px 0">${headline}.</p><p class="muted">${R.type==='balanced'?'A balanced profile means flexible learning. Use the tips for your top two styles and build the habits below.':`${other?'They learn':'You learn'} best with: ${st.best}`}</p>
+ const headline=R.type==='balanced'?T(`${you} use all four styles fairly evenly`,`${other?nm:'आप'} चारों शैलियों का लगभग बराबर उपयोग करते हैं`):R.type==='blend'?T(`${NAME[TP]} with a strong ${NAME[sec]} side`,`${NAME[TP]}, मज़बूत ${NAME[sec]} पक्ष के साथ`):T(`Mainly ${NAME[TP]}`,`मुख्यतः ${NAME[TP]}`);
+ return `<section class="card"><span class="tag">${other?T(`${nm}’s profile`,`${nm} की प्रोफ़ाइल`):T('Your profile','आपकी प्रोफ़ाइल')} · ${new Date(rec.at).toLocaleDateString()}</span>
+ <h1 class="big" style="color:${COL[TP]};margin-top:6px">${NAME[TP]} <span style="font-size:.45em;color:var(--soft)">${HIN[TP]}</span></h1>
+ <p style="font-size:19px;margin:6px 0">${headline}.</p><p class="muted">${R.type==='balanced'?T('A balanced profile means flexible learning. Use the tips for your top two styles and build the habits below.','संतुलित प्रोफ़ाइल का अर्थ है लचीला सीखना। अपनी शीर्ष दो शैलियों के सुझाव अपनाएँ और नीचे की आदतें बनाएँ।'):`${other?T('They learn best with','वे सबसे अच्छा सीखते हैं'):T('You learn best with','आप सबसे अच्छा सीखते हैं')}: ${st.best}`}</p>
  <div class="bars prof">${R.order.map(k=>`<div class="bar"><span style="color:${COL[k]}">${NAME[k]}</span><span class="t"><i style="width:${R.pct[k]}%;background:${COL[k]}"></i></span><span>${R.pct[k]}</span></div>`).join('')}</div>
- ${R.flat?'<p class="note">Every answer was the same, so this result may not be accurate. Try again with a little more time on each statement.</p>':''}</section>
- <section class="card"><div class="cols"><div class="box" style="background:${TINT[T]}"><h3>Strengths</h3><ul class="l">${st.gifts.map(g=>`<li>${g}</li>`).join('')}</ul></div>
- <div class="box" style="background:var(--bg)"><h3>Watch out for</h3><ul class="l">${st.watch.map(g=>`<li>${g}</li>`).join('')}</ul></div></div>
- <div class="cols" style="margin-top:14px"><div><h3>Study strategies that suit ${other?'them':'you'}</h3><ul class="l">${st.strat.map(g=>`<li>${g}</li>`).join('')}</ul></div>
- <div><h3>Under exam or deadline pressure</h3><p>${st.pressure}</p><h3>How teachers, parents and trainers can help</h3><p>${st.help}</p></div></div></section>
- <section class="card"><h2 style="font-size:22px">Tips for: ${esc(ctx.label.toLowerCase())}</h2><ul class="l">${ctx[T].map(t=>`<li>${t}</li>`).join('')}${R.type!=='clear'?ctx[sec].slice(0,1).map(t=>`<li>${t} <span class="muted small">(${NAME[sec]} side)</span></li>`).join(''):''}</ul></section>
- <section class="card"><h2 style="font-size:22px">Study habits: ${R.pct.H} out of 100</h2>
- <p class="muted small">These habits help every learner, whatever their style. Five dots = always.</p>
+ ${R.flat?`<p class="note">${T('Every answer was the same, so this result may not be accurate. Try again with a little more time on each statement.','हर उत्तर एक जैसा था, इसलिए यह परिणाम सटीक न हो। हर कथन पर थोड़ा और समय लेकर फिर कोशिश करें।')}</p>`:''}</section>
+ <section class="card"><div class="cols"><div class="box" style="background:${TINT[TP]}"><h3>${T('Strengths','ताकतें')}</h3><ul class="l">${st.gifts.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+ <div class="box" style="background:var(--bg)"><h3>${T('Watch out for','ध्यान रखें')}</h3><ul class="l">${st.watch.map(g=>`<li>${g}</li>`).join('')}</ul></div></div>
+ <div class="cols" style="margin-top:14px"><div><h3>${other?T('Study strategies that suit them','उनके लिए उपयुक्त पढ़ाई की रणनीतियाँ'):T('Study strategies that suit you','आपके लिए उपयुक्त पढ़ाई की रणनीतियाँ')}</h3><ul class="l">${st.strat.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+ <div><h3>${T('Under exam or deadline pressure','परीक्षा या समय-सीमा के दबाव में')}</h3><p>${st.pressure}</p><h3>${T('How teachers, parents and trainers can help','शिक्षक, अभिभावक और ट्रेनर कैसे मदद करें')}</h3><p>${st.help}</p></div></div></section>
+ <section class="card"><h2 style="font-size:22px">${T('Tips for:','सुझाव:')} ${esc(ctx.label.toLowerCase())}</h2><ul class="l">${ctx[TP].map(t=>`<li>${t}</li>`).join('')}${R.type!=='clear'?ctx[sec].slice(0,1).map(t=>`<li>${t} <span class="muted small">(${NAME[sec]} side)</span></li>`).join(''):''}</ul></section>
+ <section class="card"><h2 style="font-size:22px">${T('Study habits','पढ़ाई की आदतें')}: ${R.pct.H} / 100</h2>
+ <p class="muted small">${T('These habits help every learner, whatever their style. Five dots = always.','ये आदतें हर सीखने वाले की मदद करती हैं, शैली जो भी हो। पाँच बिंदु = हमेशा।')}</p>
  <div class="habits">${HABIT.map((h,i)=>`<div class="hb"><span>${h}</span><span class="dots" aria-label="${R.hab[i]} of 5">${[1,2,3,4,5].map(d=>`<i class="${d<=R.hab[i]?'on':''}"></i>`).join('')}</span></div>`).join('')}</div>
- ${low.length?`<h3 style="margin-top:16px">${other?'Habits to build with them':'Habits to build next'}</h3><ul class="l">${low.map(([v,i])=>`<li><b>${HABIT[i]}:</b> ${HABIT_TIP[i]}</li>`).join('')}</ul>`:'<p style="margin-top:12px"><b>Strong habits.</b> Keep them going, especially before exams.</p>'}
- <p class="note" style="margin-top:14px">Acquiring styles describe preferences, not ability. Research has not shown that teaching only in a learner’s preferred style improves results, so use your style to choose <i>how</i> you practise, and use the study habits for <i>what</i> works. This profile uses no fingerprints, palm prints or other physical tests. BMA Acquiring Style Profile, pilot version 1.</p></section>
- <div class="actions"><button class="btn" id="copy">Copy report</button><button id="print">Print / save as PDF</button><button id="home">Back to start</button></div>`;
+ ${low.length?`<h3 style="margin-top:16px">${other?T('Habits to build with them','उनके साथ बनाने वाली आदतें'):T('Habits to build next','आगे बनाने वाली आदतें')}</h3><ul class="l">${low.map(([v,i])=>`<li><b>${HABIT[i]}:</b> ${HABIT_TIP[i]}</li>`).join('')}</ul>`:`<p style="margin-top:12px">${T('<b>Strong habits.</b> Keep them going, especially before exams.','<b>मज़बूत आदतें।</b> इन्हें जारी रखें, खासकर परीक्षा से पहले।')}</p>`}
+ <p class="note" style="margin-top:14px">${T('Acquiring styles describe preferences, not ability. Research has not shown that teaching only in a learner’s preferred style improves results, so use your style to choose <i>how</i> you practise, and use the study habits for <i>what</i> works. This profile uses no fingerprints, palm prints or other physical tests. BMA Acquiring Style Profile, pilot version 1.','ग्रहण शैलियाँ पसंद बताती हैं, क्षमता नहीं। शोध में यह नहीं दिखा कि सिर्फ़ सीखने वाले की पसंदीदा शैली में पढ़ाने से परिणाम सुधरते हैं, इसलिए अपनी शैली से चुनें कि <i>कैसे</i> अभ्यास करें, और <i>क्या</i> काम करता है उसके लिए पढ़ाई की आदतें अपनाएँ। इस प्रोफ़ाइल में उँगलियों के निशान, हथेली की रेखाएँ या कोई शारीरिक परीक्षण नहीं है। BMA ग्रहण शैली प्रोफ़ाइल, पायलट संस्करण 1।')}</p></section>
+ <div class="actions"><button class="btn" id="copy">${T('Copy report','रिपोर्ट कॉपी करें')}</button><button id="print">${T('Print / save as PDF','प्रिंट / PDF सहेजें')}</button><button id="home">${T('Back to start','शुरुआत पर लौटें')}</button></div>`;
 }
 function render(){
- $('#store').textContent=mode==='db'?'Saved to your account':mode==='local'?'Saved on this device':'';
+ $('#store').textContent=mode==='db'?T('Saved to your account','आपके खाते में सहेजा'):mode==='local'?T('Saved on this device','इस डिवाइस पर सहेजा'):'';langBtn();
  const app=$('#app');
  if(S.step==='intro')app.innerHTML=intro();else if(S.step==='q')app.innerHTML=questions();else app.innerHTML=report(S.result);
 }
@@ -285,17 +361,19 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='nm')S.name=e.target.value});
 document.addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t)return;
- if(t.id==='go'){S={...S,step:'q',page:0,ans:ITEMS.map(()=>0),err:''};render();scrollTo(0,0)}
+ if(t.id==='langb'){LANG=LANG==='hi'?'en':'hi';try{localStorage.setItem('bma-learn-lang',LANG)}catch(e){}applyLang();render();return}
+ if(t.id==='loginb'){BMALink.login();return}
+ if(t.id==='go'){S={...S,step:'q',page:0,ans:ITEMS.map(()=>0),err:'',t0:Date.now()};render();scrollTo(0,0);if(window.BMALink)BMALink.log('acqstyle','start',{stage:S.ctx})}
  else if(t.dataset.q){const j=+t.dataset.q;S.ans[j]=+t.dataset.v;S.err='';
    t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));
    const done=S.ans.filter(v=>v).length;document.querySelector('.prog i').style.width=done/ITEMS.length*100+'%';
-   $('#cnt').textContent=`Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered`;}
+   $('#cnt').textContent=T(`Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered`,`पृष्ठ ${S.page+1} / ${NP} · ${done} / ${ITEMS.length} उत्तर दिए`);}
  else if(t.id==='back'){if(S.page===0)S.step='intro';else S.page--;S.err='';render();scrollTo(0,0)}
  else if(t.id==='next'){const [a,b]=PAGES[S.page],miss=S.ans.slice(a,b).findIndex(v=>!v);
-   if(miss>=0){S.err=`Please answer statement ${a+miss+1}.`;render();return}
+   if(miss>=0){S.err=T(`Please answer statement ${a+miss+1}.`,`कृपया कथन ${a+miss+1} का उत्तर दें।`);render();return}
    if(S.page<NP-1){S.page++;S.err='';render();scrollTo(0,0);return}
    const at=Date.now(),id='acq-'+at;const rec={id,at,who:S.who,name:S.who==='other'?S.name.trim():'',ctx:S.ctx,answers:S.ans.slice(),result:score(S.ans)};
-   S.result=rec;S.step='res';render();scrollTo(0,0);save(id,rec)}
+   S.result=rec;S.step='res';render();scrollTo(0,0);save(id,rec);if(window.BMALink)BMALink.log('acqstyle','done',{index:rec.result.pct.H,band:NAME[rec.result.top]+' ('+rec.result.type+')',dims:rec.result.pct,stage:rec.ctx,attempt:saved.size,mins:S.t0?((Date.now()-S.t0)/60000).toFixed(1):'',flag:'0',quality:rec.result.flat?'straight-lining':'',ans:rec.answers,summary:(rec.who==='other'?'Rater: '+rec.name+'. ':'')+reportText(rec).slice(0,440)})}
  else if(t.dataset.open){const r=saved.get(t.dataset.open);if(r){S.result=r;S.step='res';render();scrollTo(0,0)}}
  else if(t.dataset.del){removeSaved(t.dataset.del)}
  else if(t.id==='home'){S.step='intro';render();scrollTo(0,0)}

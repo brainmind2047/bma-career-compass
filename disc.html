@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icon-192.png">
 <link rel="canonical" href="https://brainmind2047.github.io/bma-career-compass/disc.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: plain, warm, practical; a coach's questionnaire, not a quiz show.
    PICTURE: the DISC circle with the person's dot; distance from the centre = strength of style.
@@ -20,7 +20,7 @@
 --tD:light-dark(#fbe7e3,#3a1f1c);--tI:light-dark(#fbf0d6,#3a3016);--tS:light-dark(#dff2e8,#16352a);--tC:light-dark(#e1ebf8,#182a44)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,'Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--page);padding:0 16px}
@@ -67,11 +67,15 @@ ul.l{margin:6px 0 0;padding-left:20px}ul.l li{margin:4px 0}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 @media print{header.top,.actions,.nav{display:none}.card{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--page);font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:6px}
+header.top{flex-wrap:wrap}
 </style>
+<script src="firebase-config.js"></script>
+<script src="bmalink.js"></script>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="logo" aria-hidden="true"><span style="background:var(--D)"></span><span style="background:var(--I)"></span><span style="background:var(--S)"></span><span style="background:var(--C)"></span></div><b>BMA DISC Profile</b><span class="sp"></span><a href="learn.html" style="font-weight:600;color:inherit">Learning Paths</a><a href="index.html" style="font-weight:600;color:inherit">BMA home</a><span class="muted small" id="store"></span></header>
+<header class="top"><div class="logo" aria-hidden="true"><span style="background:var(--D)"></span><span style="background:var(--I)"></span><span style="background:var(--S)"></span><span style="background:var(--C)"></span></div><b>BMA DISC Profile</b><span class="sp"></span><a href="learn.html" id="nl1" style="font-weight:600;color:inherit">Learning Paths</a><a href="index.html" id="nl2" style="font-weight:600;color:inherit">BMA home</a><span id="lang"></span><span id="acct"></span><span class="muted small" id="store"></span></header>
 <main id="app"></main>
 </div>
 <script>
@@ -177,6 +181,72 @@ S:'Calm, loyal and dependable',SC:'Steady and careful, a reliable steward',CS:'T
 C:'Analytical, precise and fair',CD:'Determined and exacting, a strategist',DC:'Challenging and decisive, sets high standards'};
 const COL={D:'var(--D)',I:'var(--I)',S:'var(--S)',C:'var(--C)'};const TINT={D:'var(--tD)',I:'var(--tI)',S:'var(--tS)',C:'var(--tC)'};
 
+/* Hindi for the BMA DISC Profile (BMA's own wording) */
+const DISC_HI={
+L:{D:'दृढ़ता (Dominance)',I:'प्रभाव (Influence)',S:'स्थिरता (Steadiness)',C:'सावधानी (Conscientiousness)'},
+SHORT:{D:'सीधे और लक्ष्य-केंद्रित',I:'जीवंत और प्रभावशाली',S:'शांत और भरोसेमंद',C:'सावधान और सटीक'},
+ITEMS:[
+['जब समूह अटक जाता है, तो मुझे कमान संभालना अच्छा लगता है।','जब समूह अटक जाता है, तो वे कमान संभाल लेते हैं।'],
+['मुझे किसी अजनबी से बात शुरू करना आसान लगता है।','उन्हें किसी अजनबी से बात शुरू करना आसान लगता है।'],
+['जिन्हें ज़्यादा समय चाहिए, उनके साथ मैं धैर्य रखता/रखती हूँ।','जिन्हें ज़्यादा समय चाहिए, उनके साथ वे धैर्य रखते हैं।'],
+['काम सौंपने से पहले मैं उसे ध्यान से जाँचता/जाँचती हूँ।','काम सौंपने से पहले वे उसे ध्यान से जाँचते हैं।'],
+['मैं जो सोचता/सोचती हूँ वह कह देता/देती हूँ, भले ही रूखा लगे।','वे जो सोचते हैं कह देते हैं, भले ही रूखा लगे।'],
+['मैं लोगों को किसी विचार के लिए उत्साहित कर सकता/सकती हूँ।','वे लोगों को किसी विचार के लिए उत्साहित कर सकते हैं।'],
+['मुझे स्थिर, अनुमानित दिनचर्या पसंद है।','उन्हें स्थिर, अनुमानित दिनचर्या पसंद है।'],
+['सहमत होने से पहले मुझे तथ्य और प्रमाण चाहिए।','सहमत होने से पहले उन्हें तथ्य और प्रमाण चाहिए।'],
+['मैं जल्दी निर्णय लेता/लेती हूँ।','वे जल्दी निर्णय लेते हैं।'],
+['मैं बोलकर सोचता/सोचती हूँ और दूसरों से विचार पर बात करता/करती हूँ।','वे बोलकर सोचते हैं और दूसरों से विचार पर बात करते हैं।'],
+['जिन्हें शांत सुनने वाला चाहिए, वे मेरे पास आते हैं।','जिन्हें शांत सुनने वाला चाहिए, वे उनके पास जाते हैं।'],
+['मैं नियमों और प्रक्रियाओं का बारीकी से पालन करता/करती हूँ।','वे नियमों और प्रक्रियाओं का बारीकी से पालन करते हैं।'],
+['जीतना मेरे लिए बहुत मायने रखता है।','जीतना उनके लिए बहुत मायने रखता है।'],
+['मुझे ध्यान और सराहना मिलना अच्छा लगता है।','उन्हें ध्यान और सराहना मिलना अच्छा लगता है।'],
+['मैं टीम के आगे खड़े होने से ज़्यादा उसका साथ देना पसंद करता/करती हूँ।','वे टीम के आगे खड़े होने से ज़्यादा उसका साथ देना पसंद करते हैं।'],
+['मैं वे छोटी गलतियाँ देख लेता/लेती हूँ जो दूसरे चूक जाते हैं।','वे वे छोटी गलतियाँ देख लेते हैं जो दूसरे चूक जाते हैं।'],
+['कोई मेरी योजना रोके तो मैं विरोध करता/करती हूँ।','कोई उनकी योजना रोके तो वे विरोध करते हैं।'],
+['हालात खराब दिखें तब भी मैं आशावान रहता/रहती हूँ।','हालात खराब दिखें तब भी वे आशावान रहते हैं।'],
+['मैं लोगों और समूहों के प्रति लंबे समय तक वफ़ादार रहता/रहती हूँ।','वे लोगों और समूहों के प्रति लंबे समय तक वफ़ादार रहते हैं।'],
+['मुझे चीज़ों की योजना कदम-दर-कदम बनाना पसंद है।','उन्हें चीज़ों की योजना कदम-दर-कदम बनाना पसंद है।'],
+['मुझे आसान काम से ज़्यादा कठिन चुनौती में मज़ा आता है।','उन्हें आसान काम से ज़्यादा कठिन चुनौती में मज़ा आता है।'],
+['नई जगह पर मैं जल्दी दोस्त बना लेता/लेती हूँ।','नई जगह पर वे जल्दी दोस्त बना लेते हैं।'],
+['जब गुस्सा बढ़ता है तो मैं शांति बनाए रखने की कोशिश करता/करती हूँ।','जब गुस्सा बढ़ता है तो वे शांति बनाए रखने की कोशिश करते हैं।'],
+['चीज़ें बिल्कुल सही करने के लिए मैं बहुत सवाल पूछता/पूछती हूँ।','चीज़ें बिल्कुल सही करने के लिए वे बहुत सवाल पूछते हैं।'],
+['मैं दूसरों को नेतृत्व करने देना पसंद करता/करती हूँ।','वे दूसरों को नेतृत्व करने देना पसंद करते हैं।'],
+['मैं अकेले चुपचाप काम करना पसंद करता/करती हूँ।','वे अकेले चुपचाप काम करना पसंद करते हैं।'],
+['योजना में अचानक बदलाव मुझे रोमांचित करते हैं।','योजना में अचानक बदलाव उन्हें रोमांचित करते हैं।'],
+['अगर मुख्य बात साफ़ है तो कच्चा काम भी मुझे ठीक लगता है।','अगर मुख्य बात साफ़ है तो कच्चा काम भी उन्हें ठीक लगता है।'],
+['असहमत होने पर भी मैं बहस से बचता/बचती हूँ।','असहमत होने पर भी वे बहस से बचते हैं।'],
+['दूसरों के सामने उत्साह दिखाना मुझे कठिन लगता है।','दूसरों के सामने उत्साह दिखाना उन्हें कठिन लगता है।'],
+['जब चीज़ें धीमी चलती हैं तो मैं बेचैन हो जाता/जाती हूँ।','जब चीज़ें धीमी चलती हैं तो वे बेचैन हो जाते हैं।'],
+['जानकारी अधूरी हो तो अनुमान लगाना मुझे ठीक लगता है।','जानकारी अधूरी हो तो अनुमान लगाना उन्हें ठीक लगता है।']],
+ANS:['मेरे जैसा नहीं','थोड़ा','कुछ हद तक','ज़्यादातर','बिल्कुल मेरे जैसा'],
+ANS3:['उनके जैसा नहीं','थोड़ा','कुछ हद तक','ज़्यादातर','बिल्कुल उनके जैसा'],
+ST:{
+D:{gifts:['जब दूसरे हिचकते हैं, काम आगे बढ़ाते हैं','समय के दबाव में स्पष्ट निर्णय लेते हैं','कठिन समस्याएँ और बड़े लक्ष्य उठाते हैं'],blind:['अधीर या हुक्म चलाने वाले लग सकते हैं','उत्तर तक पहुँचने के लिए सुनना छोड़ सकते हैं','जीत की जल्दी में भावनाओं को कम आँक सकते हैं'],pressure:'ज़्यादा नियंत्रण और रूखापन, और ज़ोर लगाना, और सुनना बंद कर सकते हैं।',needs:'परिणाम, चुनौती, काम करने की आज़ादी और तेज़ निर्णय।',talk:'संक्षेप में, सीधे मुद्दे पर, विकल्प दें और निर्णय मुझे लेने दें।',grow:'निर्णय से पहले रुककर एक सवाल और पूछें। धन्यवाद ज़ोर से कहें।'},
+I:{gifts:['ऊर्जा लाते हैं और लोगों को स्वागत महसूस कराते हैं','विचारों के लिए समर्थन जुटाते हैं','सकारात्मक रहते हैं और माहौल हल्का करते हैं'],blind:['ज़्यादा वादे कर सकते हैं और बारीकियाँ छोड़ सकते हैं','सुनने से ज़्यादा बोल सकते हैं','उत्साह घटने पर रुचि खो सकते हैं'],pressure:'आवाज़ तेज़ या बिखरी हुई, बढ़ा-चढ़ाकर बोलना, और बुरी खबर से बचना।',needs:'सराहना, लोग, मज़ा और विचार साझा करने की जगह।',talk:'दोस्ताना रहें, मुझे बोलने दें, बड़ी तस्वीर दिखाएँ, फिर बारीकियाँ लिखकर दें।',grow:'जो वादा किया उसे लिखें और पूरा होने पर निशान लगाएँ। दूसरों को बात पूरी करने दें।'},
+S:{gifts:['शांति, भरोसा और स्थिर टीम बनाते हैं','अच्छे श्रोता हैं और दूसरों का साथ देते हैं','बार-बार भरोसे से काम पूरा करते हैं'],blind:['मन में ना होने पर भी हाँ कह सकते हैं','ज़रूरी बदलाव का भी विरोध कर सकते हैं','शांति बनाए रखने के लिए अपनी ज़रूरतें छिपा सकते हैं'],pressure:'चुप हो जाना, झुक जाना, और बिना कहे चोट रखना।',needs:'सुरक्षा, प्रशंसा, ढलने का समय और दोस्ताना माहौल।',talk:'स्नेह और धैर्य रखें, बदलाव पहले बताएँ, और मेरी राय पूछें, मैं खुद शायद न बताऊँ।',grow:'इस हफ़्ते एक ईमानदार "ना" कहें। निर्णय से पहले अपनी राय रखें।'},
+C:{gifts:['सटीक, अच्छी गुणवत्ता का काम देते हैं','सोच-समझकर काम करते हैं और जोखिम पहचानते हैं','न्याय और स्पष्ट मानक लाते हैं'],blind:['और आँकड़ों के इंतज़ार में निर्णय में देर कर सकते हैं','आलोचनात्मक या दूर लग सकते हैं','पूर्णता में अटक सकते हैं'],pressure:'पीछे हट जाना, ज़्यादा आलोचना, और और-और बारीकियाँ माँगना।',needs:'स्पष्ट अपेक्षाएँ, सोचने का समय, गुणवत्ता और तर्कसंगत कारण।',talk:'सटीक रहें, तथ्य और समय दें, लिखकर दें, और मुझे जल्दी न करवाएँ।',grow:'तय करें कि "पर्याप्त अच्छा" कब पर्याप्त है। पूरा होने से पहले मसौदा साझा करें।'}},
+WITH:{D:'संक्षिप्त और सीधे रहें। सिर्फ़ समस्या नहीं, हल लाएँ। उनके समय का सम्मान करें।',I:'गर्मजोशी और उत्साह रखें। उन्हें बोलने दें। बाद में बारीकियाँ लिखकर पक्की करें।',S:'धीमे चलें और स्नेह रखें। बदलाव पहले बताएँ। धीरे से उनकी राय पूछें।',C:'तथ्य और स्पष्ट योजना लाएँ। सोचने का समय दें। उनके सवालों को व्यक्तिगत न लें।'},
+CTX:{work:['काम और नेतृत्व',{D:['लक्ष्य और समय-सीमा से नेतृत्व करें, पर निर्णय से पहले राय लें।','चुप साथियों से सीधा सवाल पूछें ताकि वे योगदान दे सकें।'],I:['अपनी ऊर्जा से साथ जुटाएँ, फिर बारीकियाँ योजनाकार को सौंपें।','मीटिंग लिखित कामों और ज़िम्मेदारों के साथ खत्म करें।'],S:['आपकी स्थिरता टीम जोड़ती है; समस्या दिखे तो जल्दी बोलें।','बदलाव की पहले से सूचना माँगें ताकि योजना बना सकें।'],C:['आपके गुणवत्ता मानक ताकत हैं; "पूरा" की परिभाषा पहले तय करें।','सिर्फ़ चिंताएँ नहीं, अपना तर्क भी बताएँ।']}],
+student:['विद्यार्थी जीवन',{D:['हर पढ़ाई सत्र के लिए स्पष्ट लक्ष्य रखें और खुद से होड़ करें।','समूह-प्रोजेक्ट में नेतृत्व करें पर हर किसी को असली हिस्सा दें।'],I:['किसी साथी के साथ पढ़ें या विषय ज़ोर से समझाएँ।','सरल चेकलिस्ट रखें ताकि बारीकियाँ न छूटें।'],S:['रोज़ की स्थिर पढ़ाई की दिनचर्या रखें; थोड़ा-थोड़ा और बार-बार।','चुपचाप चिंता करने के बजाय शिक्षकों से जल्दी सवाल पूछें।'],C:['नोट्स और योजना बनाएँ, पर ज़्यादा चमकाने से बचने के लिए समय-सीमा रखें।','पिछले प्रश्नपत्र हल करें ताकि आपकी सटीकता अंकों में बदले।']}],
+teacher:['पढ़ाना',{D:['पाठ में गति रखें, पर समय चाहने वाले विद्यार्थियों के लिए धीमे हों।','विकल्प दें; दृढ़ इच्छा वाले विद्यार्थी ज़िम्मेदारी से जुड़ते हैं।'],I:['आपका उत्साह कक्षा को जोड़ता है; उसे स्पष्ट ढाँचे से सहारा दें।','चुप विद्यार्थियों पर ध्यान दें, जो मज़े में शामिल न हों।'],S:['आपकी शांति सुरक्षा देती है; स्पष्ट सीमाओं के साथ दृढ़ भी रहें।','दिनचर्या में बदलाव के लिए विद्यार्थियों को पहले से तैयार करें।'],C:['स्पष्ट मापदंड मदद करते हैं; सिर्फ़ सटीकता नहीं, मेहनत की भी तारीफ़ करें।','रचनात्मक, कच्चे पहले मसौदे की जगह छोड़ें।']}],
+sport:['खेल और कोचिंग',{D:['आपकी प्रतिस्पर्धा की आग टीम के लक्ष्य में लगाएँ, अंपायर से बहस में नहीं।','कप्तान के रूप में स्पष्ट निर्णय दें और टीम की बात भी सुनें।'],I:['आप टीम का जोश बढ़ाते हैं; खेल के दौरान योजना पर ध्यान रखें।','अच्छे पलों के बाद साथियों का नाम लेकर हौसला बढ़ाएँ।'],S:['आप वह स्थिर खिलाड़ी हैं जिस पर सब भरोसा करते हैं; बड़े पलों में खुद पर भरोसा रखें।','कोच से स्पष्ट भूमिका माँगें; अपना काम पता हो तो आप खिलते हैं।'],C:['आप तकनीक में माहिर हैं; सुधार के लिए वीडियो और आँकड़े अपनाएँ।','मैच में ज़्यादा न सोचें; खेलने से पहले योजना तय करें।']}],
+parent:['परिवार और पालन-पोषण',{D:['स्पष्ट नियम दें, और बच्चों को कुछ निर्णय भी लेने दें।','प्रतिक्रिया से पहले पूरी बात सुनें।'],I:['आपकी गर्मजोशी घर को खुशनुमा बनाती है; दिनचर्या भी स्थिर रखें।','छोटे वादे भी पूरे करें।'],S:['आपका धैर्य एक देन है; ज़रूरत हो तो ना कहें।','अपनी ज़रूरतें भी बताएँ ताकि आप थकें नहीं।'],C:['आपका ढाँचा बच्चों को सुरक्षित महसूस कराता है; गड़बड़ और खेल की जगह भी छोड़ें।','क्या सुधारना है बताने से पहले मेहनत की तारीफ़ करें।']}]},
+BLEND:{D:'सीधे और लक्ष्य-केंद्रित',iD:'साहसी और प्रभावशाली, काम आगे बढ़ाने वाले',Di:'परिणाम-केंद्रित, सामाजिक धार वाले, स्वाभाविक संगठक',I:'जीवंत, मिलनसार और प्रेरक',iS:'स्नेही, उत्साह बढ़ाने वाले और लोग-केंद्रित',Si:'सहयोगी और दोस्ताना, स्वाभाविक हौसला देने वाले',S:'शांत, वफ़ादार और भरोसेमंद',SC:'स्थिर और सावधान, भरोसेमंद संरक्षक',CS:'गहन और धैर्यवान, गुणवत्ता के साथ दयालुता',C:'विश्लेषणात्मक, सटीक और न्यायपूर्ण',CD:'दृढ़ और कठोर मानक वाले, रणनीतिकार',DC:'चुनौती देने वाले और निर्णायक, ऊँचे मानक तय करने वाले'}
+};
+
+let LANG=(()=>{try{return localStorage.getItem('bma-learn-lang')||'en'}catch(e){return 'en'}})();
+const T=(en,h)=>LANG==='hi'?h:en;
+const _EN=JSON.parse(JSON.stringify({L,SHORT,ITEMS,ANS,ANS3,ST,WITH,CTX,BLEND}));
+function applyLang(){const H=DISC_HI,E=_EN,hi=LANG==='hi';
+ for(const k in L)L[k]=hi?H.L[k]:E.L[k];for(const k in SHORT)SHORT[k]=hi?H.SHORT[k]:E.SHORT[k];
+ ITEMS.forEach((it,i)=>{it[1]=hi?H.ITEMS[i][0]:E.ITEMS[i][1];it[2]=hi?H.ITEMS[i][1]:E.ITEMS[i][2]});
+ ANS.splice(0,5,...(hi?H.ANS:E.ANS));ANS3.splice(0,5,...(hi?H.ANS3:E.ANS3));
+ for(const k in ST)Object.assign(ST[k],hi?H.ST[k]:E.ST[k]);for(const k in WITH)WITH[k]=hi?H.WITH[k]:E.WITH[k];
+ for(const k in CTX){if(hi){CTX[k].label=H.CTX[k][0];Object.assign(CTX[k],H.CTX[k][1])}else Object.assign(CTX[k],E.CTX[k])}
+ for(const k in BLEND)BLEND[k]=hi?H.BLEND[k]:E.BLEND[k];document.documentElement.lang=hi?'hi':'en'}
+function langBtn(){const n1=document.getElementById('nl1'),n2=document.getElementById('nl2');if(n1){n1.textContent=T('Learning Paths','लर्निंग पाथ');n2.textContent=T('BMA home','BMA होम')}const el=document.getElementById('lang');if(el)el.innerHTML=`<button class="chip" id="langb">${LANG==='hi'?'English':'हिंदी'}</button>`;
+ const a=document.getElementById('acct');if(a&&window.BMALink){const x=BMALink.status();a.innerHTML=x.on?`<span class="chip">✓ ${esc((x.name||'').split(' ')[0]||T('Signed in','लॉग इन'))}</span>`:`<button class="chip" id="loginb">${T('Log in to save results','परिणाम सहेजने के लिए लॉग इन')}</button>`}}
+applyLang();
 /* ---------- state ---------- */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -217,27 +287,27 @@ function score(ans){
 /* ---------- views ---------- */
 function intro(){
  const list=[...saved.values()].sort((a,b)=>b.at-a.at);
- return `<section class="card hero"><span class="tag">10 minutes · 32 statements</span><h1>Discover your DISC style</h1>
- <p>DISC describes four everyday ways people act and communicate. Everyone uses all four. This profile shows which ones come most naturally to you, and how to work well with people who are different.</p>
+ return `<section class="card hero"><span class="tag">${T('10 minutes · 32 statements','10 मिनट · 32 कथन')}</span><h1>${T('Discover your DISC style','अपनी DISC शैली जानें')}</h1>
+ <p>${T('DISC describes four everyday ways people act and communicate. Everyone uses all four. This profile shows which ones come most naturally to you, and how to work well with people who are different.','DISC बताता है कि लोग रोज़मर्रा में चार तरह से काम और बातचीत करते हैं। हर कोई चारों का उपयोग करता है। यह प्रोफ़ाइल दिखाती है कि कौन-सी शैलियाँ आपके लिए सबसे स्वाभाविक हैं, और अलग लोगों के साथ कैसे अच्छा काम करें।')}</p>
  <div class="letters">${['D','I','S','C'].map(k=>`<div style="background:${TINT[k]}"><b style="color:${COL[k]}">${k}</b><small>${L[k]}</small><div class="small muted">${SHORT[k]}</div></div>`).join('')}</div></section>
- <section class="card"><h2 style="font-size:22px">Before you start</h2>
- <p class="muted small">Who is this profile about?</p>
- <div class="grid2"><label class="opt"><input type="radio" name="who" value="me" ${S.who==='me'?'checked':''}> About me</label><label class="opt"><input type="radio" name="who" value="other" ${S.who==='other'?'checked':''}> About someone I know</label></div>
- <div id="nameRow" style="${S.who==='other'?'':'display:none'}"><p class="muted small">Their first name</p><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" placeholder="e.g. Riya"></div>
- <p class="muted small">Which part of life should the tips focus on?</p>
+ <section class="card"><h2 style="font-size:22px">${T('Before you start','शुरू करने से पहले')}</h2>
+ <p class="muted small">${T('Who is this profile about?','यह प्रोफ़ाइल किसके बारे में है?')}</p>
+ <div class="grid2"><label class="opt"><input type="radio" name="who" value="me" ${S.who==='me'?'checked':''}> ${T('About me','मेरे बारे में')}</label><label class="opt"><input type="radio" name="who" value="other" ${S.who==='other'?'checked':''}> ${T('About someone I know','किसी जानने वाले के बारे में')}</label></div>
+ <div id="nameRow" style="${S.who==='other'?'':'display:none'}"><p class="muted small">${T('Their first name','उनका पहला नाम')}</p><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" placeholder="e.g. Riya"></div>
+ <p class="muted small">${T('Which part of life should the tips focus on?','सुझाव जीवन के किस हिस्से पर हों?')}</p>
  <select id="ctx" style="min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;background:var(--page);width:100%">${Object.entries(CTX).map(([k,v])=>`<option value="${k}" ${S.ctx===k?'selected':''}>${v.label}</option>`).join('')}</select>
- <p class="note">Answer how you usually are, not how you wish to be. There are no right or wrong answers. This profile is for self-understanding and growth only, never for hiring, selection or diagnosis.</p>
- <div class="nav"><span></span><button class="btn" id="go">Start</button></div></section>
- ${list.length?`<section class="card saved"><h2 style="font-size:20px">Saved profiles</h2><ul>${list.map(s=>`<li><span><b style="color:${COL[s.result.primary]}">${esc(s.result.style)}</b> · ${s.who==='other'?esc(s.name||'Someone'):'Me'} · <span class="muted small">${new Date(s.at).toLocaleDateString()}</span></span><span><button data-open="${esc(s.id)}">Open</button> <button data-del="${esc(s.id)}" aria-label="Delete">✕</button></span></li>`).join('')}</ul></section>`:''}`;
+ <p class="note">${T('Answer how you usually are, not how you wish to be. There are no right or wrong answers. This profile is for self-understanding and growth only, never for hiring, selection or diagnosis.','जैसे आप आमतौर पर हैं वैसे उत्तर दें, जैसा बनना चाहते हैं वैसे नहीं। कोई उत्तर सही या गलत नहीं है। यह प्रोफ़ाइल केवल आत्म-समझ और विकास के लिए है, भर्ती, चयन या निदान के लिए कभी नहीं।')}</p>
+ <div class="nav"><span></span><button class="btn" id="go">${T('Start','शुरू करें')}</button></div></section>
+ ${list.length?`<section class="card saved"><h2 style="font-size:20px">${T('Saved profiles','सहेजी गई प्रोफ़ाइलें')}</h2><ul>${list.map(s=>`<li><span><b style="color:${COL[s.result.primary]}">${esc(s.result.style)}</b> · ${s.who==='other'?esc(s.name||T('Someone','कोई')):T('Me','मैं')} · <span class="muted small">${new Date(s.at).toLocaleDateString()}</span></span><span><button data-open="${esc(s.id)}">${T('Open','खोलें')}</button> <button data-del="${esc(s.id)}" aria-label="Delete">✕</button></span></li>`).join('')}</ul></section>`:''}`;
 }
 function questions(){
  const a=S.page*PER,b=a+PER,other=S.who==='other',ansL=other?ANS3:ANS;
  const done=S.ans.filter(v=>v).length;
- return `<section class="card"><div class="muted small">Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered</div><div class="prog"><i style="width:${done/ITEMS.length*100}%"></i></div>
- <p class="muted small" style="margin-top:12px">${other?`How well does each statement describe ${esc(S.name||'this person')}?`:'How well does each statement describe you?'}</p>
+ return `<section class="card"><div class="muted small" id="cnt">${T(`Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered`,`पृष्ठ ${S.page+1} / ${NP} · ${done} / ${ITEMS.length} उत्तर दिए`)}</div><div class="prog"><i style="width:${done/ITEMS.length*100}%"></i></div>
+ <p class="muted small" style="margin-top:12px">${other?T(`How well does each statement describe ${esc(S.name||'this person')}?`,`हर कथन ${esc(S.name||'इस व्यक्ति')} का कितना सही वर्णन करता है?`):T('How well does each statement describe you?','हर कथन आपका कितना सही वर्णन करता है?')}</p>
  ${ITEMS.slice(a,b).map((it,k)=>{const j=a+k;return `<div class="q"><p>${j+1}. ${esc(other?it[2]:it[1])}</p><div class="scale" role="group" aria-label="Statement ${j+1}">${ansL.map((t,v)=>`<button data-q="${j}" data-v="${v+1}" aria-pressed="${S.ans[j]===v+1}">${t}</button>`).join('')}</div></div>`}).join('')}
  <div class="err" role="alert">${esc(S.err)}</div>
- <div class="nav"><button id="back">Back</button><button class="btn" id="next">${S.page===NP-1?'See my profile':'Next'}</button></div></section>`;
+ <div class="nav"><button id="back">${T('Back','पीछे')}</button><button class="btn" id="next">${S.page===NP-1?T('See my profile','मेरी प्रोफ़ाइल देखें'):T('Next','आगे')}</button></div></section>`;
 }
 function map(R){
  const W=280,c=140,rad=118,px=c+Math.cos(R.ang*Math.PI/180)*R.r*rad,py=c-Math.sin(R.ang*Math.PI/180)*R.r*rad;
@@ -255,24 +325,24 @@ function report(rec){
  const sec=R.style.length>1?R.style[1].toUpperCase():null,ctx=CTX[rec.ctx||'work'];
  const you=other?nm:'You',your=other?`${nm}’s`:'Your';
  const order=['D','I','S','C'].sort((a,b)=>R.pct[b]-R.pct[a]);
- return `<section class="card"><div class="res-head"><div>${map(R)}<p class="small muted" style="text-align:center;margin:4px 0 0">Dot further from the centre = a stronger style</p></div>
- <div><span class="tag">${other?`${nm}’s profile`:'Your profile'} · ${new Date(rec.at).toLocaleDateString()}</span>
+ return `<section class="card"><div class="res-head"><div>${map(R)}<p class="small muted" style="text-align:center;margin:4px 0 0">${T('Dot further from the centre = a stronger style','बीच से दूर बिंदु = प्रबल शैली')}</p></div>
+ <div><span class="tag">${other?T(`${nm}’s profile`,`${nm} की प्रोफ़ाइल`):T('Your profile','आपकी प्रोफ़ाइल')} · ${new Date(rec.at).toLocaleDateString()}</span>
  <h1 class="big" style="color:${COL[P]}">${esc(R.style)}</h1>
  <p style="font-size:19px;margin:6px 0">${esc(BLEND[R.style])}.</p>
- <p class="muted">${R.strength==='balanced'?`${you} use all four styles fairly evenly, and can flex easily. Read the tips for each style.`:R.strength==='moderate'?`A clear ${P} style${sec?` with a ${sec} side`:''}, with room to flex.`:`A strong ${P} style${sec?` with a ${sec} side`:''}. Others will notice it quickly.`}</p>
+ <p class="muted">${R.strength==='balanced'?T(`${you} use all four styles fairly evenly, and can flex easily. Read the tips for each style.`,`${other?nm:'आप'} चारों शैलियों का लगभग बराबर उपयोग करते हैं और आसानी से ढल सकते हैं। हर शैली के सुझाव पढ़ें।`):R.strength==='moderate'?T(`A clear ${P} style${sec?` with a ${sec} side`:''}, with room to flex.`,`स्पष्ट ${P} शैली${sec?`, ${sec} पक्ष के साथ`:''}, ढलने की गुंजाइश के साथ।`):T(`A strong ${P} style${sec?` with a ${sec} side`:''}. Others will notice it quickly.`,`प्रबल ${P} शैली${sec?`, ${sec} पक्ष के साथ`:''}। दूसरे इसे जल्दी पहचान लेंगे।`)}</p>
  <div class="bars">${order.map(k=>`<div class="bar"><span style="color:${COL[k]}">${k} · ${L[k]}</span><span class="t"><i style="width:${R.pct[k]}%;background:${COL[k]}"></i></span><span>${R.pct[k]}</span></div>`).join('')}</div></div></div>
- ${R.flat?'<p class="note">Every answer was the same, so this result may not be accurate. Try again, taking a little more time on each statement.</p>':''}</section>
- <section class="card"><div class="cols"><div class="box" style="background:${TINT[P]}"><h3>Strengths</h3><ul class="l">${st.gifts.map(g=>`<li>${g}</li>`).join('')}</ul></div>
- <div class="box" style="background:var(--bg)"><h3>Blind spots</h3><ul class="l">${st.blind.map(g=>`<li>${g}</li>`).join('')}</ul></div></div>
- <div class="cols" style="margin-top:14px"><div><h3>Under pressure</h3><p>${st.pressure}</p><h3>What ${other?'they need':'you need'}</h3><p>${st.needs}</p></div>
- <div><h3>How to communicate with ${other?nm:'me'}</h3><p>“${st.talk}”</p><h3>Growth step</h3><p>${st.grow}</p></div></div></section>
- <section class="card"><h2 style="font-size:22px">Tips for ${esc(ctx.label.toLowerCase())}</h2><ul class="l">${ctx[P].map(t=>`<li>${t}</li>`).join('')}${sec&&sec!==P?ctx[sec].slice(0,1).map(t=>`<li>${t} <span class="muted small">(${sec} side)</span></li>`).join(''):''}</ul></section>
- <section class="card"><h2 style="font-size:22px">${other?`How ${nm} can work with each style`:'Working with each style'}</h2><div class="with">${['D','I','S','C'].map(k=>`<div style="background:${TINT[k]}"><b style="color:${COL[k]}">${k}</b><div>${WITH[k]}</div></div>`).join('')}</div>
- <p class="note" style="margin-top:14px">This is a self-reflection tool for growth, not a test of ability, a diagnosis or a hiring tool. It shows tendencies today; people can and do flex. BMA DISC Profile, pilot version 1.</p></section>
- <div class="actions"><button class="btn" id="copy">Copy report</button><button id="print">Print / save as PDF</button><button id="home">Back to start</button></div>`;
+ ${R.flat?`<p class="note">${T('Every answer was the same, so this result may not be accurate. Try again, taking a little more time on each statement.','हर उत्तर एक जैसा था, इसलिए यह परिणाम सटीक न हो। हर कथन पर थोड़ा और समय लेकर फिर कोशिश करें।')}</p>`:''}</section>
+ <section class="card"><div class="cols"><div class="box" style="background:${TINT[P]}"><h3>${T('Strengths','ताकतें')}</h3><ul class="l">${st.gifts.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+ <div class="box" style="background:var(--bg)"><h3>${T('Blind spots','अनदेखे पहलू')}</h3><ul class="l">${st.blind.map(g=>`<li>${g}</li>`).join('')}</ul></div></div>
+ <div class="cols" style="margin-top:14px"><div><h3>${T('Under pressure','दबाव में')}</h3><p>${st.pressure}</p><h3>${other?T('What they need','उन्हें क्या चाहिए'):T('What you need','आपको क्या चाहिए')}</h3><p>${st.needs}</p></div>
+ <div><h3>${other?T(`How to communicate with ${nm}`,`${nm} से कैसे बात करें`):T('How to communicate with me','मुझसे कैसे बात करें')}</h3><p>“${st.talk}”</p><h3>${T('Growth step','विकास का कदम')}</h3><p>${st.grow}</p></div></div></section>
+ <section class="card"><h2 style="font-size:22px">${T('Tips for','सुझाव:')} ${esc(ctx.label.toLowerCase())}</h2><ul class="l">${ctx[P].map(t=>`<li>${t}</li>`).join('')}${sec&&sec!==P?ctx[sec].slice(0,1).map(t=>`<li>${t} <span class="muted small">(${sec} side)</span></li>`).join(''):''}</ul></section>
+ <section class="card"><h2 style="font-size:22px">${other?T(`How ${nm} can work with each style`,`${nm} हर शैली के साथ कैसे काम करें`):T('Working with each style','हर शैली के साथ काम')}</h2><div class="with">${['D','I','S','C'].map(k=>`<div style="background:${TINT[k]}"><b style="color:${COL[k]}">${k}</b><div>${WITH[k]}</div></div>`).join('')}</div>
+ <p class="note" style="margin-top:14px">${T('This is a self-reflection tool for growth, not a test of ability, a diagnosis or a hiring tool. It shows tendencies today; people can and do flex. BMA DISC Profile, pilot version 1.','यह विकास के लिए आत्म-चिंतन का साधन है, क्षमता की परीक्षा, निदान या भर्ती का साधन नहीं। यह आज की प्रवृत्तियाँ दिखाता है; लोग ढल सकते हैं और ढलते हैं। BMA DISC प्रोफ़ाइल, पायलट संस्करण 1।')}</p></section>
+ <div class="actions"><button class="btn" id="copy">${T('Copy report','रिपोर्ट कॉपी करें')}</button><button id="print">${T('Print / save as PDF','प्रिंट / PDF सहेजें')}</button><button id="home">${T('Back to start','शुरुआत पर लौटें')}</button></div>`;
 }
 function render(){
- $('#store').textContent=mode==='db'?'Saved to your account':mode==='local'?'Saved on this device':'';
+ $('#store').textContent=mode==='db'?T('Saved to your account','आपके खाते में सहेजा'):mode==='local'?T('Saved on this device','इस डिवाइस पर सहेजा'):'';langBtn();
  const app=$('#app');
  if(S.step==='intro')app.innerHTML=intro();
  else if(S.step==='q')app.innerHTML=questions();
@@ -298,17 +368,19 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='nm')S.name=e.target.value});
 document.addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t)return;
- if(t.id==='go'){S={...S,step:'q',page:0,ans:ITEMS.map(()=>0),err:''};render();scrollTo(0,0)}
+ if(t.id==='langb'){LANG=LANG==='hi'?'en':'hi';try{localStorage.setItem('bma-learn-lang',LANG)}catch(e){}applyLang();render();return}
+ if(t.id==='loginb'){BMALink.login();return}
+ if(t.id==='go'){S={...S,step:'q',page:0,ans:ITEMS.map(()=>0),err:'',t0:Date.now()};render();scrollTo(0,0);if(window.BMALink)BMALink.log('disc','start',{stage:S.ctx})}
  else if(t.dataset.q){const j=+t.dataset.q;S.ans[j]=+t.dataset.v;S.err='';
    t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));
    const done=S.ans.filter(v=>v).length;document.querySelector('.prog i').style.width=done/ITEMS.length*100+'%';
-   document.querySelector('.muted.small').textContent=`Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered`;}
+   document.getElementById('cnt').textContent=T(`Page ${S.page+1} of ${NP} · ${done} of ${ITEMS.length} answered`,`पृष्ठ ${S.page+1} / ${NP} · ${done} / ${ITEMS.length} उत्तर दिए`);}
  else if(t.id==='back'){if(S.page===0)S.step='intro';else S.page--;S.err='';render();scrollTo(0,0)}
  else if(t.id==='next'){const a=S.page*PER,miss=S.ans.slice(a,a+PER).findIndex(v=>!v);
-   if(miss>=0){S.err=`Please answer statement ${a+miss+1}.`;render();return}
+   if(miss>=0){S.err=T(`Please answer statement ${a+miss+1}.`,`कृपया कथन ${a+miss+1} का उत्तर दें।`);render();return}
    if(S.page<NP-1){S.page++;S.err='';render();scrollTo(0,0);return}
    const at=Date.now(),id='disc-'+at;const rec={id,at,who:S.who,name:S.who==='other'?S.name.trim():'',ctx:S.ctx,answers:S.ans.slice(),result:score(S.ans)};
-   S.result=rec;S.step='res';render();scrollTo(0,0);save(id,rec)}
+   S.result=rec;S.step='res';render();scrollTo(0,0);save(id,rec);if(window.BMALink)BMALink.log('disc','done',{index:Math.round(rec.result.r*100),band:rec.result.style,dims:rec.result.pct,stage:rec.ctx,attempt:saved.size,mins:S.t0?((Date.now()-S.t0)/60000).toFixed(1):'',flag:'0',quality:rec.result.flat?'straight-lining':'',ans:rec.answers,summary:(rec.who==='other'?'Rater: '+rec.name+'. ':'')+reportText(rec).slice(0,440)})}
  else if(t.dataset.open){const r=saved.get(t.dataset.open);if(r){S.result=r;S.step='res';render();scrollTo(0,0)}}
  else if(t.dataset.del){removeSaved(t.dataset.del)}
  else if(t.id==='home'){S.step='intro';render();scrollTo(0,0)}
