@@ -348,19 +348,19 @@ const TRACKS=[
 
 /* YouTube tracks: paste a video ID (the part after v= in the link) to play that video instead of the generated sound.
    Singing Bowls stays generated, as Ankit asked. Videos play in YouTube's own visible player (YouTube's terms). */
-const YT={tanpura:'GUPHaaVG_zo',rain:'q76bMs-NwRk',ocean:'PoAeFpUB1hA',evening:'QNmoY_K5MxI',piano:'E7EOjkGVmyo',om:'ijfLsKg8jFY'};
+const YTV={tanpura:'GUPHaaVG_zo',rain:'q76bMs-NwRk',ocean:'PoAeFpUB1hA',evening:'QNmoY_K5MxI',piano:'E7EOjkGVmyo',om:'ijfLsKg8jFY'};
 // who made each YouTube track (shown as credit; checked 16 Dec 2026: all allow embedding)
 const YT_BY={tanpura:'Rajshri Soul',rain:'The Relaxed Guy',ocean:'Peaceful Sleeping Sounds',evening:'Raga Focus',piano:'Jacob’s Piano',om:'Nova Spiritual India'};
 /* BMA's own YouTube channel. When BMA uploads its own music, put the channel handle (e.g. '@brainmindacademy')
    and the ID of a "Healing Music" playlist (the part after list= in the playlist link). The music room then
-   plays that playlist and links people to subscribe. A track can also point at a BMA video in YT above. */
+   plays that playlist and links people to subscribe. A track can also point at a BMA video in YTV above. */
 const BMA_YT={handle:'',playlist:''};
 const YTS={player:null,ready:null,id:null,fade:null};
 function ytApi(){if(YTS.ready)return YTS.ready;YTS.ready=new Promise(ok=>{if(window.YT&&window.YT.Player)return ok();window.onYouTubeIframeAPIReady=()=>ok();const sc=document.createElement('script');sc.src='https:'+'//www.youtube.com/iframe_api';document.head.append(sc)});return YTS.ready}
 function ytBox(show){let b=document.getElementById('ytmini');if(!b){b=document.createElement('div');b.id='ytmini';b.innerHTML='<div class="ytbar"><span id="ytname"></span><button type="button" data-act="mstop" aria-label="Stop">✕</button></div><div id="ytplayer"></div>';document.body.append(b)}b.style.display=show?'block':'none';return b}
-async function ytPlay(id,mins){const vid=YT[id];YTS.id=id;ytBox(true);document.getElementById('ytname').textContent=TH(TRACKS.find(t=>t.id===id)).name;await ytApi();
+async function ytPlay(id,mins){const vid=YTV[id];YTS.id=id;ytBox(true);document.getElementById('ytname').textContent=TH(TRACKS.find(t=>t.id===id)).name;await ytApi();
  const startVol=Math.round(MUSIC.vol*100);
- if(!YTS.player){YTS.player=new YT.Player('ytplayer',{width:'240',height:'135',videoId:vid,playerVars:{autoplay:1,loop:1,playlist:vid,rel:0,playsinline:1,modestbranding:1},
+ if(!YTS.player){YTS.player=new window.YT.Player('ytplayer',{width:'240',height:'135',videoId:vid,playerVars:{autoplay:1,loop:1,playlist:vid,rel:0,playsinline:1,modestbranding:1},
    events:{onReady:e=>{e.target.setVolume(startVol);e.target.playVideo()},onError:()=>{ytFail(id,mins)}}})}
  else{YTS.player.loadVideoById(vid);YTS.player.setVolume(startVol)}
  YTS.id=id}
@@ -414,7 +414,7 @@ function stopMusic(fade=1.5){if(YTS.id){ytStop(fade>5?fade:0);if(!MUSIC.ctx||MUS
  const old=MUSIC.master;setTimeout(()=>{try{old.disconnect()}catch(e){}},fade*1000+150);
  const g=c.createGain();g.gain.value=0;g.connect(c.destination);MUSIC.master=g;const len=MUSIC.rev.buffer;MUSIC.rev=c.createConvolver();MUSIC.rev.buffer=len;const rg=c.createGain();rg.gain.value=.55;MUSIC.rev.connect(rg);rg.connect(g);
  MUSIC.playing=null;MUSIC.endAt=0;clearInterval(MUSIC.tick);updatePlayer()}
-function playTrack(id,mins,forceGen){if(YT[id]&&!forceGen){if(MUSIC.playing)stopMusic(.4);ytPlay(id,mins);MUSIC.playing=id;MUSIC.endAt=mins?Date.now()+mins*60000:0;clearInterval(MUSIC.tick);MUSIC.tick=setInterval(()=>{if(MUSIC.endAt&&Date.now()>=MUSIC.endAt-30000&&MUSIC.playing){const i=MUSIC.playing;stopMusic(30);try{logListen(i,mins)}catch(e){}}updatePlayer()},1000);updatePlayer();return}
+function playTrack(id,mins,forceGen){if(YTV[id]&&!forceGen){if(MUSIC.playing)stopMusic(.4);ytPlay(id,mins);MUSIC.playing=id;MUSIC.endAt=mins?Date.now()+mins*60000:0;clearInterval(MUSIC.tick);MUSIC.tick=setInterval(()=>{if(MUSIC.endAt&&Date.now()>=MUSIC.endAt-30000&&MUSIC.playing){const i=MUSIC.playing;stopMusic(30);try{logListen(i,mins)}catch(e){}}updatePlayer()},1000);updatePlayer();return}
  if(YTS.id)ytStop();mctx();if(MUSIC.ctx.state==='suspended')MUSIC.ctx.resume();if(MUSIC.playing)stopMusic(.4);
  setTimeout(()=>{BUILD[id]();MUSIC.playing=id;const t=MUSIC.ctx.currentTime;MUSIC.master.gain.setValueAtTime(0,t);MUSIC.master.gain.linearRampToValueAtTime(MUSIC.vol,t+3);
   MUSIC.endAt=mins?Date.now()+mins*60000:0;clearInterval(MUSIC.tick);MUSIC.tick=setInterval(()=>{if(MUSIC.endAt&&Date.now()>=MUSIC.endAt-30000&&MUSIC.playing){stopMusic(30);try{logListen(id,mins)}catch(e){}}updatePlayer()},1000);updatePlayer()},MUSIC.playing?450:0)}
@@ -442,7 +442,7 @@ function channelSection(){
   <div class="row"><button class="btn" data-act="playlist">▶ ${L('Play the BMA playlist','BMA प्लेलिस्ट चलाएँ')}</button><a class="ghost" href="https://www.youtube.com/playlist?list=${BMA_YT.playlist}" target="_blank" rel="noopener">${L('Open on YouTube','YouTube पर खोलें')}</a>${BMA_YT.handle?`<a class="ghost" href="https://www.youtube.com/${BMA_YT.handle}?sub_confirmation=1" target="_blank" rel="noopener">${L('Subscribe','सब्सक्राइब करें')}</a>`:''}</div></section>`;
  return `<section class="card bmach"><p class="eyebrow">${L('Coming soon','जल्द आ रहा है')}</p><h2>${L('Music made by BMA','BMA का अपना संगीत')}</h2><p class="muted">${L('BMA is recording its own calm music and guided practices for YouTube. They will play right here.','BMA YouTube के लिए अपना शांत संगीत और निर्देशित अभ्यास रिकॉर्ड कर रहा है। वे यहीं चलेंगे।')}</p></section>`}
 async function ytPlaylist(){ytBox(true);document.getElementById('ytname').textContent=L('BMA playlist','BMA प्लेलिस्ट');if(MUSIC.playing)stopMusic(.4);await ytApi();YTS.id='bma';
- if(!YTS.player){YTS.player=new YT.Player('ytplayer',{width:'240',height:'135',playerVars:{listType:'playlist',list:BMA_YT.playlist,autoplay:1,rel:0,playsinline:1},events:{onReady:e=>{e.target.setVolume(Math.round(MUSIC.vol*100));e.target.playVideo()}}})}
+ if(!YTS.player){YTS.player=new window.YT.Player('ytplayer',{width:'240',height:'135',playerVars:{listType:'playlist',list:BMA_YT.playlist,autoplay:1,rel:0,playsinline:1},events:{onReady:e=>{e.target.setVolume(Math.round(MUSIC.vol*100));e.target.playVideo()}}})}
  else{YTS.player.loadPlaylist({listType:'playlist',list:BMA_YT.playlist});YTS.player.setVolume(Math.round(MUSIC.vol*100))}}
 function musicView(sel){const s=DB.music||{sessions:[]};const mins=s.sessions.reduce((a,x)=>a+(x.mins||0),0);
  return `<a class="back" href="#/">← ${L('Learning Paths','लर्निंग पाथ')}</a>
@@ -452,8 +452,8 @@ function musicView(sel){const s=DB.music||{sessions:[]};const mins=s.sessions.re
  <div class="ctrls"><label>${L('Timer','टाइमर')} <select id="mtimer">${[0,10,20,30,45,60].map(m=>`<option value="${m}" ${m===20?'selected':''}>${m?m+' '+L('min','मिनट'):L('No timer','टाइमर नहीं')}</option>`).join('')}</select></label>
  <label>${L('Volume','आवाज़')} <input type="range" id="mvol" min="0" max="1" step="0.05" value="${MUSIC.vol}"></label>
  <button class="ghost" data-act="mstop">${L('Stop','रोकें')}</button></div></div></section>
- <div class="tracks">${TRACKS.map(t0=>{const t=TH(t0);return `<button class="track${sel===t0.id?' sel':''}" data-track="${t0.id}" aria-pressed="${MUSIC.playing===t0.id}" style="--tc:${t0.col}"><span class="tdot"></span><b>${t.name}</b><span class="tuse">${t.use}</span><span class="muted small">${t.desc}</span>${YT[t0.id]?`<span class="ytt">▶ YouTube · ${esc(YT_BY[t0.id]||'')}</span>`:`<span class="ytt" style="color:var(--lake)">BMA original</span>`}</button>`}).join('')}</div>
- <p class="small muted" style="margin:-4px 0 16px">${L('YouTube tracks play in YouTube’s own player with credit to their creators. Open any track on YouTube:','YouTube ट्रैक उनके रचनाकारों के श्रेय के साथ YouTube के अपने प्लेयर में चलते हैं। कोई भी ट्रैक YouTube पर खोलें:')} ${TRACKS.filter(t=>YT[t.id]).map(t=>`<a href="https://www.youtube.com/watch?v=${YT[t.id]}" target="_blank" rel="noopener">${esc(TH(t).name)}</a>`).join(' · ')}</p>
+ <div class="tracks">${TRACKS.map(t0=>{const t=TH(t0);return `<button class="track${sel===t0.id?' sel':''}" data-track="${t0.id}" aria-pressed="${MUSIC.playing===t0.id}" style="--tc:${t0.col}"><span class="tdot"></span><b>${t.name}</b><span class="tuse">${t.use}</span><span class="muted small">${t.desc}</span>${YTV[t0.id]?`<span class="ytt">▶ YouTube · ${esc(YT_BY[t0.id]||'')}</span>`:`<span class="ytt" style="color:var(--lake)">BMA original</span>`}</button>`}).join('')}</div>
+ <p class="small muted" style="margin:-4px 0 16px">${L('YouTube tracks play in YouTube’s own player with credit to their creators. Open any track on YouTube:','YouTube ट्रैक उनके रचनाकारों के श्रेय के साथ YouTube के अपने प्लेयर में चलते हैं। कोई भी ट्रैक YouTube पर खोलें:')} ${TRACKS.filter(t=>YTV[t.id]).map(t=>`<a href="https://www.youtube.com/watch?v=${YTV[t.id]}" target="_blank" rel="noopener">${esc(TH(t).name)}</a>`).join(' · ')}</p>
  ${channelSection()}
  <section class="card breath"><div><p class="eyebrow">${L('Breathing guide','श्वास गाइड')}</p><h2>${L('Breathe with the circle','घेरे के साथ साँस लें')}</h2><p class="muted">${L('Follow the circle for two to five minutes. Breathe through your nose if you can, and never strain.','दो से पाँच मिनट घेरे का पालन करें। हो सके तो नाक से साँस लें, और कभी ज़ोर न लगाएँ।')}</p>
  <div class="row">${Object.keys(BREATH).map(k=>`<button class="ghost" data-breath="${k}">${BN(k)}</button>`).join('')}<button class="ghost" data-breath="">${L('Stop','रोकें')}</button></div></div>
