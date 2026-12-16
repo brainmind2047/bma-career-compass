@@ -363,7 +363,8 @@ async function ytPlay(id,mins){const vid=YTV[id];YTS.id=id;ytBox(true);document.
  if(!YTS.player){YTS.player=new window.YT.Player('ytplayer',{width:'240',height:'135',videoId:vid,playerVars:{autoplay:1,loop:1,playlist:vid,rel:0,playsinline:1,modestbranding:1},
    events:{onReady:e=>{e.target.setVolume(startVol);e.target.playVideo()},onError:()=>{ytFail(id,mins)}}})}
  else{YTS.player.loadVideoById(vid);YTS.player.setVolume(startVol)}
- YTS.id=id}
+ YTS.id=id;ytNudge(id)}
+function ytNudge(id){setTimeout(()=>{const p=YTS.player;if(YTS.id!==id||!p||!p.getPlayerState)return;const st=p.getPlayerState();if(st===-1||st===5){const b=document.querySelector('#ytmini .ytbar span');if(b)b.textContent=L('Tap ▶ below to start','शुरू करने के लिए नीचे ▶ दबाएँ')}},4000)}
 function ytFail(id,mins){ytStop();const el=document.getElementById('nowplaying');if(el)el.insertAdjacentHTML('beforeend','<p class="small">'+L('This YouTube video can’t play here, so BMA’s own sound is playing instead.','यह YouTube वीडियो यहाँ नहीं चल सकता, इसलिए BMA की अपनी ध्वनि चल रही है।')+'</p>');playTrack(id,mins,true)}
 function ytStop(fadeSec){clearInterval(YTS.fade);const p=YTS.player;if(!YTS.id)return;if(!p){ytBox(false);YTS.id=null;return}
  if(fadeSec){let v=p.getVolume?p.getVolume():50;const step=Math.max(1,v/(fadeSec*2));YTS.fade=setInterval(()=>{v-=step;if(v<=0){clearInterval(YTS.fade);try{p.pauseVideo()}catch(e){}ytBox(false);YTS.id=null}else try{p.setVolume(v)}catch(e){}},500)}
