@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMA Calm Mind Check (pilot)</title>
+<meta name="description" content="BMA Calm Mind Check, pilot version: a counselling self-check for worry and anxiety. Not a medical test.">
+<meta name="theme-color" content="#1F3B45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Figtree:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F3B45;--lake:#2E7D7A;--mist:#F3F7F5;--dawn:#F2C4A0;--page:#FFFFFF;--soft:#5A6E75;--rule:#DCE6E2;
+ --g:#3E8E5A;--y:#C9A227;--o:#D9822B;--r:#C3402F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink);font:17px/1.6 Figtree,'Noto Sans Devanagari',system-ui,sans-serif}
+h1,h2,h3{font-family:Literata,'Noto Serif Devanagari',Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,40px)}h2{font-size:23px}h3{font-size:19px}
+a{color:var(--lake)}
+header.top{background:var(--ink);color:#fff}
+header.top .in{max-width:860px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+header.top nav{display:flex;gap:16px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.langb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.pilot{background:var(--dawn);color:var(--ink);text-align:center;font-size:14px;font-weight:600;padding:7px 12px}
+main{max-width:860px;margin:0 auto;padding:22px max(4vw,16px) 70px}
+.card{background:var(--page);border:1px solid var(--rule);border-radius:18px;padding:22px;margin-bottom:16px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lake);margin:0 0 6px}
+.lead{font-size:19px;color:var(--soft)}
+.muted{color:var(--soft)}.small{font-size:14px}
+.btn{display:inline-block;background:var(--lake);color:#fff;border:0;border-radius:99px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ghost{display:inline-block;background:transparent;color:var(--lake);border:1.5px solid var(--lake);border-radius:99px;padding:9px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.note{border-left:4px solid var(--dawn);background:#FFF8F1;padding:12px 16px;border-radius:8px;margin:12px 0}
+.note.blue{border-color:var(--lake);background:#EEF6F5}
+.safety{border:2px solid var(--r);background:#FCEDEA;border-radius:16px;padding:18px;margin-bottom:16px}
+.safety h2{color:var(--r)}
+.tel{font-weight:700;font-size:20px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.check input{margin-top:6px;width:20px;height:20px;flex:none}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+select,input[type=text],textarea{font:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:10px;width:100%;max-width:420px;background:#fff;color:var(--ink)}
+textarea{max-width:100%;min-height:80px}
+.prog{height:8px;background:var(--rule);border-radius:99px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--lake)}
+.q{padding:14px 0;border-top:1px solid var(--rule)}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:1.5px solid var(--rule);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:15px;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts input:checked+span{font-weight:700}
+.opts label:has(input:checked){border-color:var(--lake);background:#E4F1EF}
+.opts label:has(input:focus-visible){outline:2px solid var(--lake);outline-offset:2px}
+.level{border-radius:18px;padding:22px;color:#fff;margin-bottom:16px}
+.level h1{color:#fff}.level p{margin:6px 0 0;font-size:18px}
+.lv-green{background:var(--g)}.lv-yellow{background:var(--y);color:var(--ink)}.lv-yellow h1{color:var(--ink)}.lv-orange{background:var(--o)}.lv-red{background:var(--r)}
+.meter{display:grid;grid-template-columns:190px 1fr 74px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.meter .bar{height:12px;background:var(--rule);border-radius:99px;overflow:hidden}.meter .bar i{display:block;height:100%;border-radius:99px}
+.b-low{background:#9CC9A9}.b-mild{background:var(--y)}.b-mod{background:var(--o)}.b-high{background:var(--r)}
+@media(max-width:560px){.meter{grid-template-columns:1fr 64px}.meter .bar{grid-column:1/-1;order:3}}
+.scale{display:flex;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700;margin:10px 0}
+.scale span{flex:1;padding:6px 4px;text-align:center;color:#fff}.scale .on{outline:3px solid var(--ink);outline-offset:-3px}
+.pat{border-top:1px solid var(--rule);padding:12px 0}
+ul.tight{margin:6px 0;padding-left:20px}
+footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--soft)}
+@media print{header,.pilot,.row,footer,.noprint{display:none!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a href="index.html" aria-label="Brain &amp; Mind Academy, home"><img src="img/BMA-logo-horizontal-white.svg" alt="Brain &amp; Mind Academy" height="32"></a>
+ <nav><a href="#/" id="n1">Calm Mind Check</a><a href="#/situations" id="n4">Situations</a><a href="#/course" id="n5">Course</a><a href="#/help" id="n2">Find help</a><a href="index.html" id="n3">BMA home</a><button class="langb" id="langb" type="button">हिंदी</button></nav>
+</div></header>
+<div class="pilot" id="pilotbar">Pilot version: still being tested under the supervision of BMA's head counsellor.</div>
+<main id="app" tabindex="-1"></main>
+<footer id="foot"></footer>
+<script src="firebase-config.js"></script>
+<script src="bmalink.js"></script>
+<script src="calm-situations.js"></script>
+<script src="calm-course.js"></script>
+<script>
+/* BMA Calm Mind Check, pilot v1 (17 Dec 2026).
+   Part A: GAD-7, word for word (free to use; Pfizer, 2010). Hindi: the official "Hindi for India" version from phqscreeners.com.
+   Part B: BMA Anxiety Pattern Map, BMA's own items (pilot; Hindi to be back-translated and checked by Dr. Kavita Upadhyay).
+   Part C: PHQ-2 (free; Hindi from the official PHQ-9 Hindi for India) + BMA safety items S2, S3 (as on the main site).
+   Counselling and self-understanding only: no diagnosis, no medical advice. */
+const VERSION='calm-pilot-1';
+const WA='919838793949';
+let LANG=(()=>{try{return localStorage.getItem('bma-learn-lang')||'en'}catch(e){return 'en'}})();
+const L=(en,hi)=>LANG==='hi'&&hi?hi:en;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('bma-calm-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bma-calm-'+k,JSON.stringify(v))}catch(e){}}};
+const log=(ev,extra)=>{try{window.BMALink&&BMALink.log('calm-check',ev,extra)}catch(e){}};
+
+/* ---------- items ---------- */
+const OPT_A=[['Not at all','बिल्कुल नहीं'],['Several days','कई दिनों तक'],['More than half the days','आधे से ज़्यादा दिनों तक'],['Nearly every day','लगभग रोज़ाना']];
+const OPT_C=[['Not at all','बिल्कुल नहीं'],['Several days','कई दिन'],['More than half the days','आधे से अधिक दिन'],['Nearly every day','लगभग हर दिन']];
+const OPT_B=[['Never','कभी नहीं'],['Rarely','शायद ही कभी'],['Sometimes','कभी-कभी'],['Often','अक्सर'],['Almost always','लगभग हमेशा']];
+const GAD=[
+ ['A1','Feeling nervous, anxious or on edge','बेचैनी, चिंता या तनाव महसूस करना'],
+ ['A2','Not being able to stop or control worrying','चिंता रोकने या नियंत्रित कर सकने में असफल रहना'],
+ ['A3','Worrying too much about different things','विभिन्न चीज़ों के लिए बहुत ज़्यादा चिंता करना'],
+ ['A4','Trouble relaxing','आराम करने में परेशानी'],
+ ['A5','Being so restless that it is hard to sit still','इतनी ज़्यादा बेचैनी, कि स्थिर बैठना मुश्किल हो जाता है'],
+ ['A6','Becoming easily annoyed or irritable','आसानी से चिढ़ना या खिजना'],
+ ['A7','Feeling afraid as if something awful might happen','डर महसूस होना कि शायद कुछ बहुत बुरा हो सकता है']];
+const PAT={
+ worry:{n:['Everyday worry','रोज़ की चिंता'],m:['Your mind moves from one worry to the next and finds it hard to switch off.','मन एक चिंता से दूसरी चिंता पर जाता रहता है और उसे शांत करना मुश्किल लगता है।'],t:['Try "worry time": write your worries down and look at them for 15 minutes at a fixed time each day, not all day.','"चिंता का समय" आज़माएँ: अपनी चिंताएँ लिख लें और उन्हें दिन भर नहीं, रोज़ एक तय समय पर 15 मिनट देखें।'],items:[
+  ['W1','My mind jumps from one worry to the next.','मेरा मन एक चिंता से दूसरी चिंता पर कूदता रहता है।'],
+  ['W2','I keep thinking "what if" even about small things.','छोटी बातों पर भी मन में "अगर ऐसा हो गया तो?" चलता रहता है।'],
+  ['W3','Once I start worrying, I find it hard to stop.','एक बार चिंता शुरू हो जाए तो उसे रोकना मुश्किल लगता है।']]},
+ panic:{n:['Panic and body fear','घबराहट और शरीर का डर'],m:['Sudden waves of fear with strong body signs, and fear of the next wave.','शरीर के तेज़ संकेतों के साथ अचानक डर की लहर, और अगली लहर का डर।'],t:['When a wave comes, breathe out slowly and tell yourself: "This is my alarm. It rises, peaks and passes." Get one medical check-up to rule out a body cause.','लहर आए तो धीरे-धीरे साँस छोड़ें और ख़ुद से कहें: "यह मेरा अलार्म है। यह उठेगा, चरम पर पहुँचेगा और गुज़र जाएगा।" किसी शारीरिक कारण को जाँचने के लिए एक बार डॉक्टर से जाँच करवाएँ।'],refer:1,items:[
+  ['P1','I get sudden waves of fear with a racing heart or breathlessness.','मुझे अचानक डर की लहर आती है, जिसमें दिल तेज़ धड़कता है या साँस फूलती है।'],
+  ['P2','When these waves come, I fear I may lose control or faint.','ऐसी लहर आने पर मुझे डर लगता है कि मैं नियंत्रण खो दूँगा/दूँगी या बेहोश हो जाऊँगा/जाऊँगी।'],
+  ['P3','I avoid things in case the fear comes back.','डर फिर से न आ जाए, इसलिए मैं कुछ चीज़ों से बचता/बचती हूँ।']]},
+ social:{n:['Social fear','सामाजिक डर'],m:['Strong worry about being judged, embarrassed or left out.','दूसरों द्वारा परखे जाने, शर्मिंदा होने या अलग छोड़ दिए जाने की गहरी चिंता।'],t:['Choose one small social step this week, like asking one question in class or a meeting, and notice what actually happens.','इस हफ़्ते एक छोटा सामाजिक कदम चुनें, जैसे क्लास या मीटिंग में एक सवाल पूछना, और देखें कि असल में क्या होता है।'],items:[
+  ['S1','I worry a lot about what people think of me.','लोग मेरे बारे में क्या सोचते हैं, इसकी मुझे बहुत चिंता रहती है।'],
+  ['S2','I avoid speaking up in a group in case I look foolish.','बेवकूफ़ न दिखूँ, इसलिए मैं समूह में बोलने से बचता/बचती हूँ।'],
+  ['S3','After meeting people, I replay what I said for a long time.','लोगों से मिलने के बाद देर तक मेरे मन में चलता रहता है कि मैंने क्या कहा।']]},
+ places:{n:['Fear of places','जगहों का डर'],m:['Unease in crowds, travel or places where leaving feels hard.','भीड़, सफ़र या ऐसी जगहों पर बेचैनी जहाँ से निकलना मुश्किल लगे।'],t:['List places from easiest to hardest, and visit the easiest one this week, with a trusted person if you like.','जगहों की सूची आसान से कठिन तक बनाएँ और इस हफ़्ते सबसे आसान जगह पर जाएँ, चाहें तो किसी भरोसेमंद व्यक्ति के साथ।'],items:[
+  ['L1','I feel uneasy in crowds, markets or queues.','भीड़, बाज़ार या लाइन में मुझे बेचैनी होती है।'],
+  ['L2','I avoid travelling alone or far from home.','मैं अकेले या घर से दूर सफ़र करने से बचता/बचती हूँ।'],
+  ['L3','I plan my day around being able to get out quickly.','मैं अपना दिन ऐसे तय करता/करती हूँ कि ज़रूरत पड़े तो जल्दी बाहर निकल सकूँ।']]},
+ specific:{n:['Specific fears','किसी ख़ास चीज़ का डर'],m:['A strong fear of one thing, far bigger than the real danger.','किसी एक चीज़ का तेज़ डर, जो असली ख़तरे से कहीं बड़ा है।'],t:['Fear shrinks with small, repeated, safe contact: start with pictures or videos, then move closer step by step.','छोटे, बार-बार और सुरक्षित संपर्क से डर घटता है: तस्वीरों या वीडियो से शुरू करें, फिर कदम-दर-कदम पास जाएँ।'],items:[
+  ['F1','One particular thing (heights, injections, animals, driving) scares me far more than it should.','किसी एक चीज़ (ऊँचाई, इंजेक्शन, जानवर, गाड़ी चलाना) से मुझे जितना डरना चाहिए उससे कहीं ज़्यादा डर लगता है।'],
+  ['F2','I go out of my way to avoid that thing.','उस चीज़ से बचने के लिए मैं काफ़ी कोशिश करता/करती हूँ।'],
+  ['F3','Even thinking about it makes my body react.','उसके बारे में सोचने भर से मेरा शरीर प्रतिक्रिया करने लगता है।']]},
+ separation:{n:['Separation and relationship fear','बिछड़ने और रिश्तों का डर'],m:['Worry about losing, being apart from, or being rejected by people who matter.','अपनों को खोने, उनसे दूर होने या उनके द्वारा ठुकराए जाने की चिंता।'],t:['When a reply is late, write down three other reasons it could be late before believing the worst one.','जवाब देर से आए तो सबसे बुरी बात मानने से पहले देरी के तीन और कारण लिखें।'],items:[
+  ['R1','I worry something bad will happen to the people I love.','मुझे चिंता रहती है कि मेरे अपनों के साथ कुछ बुरा हो जाएगा।'],
+  ['R2','I feel very uneasy when someone close does not reply or is away.','कोई क़रीबी जवाब न दे या दूर हो, तो मुझे बहुत बेचैनी होती है।'],
+  ['R3','I fear being left or rejected by people who matter to me.','मुझे डर लगता है कि जो लोग मेरे लिए मायने रखते हैं, वे मुझे छोड़ देंगे या ठुकरा देंगे।']]},
+ health:{n:['Health worry','सेहत की चिंता'],m:['Constant worry about having a serious illness, even after reassurance.','भरोसा मिलने के बाद भी किसी गंभीर बीमारी की लगातार चिंता।'],t:['Limit searching symptoms online. Agree a plan with one trusted doctor and follow it.','ऑनलाइन लक्षण खोजना कम करें। एक भरोसेमंद डॉक्टर के साथ योजना तय करें और उसी पर चलें।'],refer:1,items:[
+  ['H1','I worry that small changes in my body mean a serious illness.','मुझे चिंता होती है कि शरीर में छोटे बदलाव किसी गंभीर बीमारी का संकेत हैं।'],
+  ['H2','I check my body or search symptoms online again and again.','मैं बार-बार अपना शरीर जाँचता/जाँचती हूँ या लक्षण ऑनलाइन खोजता/खोजती हूँ।'],
+  ['H3',"A doctor's reassurance calms me only for a short time.",'डॉक्टर के भरोसा दिलाने से मुझे थोड़ी देर ही राहत मिलती है।']]},
+ performance:{n:['Exam and performance fear','परीक्षा और प्रदर्शन का डर'],m:['Fear of failing, of results, or of being watched and judged.','असफल होने, नतीजों या देखे और परखे जाने का डर।'],t:['Practise under test-like conditions in small doses, and judge yourself by effort and progress, not by one result.','परीक्षा जैसे माहौल में थोड़ा-थोड़ा अभ्यास करें, और ख़ुद को एक नतीजे से नहीं, मेहनत और प्रगति से आँकें।'],items:[
+  ['E1','Before exams, interviews or reviews, I feel sick with fear.','परीक्षा, इंटरव्यू या मूल्यांकन से पहले डर से मेरी तबीयत ख़राब-सी लगने लगती है।'],
+  ['E2','My mind goes blank when I am being tested or watched.','जब मेरी परीक्षा हो रही हो या कोई देख रहा हो, तो मेरा दिमाग़ ख़ाली हो जाता है।'],
+  ['E3','I fear one failure will ruin my future.','मुझे डर लगता है कि एक असफलता मेरा पूरा भविष्य बिगाड़ देगी।']]},
+ control:{n:['Control and perfection','नियंत्रण और परफ़ेक्शन'],m:['Unwanted thoughts, and urges to check, clean or redo until it feels right.','अनचाहे विचार, और तब तक जाँचने, साफ़ करने या दोबारा करने की इच्छा जब तक सही न लगे।'],t:['This pattern responds best to guided help. Please talk to a psychologist.','इस पैटर्न में मार्गदर्शन वाली मदद सबसे अच्छा काम करती है। कृपया किसी साइकोलॉजिस्ट से बात करें।'],refer:1,items:[
+  ['C1','Unwanted thoughts or pictures come into my mind and upset me.','अनचाहे विचार या तस्वीरें मन में आती हैं और मुझे परेशान करती हैं।'],
+  ['C2','I check, clean, count or redo things until it feels right.','जब तक सही महसूस न हो, मुझे चीज़ें बार-बार जाँचनी, साफ़ करनी, गिननी या दोबारा करनी पड़ती हैं।'],
+  ['C3','These habits take up a lot of my time each day.','इन आदतों में हर दिन मेरा काफ़ी समय चला जाता है।']]},
+ shock:{n:['After a shock','किसी सदमे के बाद'],m:['Fear, memories or staying on guard after a frightening event.','किसी डरावनी घटना के बाद डर, यादें या हर समय चौकन्ना रहना।'],t:['Be gentle with yourself. A trained psychologist can help the memory lose its power.','ख़ुद के साथ नरमी बरतें। एक प्रशिक्षित साइकोलॉजिस्ट उस याद का असर कम करने में मदद कर सकते हैं।'],refer:1,items:[
+  ['T1','A frightening event from the past still comes back in my mind.','अतीत की कोई डरावनी घटना अब भी बार-बार मेरे मन में लौट आती है।'],
+  ['T2','Since it happened, I stay on guard and get startled easily.','उस घटना के बाद से मैं हमेशा चौकन्ना रहता/रहती हूँ और जल्दी चौंक जाता/जाती हूँ।'],
+  ['T3','I avoid places or people that remind me of it.','जो जगहें या लोग उसकी याद दिलाते हैं, मैं उनसे बचता/बचती हूँ।']]}
+};
+const PKEYS=Object.keys(PAT);
+const IMPACT=[
+ ['I1','Anxiety gets in the way of my studies or work.','चिंता मेरी पढ़ाई या काम में रुकावट डालती है।'],
+ ['I2','It affects my family life.','इसका असर मेरे पारिवारिक जीवन पर पड़ता है।'],
+ ['I3','It stops me from meeting friends or going out.','इसकी वजह से मैं दोस्तों से मिलने या बाहर जाने से रुक जाता/जाती हूँ।'],
+ ['I4','It disturbs my sleep.','इससे मेरी नींद ख़राब होती है।']];
+const ATTN=['AT','To show you are reading carefully, please choose "Sometimes" for this question.','यह दिखाने के लिए कि आप ध्यान से पढ़ रहे हैं, इस प्रश्न के लिए "कभी-कभी" चुनें।'];
+const PARTC=[
+ ['Q3','Little interest or pleasure in doing things','कुछ करने में बहुत कम दिलचस्पी या मज़ा आना'],
+ ['Q4','Feeling down, depressed or hopeless','उदास, अवसादग्रस्त या निराश महसूस करना'],
+ ['X2','Thoughts that you would be better off not here, or of hurting yourself','ऐसे विचार आना कि आपका न रहना बेहतर होगा, या ख़ुद को चोट पहुँचाने के विचार'],
+ ['X3','Finding it hard to manage daily things (studies or work, eating, sleep) because of how you feel','अपनी भावनाओं की वजह से रोज़ के काम (पढ़ाई या काम, खाना, नींद) सँभालना मुश्किल होना']];
+const B_ITEMS=[];PKEYS.forEach(k=>PAT[k].items.forEach(i=>B_ITEMS.push(i)));
+/* two Part B pages, items mixed so one pattern's items are not side by side */
+const ORDER1=['W1','P1','S1','L1','F1','R1','H1','E1','C1','T1','W2','P2','S2','L2','F2','R2','H2'];
+const ORDER2=['E2','C2','T2','W3','P3','S3','L3','F3','AT','R3','H3','E3','C3','T3','I1','I2','I3','I4'];
+const byId=Object.fromEntries([...B_ITEMS,...IMPACT,ATTN].map(i=>[i[0],i]));
+const PAGES=[
+ {key:'A',title:['Part A: how strong is the worry?','भाग A: चिंता कितनी तेज़ है?'],prompt:['Over the last 2 weeks, how often have you been bothered by the following problems?','पिछले 2 सप्ताहों के दौरान, आप निम्नलिखित समस्याओं से कितनी बार परेशान हुए?'],opts:OPT_A,items:GAD},
+ {key:'B1',title:['Part B: your pattern (1 of 2)','भाग B: आपका पैटर्न (2 में से 1)'],prompt:['In the last month, how true is this for you?','पिछले एक महीने में, यह बात आप पर कितनी लागू होती है?'],opts:OPT_B,items:ORDER1.map(i=>byId[i])},
+ {key:'B2',title:['Part B: your pattern (2 of 2)','भाग B: आपका पैटर्न (2 में से 2)'],prompt:['In the last month, how true is this for you?','पिछले एक महीने में, यह बात आप पर कितनी लागू होती है?'],opts:OPT_B,items:ORDER2.map(i=>byId[i])},
+ {key:'C',title:['Part C: mood and safety','भाग C: मन और सुरक्षा'],prompt:['Over the last 2 weeks, how often have you been bothered by the following?','पिछले 2 सप्ताहों में, आप निम्नलिखित से कितनी बार परेशान हुए?'],opts:OPT_C,items:PARTC,note:['These questions help us make sure you get the right kind of support. Your answers stay private.','ये प्रश्न यह पक्का करने में मदद करते हैं कि आपको सही तरह की मदद मिले। आपके उत्तर निजी रहते हैं।']}];
+const TOTAL=PAGES.reduce((a,p)=>a+p.items.length,0);
+
+/* ---------- scoring ---------- */
+const band=v=>v>=75?'high':v>=50?'mod':v>=25?'mild':'low';
+const BANDN={low:['Low','कम'],mild:['Mild','हल्का'],mod:['Moderate','मध्यम'],high:['High','ज़्यादा']};
+function score(ans){
+ const gad=GAD.reduce((a,i)=>a+ans[i[0]],0);
+ const gadBand=gad>=15?'red':gad>=10?'orange':gad>=5?'yellow':'green';
+ const pats={};PKEYS.forEach(k=>{pats[k]=Math.round(PAT[k].items.reduce((a,i)=>a+ans[i[0]],0)/12*100)});
+ const impact=Math.round(IMPACT.reduce((a,i)=>a+ans[i[0]],0)/16*100);
+ const phq2=ans.Q3+ans.Q4, safety=ans.X2>=1, daily=ans.X3>=2;
+ const top=PKEYS.filter(k=>pats[k]>=50).sort((a,b)=>pats[b]-pats[a]).slice(0,2);
+ const refer=PKEYS.filter(k=>PAT[k].refer&&pats[k]>=50);
+ const hiRefer=['panic','control','shock'].some(k=>pats[k]>=75)&&impact>=50;
+ let level='green';
+ if(gad>=15||hiRefer)level='red';
+ else if(gad>=10||PKEYS.some(k=>pats[k]>=75)||impact>=50)level='orange';
+ else if(gad>=5||PKEYS.some(k=>pats[k]>=50))level='yellow';
+ const q=[];
+ if(ans.AT!==2)q.push('attn');
+ const bv=B_ITEMS.map(i=>ans[i[0]]);if(bv.every(v=>v===bv[0]))q.push('same');
+ return {gad,gadBand,pats,impact,phq2,safety,daily,top,refer,level,quality:q};
+}
+
+/* ---------- state ---------- */
+let S={page:0,ans:{},t0:0,next:''};
+const app=document.getElementById('app');
+const go=h=>{location.hash=h};
+function setTexts(){
+ document.documentElement.lang=LANG;
+ document.getElementById('n1').textContent=L('Calm Mind Check','शांत मन चेक');
+ document.getElementById('n2').textContent=L('Find help','मदद खोजें');
+ document.getElementById('n3').textContent=L('BMA home','BMA होम');
+ document.getElementById('n4').textContent=L('Situations','परिस्थितियाँ');
+ document.getElementById('n5').textContent=L('Course','कोर्स');
+ document.getElementById('langb').textContent=LANG==='hi'?'English':'हिंदी';
+ document.getElementById('pilotbar').textContent=L("Pilot version: still being tested under the supervision of BMA's head counsellor.",'पायलट संस्करण: अभी BMA की मुख्य काउंसलर की देखरेख में परखा जा रहा है।');
+ document.getElementById('foot').innerHTML=esc(L('For counselling and self-understanding only. Not a medical test, diagnosis or treatment. In an emergency call 112. Tele-MANAS (free, 24×7): 14416 or 1-800-891-4416.','केवल काउंसलिंग और ख़ुद को समझने के लिए। यह कोई मेडिकल टेस्ट, निदान या इलाज नहीं है। आपात स्थिति में 112 पर कॉल करें। टेली-मानस (निःशुल्क, 24×7): 14416 या 1-800-891-4416।'));
+}
+document.getElementById('langb').onclick=()=>{LANG=LANG==='hi'?'en':'hi';try{localStorage.setItem('bma-learn-lang',LANG)}catch(e){}render()};
+
+/* ---------- views ---------- */
+const NOT_MEDICAL=()=>`<div class="note blue"><b>${L('For counselling only, not medical.','केवल काउंसलिंग के लिए, मेडिकल नहीं।')}</b> ${L('This check helps you understand your worry and choose next steps. It is not a medical test. It does not diagnose any illness, and it does not replace a doctor, psychologist or medicine.','यह चेक आपकी चिंता को समझने और अगले कदम चुनने में मदद करता है। यह कोई मेडिकल टेस्ट नहीं है। यह किसी बीमारी का निदान नहीं करता, और डॉक्टर, साइकोलॉजिस्ट या दवा की जगह नहीं लेता।')}</div>`;
+const HELPLINES=()=>`<p class="tel">112 · ${L('Tele-MANAS','टेली-मानस')} 14416 / 1-800-891-4416</p><p class="small">${L('Tele-MANAS is the Government of India mental health helpline: free, 24 hours, in many languages. For children: Childline 1098.','टेली-मानस भारत सरकार की मानसिक स्वास्थ्य हेल्पलाइन है: निःशुल्क, 24 घंटे, कई भाषाओं में। बच्चों के लिए: चाइल्डलाइन 1098।')}</p>`;
+
+function vHome(){
+ const last=store.get('results',[]).slice(-1)[0];
+ return `<section class="card"><p class="eyebrow">${L('BMA Calm Mind · pilot','BMA शांत मन · पायलट')}</p>
+ <h1>${L('Understand your worry, and know what helps','अपनी चिंता को समझें, और जानें कि क्या मदद करता है')}</h1>
+ <p class="lead">${L('An 8-minute check in three parts: how strong the worry is, what kind it is, and how you are feeling. You get a clear next step at the end.','तीन भागों में 8 मिनट का चेक: चिंता कितनी तेज़ है, किस तरह की है, और आप कैसा महसूस कर रहे हैं। अंत में आपको एक साफ़ अगला कदम मिलता है।')}</p>
+ ${NOT_MEDICAL()}
+ <ul class="tight"><li>${L('Part A: 7 standard questions (GAD-7) on how strong the worry is.','भाग A: चिंता कितनी तेज़ है, इस पर 7 मानक प्रश्न (GAD-7)।')}</li><li>${L("Part B: 35 questions in BMA's own words on the kind of worry and how much it gets in the way.",'भाग B: चिंता किस तरह की है और कितनी रुकावट डालती है, इस पर BMA के अपने शब्दों में 35 प्रश्न।')}</li><li>${L('Part C: 4 questions on mood and safety.','भाग C: मन और सुरक्षा पर 4 प्रश्न।')}</li></ul>
+ <div class="row"><a class="btn" href="#/consent">${L('Start','शुरू करें')}</a>${last?`<a class="ghost" href="#/report">${L('See my last result','मेरा पिछला परिणाम देखें')}</a>`:''}<a class="ghost" href="#/course">${L('6-week course','6 हफ़्ते का कोर्स')}</a><a class="ghost" href="#/help">${L('Find help now','अभी मदद खोजें')}</a></div></section>
+ ${sitList(true)}
+ <section class="card"><h3>${L('Need help right now?','अभी मदद चाहिए?')}</h3>${HELPLINES()}</section>`;
+}
+
+function vConsent(){
+ const c=store.get('consent',null)||{};
+ return `<section class="card"><p class="eyebrow">${L('Before you begin','शुरू करने से पहले')}</p><h1>${L('Consent','सहमति')}</h1>
+ <p>${L('Please read this carefully. You can ask a BMA counsellor any question before you agree.','कृपया इसे ध्यान से पढ़ें। सहमति देने से पहले आप BMA काउंसलर से कोई भी प्रश्न पूछ सकते हैं।')}</p>
+ <h3>${L('What this check is','यह चेक क्या है')}</h3>
+ <ul class="tight">
+ <li>${L('A self-check for counselling and self-understanding, run by Brain & Mind Academy (BMA).','ब्रेन एंड माइंड एकेडमी (BMA) द्वारा काउंसलिंग और ख़ुद को समझने के लिए एक स्व-जाँच।')}</li>
+ <li><b>${L('It is not medical.','यह मेडिकल नहीं है।')}</b> ${L('It does not diagnose any illness or disorder, it gives no medical advice and it does not suggest any medicine. BMA counsellors are not doctors. For medical questions, please see a qualified doctor.','यह किसी बीमारी या विकार का निदान नहीं करता, कोई मेडिकल सलाह नहीं देता और कोई दवा नहीं सुझाता। BMA काउंसलर डॉक्टर नहीं हैं। मेडिकल प्रश्नों के लिए कृपया किसी योग्य डॉक्टर से मिलें।')}</li>
+ <li>${L("This is a pilot. Part B is BMA's own questionnaire and is still being tested, so its results are guidance only.",'यह एक पायलट है। भाग B BMA की अपनी प्रश्नावली है जिसकी अभी जाँच हो रही है, इसलिए इसके परिणाम केवल मार्गदर्शन हैं।')}</li>
+ <li>${L("The pilot is supervised by BMA's head counsellor, Dr. Kavita Upadhyay.",'पायलट की देखरेख BMA की मुख्य काउंसलर डॉ. कविता उपाध्याय करती हैं।')}</li></ul>
+ <h3>${L('Your answers and privacy','आपके उत्तर और गोपनीयता')}</h3>
+ <ul class="tight">
+ <li>${L('Your answers and result are saved on this device and sent to BMA, so a counsellor can support you and so we can improve the check.','आपके उत्तर और परिणाम इस डिवाइस पर सहेजे जाते हैं और BMA को भेजे जाते हैं, ताकि कोई काउंसलर आपकी मदद कर सके और हम इस चेक को बेहतर बना सकें।')}</li>
+ <li>${L('Only the BMA counselling team can see them. We never sell your data. Research reports use numbers only, never names.','इन्हें केवल BMA की काउंसलिंग टीम देख सकती है। हम आपका डेटा कभी नहीं बेचते। रिसर्च रिपोर्ट में केवल आँकड़े होते हैं, कभी नाम नहीं।')}</li>
+ <li>${L('If your answers show you may be unsafe, a BMA counsellor may contact you the same day to check you are okay.','अगर आपके उत्तरों से लगे कि आप सुरक्षित नहीं हैं, तो BMA काउंसलर उसी दिन आपसे संपर्क कर सकते हैं ताकि पता चले कि आप ठीक हैं।')}</li>
+ <li>${L('You can stop at any time, skip the feedback questions, or ask BMA to delete your answers (WhatsApp +91 98387 93949).','आप कभी भी रुक सकते हैं, फ़ीडबैक प्रश्न छोड़ सकते हैं, या BMA से अपने उत्तर हटाने को कह सकते हैं (व्हाट्सऐप +91 98387 93949)।')}</li></ul>
+ <form id="cf">
+ <label class="f" for="age">${L('Your age group','आपका आयु वर्ग')}</label>
+ <select id="age" required><option value="">${L('Choose…','चुनें…')}</option><option value="13-17" ${c.age==='13-17'?'selected':''}>13–17</option><option value="18-28" ${c.age==='18-28'?'selected':''}>18–28</option><option value="29-45" ${c.age==='29-45'?'selected':''}>29–45</option><option value="46+" ${c.age==='46+'?'selected':''}>46+</option></select>
+ <label class="f" for="role">${L('You are mainly a…','आप मुख्य रूप से…')}</label>
+ <select id="role" required><option value="">${L('Choose…','चुनें…')}</option>
+ ${[['student','Student','विद्यार्थी'],['working','Working','नौकरी/काम करते हैं'],['parent','Parent or homemaker','अभिभावक या गृहिणी/गृहस्थ'],['teacher','Teacher or counsellor','शिक्षक या काउंसलर'],['other','Other','अन्य']].map(o=>`<option value="${o[0]}" ${c.role===o[0]?'selected':''}>${L(o[1],o[2])}</option>`).join('')}</select>
+ <label class="f" for="pcode">${L('Pilot code from BMA (if you have one)','BMA से मिला पायलट कोड (अगर है)')}</label><input type="text" id="pcode" maxlength="20" value="${esc(c.pcode||'')}">
+ <div id="minor" ${c.age==='13-17'?'':'hidden'}><div class="note"><b>${L('Under 18:','18 से कम उम्र:')}</b> ${L('a parent or guardian must read this page and agree before you start.','शुरू करने से पहले माता-पिता या अभिभावक को यह पेज पढ़कर सहमति देनी होगी।')}</div>
+ <label class="f" for="pname">${L("Parent or guardian's name",'माता-पिता या अभिभावक का नाम')}</label><input type="text" id="pname" maxlength="60" value="${esc(c.pname||'')}">
+ <label class="check"><input type="checkbox" id="pok"><span>${L('I am the parent or guardian. I have read this page and I agree that my child can take this check.','मैं माता-पिता या अभिभावक हूँ। मैंने यह पेज पढ़ा है और मैं सहमत हूँ कि मेरा बच्चा यह चेक दे सकता है।')}</span></label></div>
+ <label class="check"><input type="checkbox" id="k1"><span>${L('I understand this check is for counselling and self-understanding only. It is not a medical test, diagnosis or treatment.','मैं समझता/समझती हूँ कि यह चेक केवल काउंसलिंग और ख़ुद को समझने के लिए है। यह कोई मेडिकल टेस्ट, निदान या इलाज नहीं है।')}</span></label>
+ <label class="check"><input type="checkbox" id="k2"><span>${L('I agree that BMA can store my answers and use them as described above.','मैं सहमत हूँ कि BMA मेरे उत्तर सहेज सकता है और ऊपर बताए अनुसार उनका उपयोग कर सकता है।')}</span></label>
+ <label class="check"><input type="checkbox" id="k3"><span>${L('I know I can stop at any time, and that in an emergency I should call 112 or Tele-MANAS 14416.','मैं जानता/जानती हूँ कि मैं कभी भी रुक सकता/सकती हूँ, और आपात स्थिति में मुझे 112 या टेली-मानस 14416 पर कॉल करना चाहिए।')}</span></label>
+ <div class="row"><button class="btn" id="cgo" type="submit" disabled>${L('I agree, start the check','मैं सहमत हूँ, चेक शुरू करें')}</button><a class="ghost" href="#/">${L('Not now','अभी नहीं')}</a></div></form>
+ <p class="small muted">${L('Consent version','सहमति संस्करण')}: ${VERSION}</p></section>`;
+}
+function bindConsent(){
+ const f=document.getElementById('cf'),$=id=>document.getElementById(id);
+ const ok=()=>{const minor=$('age').value==='13-17';$('minor').hidden=!minor;
+  $('cgo').disabled=!($('age').value&&$('role').value&&$('k1').checked&&$('k2').checked&&$('k3').checked&&(!minor||($('pok').checked&&$('pname').value.trim().length>1)))};
+ f.addEventListener('input',ok);f.addEventListener('change',ok);ok();
+ f.onsubmit=e=>{e.preventDefault();if($('cgo').disabled)return;
+  const c={v:VERSION,at:new Date().toISOString(),age:$('age').value,role:$('role').value,pcode:$('pcode').value.trim(),pname:$('age').value==='13-17'?$('pname').value.trim():'',lang:LANG};
+  store.set('consent',c);log('consent',{band:c.age,summary:JSON.stringify(c)});
+  const nx=S.next;S={page:0,ans:{},t0:Date.now()};if(nx){if(location.hash===nx)render();else go(nx);return}log('start',{band:c.age});go('#/check')};
+}
+
+function vCheck(){
+ if(!store.get('consent',null))return vConsent();
+ const p=PAGES[S.page];const done=PAGES.slice(0,S.page).reduce((a,x)=>a+x.items.length,0);
+ return `<section class="card"><p class="eyebrow">${L('Step','चरण')} ${S.page+1} / ${PAGES.length}</p>
+ <div class="prog" aria-hidden="true"><i style="width:${Math.round(done/TOTAL*100)}%"></i></div>
+ <h2>${L(...p.title)}</h2><p class="muted">${L(...p.prompt)}</p>${p.note?`<p class="small muted">${L(...p.note)}</p>`:''}
+ <form id="qf">${p.items.map((it,ix)=>`<fieldset class="q" style="border:0;margin:0;padding:14px 0"><legend style="padding:0"><p>${ix+1}. ${esc(L(it[1],it[2]))}</p></legend><div class="opts">${p.opts.map((o,v)=>`<label><input type="radio" name="${it[0]}" value="${v}" ${S.ans[it[0]]===v?'checked':''}><span>${esc(L(o[0],o[1]))}</span></label>`).join('')}</div></fieldset>`).join('')}
+ <div class="row"><button class="btn" id="qnext" type="submit">${S.page<PAGES.length-1?L('Next','आगे'):L('See my result','मेरा परिणाम देखें')}</button>${S.page>0?`<button class="ghost" type="button" id="qback">${L('Back','पीछे')}</button>`:''}<span class="small muted" id="qmiss"></span></div></form></section>
+ <p class="small muted">${L('Feeling overwhelmed? You can stop now. Help is on the','बहुत भारी लग रहा है? आप अभी रुक सकते हैं। मदद यहाँ है:')} <a href="#/help">${L('Find help page','मदद खोजें पेज')}</a>.</p>`;
+}
+function bindCheck(){
+ const f=document.getElementById('qf');if(!f)return bindConsent();
+ const p=PAGES[S.page];
+ f.addEventListener('change',e=>{if(e.target.name)S.ans[e.target.name]=+e.target.value});
+ const back=document.getElementById('qback');if(back)back.onclick=()=>{S.page--;render()};
+ f.onsubmit=e=>{e.preventDefault();const miss=p.items.filter(i=>S.ans[i[0]]==null);
+  if(miss.length){document.getElementById('qmiss').textContent=L(`Please answer all questions (${miss.length} left).`,`कृपया सभी प्रश्नों के उत्तर दें (${miss.length} बाकी)।`);
+   const el=f.querySelector(`input[name="${miss[0][0]}"]`);el&&el.closest('fieldset').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(S.page<PAGES.length-1){S.page++;render();return}
+  finish()};
+}
+function finish(){
+ const r=score(S.ans),secs=Math.round((Date.now()-(S.t0||Date.now()))/1000);
+ if(secs<120)r.quality.push('fast');
+ const c=store.get('consent',{});
+ const res={at:new Date().toISOString(),v:VERSION,ans:S.ans,secs,...r};
+ const all=store.get('results',[]);all.push(res);store.set('results',all.slice(-10));
+ log('done',{band:r.level,index:r.gad,dims:JSON.stringify({gad:r.gad,impact:r.impact,phq2:r.phq2,...r.pats}),ans:JSON.stringify(S.ans),
+  summary:`${r.level} · GAD-7 ${r.gad} · top ${r.top.join('+')||'none'} · impact ${r.impact}${r.safety?' · SAFETY':''}${r.quality.length?' · quality:'+r.quality.join(','):''} · age ${c.age} · code ${c.pcode||''}`,
+  flag:r.safety?'safety':(r.level==='red'?'red':'')});
+ S={page:0,ans:{},t0:0};go('#/report');
+}
+
+const LV={green:{n:['Green','हरा'],h:['Minimal worry','बहुत कम चिंता'],s:['Your worry is in the everyday range. Keep the habits that help you.','आपकी चिंता रोज़मर्रा की सामान्य सीमा में है। जो आदतें मदद करती हैं, उन्हें बनाए रखें।']},
+ yellow:{n:['Yellow','पीला'],h:['Mild worry','हल्की चिंता'],s:['Worry is showing up more than usual. Simple skills, learnt now, can stop it from growing.','चिंता सामान्य से ज़्यादा दिख रही है। अभी सीखे गए आसान कौशल इसे बढ़ने से रोक सकते हैं।']},
+ orange:{n:['Orange','नारंगी'],h:['Moderate worry','मध्यम चिंता'],s:['Worry is strong enough to affect your days. Talking with a counsellor, along with daily practice, will help.','चिंता इतनी है कि आपके दिनों पर असर डाल रही है। रोज़ के अभ्यास के साथ किसी काउंसलर से बात करना मदद करेगा।']},
+ red:{n:['Red','लाल'],h:['High worry','ज़्यादा चिंता'],s:['Worry is very strong right now. Please see a qualified psychologist or psychiatrist soon. You do not have to manage this alone.','अभी चिंता बहुत तेज़ है। कृपया जल्दी किसी योग्य साइकोलॉजिस्ट या साइकियाट्रिस्ट से मिलें। आपको यह अकेले नहीं सँभालना है।']}};
+const NEXT={
+ green:[['Keep a steady routine for sleep, movement and time with people you like.','नींद, शरीर की हलचल और पसंद के लोगों के साथ समय की एक नियमित दिनचर्या रखें।'],['Use the BMA breathing guide and healing music when the day feels heavy.','दिन भारी लगे तो BMA श्वास गाइड और हीलिंग म्यूज़िक का उपयोग करें।'],['Take this check again in a month, or sooner if things change.','एक महीने बाद यह चेक फिर से करें, या चीज़ें बदलें तो पहले।']],
+ yellow:[['Practise slow breathing for 5 minutes twice a day.','दिन में दो बार 5 मिनट धीमी साँस का अभ्यास करें।'],['Try the tip for your top pattern below for one week.','नीचे अपने मुख्य पैटर्न का सुझाव एक हफ़्ते तक आज़माएँ।'],['Take this check again in 2 weeks. The BMA Calm Mind course is coming soon.','2 हफ़्ते बाद यह चेक फिर से करें। BMA शांत मन कोर्स जल्द आ रहा है।']],
+ orange:[['Book a session with a BMA counsellor (paid) to make a plan together.','साथ मिलकर योजना बनाने के लिए BMA काउंसलर के साथ सेशन (सशुल्क) बुक करें।'],['Practise slow breathing for 5 minutes twice a day and try the tips below.','दिन में दो बार 5 मिनट धीमी साँस का अभ्यास करें और नीचे दिए सुझाव आज़माएँ।'],['Take this check again in 2 weeks to see the change.','बदलाव देखने के लिए 2 हफ़्ते बाद यह चेक फिर से करें।']],
+ red:[['Please see a qualified psychologist or psychiatrist soon. The Find help page shows how to find one near you.','कृपया जल्दी किसी योग्य साइकोलॉजिस्ट या साइकियाट्रिस्ट से मिलें। मदद खोजें पेज बताता है कि अपने पास किसी को कैसे खोजें।'],['You can also call Tele-MANAS 14416 (free, 24 hours) to talk to a trained counsellor today.','आज ही किसी प्रशिक्षित काउंसलर से बात करने के लिए आप टेली-मानस 14416 (निःशुल्क, 24 घंटे) पर भी कॉल कर सकते हैं।'],['A BMA counsellor can support you alongside, but not in place of, professional care.','BMA काउंसलर पेशेवर देखभाल के साथ आपकी मदद कर सकते हैं, उसकी जगह नहीं।']]};
+
+function vReport(){
+ const all=store.get('results',[]);const r=all.slice(-1)[0];
+ if(!r)return `<section class="card"><h2>${L('No result yet','अभी कोई परिणाम नहीं')}</h2><div class="row"><a class="btn" href="#/consent">${L('Take the check','चेक करें')}</a></div></section>`;
+ const prev=all.length>1?all[all.length-2]:null;const lv=LV[r.level];
+ const retake=new Date(new Date(r.at).getTime()+14*864e5).toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long'});
+ const gadPos=['green','yellow','orange','red'].indexOf(r.gadBand);
+ const wa=encodeURIComponent(`Hello BMA, I took the Calm Mind Check (pilot) and my result was ${r.level}. I would like to book a counsellor session.`);
+ let h='';
+ if(r.safety)h+=`<section class="safety" role="alert"><h2>${L('Please talk to someone today','कृपया आज ही किसी से बात करें')}</h2><p>${L('You said you have had thoughts of not being here or of hurting yourself. That is important, and you deserve support right now. Please call one of these numbers or tell someone you trust.','आपने बताया कि आपके मन में न रहने या ख़ुद को चोट पहुँचाने के विचार आए हैं। यह बहुत ज़रूरी बात है, और आपको अभी सहारा मिलना चाहिए। कृपया इनमें से किसी नंबर पर कॉल करें या किसी भरोसेमंद व्यक्ति को बताएँ।')}</p>${HELPLINES()}<p class="small">${L('A BMA counsellor may also call you today.','BMA काउंसलर भी आज आपको कॉल कर सकते हैं।')}</p></section>`;
+ h+=`<section class="level lv-${r.level}"><p class="eyebrow" style="color:inherit;opacity:.85">${L('Your level','आपका स्तर')}: ${L(...lv.n)}</p><h1>${L(...lv.h)}</h1><p>${L(...lv.s)}</p></section>`;
+ h+=`<section class="card"><h2>${L('Your next steps','आपके अगले कदम')}</h2><ol>${NEXT[r.level].map(x=>`<li>${esc(L(...x))}</li>`).join('')}</ol>
+ <div class="row noprint">${r.level==='orange'||r.level==='red'?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${wa}">${L('Book a BMA counsellor (paid) on WhatsApp','व्हाट्सऐप पर BMA काउंसलर (सशुल्क) बुक करें')}</a>`:''}${r.level==='red'?`<a class="btn" href="#/help">${L('Find a professional near me','अपने पास कोई विशेषज्ञ खोजें')}</a>`:''}<a class="ghost" href="learn.html#/music">${L('Breathing guide and music','श्वास गाइड और संगीत')}</a></div>
+ <p class="small muted">${L('Suggested retake','दोबारा चेक करने की तारीख़')}: ${retake}</p></section>`;
+ h+=`<section class="card"><h2>${L('Part A: how strong the worry is','भाग A: चिंता कितनी तेज़ है')}</h2><p><b>GAD-7: ${r.gad} / 21</b>${prev?` <span class="muted">(${L('last time','पिछली बार')}: ${prev.gad})</span>`:''}</p>
+ <div class="scale" aria-hidden="true">${[['0–4','var(--g)'],['5–9','var(--y)'],['10–14','var(--o)'],['15–21','var(--r)']].map((s,i)=>`<span style="background:${s[1]}" class="${i===gadPos?'on':''}">${s[0]}</span>`).join('')}</div>
+ <p class="small muted">${L('0–4 minimal · 5–9 mild · 10–14 moderate · 15–21 severe. A score of 10 or more usually means a fuller check by a professional is a good idea.','0–4 बहुत कम · 5–9 हल्की · 10–14 मध्यम · 15–21 गंभीर। 10 या उससे ज़्यादा अंक का आम तौर पर मतलब है कि किसी विशेषज्ञ से पूरी जाँच करवाना अच्छा रहेगा।')}</p></section>`;
+ h+=`<section class="card"><h2>${L('Part B: your worry pattern','भाग B: आपकी चिंता का पैटर्न')}</h2><p class="small muted">${L('Guidance only during the pilot. Higher bars show where worry shows up most for you.','पायलट के दौरान केवल मार्गदर्शन। ऊँची पट्टियाँ दिखाती हैं कि आपकी चिंता सबसे ज़्यादा कहाँ दिखती है।')}</p>
+ ${PKEYS.slice().sort((a,b)=>r.pats[b]-r.pats[a]).map(k=>{const v=r.pats[k],b=band(v);return `<div class="meter"><span>${esc(L(...PAT[k].n))}</span><span class="bar"><i class="b-${b}" style="width:${Math.max(v,2)}%"></i></span><span class="small">${v} · ${L(...BANDN[b])}</span></div>`}).join('')}
+ <div class="meter" style="margin-top:14px"><b>${L('How much it gets in the way','यह कितनी रुकावट डालती है')}</b><span class="bar"><i class="b-${band(r.impact)}" style="width:${Math.max(r.impact,2)}%"></i></span><span class="small">${r.impact} · ${L(...BANDN[band(r.impact)])}</span></div>
+ ${r.top.length?r.top.map(k=>`<div class="pat"><h3>${esc(L(...PAT[k].n))}</h3><p>${esc(L(...PAT[k].m))}</p><p><b>${L('Try this','यह आज़माएँ')}:</b> ${esc(L(...PAT[k].t))}</p></div>`).join(''):`<p>${L('No pattern is strong right now. That is good news.','अभी कोई पैटर्न तेज़ नहीं है। यह अच्छी ख़बर है।')}</p>`}
+ ${r.refer.length?`<div class="note"><b>${L('Please talk to a professional','कृपया किसी विशेषज्ञ से बात करें')}:</b> ${L('your answers show signs of','आपके उत्तरों में इनके संकेत हैं:')} ${r.refer.map(k=>esc(L(...PAT[k].n))).join(', ')}. ${L('These patterns are best looked at by a qualified psychologist. This is not a diagnosis.','इन पैटर्न को किसी योग्य साइकोलॉजिस्ट को देखना सबसे अच्छा है। यह कोई निदान नहीं है।')} <a href="#/help">${L('Find help','मदद खोजें')}</a></div>`:''}</section>`;
+ const notes=[];
+ if(r.phq2>=3)notes.push(L('Your answers also show signs of low mood. Please mention this when you talk to a counsellor.','आपके उत्तरों में उदासी के संकेत भी हैं। काउंसलर से बात करते समय इसका ज़िक्र ज़रूर करें।'));
+ if(r.daily)notes.push(L('Daily things like studies, work, food or sleep feel hard to manage right now. Please do not wait to talk to someone.','अभी पढ़ाई, काम, खाना या नींद जैसे रोज़ के काम सँभालना मुश्किल लग रहा है। किसी से बात करने में देर न करें।'));
+ if(r.quality.length)notes.push(L('Some answers may have been rushed or not read closely, so this result may be less accurate. You can take the check again.','कुछ उत्तर शायद जल्दी में या बिना ध्यान से पढ़े दिए गए, इसलिए यह परिणाम कम सटीक हो सकता है। आप चेक फिर से कर सकते हैं।'));
+ h+=`<section class="card"><h2>${L('Part C: mood and daily life','भाग C: मन और रोज़ का जीवन')}</h2>${notes.length?notes.map(n=>`<p>${esc(n)}</p>`).join(''):`<p>${L('No extra concerns in this part.','इस भाग में कोई अतिरिक्त चिंता नहीं।')}</p>`}</section>`;
+ h+=`<section class="card">${NOT_MEDICAL()}<p class="small muted">${L('Part A uses the GAD-7 (Spitzer, Kroenke, Williams and Löwe, 2006; free to use). Part B is the BMA Anxiety Pattern Map (pilot). Part C uses the PHQ-2 and BMA safety questions.','भाग A में GAD-7 (स्पिट्ज़र, क्रोन्के, विलियम्स और लोवे, 2006; निःशुल्क उपयोग) है। भाग B BMA एंग्ज़ायटी पैटर्न मैप (पायलट) है। भाग C में PHQ-2 और BMA के सुरक्षा प्रश्न हैं।')}</p>
+ <div class="row noprint"><button class="ghost" type="button" onclick="print()">${L('Print or save as PDF','प्रिंट करें या PDF सहेजें')}</button><a class="ghost" href="#/consent">${L('Take the check again','चेक फिर से करें')}</a></div></section>`;
+ h+=vFeedback(r);
+ return h;
+}
+function vFeedback(r){
+ if(r.fb)return `<section class="card noprint"><p>${L('Thank you for your feedback. It helps us make this check better.','आपके फ़ीडबैक के लिए धन्यवाद। इससे हमें यह चेक बेहतर बनाने में मदद मिलती है।')}</p></section>`;
+ const sc=(id,q)=>`<label class="f">${q}</label><div class="opts">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${id}" value="${v}"><span>${v}</span></label>`).join('')}</div>`;
+ return `<section class="card noprint"><p class="eyebrow">${L('Pilot feedback (optional)','पायलट फ़ीडबैक (वैकल्पिक)')}</p><h2>${L('Help us improve','बेहतर बनाने में हमारी मदद करें')}</h2><form id="fbf">
+ ${sc('fb1',L('Were the questions clear? (1 = not at all, 5 = very clear)','क्या प्रश्न साफ़ थे? (1 = बिल्कुल नहीं, 5 = बहुत साफ़)'))}
+ ${sc('fb2',L('Was your result helpful? (1 = not at all, 5 = very helpful)','क्या आपका परिणाम मददगार था? (1 = बिल्कुल नहीं, 5 = बहुत मददगार)'))}
+ <label class="f">${L('Did any question upset you?','क्या किसी प्रश्न से आपको परेशानी हुई?')}</label><div class="opts"><label><input type="radio" name="fb3" value="no"><span>${L('No','नहीं')}</span></label><label><input type="radio" name="fb3" value="yes"><span>${L('Yes','हाँ')}</span></label></div>
+ <label class="f" for="fb4">${L('Any suggestion for us? (please do not write names or phone numbers)','हमारे लिए कोई सुझाव? (कृपया नाम या फ़ोन नंबर न लिखें)')}</label><textarea id="fb4" maxlength="600"></textarea>
+ <div class="row"><button class="btn" type="submit">${L('Send feedback','फ़ीडबैक भेजें')}</button></div></form></section>`;
+}
+function bindReport(){
+ const f=document.getElementById('fbf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const g=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
+  const fb={clear:g('fb1'),helpful:g('fb2'),upset:g('fb3'),text:document.getElementById('fb4').value.trim().slice(0,600)};
+  log('feedback',{summary:JSON.stringify(fb)});
+  const all=store.get('results',[]);if(all.length){all[all.length-1].fb=fb;store.set('results',all)}render()};
+}
+
+function vHelp(){
+ const q=s=>'https://www.google.com/search?q='+encodeURIComponent(s);
+ return `<section class="card"><p class="eyebrow">${L('Find help','मदद खोजें')}</p><h1>${L('Where to get help','मदद कहाँ से लें')}</h1>
+ <h3>${L('In an emergency or if you feel unsafe','आपात स्थिति में या असुरक्षित महसूस होने पर')}</h3>${HELPLINES()}</section>
+ <section class="card"><h2>${L('Find a psychologist or psychiatrist near you','अपने पास साइकोलॉजिस्ट या साइकियाट्रिस्ट खोजें')}</h2>
+ <p>${L('Type your city or area and tap a button. This opens a Google search in a new tab.','अपना शहर या इलाक़ा लिखें और बटन दबाएँ। इससे नए टैब में Google सर्च खुलेगा।')}</p>
+ <label class="f" for="city">${L('City or area','शहर या इलाक़ा')}</label><input type="text" id="city" maxlength="60" placeholder="${L('e.g. Gomti Nagar, Lucknow','जैसे गोमती नगर, लखनऊ')}">
+ <div class="row" id="gbtns">
+ <a class="btn" data-q="clinical psychologist" target="_blank" rel="noopener" href="${q('clinical psychologist near me')}">${L('Clinical psychologist','क्लिनिकल साइकोलॉजिस्ट')}</a>
+ <a class="btn" data-q="psychiatrist" target="_blank" rel="noopener" href="${q('psychiatrist near me')}">${L('Psychiatrist','साइकियाट्रिस्ट')}</a>
+ <a class="ghost" data-q="government hospital psychiatry department" target="_blank" rel="noopener" href="${q('government hospital psychiatry department near me')}">${L('Government hospital (psychiatry)','सरकारी अस्पताल (मनोरोग विभाग)')}</a></div>
+ <div class="note"><b>${L('Please note:','कृपया ध्यान दें:')}</b> ${L('these are ordinary Google search results. Brain & Mind Academy has no relation, partnership, tie-up or ownership with any doctor, psychologist, clinic or hospital shown there. We do not recommend or endorse them, and we receive no fee or commission. Please check their qualifications and reviews yourself before you book.','ये सामान्य Google सर्च परिणाम हैं। ब्रेन एंड माइंड एकेडमी का वहाँ दिखने वाले किसी भी डॉक्टर, साइकोलॉजिस्ट, क्लिनिक या अस्पताल से कोई संबंध, साझेदारी, टाई-अप या स्वामित्व नहीं है। हम उनकी सिफ़ारिश या समर्थन नहीं करते, और हमें कोई फ़ीस या कमीशन नहीं मिलता। बुक करने से पहले कृपया उनकी योग्यता और समीक्षाएँ ख़ुद जाँच लें।')}</div>
+ <h3>${L('How to check qualifications','योग्यता कैसे जाँचें')}</h3>
+ <ul class="tight"><li>${L('A clinical psychologist in India should be registered with the Rehabilitation Council of India (RCI). Ask for their RCI registration number.','भारत में क्लिनिकल साइकोलॉजिस्ट का भारतीय पुनर्वास परिषद (RCI) में पंजीकरण होना चाहिए। उनका RCI पंजीकरण नंबर पूछें।')}</li>
+ <li>${L('A psychiatrist is a medical doctor (MBBS with MD, DNB or DPM in psychiatry) and the only one of these who can prescribe medicine.','साइकियाट्रिस्ट एक मेडिकल डॉक्टर होते हैं (MBBS के साथ मनोरोग में MD, DNB या DPM), और इनमें से केवल वही दवा लिख सकते हैं।')}</li>
+ <li>${L('Counsellors (like BMA) help with skills, stress and life situations. They do not diagnose or prescribe.','काउंसलर (जैसे BMA) कौशल, तनाव और जीवन की स्थितियों में मदद करते हैं। वे निदान नहीं करते और दवा नहीं लिखते।')}</li></ul>
+ <div class="note blue"><b>${L('Coming soon:','जल्द आ रहा है:')}</b> ${L('BMA is working to bring qualified doctors and psychologists on board. This will take some time. Until then, please use the search above or Tele-MANAS.','BMA योग्य डॉक्टरों और साइकोलॉजिस्ट को साथ जोड़ने पर काम कर रहा है। इसमें कुछ समय लगेगा। तब तक कृपया ऊपर दी गई सर्च या टेली-मानस का उपयोग करें।')}</div></section>
+ <section class="card"><h2>${L('Things you can try today','आज आप क्या आज़मा सकते हैं')}</h2><ul class="tight">
+ <li>${L('Breathe out slowly, longer than you breathe in, for 5 minutes.','5 मिनट तक धीरे-धीरे साँस छोड़ें, साँस लेने से ज़्यादा देर तक।')} <a href="learn.html#/music">${L('BMA breathing guide','BMA श्वास गाइड')}</a></li>
+ <li>${L('Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste.','5 चीज़ें जो दिख रही हैं, 4 जिन्हें छू सकते हैं, 3 जो सुनाई दे रही हैं, 2 जिनकी गंध आ रही है और 1 जिसका स्वाद ले सकते हैं, उनके नाम लें।')}</li>
+ <li>${L('Walk or move for 20 minutes, and keep tea, coffee and screens low in the evening.','20 मिनट टहलें या शरीर को हिलाएँ, और शाम को चाय, कॉफ़ी और स्क्रीन कम रखें।')}</li>
+ <li>${L('Tell one person you trust how you are feeling.','किसी एक भरोसेमंद व्यक्ति को बताएँ कि आप कैसा महसूस कर रहे हैं।')}</li></ul>
+ <div class="row"><a class="ghost" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello BMA, I would like to book a counsellor session.')}">${L('Talk to a BMA counsellor (paid)','BMA काउंसलर से बात करें (सशुल्क)')}</a></div></section>`;
+}
+function bindHelp(){
+ const c=document.getElementById('city');
+ const upd=()=>document.querySelectorAll('#gbtns a').forEach(a=>{const v=c.value.trim();a.href='https://www.google.com/search?q='+encodeURIComponent(a.dataset.q+(v?' in '+v:' near me'))});
+ c.addEventListener('input',upd);
+ document.querySelectorAll('#gbtns a').forEach(a=>a.addEventListener('click',()=>log('help-search',{summary:a.dataset.q})));
+}
+
+/* ---------- situation tools ---------- */
+const OPT_S=[['Not at all','बिल्कुल नहीं'],['A little','थोड़ा'],['Somewhat','कुछ हद तक'],['A lot','काफ़ी'],['Extremely','बहुत ज़्यादा']];
+function sitList(short){
+ const groups=Object.keys(AREAS);
+ return `<section class="card"><p class="eyebrow">${L('Situation tools','परिस्थिति टूल')}</p><h2>${L('Worried about something specific?','किसी ख़ास बात की चिंता है?')}</h2><p class="muted">${L('Pick the moment you are facing. Each tool takes about 3 minutes and gives you a plan for today and words you can use.','जिस पल का आप सामना कर रहे हैं, उसे चुनें। हर टूल लगभग 3 मिनट लेता है और आपको आज के लिए एक योजना और इस्तेमाल करने लायक़ शब्द देता है।')}</p>
+ ${groups.map(g=>`<h3 style="margin-top:14px">${esc(L(...AREAS[g]))}</h3><div class="row" style="margin-top:6px">${SIT.filter(t=>t.area===g).map(t=>`<a class="ghost" href="#/s/${t.id}">${esc(L(...t.n))}</a>`).join('')}</div>`).join('')}</section>`;
+}
+function vSit(id){
+ const t=SIT.find(x=>x.id===id);if(!t)return sitList();
+ if(!store.get('consent',null)){S.next='#/s/'+id;return vConsent()}
+ const ans=S.sit&&S.sit.id===id?S.sit.ans:{};
+ return `<a href="#/situations">← ${L('All situations','सभी परिस्थितियाँ')}</a>
+ <section class="card"><p class="eyebrow">${esc(L(...AREAS[t.area]))} · ${esc(L(...t.who))}</p><h1>${esc(L(...t.n))}</h1><p class="lead">${esc(L(...t.intro))}</p>
+ ${t.first?`<div class="safety" style="border-color:var(--lake);background:#EEF6F5"><h2 style="color:var(--lake)">${L('Do this first','पहले यह करें')}</h2><ol>${t.first.map(x=>`<li>${esc(L(...x))}</li>`).join('')}</ol></div>`:''}
+ <form id="sf"><fieldset class="q" style="border:0;margin:0;padding:14px 0"><legend style="padding:0"><p>${L('How strong is the worry right now? (0 = calm, 10 = the worst it can be)','अभी चिंता कितनी तेज़ है? (0 = शांत, 10 = सबसे ज़्यादा)')}</p></legend>
+ <input type="range" id="therm" min="0" max="10" step="1" value="${ans.therm!=null?ans.therm:5}" style="width:100%;max-width:420px" aria-describedby="thv"> <b id="thv">${ans.therm!=null?ans.therm:5}</b> / 10</fieldset>
+ <fieldset class="q" style="border:0;margin:0;padding:14px 0"><legend style="padding:0"><p>${L('Have you felt like this on most days for the last two weeks?','क्या पिछले दो हफ़्तों में ज़्यादातर दिन आपने ऐसा महसूस किया है?')}</p></legend><div class="opts">${[['no','No','नहीं'],['yes','Yes','हाँ']].map(o=>`<label><input type="radio" name="most" value="${o[0]}" ${ans.most===o[0]?'checked':''}><span>${L(o[1],o[2])}</span></label>`).join('')}</div></fieldset>
+ <p class="muted" style="margin:14px 0 0">${L('How true is each of these for you right now?','अभी इनमें से हर बात आप पर कितनी लागू होती है?')}</p>
+ ${t.items.map((it,ix)=>`<fieldset class="q" style="border:0;margin:0;padding:14px 0"><legend style="padding:0"><p>${ix+1}. ${esc(L(it[0],it[1]))}</p></legend><div class="opts">${OPT_S.map((o,v)=>`<label><input type="radio" name="i${ix}" value="${v}" ${ans['i'+ix]===v?'checked':''}><span>${esc(L(o[0],o[1]))}</span></label>`).join('')}</div></fieldset>`).join('')}
+ <div class="row"><button class="btn" type="submit">${L('See my plan','मेरी योजना देखें')}</button><span class="small muted" id="smiss"></span></div></form></section>`;
+}
+function bindSit(id){
+ const f=document.getElementById('sf');if(!f)return bindConsent();
+ const t=SIT.find(x=>x.id===id);S.sit={id,ans:{therm:5}};
+ const th=document.getElementById('therm');th.oninput=()=>{document.getElementById('thv').textContent=th.value;S.sit.ans.therm=+th.value};
+ f.addEventListener('change',e=>{const n=e.target.name;if(!n)return;S.sit.ans[n]=n==='most'?e.target.value:+e.target.value});
+ f.onsubmit=e=>{e.preventDefault();const a=S.sit.ans;const miss=t.items.filter((_,i)=>a['i'+i]==null).length+(a.most?0:1);
+  if(miss){document.getElementById('smiss').textContent=L(`Please answer all questions (${miss} left).`,`कृपया सभी प्रश्नों के उत्तर दें (${miss} बाकी)।`);return}
+  const vals=t.items.map((it,i)=>it[2]?4-a['i'+i]:a['i'+i]);const sc=Math.round(vals.reduce((x,y)=>x+y,0)/(vals.length*4)*100);
+  const th=a.therm;const lvl=sc>=75||th>=8?'high':sc>=50||th>=6?'mod':sc>=25||th>=4?'mild':'low';
+  const r={id,at:new Date().toISOString(),score:sc,therm:th,most:a.most,level:lvl,ans:a};
+  const all=store.get('sits',[]);all.push(r);store.set('sits',all.slice(-30));
+  try{window.BMALink&&BMALink.log('calm-sit-'+id,'done',{band:lvl,index:sc,dims:JSON.stringify({therm:th,most:a.most}),ans:JSON.stringify(a),summary:`${id} · ${lvl} · score ${sc} · thermometer ${th} · most days ${a.most}`,flag:lvl==='high'&&a.most==='yes'?'review':''})}catch(e){}
+  go('#/s/'+id+'/r')};
+}
+function vSitResult(id){
+ const t=SIT.find(x=>x.id===id);const r=store.get('sits',[]).filter(x=>x.id===id).slice(-1)[0];
+ if(!t||!r)return vSit(id);
+ const tr=TRAPS[t.trap];const col={low:'green',mild:'yellow',mod:'orange',high:'red'}[r.level];
+ const head={low:['This feels manageable right now','अभी यह सँभालने लायक़ लग रहा है'],mild:['Some worry, and you can work with it','थोड़ी चिंता है, और आप इस पर काम कर सकते हैं'],mod:['This is weighing on you','यह आप पर भारी पड़ रहा है'],high:['This is hitting you hard','यह आप पर बहुत भारी पड़ रहा है']}[r.level];
+ const step=[['Right now','अभी'],['Today','आज'],['This week','इस हफ़्ते']];
+ const wa=encodeURIComponent(`Hello BMA, I used the "${t.n[0]}" tool (pilot) and would like to book a counsellor session.`);
+ return `<a href="#/situations">← ${L('All situations','सभी परिस्थितियाँ')}</a>
+ <section class="level lv-${col}"><p class="eyebrow" style="color:inherit;opacity:.85">${esc(L(...t.n))} · ${L('worry now','अभी चिंता')} ${r.therm}/10</p><h1>${esc(L(...head))}</h1></section>
+ ${t.note?`<div class="note"><b>${L('Important','ज़रूरी')}:</b> ${esc(L(...t.note))}</div>`:''}
+ <section class="card"><h2>${L('Your 3-step plan','आपकी 3 कदम की योजना')}</h2>${t.plan.map((p,i)=>`<div class="pat"><p class="eyebrow">${L(...step[i])}</p><p style="margin:0">${esc(L(...p))}</p></div>`).join('')}
+ <div class="row noprint"><a class="ghost" href="learn.html#/music">${L('Breathing guide and music','श्वास गाइड और संगीत')}</a></div></section>
+ <section class="card"><p class="eyebrow">${L('Thinking check','सोच की जाँच')}</p><h2>${esc(L(...tr.n))}</h2><p>${esc(L(...tr.d))}</p><p><b>${L('A kinder way to see it','इसे देखने का एक नरम तरीक़ा')}:</b> ${esc(L(...tr.k))}</p></section>
+ <section class="card"><p class="eyebrow">${L('Words you can use','शब्द जो आप इस्तेमाल कर सकते हैं')}</p><p id="scr" style="font-size:18px">${esc(L(...t.script))}</p><div class="row noprint"><button class="ghost" type="button" id="copyb">${L('Copy','कॉपी करें')}</button></div></section>
+ ${r.therm>=8&&r.most==='yes'||r.level==='high'?`<section class="card"><h2>${L('You do not have to carry this alone','आपको यह अकेले नहीं उठाना है')}</h2><p>${L('Your worry is high and has lasted a while. The full Calm Mind Check will show the bigger picture, and a counsellor can help you make a plan.','आपकी चिंता ज़्यादा है और कुछ समय से बनी हुई है। पूरा शांत मन चेक बड़ी तस्वीर दिखाएगा, और एक काउंसलर योजना बनाने में आपकी मदद कर सकते हैं।')}</p>
+ <div class="row"><a class="btn" href="#/consent">${L('Take the full check','पूरा चेक करें')}</a><a class="ghost" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${wa}">${L('Book a BMA counsellor (paid)','BMA काउंसलर बुक करें (सशुल्क)')}</a><a class="ghost" href="#/help">${L('Find help','मदद खोजें')}</a></div></section>`:''}
+ <section class="card">${NOT_MEDICAL()}<div class="row noprint"><button class="ghost" type="button" onclick="print()">${L('Print or save as PDF','प्रिंट करें या PDF सहेजें')}</button><a class="ghost" href="#/s/${id}">${L('Do this tool again','यह टूल फिर से करें')}</a></div></section>`;
+}
+function bindSitResult(){const b=document.getElementById('copyb');if(b)b.onclick=()=>{try{navigator.clipboard.writeText(document.getElementById('scr').textContent);b.textContent=L('Copied','कॉपी हो गया')}catch(e){}}}
+
+/* ---------- 42-day course ---------- */
+const CROLES=[['student','Student','विद्यार्थी'],['working','Working adult','कामकाजी'],['parent','Parent','अभिभावक'],['teacher','Teacher or counsellor','शिक्षक या काउंसलर']];
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()*10000+(x.getMonth()+1)*100+x.getDate()};
+function cState(){return store.get('course',null)}
+function cNext(c){let n=1;while(c.done[n])n++;return n}
+function cUnlocked(c,n){if(n===1)return true;if(!c.done[n-1])return false;if(c.pace!=='daily')return true;return dayKey(Date.now())>dayKey(c.done[n-1].at)}
+function cPause(c){const rs=store.get('results',[]).filter(r=>r.at>=c.start);const all=store.get('results',[]);const base=all.filter(r=>r.at<=c.start).slice(-1)[0]||rs[0];const last=rs.slice(-1)[0];
+ if(!last)return false;return (last.gad>=15||(base&&last.gad-base.gad>=5)||last.safety)&&!(c.ack&&c.ack>=last.at)}
+function vCourse(){
+ if(!store.get('consent',null)){S.next='#/course';return vConsent()}
+ const c=cState();
+ if(!c)return `<section class="card"><p class="eyebrow">${L('BMA Calm Mind course · pilot','BMA शांत मन कोर्स · पायलट')}</p><h1>${L('Six weeks to a calmer mind','छह हफ़्तों में शांत मन की ओर')}</h1>
+ <p class="lead">${L('42 short days, 10 to 15 minutes each: a short lesson, one practice and one line in your journal. Six weekly modules, each with a short quiz, and a certificate at the end.','42 छोटे दिन, हर दिन 10 से 15 मिनट: एक छोटा पाठ, एक अभ्यास और डायरी में एक पंक्ति। छह साप्ताहिक मॉड्यूल, हर एक के साथ छोटी क्विज़, और अंत में प्रमाणपत्र।')}</p>
+ <ol>${CMODS.map((m,i)=>`<li>${L('Week','हफ़्ता')} ${i+1}: ${esc(L(...m.n))}</li>`).join('')}</ol>${NOT_MEDICAL()}
+ <form id="csf"><label class="f" for="crole">${L('Choose your track','अपना ट्रैक चुनें')}</label><select id="crole">${CROLES.map(r=>`<option value="${r[0]}">${L(r[1],r[2])}</option>`).join('')}</select>
+ <label class="f">${L('Pace','रफ़्तार')}</label><div class="opts"><label><input type="radio" name="pace" value="daily" checked><span>${L('One day at a time (recommended)','एक दिन में एक (सुझाया गया)')}</span></label><label><input type="radio" name="pace" value="self"><span>${L('My own pace','अपनी रफ़्तार से')}</span></label></div>
+ <div class="row"><button class="btn" type="submit">${L('Start the course','कोर्स शुरू करें')}</button></div></form>
+ <p class="small muted">${L('We suggest taking the Calm Mind Check before you start, so you can see your progress on days 14, 28 and 42.','हमारा सुझाव है कि शुरू करने से पहले शांत मन चेक करें, ताकि दिन 14, 28 और 42 पर आप अपनी प्रगति देख सकें।')} <a href="#/consent">${L('Take the check','चेक करें')}</a></p></section>`;
+ const n=cNext(c),doneN=Object.keys(c.done).length,role=CROLES.find(r=>r[0]===c.role)||CROLES[0];
+ const res=store.get('results',[]);const gads=res.map(r=>r.gad);
+ return `${cPause(c)?vPause():''}<section class="card"><p class="eyebrow">${L('Calm Mind course','शांत मन कोर्स')} · ${esc(L(role[1],role[2]))}</p><h1>${doneN>=42?L('Course complete','कोर्स पूरा हुआ'):L('Day','दिन')+' '+Math.min(n,42)+' / 42'}</h1>
+ <div class="prog" aria-hidden="true"><i style="width:${Math.round(doneN/42*100)}%"></i></div>
+ <div class="row">${doneN<42?`<a class="btn" href="#/course/d/${n}">${cUnlocked(c,n)?L('Open today\'s day','आज का दिन खोलें'):L('Next day opens tomorrow','अगला दिन कल खुलेगा')}</a>`:`<a class="btn" href="#/course/cert">${L('My certificate','मेरा प्रमाणपत्र')}</a>`}<a class="ghost" href="#/consent">${L('Take the check','चेक करें')}</a></div>
+ ${gads.length?`<p class="small muted">GAD-7: ${gads.slice(-4).join(' → ')}</p>`:''}</section>
+ ${CMODS.map((m,mi)=>`<section class="card"><p class="eyebrow">${L('Week','हफ़्ता')} ${mi+1}${c.quiz[mi]!=null?` · ${L('quiz','क्विज़')} ${c.quiz[mi]}/4`:''}</p><h3>${esc(L(...m.n))}</h3><div class="row" style="margin-top:6px">${CDAYS.slice(mi*7,mi*7+7).map((d,i)=>{const dn=mi*7+i+1,dn_=c.done[dn],open=dn_||cUnlocked(c,dn);return `<a class="${dn_?'btn':'ghost'}" style="padding:6px 12px;font-size:14px;${open?'':'opacity:.4;pointer-events:none'}" href="#/course/d/${dn}" title="${esc(L(...d.t))}">${dn}${dn_?' ✓':''}</a>`}).join('')}</div></section>`).join('')}
+ <p class="small muted"><button class="ghost" type="button" id="creset" style="padding:4px 12px;font-size:13px">${L('Restart the course','कोर्स दोबारा शुरू करें')}</button></p>`;
+}
+function vPause(){return `<section class="safety"><h2>${L('Let us pause and check in','आइए रुककर हाल-चाल लें')}</h2><p>${L('Your latest check shows your worry is high or has risen a lot. The course is a support, but right now talking to someone is the most important step.','आपकी हाल की जाँच दिखाती है कि आपकी चिंता ज़्यादा है या काफ़ी बढ़ी है। कोर्स एक सहारा है, पर अभी किसी से बात करना सबसे ज़रूरी कदम है।')}</p>${HELPLINES()}
+ <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello BMA, I am doing the Calm Mind course (pilot) and would like to talk to a counsellor.')}">${L('Talk to a BMA counsellor (paid)','BMA काउंसलर से बात करें (सशुल्क)')}</a><a class="ghost" href="#/help">${L('Find help','मदद खोजें')}</a><button class="ghost" type="button" id="cack">${L('I have talked to someone, continue','मैंने किसी से बात कर ली है, आगे बढ़ें')}</button></div></section>`}
+function bindCourse(){
+ const f=document.getElementById('csf');if(!f&&!cState()&&!store.get('consent',null))return bindConsent();
+ if(f)f.onsubmit=e=>{e.preventDefault();const c={role:document.getElementById('crole').value,pace:(f.querySelector('input[name=pace]:checked')||{}).value||'daily',start:new Date().toISOString(),done:{},quiz:{},notes:{}};store.set('course',c);try{BMALink.log('path-mind-setup','start',{index:CROLES.findIndex(r=>r[0]===c.role)+1,band:c.pace})}catch(e){}render()};
+ const ack=document.getElementById('cack');if(ack)ack.onclick=()=>{const c=cState();c.ack=new Date().toISOString();store.set('course',c);render()};
+ const rs=document.getElementById('creset');if(rs)rs.onclick=()=>{if(confirmReset()){store.set('course',null);render()}};
+}
+let resetArm=0;function confirmReset(){if(Date.now()-resetArm<4000)return true;resetArm=Date.now();const b=document.getElementById('creset');b.textContent=L('Tap again to confirm','पक्का करने के लिए फिर दबाएँ');return false}
+const XLINK={breath:['learn.html#/music','Open the breathing guide','श्वास गाइड खोलें'],music:['learn.html#/music','Open Healing Music','हीलिंग म्यूज़िक खोलें'],check:['#/consent','Retake the Calm Mind Check','शांत मन चेक दोबारा करें']};
+function vDay(n){
+ const c=cState();if(!c)return vCourse();const d=CDAYS[n-1];if(!d)return vCourse();
+ if(!c.done[n]&&!cUnlocked(c,n))return `<section class="card"><h2>${L('This day is not open yet','यह दिन अभी नहीं खुला है')}</h2><p>${L('Finish the day before first. In "one day at a time" pace, the next day opens tomorrow.','पहले पिछला दिन पूरा करें। "एक दिन में एक" रफ़्तार में अगला दिन कल खुलता है।')}</p><div class="row"><a class="btn" href="#/course">${L('Back to the course','कोर्स पर वापस')}</a></div></section>`;
+ const mi=Math.floor((n-1)/7),m=CMODS[mi],ex=m.ex[c.role]||m.ex.student,dn=c.done[n],x=d.x&&XLINK[d.x];
+ const q=d.quiz!=null?CMODS[d.quiz].quiz:null,qs=c.quiz[d.quiz];
+ return `${cPause(c)?vPause():''}<a href="#/course">← ${L('Course map','कोर्स का नक़्शा')}</a>
+ <section class="card"><p class="eyebrow">${L('Day','दिन')} ${n} / 42 · ${L('Week','हफ़्ता')} ${mi+1}: ${esc(L(...m.n))}</p><h1>${esc(L(...d.t))}</h1><p style="font-size:18px">${esc(L(...d.l))}</p>
+ <div class="note blue"><b>${L('For you','आपके लिए')}:</b> ${esc(L(...ex))}</div></section>
+ <section class="card"><p class="eyebrow">${L('Today\'s practice','आज का अभ्यास')}</p><p style="font-size:18px;margin:0">${esc(L(...d.k))}</p>${x?`<div class="row"><a class="ghost" href="${x[0]}">${L(x[1],x[2])}</a></div>`:''}</section>
+ ${q?`<section class="card"><p class="eyebrow">${L('Week quiz','हफ़्ते की क्विज़')}</p>${qs!=null?`<p><b>${L('Your score','आपका स्कोर')}: ${qs}/4</b></p>`:''}<form id="qzf">${q.map((it,i)=>`<fieldset class="q" style="border:0;margin:0;padding:12px 0"><legend style="padding:0"><p>${i+1}. ${esc(L(...it.q))}</p></legend><div class="opts">${[0,1,2,3].map(k=>(k+i*3+d.quiz)%4).map(v=>`<label><input type="radio" name="z${i}" value="${v}"><span>${esc(L(...it.o[v]))}</span></label>`).join('')}</div><p class="small" id="zf${i}"></p></fieldset>`).join('')}<div class="row"><button class="ghost" type="submit">${L('Check my answers','मेरे उत्तर जाँचें')}</button></div></form></section>`:''}
+ <section class="card"><p class="eyebrow">${L('Your journal','आपकी डायरी')}</p><form id="dyf"><label class="f" for="dnote">${esc(L(...d.r))}</label><textarea id="dnote" maxlength="800">${esc((c.notes||{})[n]||'')}</textarea>
+ <label class="f" for="dcalm">${L('How calm do you feel right now? (0 = not at all, 10 = very calm)','अभी आप कितना शांत महसूस कर रहे हैं? (0 = बिल्कुल नहीं, 10 = बहुत शांत)')}</label><input type="range" id="dcalm" min="0" max="10" value="${dn?dn.calm:5}" style="width:100%;max-width:420px"> <b id="dcv">${dn?dn.calm:5}</b>/10
+ <p class="small muted">${L('Your journal stays on this device only.','आपकी डायरी केवल इसी डिवाइस पर रहती है।')}</p>
+ <div class="row"><button class="btn" type="submit" ${q&&qs==null?'disabled':''}>${dn?L('Save','सहेजें'):L('Mark this day done','यह दिन पूरा करें')}</button>${q&&qs==null?`<span class="small muted">${L('Finish the quiz first.','पहले क्विज़ पूरी करें।')}</span>`:''}</div></form></section>`;
+}
+function bindDay(n){
+ const c=cState();if(!c)return bindCourse();const ack=document.getElementById('cack');if(ack)ack.onclick=()=>{c.ack=new Date().toISOString();store.set('course',c);render()};
+ const d=CDAYS[n-1];const qf=document.getElementById('qzf');
+ if(qf)qf.onsubmit=e=>{e.preventDefault();const q=CMODS[d.quiz].quiz;let sc=0,miss=0;q.forEach((it,i)=>{const v=(qf.querySelector(`input[name=z${i}]:checked`)||{}).value;const el=document.getElementById('zf'+i);if(v==null){miss++;el.textContent=L('Please choose an answer.','कृपया एक उत्तर चुनें।');return}
+  const ok=+v===it.a;if(ok)sc++;el.textContent=(ok?L('✓ Correct. ','✓ सही। '):L('✗ The answer is: ','✗ सही उत्तर है: ')+L(...it.o[it.a]))});
+  if(miss)return;c.quiz[d.quiz]=sc;store.set('course',c);try{BMALink.log('path-mind-q','done',{index:d.quiz*10+sc})}catch(e){}
+  const b=document.querySelector('#dyf button[type=submit]');if(b)b.disabled=false;const s=b&&b.nextElementSibling;if(s)s.remove()};
+ const cal=document.getElementById('dcalm');if(cal)cal.oninput=()=>{document.getElementById('dcv').textContent=cal.value};
+ const f=document.getElementById('dyf');if(f)f.onsubmit=e=>{e.preventDefault();c.notes=c.notes||{};c.notes[n]=document.getElementById('dnote').value.slice(0,800);const first=!c.done[n];
+  c.done[n]={at:first?new Date().toISOString():c.done[n].at,calm:+cal.value};store.set('course',c);
+  if(first)try{BMALink.log('path-mind','done',{index:n,band:String(cal.value)})}catch(e){}
+  go(n>=42?'#/course/cert':'#/course')};
+}
+function vCert(){
+ const c=cState();if(!c||Object.keys(c.done).length<42)return vCourse();
+ const nm=store.get('certname','');
+ return `<section class="card noprint"><label class="f" for="certn">${L('Name on the certificate','प्रमाणपत्र पर नाम')}</label><input type="text" id="certn" maxlength="60" value="${esc(nm)}"><div class="row"><button class="ghost" type="button" onclick="print()">${L('Print or save as PDF','प्रिंट करें या PDF सहेजें')}</button><a class="ghost" href="#/course">${L('Back to the course','कोर्स पर वापस')}</a></div></section>
+ <section class="card" style="text-align:center;border:3px double var(--lake);padding:40px 24px"><img src="img/BMA-logo-horizontal-white.svg" alt="" height="0" style="display:none"><p class="eyebrow">Brain &amp; Mind Academy</p><h1>${L('Certificate of completion','पूर्णता प्रमाणपत्र')}</h1><p class="lead">${L('This is to certify that','यह प्रमाणित किया जाता है कि')}</p><h2 id="certshow" style="font-size:30px">${esc(nm||'—')}</h2><p class="lead">${L('has completed the BMA Calm Mind skills course: 42 days of practice in understanding and managing worry.','ने BMA शांत मन कौशल कोर्स पूरा किया है: चिंता को समझने और सँभालने के 42 दिनों का अभ्यास।')}</p><p class="small muted">${new Date(c.done[42].at).toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})} · ${L('Pilot edition','पायलट संस्करण')}</p><p class="small muted">${L('A skills course for self-care. Not a medical certificate or treatment.','स्व-देखभाल के लिए एक कौशल कोर्स। यह कोई मेडिकल प्रमाणपत्र या इलाज नहीं है।')}</p></section>`;
+}
+function bindCert(){const i=document.getElementById('certn');if(i)i.oninput=()=>{store.set('certname',i.value);document.getElementById('certshow').textContent=i.value||'—'}}
+
+function render(){
+ setTexts();
+ const r=(location.hash||'#/').slice(1);
+ let v,b;
+ if(r==='/consent'){v=vConsent();b=bindConsent}
+ else if(r==='/check'){v=vCheck();b=bindCheck}
+ else if(r==='/report'){v=vReport();b=bindReport}
+ else if(r==='/help'){v=vHelp();b=bindHelp}
+ else if(r==='/situations'){v=sitList();b=null}
+ else if(r==='/course'){v=vCourse();b=bindCourse}
+ else if(r==='/course/cert'){v=vCert();b=bindCert}
+ else if(/^\/course\/d\/\d+$/.test(r)){const n=+r.split('/')[3];v=vDay(n);b=()=>bindDay(n)}
+ else if(/^\/s\/[a-z]+\/r$/.test(r)){const id=r.split('/')[2];v=vSitResult(id);b=bindSitResult}
+ else if(/^\/s\/[a-z]+$/.test(r)){const id=r.split('/')[2];v=vSit(id);b=()=>bindSit(id)}
+ else {v=vHome();b=null}
+ app.innerHTML=v;b&&b();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#/check'&&!S.t0)S.t0=Date.now();render()});
+render();
+</script>
+</body>
+</html>
