@@ -2389,6 +2389,224 @@ YOUTH.clarity = {
   }
 };
 
+// ---- Gap checks for the AB-SHWP themes (Dec 2026). BMA's own wording; aligned to the 11 national school health themes, no text copied. ----
+const TEEN_AGES = ['11–13', '14–15', '16–17', '18–19'];
+
+// Theme 11: safe use of internet, gadgets and media
+YOUTH.netsafe = {
+  title: 'Safe Internet & Cyberbullying Check', short: 'Online Safety', color: '#0e7490', ages: 'Ages 11–19', mins: 6, youth: true,
+  pitch: 'How safe and healthy is your online life? Check your screen balance, privacy, contact with strangers, cyberbullying and how ready you are to get help — with simple steps to stay safe.',
+  minorAge: [0, 1, 2], pair: ['T1', 'T3'], tracker: ['Phone out of the bedroom at night', 'Checked my privacy settings', 'Ignored or blocked a stranger', 'Was kind in a group chat', 'Told someone about something online'],
+  dims: {
+    TIME: {n: 'Screen balance', about: 'Time online, late nights and the urge to stay on', tip: 'Keep the phone out of the bedroom at night and set one screen-free hour every day.'},
+    PRIV: {n: 'Privacy', about: 'What you share and who can see it', tip: 'Make your accounts private, turn off location sharing, and never post your school, address or phone number.'},
+    CONTACT: {n: 'Contact with strangers', about: 'Messages and requests from people you do not know in real life', tip: 'Only accept people you know offline. If a stranger asks for secrets, photos or a meeting, block, keep the messages and tell an adult.'},
+    CYBER: {n: 'Cyberbullying', about: 'Mean messages, rumours or being left out online — given or received', tip: 'Do not reply to bullies. Screenshot, block, report in the app, and tell an adult you trust.'},
+    CONTENT: {n: 'Harmful content and comparison', about: 'Upsetting content and feeling worse after scrolling', tip: 'Unfollow accounts that make you feel bad and use "not interested" on upsetting content.'},
+    HELP: {n: 'Ready to get help', about: 'Knowing how to block, report and who to tell', tip: 'Practise blocking and reporting on each app you use, and name one adult you would tell.'}
+  },
+  sections: [
+    {title: 'About you', items: [
+      AGE_Q(TEEN_AGES),
+      {id: 'APP', t: 'Where do you spend most time online?', type: 'choice', opts: ['YouTube and videos', 'Instagram, Snapchat or similar', 'WhatsApp and group chats', 'Online games', 'Study apps and websites']}
+    ]},
+    {title: 'Your online life', note: 'Think about the last month. Your answers are private.', items: [
+      {id: 'T1', t: 'I stay online longer than I planned', type: 'freq', sc: 'TIME'},
+      {id: 'T2', t: 'I use my phone or play games late at night when I should be asleep', type: 'freq', sc: 'TIME'},
+      {id: 'T3', t: 'I feel restless or irritated when I cannot go online', type: 'freq', sc: 'TIME'},
+      {id: 'V1', t: 'My social media accounts can be seen by anyone', type: 'freq', sc: 'PRIV'},
+      {id: 'V2', t: 'I share photos, my location or my school name with people I have not met', type: 'freq', sc: 'PRIV'},
+      {id: 'V3', t: 'I use different, strong passwords and do not share them with friends', type: 'freq', sc: 'PRIV', rev: true},
+      {id: 'K1', t: 'People I do not know in real life send me messages or friend requests', type: 'freq', sc: 'CONTACT'},
+      {id: 'K2', t: 'Someone I met online asked me to keep our chats a secret', type: 'freq', sc: 'CONTACT'},
+      {id: 'K3', t: 'Someone online asked me for photos of myself or to meet them', type: 'freq', sc: 'CONTACT'},
+      ATTN
+    ]},
+    {title: 'How people treat each other online', items: [
+      {id: 'Y1', t: 'Someone posted mean comments, rumours or embarrassing photos about me', type: 'freq', sc: 'CYBER'},
+      {id: 'Y2', t: 'I was made fun of or deliberately left out in a group chat or game', type: 'freq', sc: 'CYBER'},
+      {id: 'Y3', t: 'I have joined in when others were being mean to someone online', type: 'freq', sc: 'CYBER'},
+      {id: 'H1', t: 'I see violent, scary or adult content that I did not search for', type: 'freq', sc: 'CONTENT'},
+      {id: 'H2', t: 'Looking at other people\'s posts makes me feel bad about myself', type: 'freq', sc: 'CONTENT'},
+      {id: 'J1', t: 'I know how to block and report someone on the apps I use', type: 'freq', sc: 'HELP', rev: true},
+      {id: 'J2', t: 'If something online upset or scared me, I would tell a parent or teacher', type: 'freq', sc: 'HELP', rev: true}
+    ]},
+    PHQ_SECTION
+  ],
+  flags: [
+    {when: a => a.K3 >= 1 || a.K2 >= 2, title: 'Please tell a trusted adult today', body: 'Someone online asking you for photos, secrets or a meeting is not your fault — and it is not safe. Do not send anything or agree to meet. Do not delete the messages; take screenshots. Tell a parent, teacher or counsellor today. You can report it at cybercrime.gov.in or call the national cyber crime helpline 1930. Childline 1098 is free and open 24×7.'},
+    {when: a => a.Y1 >= 3 || a.Y2 >= 3, soft: true, title: 'You are being treated badly online', body: 'Being bullied online hurts and it is not your fault. Do not reply. Screenshot, block and report the person in the app, and tell an adult you trust. If it continues or includes threats, it can be reported at cybercrime.gov.in or on 1930.'},
+    {when: a => a.Y3 >= 2, soft: true, title: 'A note on how you treat others online', body: 'You said you have joined in when others were mean online. Most people do this at some point to fit in. The brave step is to stop, apologise if you can, and support the person being targeted.'}
+  ],
+  plans: {
+    low: ['Your online life looks safe and balanced — keep it that way.', 'Help a younger sibling or friend set their privacy settings.', 'Retake after you join a new app or game.'],
+    mild: ['Make all your accounts private and turn off location sharing this week.', 'Set one screen-free hour daily and keep the phone out of the bedroom.', 'Practise blocking and reporting on each app.', 'Use the tracker for 21 days.'],
+    mod: ['Talk to a parent or teacher about what you see and who contacts you online.', 'Unfollow or mute accounts that make you feel bad.', 'Agree a family screen plan together.', 'A BMA counsellor can help you and your family make a plan (sessions are paid).'],
+    high: ['Your online life is putting you at risk or hurting you — please do not handle it alone.', 'Tell a trusted adult today and keep screenshots of anything worrying.', 'Report serious problems at cybercrime.gov.in or 1930.', 'If you feel hopeless or unsafe, call Tele-MANAS 14416 or Childline 1098 (free, 24×7).']
+  },
+  resources: [['Helpline', 'Cyber crime helpline 1930 · cybercrime.gov.in', 'To report online harassment, threats, fraud or blackmail.'], ['Helpline', 'Childline 1098', 'Free, 24×7, for anyone under 18.'], ['Helpline', 'Tele-MANAS 14416', 'Free, 24×7 mental health support.']],
+  routes: [['digital', 'If the main problem is time and habit, look deeper at your screen habits.'], ['sel', 'If friendships or bullying offline are also hard.'], ['wheel', 'For a look at your whole well-being.']],
+  extra: a => `<section class="card"><h3>Your 5-step online safety check-up</h3><ol><li>Make every account private and turn off location sharing.</li><li>Use a different strong password for each app; never share it, even with best friends.</li><li>Only accept friend requests from people you know offline.</li><li>Learn to block, report and screenshot on every app you use.</li><li>Choose one adult you will tell if anything online upsets or scares you.</li></ol><p class="bn">Remember: anything you post or send can be copied and shared forever.</p></section>`
+};
+
+// Theme 5: gender equality (with theme 10: safety)
+YOUTH.respect = {
+  title: 'Gender Respect & Equality Check', short: 'Respect Check', color: '#9333ea', ages: 'Ages 11–19', mins: 6, youth: true,
+  pitch: 'How fair and respectful is the world around you — and how do you see it? Check stereotypes, fairness at home, feeling safe, speaking up for others and respecting boundaries.',
+  minorAge: [0, 1, 2], pair: ['G1', 'G3'], tracker: ['Shared a chore fairly at home', 'Spoke up against a put-down joke', 'Respected someone\'s "no"', 'Encouraged a friend\'s dream', 'Talked about respect with my family'],
+  dims: {
+    STEREO: {n: 'Stereotypes', about: 'Ideas that some things are only for boys or only for girls', tip: 'Notice one "boys don\'t / girls don\'t" idea this week and ask: who says so, and is it fair?'},
+    HOME: {n: 'Fairness at home', about: 'How chores, freedom and chances are shared', tip: 'Suggest one fair change at home, such as everyone taking turns with the same chores.'},
+    SAFE: {n: 'Feeling safe', about: 'Unwanted teasing, touching or following, and places you avoid', tip: 'Make a safety plan with a trusted adult: safe routes, people to call, and what to do if something happens.'},
+    BYST: {n: 'Speaking up', about: 'Knowing how to help safely when others are treated badly', tip: 'Learn the safe ways to help: distract, get an adult, support the person afterwards — you do not have to confront anyone.'},
+    BOUND: {n: 'Respecting boundaries', about: 'Understanding consent, "no" and body safety', tip: 'A "no" is a full answer. Ask before touching, borrowing or sharing someone\'s photo.'}
+  },
+  sections: [
+    {title: 'About you', items: [
+      AGE_Q(TEEN_AGES),
+      {id: 'GEN', t: 'You are…', type: 'choice', opts: ['A girl', 'A boy', 'I prefer to describe myself differently', 'I prefer not to say']}
+    ]},
+    {title: 'What I think', note: 'There are no right or wrong feelings here — just be honest.', items: [
+      {id: 'G1', t: 'Some careers are only for boys and others only for girls', type: 'freq', sc: 'STEREO'},
+      {id: 'G2', t: 'Boys should not cry or show they are scared', type: 'freq', sc: 'STEREO'},
+      {id: 'G3', t: 'Girls should be quieter and more adjusting than boys', type: 'freq', sc: 'STEREO'},
+      {id: 'B1', t: 'It is fine to keep asking after someone has said no', type: 'freq', sc: 'BOUND'},
+      {id: 'B2', t: 'I know my body belongs to me and I can say no to any touch', type: 'freq', sc: 'BOUND', rev: true},
+      {id: 'B3', t: 'I ask before sharing a photo of someone', type: 'freq', sc: 'BOUND', rev: true},
+      ATTN
+    ]},
+    {title: 'What I experience', items: [
+      {id: 'F1', t: 'At home, chores are shared fairly between boys and girls', type: 'freq', sc: 'HOME', rev: true},
+      {id: 'F2', t: 'Girls and boys in my family get the same chances to study, play sport and go out', type: 'freq', sc: 'HOME', rev: true},
+      {id: 'S1', t: 'Someone has teased, touched or followed me in a way that made me uncomfortable', type: 'freq', sc: 'SAFE'},
+      {id: 'S2', t: 'I avoid some places — the bus, a street, a website — because I feel unsafe there', type: 'freq', sc: 'SAFE'},
+      {id: 'W1', t: 'If I saw someone being harassed, I would know how to help safely', type: 'freq', sc: 'BYST', rev: true},
+      {id: 'W2', t: 'I speak up when friends make jokes that put down girls, boys or anyone else', type: 'freq', sc: 'BYST', rev: true}
+    ]},
+    PHQ_SECTION
+  ],
+  flags: [
+    {when: a => a.S1 >= 2, title: 'What happened to you is not okay — and not your fault', body: 'No one has the right to touch, tease or follow you in a way that makes you uncomfortable. Please tell a parent, teacher or counsellor you trust. Childline 1098 (for under-18s) is free and open 24×7; the Women Helpline 181 also helps. In an emergency, call 112.'},
+    {when: a => a.B1 >= 2, soft: true, title: 'About "no"', body: 'You said it can be fine to keep asking after someone says no. Respect means accepting a "no" the first time — about touching, photos, going somewhere or anything else. A counsellor or teacher can talk this through with you.'}
+  ],
+  plans: {
+    low: ['You show strong respect and fairness — keep being a role model.', 'Help a friend or sibling speak up for themselves.', 'Retake next year.'],
+    mild: ['Notice and question one stereotype a week.', 'Suggest one fair change at home.', 'Learn the safe ways to help when someone is harassed.', 'Use the tracker for 21 days.'],
+    mod: ['Talk with a teacher or parent about what feels unfair or unsafe.', 'Make a personal safety plan with a trusted adult.', 'Ask your school to hold a session on respect and consent.', 'A BMA counsellor can help (sessions are paid).'],
+    high: ['You are facing unfairness or feeling unsafe — please do not carry this alone.', 'Tell a trusted adult this week.', 'Childline 1098 (under 18), Women Helpline 181 and emergency 112 are free.', 'If you feel hopeless, call Tele-MANAS 14416 (free, 24×7).']
+  },
+  resources: [['Helpline', 'Childline 1098', 'Free, 24×7, for anyone under 18.'], ['Helpline', 'Women Helpline 181 · Emergency 112', 'Free help for girls and women facing harassment or violence.'], ['Helpline', 'Tele-MANAS 14416', 'Free, 24×7 mental health support.']],
+  routes: [['netsafe', 'If harassment happens online, check your online safety.'], ['sel', 'For friendships and handling conflict.'], ['homeclimate', 'Parents: see how your home climate feels to your child.']],
+  extra: () => `<section class="card"><h3>Three safe ways to help someone being harassed</h3><ol><li><b>Distract:</b> interrupt — ask the person the time or directions, or start a conversation with them.</li><li><b>Get help:</b> tell a teacher, guard, conductor or another adult straight away.</li><li><b>Support afterwards:</b> check on the person, tell them it was not their fault, and offer to go with them to report it.</li></ol><p class="bn">You never have to put yourself in danger to help.</p></section>`
+};
+
+// Theme 6: nutrition, health and sanitation (with theme 7: healthy lifestyle)
+YOUTH.nourish = {
+  title: 'Food, Nutrition & Hygiene Habits Check', short: 'Food Habits', color: '#15803d', ages: 'Ages 11–19', mins: 5, youth: true,
+  pitch: 'Are your everyday eating and hygiene habits giving you the energy to grow, learn and play? Check meals, balance, junk food, water and hygiene, and how energetic you feel.',
+  minorAge: [0, 1, 2], pair: ['M1', 'M2'], tracker: ['Ate breakfast', 'Ate a fruit or vegetable', 'Drank water through the day', 'Washed hands before eating', 'Skipped sugary drinks'],
+  dims: {
+    MEALS: {n: 'Regular meals', about: 'Breakfast and not skipping meals', tip: 'Eat something before school, even a small breakfast like poha, a roti with dal or milk with fruit.'},
+    BAL: {n: 'Balanced plate', about: 'Fruits, vegetables, protein and home food', tip: 'Add one fruit or vegetable and one protein food (dal, eggs, paneer, milk, sprouts) to your day.'},
+    JUNK: {n: 'Junk food and screens at meals', about: 'Packaged snacks, sugary drinks and eating in front of screens', tip: 'Swap one packaged snack or sugary drink a day for fruit, roasted chana or buttermilk.'},
+    HYG: {n: 'Water and hygiene', about: 'Drinking water and washing hands', tip: 'Carry a water bottle and wash hands with soap before eating and after the toilet.'},
+    ENERGY: {n: 'Energy levels', about: 'Tiredness, weakness or dizziness', tip: 'If you often feel tired, weak or dizzy, tell a parent and see a doctor — a simple check for anaemia can help.'}
+  },
+  sections: [
+    {title: 'About you', items: [
+      AGE_Q(TEEN_AGES),
+      {id: 'FOOD', t: 'At home, our meals are mostly…', type: 'choice', opts: ['Vegetarian', 'Vegetarian with eggs', 'Non-vegetarian', 'It varies']}
+    ]},
+    {title: 'What I eat and drink', note: 'Think about a usual week.', items: [
+      {id: 'M1', t: 'I skip breakfast before school or college', type: 'freq', sc: 'MEALS'},
+      {id: 'M2', t: 'I skip meals when I am busy or stressed', type: 'freq', sc: 'MEALS'},
+      {id: 'P1', t: 'I eat fruits or vegetables every day', type: 'freq', sc: 'BAL', rev: true},
+      {id: 'P2', t: 'I eat dal, eggs, paneer, milk or other protein foods most days', type: 'freq', sc: 'BAL', rev: true},
+      {id: 'P3', t: 'I eat home-cooked meals most days', type: 'freq', sc: 'BAL', rev: true},
+      {id: 'U1', t: 'I eat chips, instant noodles or fried snacks', type: 'freq', sc: 'JUNK'},
+      {id: 'U2', t: 'I drink cola, energy drinks or packaged juices', type: 'freq', sc: 'JUNK'},
+      {id: 'U3', t: 'I eat while watching a screen', type: 'freq', sc: 'JUNK'},
+      ATTN
+    ]},
+    {title: 'Water, hygiene and energy', items: [
+      {id: 'W1', t: 'I drink enough water through the day', type: 'freq', sc: 'HYG', rev: true},
+      {id: 'W2', t: 'I wash my hands with soap before eating and after using the toilet', type: 'freq', sc: 'HYG', rev: true},
+      {id: 'E1', t: 'I feel tired, weak or dizzy during the day', type: 'freq', sc: 'ENERGY'},
+      {id: 'E2', t: 'I get out of breath easily, for example climbing stairs', type: 'freq', sc: 'ENERGY'}
+    ]},
+    {title: 'Food and how I feel', note: 'These help us suggest the right support. Your answers are private.', items: [
+      {id: 'X1', t: 'I worry a lot about my weight or body shape', type: 'freq'},
+      {id: 'X2', t: 'I have tried to control my weight by not eating, or by making myself sick', type: 'freq'}
+    ]},
+    PHQ_SECTION
+  ],
+  flags: [
+    {when: a => a.X2 >= 1, title: 'Please talk to someone about food and your body', body: 'Not eating or making yourself sick to control weight can seriously harm your health, even when it feels like it is under control. You deserve support, not judgement. Please tell a parent, teacher or doctor soon. Tele-MANAS 14416 is free and open 24×7.'},
+    {when: a => a.X1 >= 3 && !(a.X2 >= 1), soft: true, title: 'Worries about your body', body: 'Many young people worry about how they look, especially with social media. Bodies grow and change at different speeds. If these worries take up a lot of your day, talking to a counsellor really helps.'},
+    {when: a => a.E1 >= 3 || a.E2 >= 3, soft: true, title: 'Check your energy with a doctor', body: 'Feeling tired, weak or breathless often can be a sign of anaemia, which is common in Indian teenagers and easy to treat. Ask a doctor for a simple blood test, and ask your school about the free weekly iron-folic acid tablets given to students.'}
+  ],
+  plans: {
+    low: ['Your eating and hygiene habits are strong — keep them up.', 'Try one new vegetable or fruit this month.', 'Retake next term.'],
+    mild: ['Eat something before school every day.', 'Swap one packaged snack or sugary drink a day.', 'Carry a water bottle.', 'Use the tracker for 21 days.'],
+    mod: ['Plan breakfasts and tiffins with your family for the week.', 'Eat meals away from screens.', 'See a doctor if you often feel tired or dizzy.', 'A BMA counsellor can help with stress-related eating (sessions are paid).'],
+    high: ['Your eating habits may be affecting your health and energy — please get support.', 'Talk to a parent and a doctor this week.', 'Small steps matter: regular meals first, everything else after.', 'If food or body worries feel overwhelming, call Tele-MANAS 14416 (free, 24×7).']
+  },
+  resources: [['Helpline', 'Tele-MANAS 14416', 'Free, 24×7 mental health support, including for food and body worries.'], ['School', 'Weekly iron-folic acid tablets and deworming', 'Free in schools under national programmes — ask your teacher or school nurse.'], ['Toolkit', 'Healthy habits', 'Small daily habits for sleep, movement and food.']],
+  routes: [['move', 'Pair food with movement and sleep habits.'], ['wheel', 'For a look at your whole well-being.']],
+  extra: () => `<section class="card"><h3>A simple balanced plate</h3><p>At most meals, try to fill:</p><ul><li><b>Half</b> with vegetables and fruit</li><li><b>A quarter</b> with roti, rice or millets</li><li><b>A quarter</b> with protein — dal, rajma, chana, eggs, paneer, curd or fish</li></ul><p class="bn">There is no need to count calories. Eat regular meals, enough water, and listen to your hunger.</p></section>`
+};
+
+// Theme 8: prevention and management of substance misuse
+YOUTH.choices = {
+  title: 'Healthy Choices: Substance Awareness Check', short: 'Healthy Choices', color: '#b45309', ages: 'Ages 13–19', mins: 5, youth: true,
+  pitch: 'Tobacco, vapes, alcohol and drugs are around many young people. Check how much pressure you face, what you believe, and how ready you are to say no and get help — in private, without judgement.',
+  minorAge: [0, 1, 2], pair: ['R1', 'R2'], tracker: ['Said no confidently', 'Handled stress in a healthy way', 'Spent time with a positive friend', 'Talked to an adult I trust', 'Did a sport or hobby'],
+  dims: {
+    EXPO: {n: 'Exposure', about: 'How often substances are around you', tip: 'Notice where and with whom substances come up, and plan to spend more time in other places and groups.'},
+    PRESS: {n: 'Peer pressure', about: 'Pressure to try things to fit in', tip: 'Real friends accept your "no". Practise a short line: "No thanks, I\'m good."'},
+    MYTH: {n: 'Myths', about: 'Believing some substances are safe or helpful', tip: 'Vapes, hookah and pills without a prescription all carry real risks — and e-cigarettes are banned in India.'},
+    SKILL: {n: 'Saying no and getting help', about: 'Confidence to refuse and knowing where to go', tip: 'Learn three ways to say no and one person or helpline to call.'},
+    COPE: {n: 'Coping with stress', about: 'Wanting to escape stress through substances', tip: 'When stress builds, try a walk, music, sport or talking to someone — and ask for help early.'}
+  },
+  sections: [
+    {title: 'About you', items: [
+      AGE_Q(['13–14', '15–16', '17', '18–19'])
+    ]},
+    {title: 'Around me', note: 'Think about the last few months. Your answers are private.', items: [
+      {id: 'E1', t: 'Friends my age use tobacco, gutka, vapes or alcohol', type: 'freq', sc: 'EXPO'},
+      {id: 'E2', t: 'Someone has offered me tobacco, a vape, alcohol or drugs', type: 'freq', sc: 'EXPO'},
+      {id: 'E3', t: 'Adults at home use tobacco or alcohol in front of me', type: 'freq', sc: 'EXPO'},
+      {id: 'R1', t: 'I feel pressure to try things so that I fit in with my group', type: 'freq', sc: 'PRESS'},
+      {id: 'R2', t: 'I would find it hard to say no if close friends offered me something', type: 'freq', sc: 'PRESS'},
+      ATTN
+    ]},
+    {title: 'What I believe and do', items: [
+      {id: 'B1', t: 'Vapes and hookah are safe because they are not cigarettes', type: 'freq', sc: 'MYTH'},
+      {id: 'B2', t: 'A drink or a pill can help with exam stress', type: 'freq', sc: 'MYTH'},
+      {id: 'B3', t: 'Painkillers or sleeping pills are fine to take without a doctor', type: 'freq', sc: 'MYTH'},
+      {id: 'K1', t: 'I know a few ways to say no and still keep my friends', type: 'freq', sc: 'SKILL', rev: true},
+      {id: 'K2', t: 'I know where to get help if I or a friend has a problem with drugs or alcohol', type: 'freq', sc: 'SKILL', rev: true},
+      {id: 'C1', t: 'When I am very stressed, I wish I had something to help me forget', type: 'freq', sc: 'COPE'},
+      {id: 'USE', t: 'In the last month, have you used tobacco, gutka, a vape, alcohol, or anything else to get high?', type: 'choice', opts: ['No', 'Once or twice', 'Several times', 'Most weeks']}
+    ]},
+    PHQ_SECTION
+  ],
+  flags: [
+    {when: a => a.USE >= 2, title: 'Let\'s get you some support', body: 'Thank you for being honest. Using substances several times a month can quickly become harder to stop, and it is not something you have to sort out alone. Please talk to a counsellor, doctor or an adult you trust. The national drug de-addiction helpline 14446 and Tele-MANAS 14416 are free and confidential.'},
+    {when: a => a.USE === 1, soft: true, title: 'You have tried something', body: 'Many young people try something once, often because of friends or curiosity. The best time to stop is now, before it becomes a habit. If you want to talk it through privately, a counsellor can help.'},
+    {when: a => a.C1 >= 3, soft: true, title: 'Stress is building up', body: 'Wanting to escape stress is a sign you need more support, not a weakness. Talk to someone you trust, and try the calming tools in the BMA toolkit. Tele-MANAS 14416 is free, 24×7.'}
+  ],
+  plans: {
+    low: ['You make strong, healthy choices — keep trusting yourself.', 'Help a friend who feels pressured.', 'Retake next year.'],
+    mild: ['Practise three ways to say no until they feel natural.', 'Learn the facts about vapes, hookah and medicines.', 'Plan healthy ways to handle stress.', 'Use the tracker for 21 days.'],
+    mod: ['Spend more time with friends and activities that do not involve substances.', 'Talk to a parent, teacher or counsellor about the pressure you face.', 'Ask your school for a session on healthy choices.', 'A BMA counsellor can help (sessions are paid).'],
+    high: ['Substances may already be affecting you — please get support now.', 'Talk to a counsellor or doctor this week.', 'Call the de-addiction helpline 14446 or Tele-MANAS 14416 (free, confidential).', 'In an emergency, call 112.']
+  },
+  resources: [['Helpline', 'Drug de-addiction helpline 14446', 'Free and confidential national helpline.'], ['Helpline', 'Tele-MANAS 14416', 'Free, 24×7 mental health support.'], ['Toolkit', 'Calm your body', 'Healthy ways to handle stress and cravings.']],
+  routes: [['wheel', 'For a look at your whole well-being.'], ['sel', 'For friendships and handling pressure.'], ['friction', 'If exam stress is a big trigger.']],
+  extra: () => `<section class="card"><h3>Three ways to say no</h3><ol><li><b>Simple and firm:</b> "No thanks, I'm good."</li><li><b>Give a reason:</b> "I have practice tomorrow" or "My parents would find out."</li><li><b>Change the plan:</b> "Let's go and get something to eat instead."</li></ol><p class="bn">You do not owe anyone an explanation. Real friends accept your no.</p></section>`
+};
+
 Object.keys(YOUTH).forEach(k => { const m = YOUTH[k]; if (m.youth) m.sections.splice(m.sections.length - 1, 0, STAGE_SECTION); });
 Object.assign(MODULES, YOUTH);
 
@@ -2974,7 +3192,7 @@ function schoolsPage() {
     ${card('How it works', `<ol class="steps3"><li><b>Self-evaluate</b><span>The principal or wellbeing lead completes a 20-statement review across four key areas (8 minutes).</span></li><li><b>Listen to students</b><span>Each class takes the Wellbeing Wheel and chosen youth tools with your school code. Students log in (or use guest mode); the school only ever sees class totals.</span></li><li><b>Plan support</b><span>BMA's school report shows needs by class in three tiers — support for all, for some, for a few — with a priority action plan.</span></li><li><b>Train and review</b><span>Teacher training to listen and signpost, parent workshops, and a yearly review to see progress.</span></li></ol>`)}
     ${card('Start with the self-evaluation (free)', `<p>Four key areas: <b>culture and environment</b>, <b>teaching and learning</b>, <b>policy and planning</b>, <b>relationships and partnerships</b>. You get a score out of 100 for each, and your two priority actions.</p><p><a class="btn amber" href="#/m/schoolaudit">Start the school self-evaluation</a></p>`)}
     ${card('Create class survey links', `<p>Enter your school code (agreed with BMA) and a class. Share the link in the class group or open it on school devices. Schools see class totals only — never names or individual answers — and groups under 5 students are never reported.</p>
-      <div class="linkgen"><label>School code<input id="lsc" maxlength="20" placeholder="e.g. DPS-SITAPUR"></label><label>Class<input id="lcl" maxlength="12" placeholder="e.g. 11A"></label><label>Tool<select id="ltool">${['wheel', 'friction', 'homeclimate', 'sel', 'digital', 'aspirant', 'move', 'family', 'college'].map(k => `<option value="${k}">${['wheel', 'friction', 'homeclimate'].includes(k) ? '★ Pilot · ' : ''}${esc(MODULES[k].title)}</option>`).join('')}</select></label></div>
+      <div class="linkgen"><label>School code<input id="lsc" maxlength="20" placeholder="e.g. DPS-SITAPUR"></label><label>Class<input id="lcl" maxlength="12" placeholder="e.g. 11A"></label><label>Tool<select id="ltool">${['wheel', 'friction', 'homeclimate', 'sel', 'digital', 'netsafe', 'respect', 'nourish', 'choices', 'aspirant', 'move', 'family', 'college'].map(k => `<option value="${k}">${['wheel', 'friction', 'homeclimate'].includes(k) ? '★ Pilot · ' : ''}${esc(MODULES[k].title)}</option>`).join('')}</select></label></div>
       <p><button class="btn ghost" id="lmake">Make link</button></p><p class="linkout" id="lout" aria-live="polite"></p>`)}
     ${card('A continuum of support', `<div class="tiers"><div class="t1"><b>Support for all</b><span>Most students: whole-school culture, life-skills lessons, daily activity.</span></div><div class="t2"><b>Support for some</b><span>Students at risk: early help in small groups, mentoring and coaching.</span></div><div class="t3"><b>Support for a few</b><span>Complex needs: individual plans and referral to counsellors or doctors.</span></div></div>`)}
     ${card('Coming soon: BMA Wellbeing Coach training', `<p>A practical course for teachers and school counsellors — coaching ethics and boundaries, listening skills, mindfulness, reframing, goal setting and progress tracking — so your own staff can deliver "support for some".</p><p><a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I am interested in the Wellbeing Coach training for teachers.'))}">Register interest on WhatsApp</a></p>`)}
@@ -3108,7 +3326,7 @@ function home() {
   const drawTab = k => {
     store.set('hometab', k);
     app.querySelectorAll('.tabb').forEach(b => { b.classList.toggle('on', b.dataset.tab === k); b.setAttribute('aria-selected', b.dataset.tab === k); });
-    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><h3>For everyone</h3><div class="gchips big">${['wheel', 'friction', 'focus', 'homeclimate', 'parent', 'balance', 'burnout', 'clarity', 'couple', 'sel', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div><h3 class="mt">For ages 12–28</h3><p class="bn">Built on internationally validated questionnaires and written for Indian students and young professionals.</p><div class="gchips big">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'move', 'habits'].map(goChip).join('')}</div>`;
+    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><h3>For everyone</h3><div class="gchips big">${['wheel', 'friction', 'focus', 'homeclimate', 'parent', 'balance', 'burnout', 'clarity', 'couple', 'sel', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div><h3 class="mt">For ages 12–28</h3><p class="bn">Built on internationally validated questionnaires and written for Indian students and young professionals.</p><div class="gchips big">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'move', 'habits'].map(goChip).join('')}</div><h3 class="mt">School health topics</h3><p class="bn">Aligned to the themes of the national School Health &amp; Wellness Programme.</p><div class="gchips big">${['netsafe', 'respect', 'nourish', 'choices'].map(goChip).join('')}</div>`;
     else if (k === 'mind') panel.innerHTML = `<p class="lead">Gentle self-care for your mind: music, breathing, small daily tools and checks for stress. These support you day to day; they do not replace a doctor or psychologist when you need one.</p><div class="gifts"><a class="gift2" href="calm.html"><span>🌤️</span><b>BMA Calm Mind (pilot)</b><small>Understand your worry: a check, 36 situation tools and a 6-week course. Not medical.</small></a><a class="gift2" href="learn.html#/music"><span>🎵</span><b>Healing Music</b><small>Peaceful music, a breathing guide and a sleep timer.</small></a><a class="gift2" href="learn.html#/p/calm"><span>🌿</span><b>Calm Path · 14 days</b><small>Ten quiet minutes a day of listening and breathing.</small></a><a class="gift2" href="#/toolkit"><span>🧰</span><b>BMA Toolkit</b><small>Calm your body, peace of mind, time and values tools.</small></a><a class="gift2" href="#/mood"><span>📅</span><b>Mood tracker</b><small>Rate each day 1–5 and see your month.</small></a></div><div class="gchips big mt">${['burnout', 'clarity', 'wheel'].map(goChip).join('')}</div><p class="bn mt">In distress right now? Tele-MANAS <a href="tel:14416">14416</a> is free and 24×7.</p>`;
     else if (k === 'know') panel.innerHTML = `<p class="lead">Free profiles to understand your style, how you learn and where you fit.</p><div class="gifts"><a class="gift2" href="personality.html"><span>🧩</span><b>BMA Personality Compass (pilot)</b><small>Your type out of 16, plus your interests in 18 areas.</small></a><a class="gift2" href="disc.html"><span>🧭</span><b>BMA DISC Profile</b><small>Your D, I, S, C style at work, study and home.</small></a><a class="gift2" href="learning-style.html"><span>📚</span><b>BMA Acquiring Style Profile</b><small>How you take in and learn new things.</small></a><a class="gift2" href="${COMPASS.snapshot}" target="_blank" rel="noopener"><span>🎯</span><b>Career Compass Snapshot</b><small>A free 10-minute look at careers that fit you.</small></a></div>`;
     else if (k === 'learn') panel.innerHTML = `<p class="lead">Ten minutes a day: guided programmes with role tracks, module quizzes and a certificate.</p><div class="gifts"><a class="gift2" href="learn.html#/p/disc"><span>🧭</span><b>DISC Path · 30 days</b><small>Know your style and work well with everyone.</small></a><a class="gift2" href="learn.html#/p/acq"><span>📚</span><b>Learning Style Path · 21 days</b><small>Learn how you learn best, with eight study habits.</small></a><a class="gift2" href="learn.html#/p/calm"><span>🌿</span><b>Calm Path · 14 days</b><small>Short listening and breathing practice each day.</small></a></div><div class="cta"><a class="btn ghost" href="learn.html">See all Learning Paths</a></div>`;
@@ -3727,7 +3945,7 @@ function tracksPage() {
 // ---- 3-minute "Find where to begin" intake ----
 const TRI_WHO = [['school', 'Me — I am in school (Class 6–12)'], ['college', 'Me — college student or exam aspirant'], ['adult', 'Me — a working adult'], ['parent', 'My child — I am a parent'], ['couple', 'Our relationship — as a couple'], ['org', 'A school or organisation']];
 const TRI_NEED = {
-  school: [['Choosing my stream or career', 1, ['compass', 'wheel']], ['Focus, procrastination or exams', 2, ['friction', 'focus']], ['Stress, worry or feeling low', 2, ['wheel', 'focus']], ['Phone or gaming habits', 2, ['digital', 'friction']], ['Friends, bullying or family', 3, ['sel', 'family']]],
+  school: [['Choosing my stream or career', 1, ['compass', 'wheel']], ['Focus, procrastination or exams', 2, ['friction', 'focus']], ['Stress, worry or feeling low', 2, ['wheel', 'focus']], ['Phone or gaming habits', 2, ['digital', 'friction']], ['Friends, bullying or family', 3, ['sel', 'family']], ['Online safety or cyberbullying', 3, ['netsafe', 'digital']], ['Food, energy or body worries', 3, ['nourish', 'move']], ['Pressure to smoke, vape or drink', 3, ['choices', 'sel']]],
   college: [['Course, career or first job', 1, ['jobready', 'compass']], ['Focus or competitive exams', 2, ['friction', 'aspirant']], ['Stress, burnout or loneliness', 4, ['burnout', 'clarity', 'college']], ['Money worries', 4, ['money', 'clarity']], ['Relationships or family pressure', 4, ['family', 'couple', 'clarity']]],
   adult: [['Changing my career', 1, ['shift', 'jobready']], ['Burnout or work stress', 4, ['burnout', 'workplace']], ['Feeling stuck, noisy mind, no clarity', 4, ['clarity', 'wheel']], ['Relationships and people', 4, ['couple', 'clarity']], ['Parenting my child', 3, ['homeclimate', 'parent']]],
   parent: [['My child\'s stream or career', 1, ['compass', 'parent']], ['My child\'s focus or exams', 2, ['homeclimate', 'focus']], ['Conflict or screens at home', 3, ['homeclimate', 'digital']], ['My child\'s mood or behaviour', 3, ['homeclimate', 'parent']], ['Agreeing rules with my partner', 3, ['homeclimate', 'couple']]]
