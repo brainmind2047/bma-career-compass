@@ -383,5 +383,7 @@ document.addEventListener('click',async e=>{
 render();
 
 </script>
+<script src="bmaaccess.js"></script>
+<script>addEventListener('load',function(){if(window.BMAAccess)BMAAccess.auto({item:'learnstyle',sel:'#app',when:function(){return !!document.querySelector('#app .bars.prof')},keep:function(c,i){return c===document.querySelector('#app > section.card')||c.classList.contains('note')},title:'Learning Style report'})});</script>
 </body>
 </html>

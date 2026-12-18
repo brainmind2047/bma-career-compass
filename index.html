@@ -364,13 +364,16 @@ body .bms{right:12px;bottom:12px;gap:6px}body .bms button{min-height:40px;border
 
 /* hindi switch for school health checks */
 .ylang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 12px;background:#fff}.ylang button{border:0;background:none;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}.ylang button[aria-pressed="true"]{background:var(--lake,#2E7D7A);color:#fff}
+
+/* prices */
+.pricetag{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#F6FBF9;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.plist{list-style:none;padding:0;margin:0;display:grid;gap:8px}.plist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
 </style>
 </head>
 <body>
 <a class="skip" href="#app">Skip to main content</a>
 <div id="app" tabindex="-1"><p style="padding:40px;text-align:center">Loading…</p></div>
 <script src="firebase-config.js"></script>
-<script src="social.js"></script>
+<script src="social.js"></script><script src="bmaaccess.js"></script>
 <script>
 // BMA Sound — soft UI sounds and generative calm music, synthesised live with the Web Audio API (no audio files).
 // Public API: BMASound.setContext('assess'|'browse'), BMASound.play('tap'|'select'|'next'|'back'|'done'), BMASound.suggestMusic()
@@ -3248,7 +3251,7 @@ function nav(active) {
 }
 const footer = () => `<footer class="foot"><div class="fcols">
   <div><img src="img/BMA-logo-horizontal.svg" alt="" height="40" class="flogo"><p>Counselling, career guidance and well-being for every age and stage. Guidance for self-reflection, not a medical diagnosis.</p></div>
-  <nav aria-label="Explore"><h2>Explore</h2><a href="#/start">Find where to begin</a><a href="#/check">Life Check</a><a href="#/journey">Life journey</a><a href="#/tracks">Programmes and fees</a><a href="#/toolkit">Toolkit</a><a href="learn.html">Learning Paths</a><a href="learn.html#/music">Healing Music</a><a href="calm.html">Calm Mind (pilot)</a><a href="personality.html">Personality Compass (pilot)</a><a href="crossroads.html">Family career decisions</a><a href="careers/">Career library</a><a href="scholarships.html">Scholarships</a><a href="#/mood">Mood tracker</a></nav>
+  <nav aria-label="Explore"><h2>Explore</h2><a href="#/start">Find where to begin</a><a href="#/check">Life Check</a><a href="#/journey">Life journey</a><a href="#/tracks">Programmes and fees</a><a href="#/toolkit">Toolkit</a><a href="learn.html">Learning Paths</a><a href="learn.html#/music">Healing Music</a><a href="calm.html">Calm Mind (pilot)</a><a href="personality.html">Personality Compass (pilot)</a><a href="#/prices">Prices &amp; coupons</a><a href="crossroads.html">Family career decisions</a><a href="careers/">Career library</a><a href="scholarships.html">Scholarships</a><a href="#/mood">Mood tracker</a></nav>
   <nav aria-label="Work with us"><h2>Work with us</h2><a href="#/book">Book a session</a><a href="#/schools">For schools</a><a href="#/team">Our counsellors</a><a href="${SITE}">Career Compass</a><a href="${SOPAAN}" target="_blank" rel="noopener">Sopaan Hub (new tab)</a></nav>
   <div><h2>Need to talk now?</h2><p>Tele-MANAS <a class="tel" href="tel:14416">14416</a> or <a class="tel" href="tel:18008914416">1800-891-4416</a> — free, 24×7. Emergency <a class="tel" href="tel:112">112</a>.</p><p>WhatsApp <a class="tel" href="${esc(waLink('Hello BMA'))}" target="_blank" rel="noopener">+91 98387 93949</a><br>brainmindspn@gmail.com</p>${window.bmaSocialHtml ? bmaSocialHtml() : ''}</div></div>
   <p class="fnote">© ${new Date().getFullYear()} Brain &amp; Mind Academy · <a href="#/privacy">Privacy and your data</a> · Your answers are saved to your account and used without names to improve the tools.</p></footer>`;
@@ -3551,7 +3554,7 @@ function intro(id) {
   if (window.BMASound) BMASound.setContext('browse');
   const m = MODULES[id], st = store.get('ans-' + id, {page: 0, ans: {}}), started = Object.keys(st.ans).length, done = store.get('res-' + id, null);
   const sch0 = store.get('school', null);
-  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}">${sch0 && sch0.sc ? `<p class="schoolnote">🏫 Class survey · ${esc(sch0.sc)}${sch0.cl ? ' · ' + esc(sch0.cl) : ''} · your school sees class totals only</p>` : ''}<p class="kicker">${esc(m.ages)} · about ${m.mins} minutes · free</p><h1>${esc(m.title)}</h1><p class="lead">${esc(m.pitch)}</p>
+  app.innerHTML = nav('') + `<main><section class="runner" style="--c:${m.color}">${sch0 && sch0.sc ? `<p class="schoolnote">🏫 Class survey · ${esc(sch0.sc)}${sch0.cl ? ' · ' + esc(sch0.cl) : ''} · your school sees class totals only</p>` : ''}<p class="kicker">${esc(m.ages)} · about ${m.mins} minutes</p><h1>${esc(m.title)}</h1><p class="lead">${esc(m.pitch)}</p>${window.BMAAccess && !BMAAccess.isFree(id) ? `<p class="pricetag"><span>Your score and safety advice:</span> <span class="bma-tag bma-free">Free</span> <span>· Full report and plan:</span> ${BMAAccess.unlocked(id) ? '<span class="bma-tag bma-free">Unlocked</span>' : BMAAccess.tag(id)}</p>` : ''}
     ${list(['Answer how things usually are, not how they should be.', 'There are no right or wrong answers — this is not a test.', 'Your answers and report are saved to your BMA account so you can see your progress. Research uses them without names.'])}
     <div class="navb"><a class="btn ghost" href="#/">Back</a><span>${done ? `<a class="btn ghost" href="#/r/${id}">See last result</a> ` : ''}<button class="btn amber" id="startm">${started ? 'Continue' : 'Start'}</button></span></div>
     ${started ? '<p class="center"><button class="link" id="resetm">Start again from the beginning</button></p>' : ''}</section></main>` + footer();
@@ -3560,6 +3563,33 @@ function intro(id) {
     if (e.target.id === 'resetm') { store.set('ans-' + id, {page: 0, ans: {}}); runner(id, 0); }
   };
   yHi(id);
+}
+// ---- Paid full reports: the score, safety alerts, mood screen and helplines stay free ----
+const FREE_HEADS = ['Mood check (PHQ-4)', 'Books, tools and helplines', 'Keep this report safe', 'When to seek extra help'];
+function pricesPage() {
+  if (window.BMASound) BMASound.setContext('browse');
+  const P = window.BMAAccess ? BMAAccess.prices() : {}, st = window.BMAAccess ? BMAAccess.state() : {};
+  const row = (k, name) => `<li><a href="#/m/${k}">${esc(name)}</a> ${BMAAccess.tag(k)}${BMAAccess.unlocked(k) ? ' <span class="bma-tag bma-free">Unlocked</span>' : ''}</li>`;
+  const ids = Object.keys(MODULES).filter(k => P[k]);
+  const stu = ids.filter(k => P[k][2] < 150), adu = ids.filter(k => P[k][2] >= 150);
+  app.innerHTML = nav('') + `<main class="calm"><section class="sec narrow"><p class="kicker">Sale prices · December 2026</p><h1>Prices and coupons</h1>
+    <p class="lead">Every check is free to take, and your score and any safety advice are always free. Pay only to unlock the full report, plan, tracker and PDF.</p>
+    ${st.all ? `<p class="pricetag"><span class="bma-tag bma-free">Everything is unlocked for ${esc(st.email || 'you')}</span></p>` : ''}
+    ${card('Best value', `<p><b>All reports for 1 year</b> ${BMAAccess.tag('pass')}</p><p>Every full report in the hub plus the Personality Compass, DISC, Learning Style and Calm Mind reports. Open any check and choose "All reports for 1 year" on the lock panel to pay.</p><p><b>Career Compass report</b> ${BMAAccess.tag('compass')} <a href="compass.html">How the Career Compass works</a></p>`)}
+    ${card('Student checks', `<ul class="plist">${stu.map(k => row(k, MODULES[k].title)).join('')}</ul>`)}
+    ${card('Adult and parent checks', `<ul class="plist">${adu.map(k => row(k, MODULES[k].title)).join('')}</ul>`)}
+    ${card('Personality and learning reports', `<ul class="plist"><li><a href="personality.html">Personality Compass</a> ${BMAAccess.tag('personality')}</li><li><a href="disc.html">DISC Profile</a> ${BMAAccess.tag('disc')}</li><li><a href="learning-style.html">Learning Style</a> ${BMAAccess.tag('learnstyle')}</li><li><a href="calm.html">Calm Mind</a> ${BMAAccess.tag('calm')}</li></ul>`)}
+    ${card('Coupons and free access', `<ul><li><b>Coupon code:</b> enter it in the lock panel of any report. Gift codes (BMA-GIFT-…) open one report; all-access codes (BMA-ALL-…) open everything for a year and also work for the Career Compass test.</li><li><b>Free access from BMA:</b> log in with the Google email BMA has registered for you, and everything opens automatically.</li><li>Paid by UPI? Send the screenshot on WhatsApp and we send your unlock code within a few hours.</li></ul><p><a class="btn calmbtn" href="#/login">Log in</a> <button type="button" class="btn ghost" id="pxref">Check my access</button></p>`)}
+    <p class="bn">Counselling sessions and programmes have their own fees, shown on the Programmes page. School self-evaluation, the toolkit, scholarships, career pages and helplines stay free.</p></section></main>` + footer();
+  const b = document.getElementById('pxref'); if (b) b.onclick = () => { b.textContent = 'Checking…'; BMAAccess.refresh().then(() => pricesPage()); };
+}
+function hubGate(id) {
+  if (!window.BMAAccess || BMAAccess.isFree(id)) return;
+  const main = app.querySelector('main'); if (!main) return;
+  document.documentElement.setAttribute('data-lang', HI_MODS.includes(id) && yLang() === 'hi' ? 'hi' : 'en');
+  const kids = [...main.children], hero = kids.findIndex(c => /\b(hero|yhero|wheelc)\b/.test(c.className));
+  const heroAt = hero >= 0 ? hero : kids.findIndex(c => c.classList.contains('card') && !c.classList.contains('safety'));
+  BMAAccess.gate(main, id, (c, i) => i <= heroAt || c.matches('.rhead, .safety, .helpc, .send, .note') || !!c.querySelector('a[href*="wa.me"].btn.amber') || FREE_HEADS.includes(((c.querySelector('h2, h3') || {}).textContent || '').trim()), MODULES[id].title + ' — full report');
 }
 function result(id) {
   const m = MODULES[id], st = store.get('ans-' + id, null);
@@ -3573,7 +3603,7 @@ function result(id) {
   const body = xi >= 0 ? r.html.slice(0, xi) + dh + r.html.slice(xi) : r.html + dh;
   const msg = 'BMA Life — ' + m.title + '\n' + r.summary + (r.safety && r.safety.concern ? '\nSafety: please follow up' : '');
   app.innerHTML = nav('') + `<main class="report" style="--c:${m.color}"><section class="rhead"><p class="kicker">Your report · ${new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}</p><h1>${esc(m.title)}</h1>
-    <div class="pdfbox"><label>Name on the report (optional)<input id="pdfname" maxlength="50" autocomplete="name" value="${esc(store.get('pdfname', ''))}"></label><button class="btn amber" id="pdfbtn">Download PDF report</button></div>
+    <div class="pdfbox" data-bma-pdf><label>Name on the report (optional)<input id="pdfname" maxlength="50" autocomplete="name" value="${esc(store.get('pdfname', ''))}"></label><button class="btn amber" id="pdfbtn">Download PDF report</button></div>
     <div class="ractions"><button class="btn ghost" onclick="window.print()">Print</button><a class="btn ghost" href="#/m/${id}" id="redo">Retake</a></div></section>
     ${body}
     ${store.get('pair', null) && id === (store.get('pair', null).tool || 'wheel') ? `<section class="card"><h3>👨‍👩‍👧 Your side-by-side comparison</h3><p>Pair code <b>${esc(store.get('pair', null).code)}</b>. When both of you have finished, see where you agree and where you differ.</p><a class="btn amber" href="#/pair/${esc(store.get('pair', null).code)}">See side by side</a></section>` : ''}
@@ -3606,6 +3636,7 @@ function result(id) {
     const b = e.target.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'Sending…';
     fetch(GAS_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(data)}).then(() => { e.target.innerHTML = '<p class="ok"><b>Sent.</b> A BMA counsellor will message you on WhatsApp. Thank you!</p>'; }, () => { er.textContent = 'Could not send — please use the WhatsApp button.'; b.disabled = false; b.textContent = 'Send to BMA'; });
   };
+  hubGate(id);
   yHi(id);
 }
 
@@ -3622,6 +3653,7 @@ function fb() {
   if (!fbP) fbP = loadJs(FB_BASE + 'firebase-app-compat.js').then(() => loadJs(FB_BASE + 'firebase-auth-compat.js')).then(() => { if (!firebase.apps.length) firebase.initializeApp(FBC); const a = firebase.auth(); a.useDeviceLanguage(); return a; });
   return fbP;
 }
+window.bmaFb = () => fb();
 const me = () => store.get('user', null);
 const ready = u => !!(u && u.uid && u.profile);
 async function idToken() { const u = me(); if (!u || !u.verified) return ''; try { const a = await fb(); return a.currentUser ? await a.currentUser.getIdToken() : ''; } catch (e) { return ''; } }
@@ -4135,6 +4167,7 @@ function route() {
   else if (a === 'pair') pairPage(b);
   else if (a === 'schools') schoolsPage();
   else if (a === 'cases') casesPage();
+  else if (a === 'prices') pricesPage();
   else if (a === 'scholarships') { home(); setTimeout(() => { const t = document.querySelector('[data-tab="scholar"]'); if (t) t.click(); const el = document.getElementById('tabs'); if (el) el.scrollIntoView(); }, 30); return; }
   else if (a === 'team') { home(); setTimeout(() => { const t = document.querySelector('[data-tab="team"]'); if (t) t.click(); const el = document.getElementById('tabs'); if (el) el.scrollIntoView(); }, 30); return; }
   else if (a === 'm' && MODULES[b]) runner(b);

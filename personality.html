@@ -267,5 +267,7 @@ function render(){
 window.addEventListener('hashchange',render);render();
 
 </script>
+<script src="bmaaccess.js"></script>
+<script>addEventListener('load',function(){if(window.BMAAccess)BMAAccess.auto({item:'personality',sel:'#app',when:function(){return location.hash==='#/report'&&!!document.querySelector('#app .typebig,#app [data-best]')},keep:function(c,i){return c===document.querySelector('#app > section.card')||c.classList.contains('note')||/Thank you|feedback|फ़ीडबैक/i.test(c.textContent.slice(0,200))&&c.classList.contains('noprint')},title:'Personality Compass report'})});</script>
 </body>
 </html>

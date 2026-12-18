@@ -538,5 +538,7 @@ function render(){
 window.addEventListener('hashchange',()=>{if(location.hash==='#/check'&&!S.t0)S.t0=Date.now();render()});
 render();
 </script>
+<script src="bmaaccess.js"></script>
+<script>addEventListener('load',function(){if(window.BMAAccess)BMAAccess.auto({item:'calm',sel:'#app',when:function(){return location.hash==='#/report'&&!!document.querySelector('#app .level')},keep:function(c,i){return !/^(Part B|भाग B)/.test(((c.querySelector('h2')||{}).textContent||'').trim())||!!c.querySelector('.note')},title:'Calm Mind report'})});</script>
 </body>
 </html>
