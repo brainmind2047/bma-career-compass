@@ -9,10 +9,10 @@ const WA = '9838793949';
 // =============================================================================================================
 
 const PLANS = {
-  report:  {en:'Career Compass Report', hi:'करियर कम्पास रिपोर्ट', price:999, was:1999},
+  report:  {en:'Career Compass Report', hi:'करियर कम्पास रिपोर्ट', price:1499, was:1999},
   counsel: {en:'Report + Counselling', hi:'रिपोर्ट + काउंसलिंग', price:2499, was:3999, session:true},
   mentor:  {en:'Family Mentorship', hi:'परिवार मेंटरशिप', price:5999, was:8999, session:true},
-  retest:  {en:'Re-test', hi:'दोबारा टेस्ट', price:499, was:999}
+  retest:  {en:'Re-test', hi:'दोबारा टेस्ट', price:499, was:1499}
 };
 const REF_OFF = 200;
 
@@ -182,7 +182,7 @@ function step2() {
     <p class="bp-amt">${T('Pay ', 'भुगतान करें ') + rupee(amount())}</p>
     <p class="bp-note">${T('Order', 'ऑर्डर')}: <span class="bp-id">${st.order}</span></p>
     <div class="bp-pay">${svg ? `<div class="bp-qr">${svg}</div>` : ''}
-      <ol class="bp-steps"><li>${isPhone() ? T('Tap “Pay with UPI app” — or scan the QR from another phone.', '“UPI ऐप से भुगतान करें” दबाएँ — या दूसरे फ़ोन से QR स्कैन करें।') : T('Scan the QR with Google Pay, PhonePe, Paytm, BHIM or your bank app.', 'Google Pay, PhonePe, Paytm, BHIM या बैंक ऐप से QR स्कैन करें।')}</li>
+      <ol class="bp-steps"><li>${isPhone() ? T('Tap “Pay with UPI app” — or scan the QR from another phone.', '“UPI ऐप से भुगतान करें” दबाएँ — या दूसरे फ़ोन से QR स्कैन करें।') : T('Scan the QR with any UPI app or your bank app.', 'किसी भी UPI ऐप या अपने बैंक के ऐप से QR स्कैन करें।')}</li>
       <li>${T('Check the name shows', 'जाँचें कि नाम दिखे')} <b>${esc(c.name)}</b> ${T('and the amount is', 'और राशि')} <b>${rupee(amount())}</b>.</li>
       <li>${T('After paying, enter the 12-digit UPI reference number (UTR) below.', 'भुगतान के बाद नीचे 12 अंकों का UPI रेफ़रेंस नंबर (UTR) लिखें।')}</li></ol></div>
     ${isPhone() ? `<a class="bp-btn bp-full" href="${esc(url)}">${T('Pay with UPI app', 'UPI ऐप से भुगतान करें')}</a>` : ''}
