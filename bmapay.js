@@ -10,7 +10,7 @@ const WA = '9838793949';
 
 const PLANS = {
   report:  {en:'Career Compass Report', hi:'करियर कम्पास रिपोर्ट', price:1999, was:2999},
-  counsel: {en:'Report + Counselling', hi:'रिपोर्ट + काउंसलिंग', price:2499, was:3999, session:true},
+  counsel: {en:'Report + Counselling', hi:'रिपोर्ट + काउंसलिंग', price:2999, was:4499, session:true},
   mentor:  {en:'Family Mentorship', hi:'परिवार मेंटरशिप', price:5999, was:8999, session:true},
   retest:  {en:'Re-test', hi:'दोबारा टेस्ट', price:499, was:1999}
 };
