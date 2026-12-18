@@ -6,6 +6,7 @@
 /* BMA Career Compass on BMA's own website. The test talks to the BMA Apps Script back end over https,
    so it works even when the browser is signed in to several Google accounts. */
 window.BMA_EXEC = 'https://script.google.com/macros/s/AKfycbxxN6EK7THP1_RXyOCiKKHKeHOfxhHR6a0vMjCINptxoUkcjdBIjndU4GjEUyXP9HrNuQ/exec';
+window.BMA_CODE = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20);
 window.BMA_PAY = {exec: window.BMA_EXEC, ingas: true, site: 'https://brainmind2047.github.io/bma-career-compass/compass.html'};
 (function () {
   if (window.google && google.script && google.script.run) return;

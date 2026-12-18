@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /cc/
 Sitemap: https://brainmind2047.github.io/bma-career-compass/sitemap.xml
