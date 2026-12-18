@@ -1708,10 +1708,10 @@ const WA = '9838793949';
 // =============================================================================================================
 
 const PLANS = {
-  report:  {en:'Career Compass Report', hi:'करियर कम्पास रिपोर्ट', price:999, was:1999},
+  report:  {en:'Career Compass Report', hi:'करियर कम्पास रिपोर्ट', price:1999, was:2999},
   counsel: {en:'Report + Counselling', hi:'रिपोर्ट + काउंसलिंग', price:2499, was:3999, session:true},
   mentor:  {en:'Family Mentorship', hi:'परिवार मेंटरशिप', price:5999, was:8999, session:true},
-  retest:  {en:'Re-test', hi:'दोबारा टेस्ट', price:499, was:999}
+  retest:  {en:'Re-test', hi:'दोबारा टेस्ट', price:499, was:1999}
 };
 const REF_OFF = 200;
 
@@ -3356,7 +3356,7 @@ function loginView(tab) {
         <p class="lmsg" id="lmsg" role="alert"></p>
         <button class="btn big" type="submit" style="width:100%">Log in</button>
         <p class="lhelp"><b>Just exploring?</b> <button type="button" class="link" data-act="mini">Try the free 10-minute Career Snapshot</button> \u2014 no login needed.</p>
-        <p class="lhelp"><b>No login yet?</b> <button type="button" class="link" data-act="buy" data-plan="report">Buy the Career Compass Report (₹1,499)</button> \u2014 BMA sends your Student ID and PIN on WhatsApp after payment.</p>
+        <p class="lhelp"><b>No login yet?</b> <button type="button" class="link" data-act="buy" data-plan="report">Buy the Career Compass Report (₹1,999)</button> \u2014 BMA sends your Student ID and PIN on WhatsApp after payment.</p>
         <p class="lhelp">Forgot your PIN? WhatsApp BMA on <a href="${waLink('Please reset my Career Compass PIN. Student ID / mobile: ')}" target="_blank" rel="noopener">+91 ${BMA_CONTACT.phone}</a> and we’ll reset it.</p>
       </form>` : `<form id="rf" novalidate>
         <h2 style="margin:0 0 4px">Register in one minute</h2><p class="small" style="margin:0 0 14px">You’ll get a Student ID. Log in later with the ID or this mobile number and your PIN.</p>
@@ -3368,7 +3368,7 @@ function loginView(tab) {
         <label class="consent"><input type="checkbox" id="rcons" required><span><b>Parent / guardian consent.</b> I agree that Brain &amp; Mind Academy may store this student’s answers, photo (if added) and results to prepare the career report and provide counselling, as described in the <a href="${SITE()}#privacy" target="_blank" rel="noopener">privacy policy</a>.</span></label>
         <p class="lmsg" id="lmsg" role="alert"></p>
         <button class="btn big" type="submit" style="width:100%">Create my login</button>
-        <p class="lhelp">Paid already? Use the Student ID and PIN that BMA sent you. Not yet? <button type="button" class="link" data-act="buy" data-plan="report">Buy the Career Compass Report (₹1,499)</button></p>
+        <p class="lhelp">Paid already? Use the Student ID and PIN that BMA sent you. Not yet? <button type="button" class="link" data-act="buy" data-plan="report">Buy the Career Compass Report (₹1,999)</button></p>
       </form>`}
     </div></section>`;
   const busy = (on, label) => { const b = $('#main form button[type=submit]'); b.disabled = on; b.textContent = label; };
@@ -3761,7 +3761,7 @@ function miniResult() {
     </div>
     <article class="card upsell"><h2>What the full Career Compass adds</h2>
       <div class="locks">${[['Aptitude or subject tests', 'Timed tests that show real ability, not just interest'], ['Personality & work style', '12 traits that shape how you study and work'], ['Emotional intelligence', 'How you handle pressure, setbacks and people'], ['Stream & subject plan', 'For Class 8–10, by your board'], ['Career plan, school to college', 'Plan A/B/C with courses, entrance exams and colleges'], ['30-page report + counselling', 'Photo report, parent’s view and a BMA session']].map(([h, s]) => `<div class="lock"><b>${h}</b><span>${s}</span></div>`).join('')}</div>
-      <div class="ctas2"><button class="btn big" data-act="mbuy">${HI() ? 'पूरी रिपोर्ट लें — ₹1,499' : 'Get the full report — ₹1,499'} <s class="was">₹1,999</s></button><button class="btn ghost" data-act="mfull">Start the full assessment now</button><button class="btn ghost" data-act="mcopy">Copy my Snapshot</button></div>
+      <div class="ctas2"><button class="btn big" data-act="mbuy">${HI() ? 'पूरी रिपोर्ट लें — ₹1,999' : 'Get the full report — ₹1,999'} <s class="was">₹2,999</s></button><button class="btn ghost" data-act="mfull">Start the full assessment now</button><button class="btn ghost" data-act="mcopy">Copy my Snapshot</button></div>
       <p class="small">${HI() ? `काउंसलिंग चाहिए? <button class="link" data-act="buy" data-plan="counsel">रिपोर्ट + काउंसलिंग ₹2,499</button> · <button class="link" data-act="buy" data-plan="mentor">परिवार मेंटरशिप ₹5,999</button> · <a href="${SITE()}#plans" target="_blank" rel="noopener">सभी योजनाएँ</a> · <a target="_blank" rel="noopener" href="${waLink(msg)}">WhatsApp पर पूछें</a>` : `Want counselling too? <button class="link" data-act="buy" data-plan="counsel">Report + Counselling ₹2,499</button> · <button class="link" data-act="buy" data-plan="mentor">Family Mentorship ₹5,999</button> · <a href="${SITE()}#plans" target="_blank" rel="noopener">All plans</a> · <a target="_blank" rel="noopener" href="${waLink(msg)}">Ask on WhatsApp</a>`}</p>
       <p class="small">WhatsApp +91 ${BMA_CONTACT.phone} · ${BMA_CONTACT.email}. Your Snapshot answers carry over, so the full test is quicker.</p>
       ${GAS() ? `<form id="leadf" class="leadf"><h3>Or ask BMA to call you</h3><div class="two"><label class="fld"><span>Parent / student name</span><input id="lname" maxlength="60" required value="${esc(M.name || '')}"></label><label class="fld"><span>Mobile</span><input id="lmob" type="tel" inputmode="numeric" maxlength="14" required></label></div>

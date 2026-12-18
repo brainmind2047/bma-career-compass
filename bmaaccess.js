@@ -11,10 +11,10 @@
   var HUB = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/bmaaccess\.js.*$/, '') : './'; })();
   var STUDENT = ['sel', 'friction', 'netsafe', 'respect', 'nourish', 'choices', 'digital', 'aspirant', 'college', 'money', 'family', 'move', 'habits', 'focus'];
   var ADULT = ['burnout', 'couple', 'homeclimate', 'clarity', 'parent', 'balance', 'shift', 'encore', 'early', 'jobready', 'workplace', 'wheel'];
-  var PRICES = {pass: ['All reports for 1 year', 1999, 999], personality: ['Personality Compass report', 499, 249], disc: ['DISC report', 499, 249],
-    learnstyle: ['Learning Style report', 299, 149], calm: ['Calm Mind report', 399, 199], compass: ['Career Compass report', 1999, 1499]};
-  STUDENT.forEach(function (k) { PRICES[k] = PRICES[k] || ['Full report', 199, 99]; });
-  ADULT.forEach(function (k) { PRICES[k] = PRICES[k] || ['Full report', 399, 199]; });
+  var PRICES = {pass: ['All reports for 1 year', 3999, 1999], personality: ['Personality Compass report', 999, 499], disc: ['DISC report', 999, 499],
+    learnstyle: ['Learning Style report', 599, 299], calm: ['Calm Mind report', 799, 399], compass: ['Career Compass report', 2999, 1999]};
+  STUDENT.forEach(function (k) { PRICES[k] = PRICES[k] || ['Full report', 399, 199]; });
+  ADULT.forEach(function (k) { PRICES[k] = PRICES[k] || ['Full report', 799, 399]; });
   var FREE = {schoolaudit: 1};
   var LS = 'bma-access';
   function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }

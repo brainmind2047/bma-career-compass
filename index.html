@@ -3571,7 +3571,7 @@ function pricesPage() {
   const P = window.BMAAccess ? BMAAccess.prices() : {}, st = window.BMAAccess ? BMAAccess.state() : {};
   const row = (k, name) => `<li><a href="#/m/${k}">${esc(name)}</a> ${BMAAccess.tag(k)}${BMAAccess.unlocked(k) ? ' <span class="bma-tag bma-free">Unlocked</span>' : ''}</li>`;
   const ids = Object.keys(MODULES).filter(k => P[k]);
-  const stu = ids.filter(k => P[k][2] < 150), adu = ids.filter(k => P[k][2] >= 150);
+  const stu = ids.filter(k => P[k][2] < 300), adu = ids.filter(k => P[k][2] >= 300);
   app.innerHTML = nav('') + `<main class="calm"><section class="sec narrow"><p class="kicker">Sale prices · December 2026</p><h1>Prices and coupons</h1>
     <p class="lead">Every check is free to take, and your score and any safety advice are always free. Pay only to unlock the full report, plan, tracker and PDF.</p>
     ${st.all ? `<p class="pricetag"><span class="bma-tag bma-free">Everything is unlocked for ${esc(st.email || 'you')}</span></p>` : ''}
