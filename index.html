@@ -766,7 +766,7 @@ const MODULES = {
         {id: 'Y4', t: 'Fear of failing is holding me back', type: 'agree', sc: 'READY', rev: true},
         {id: 'D1', t: 'I use AI tools such as chat assistants to work faster', type: 'agree', sc: 'DIGSK'},
         {id: 'D2', t: 'I am comfortable learning from online courses on my own', type: 'agree', sc: 'DIGSK'},
-        {id: 'D3', t: 'I have a LinkedIn or online profile that shows my work', type: 'agree', sc: 'DIGSK'}
+        {id: 'D3', t: 'I have a professional online profile that shows my work', type: 'agree', sc: 'DIGSK'}
       ]},
       {title: 'Your reality', items: [
         {id: 'R1', t: 'If income paused, how long could you manage on savings?', type: 'choice', opts: ['Less than 3 months', '3–6 months', '6–12 months', 'More than a year']},
@@ -1112,22 +1112,22 @@ const DEEP = {
       DIGSK: {n: 'Digital fluency', good: 'hi', act: ['aiaudit', 'profile'],
         hi: 'You use AI tools, learn online and have a visible profile — modern job-search essentials.',
         mid: 'Your digital skills are developing. A strong online profile and AI basics will help.',
-        lo: 'Digital skills need attention. A LinkedIn profile and a free AI-tools course are quick wins.'},
+        lo: 'Digital skills need attention. A professional online profile and a free AI-tools course are quick wins.'},
       COMM: {style: true}, INFL: {style: true}, DATA: {style: true}, TECH: {style: true}, ORG: {style: true}, LEAD: {style: true}, CREATE: {style: true}, CARE: {style: true}
     },
     activities: {
       aiaudit: {t: 'AI task audit', mins: 30, steps: ['List the 10 tasks you do most at work.', 'Mark each: A (could be automated), H (needs human judgement), M (mix).', 'Learn one AI tool that speeds up an A task, and grow your H tasks.'], ws: ['My most common tasks', 'Tasks AI could do', 'Human tasks I will grow']},
-      network: {t: 'Three conversations', mins: 60, steps: ['Find three people already in your target role (LinkedIn, alumni, friends).', 'Ask for 20 minutes: "What does a typical week look like? What skills matter most?"', 'Thank them and keep in touch.'], ws: ['Three people to contact', 'My questions for them', 'What I learnt']},
+      network: {t: 'Three conversations', mins: 60, steps: ['Find three people already in your target role (professional networks, alumni, friends).', 'Ask for 20 minutes: "What does a typical week look like? What skills matter most?"', 'Thank them and keep in touch.'], ws: ['Three people to contact', 'My questions for them', 'What I learnt']},
       fear: {t: 'Fear setting', mins: 20, steps: ['Write the worst that could happen if you switch.', 'For each, write how to prevent it and how to repair it.', 'Then write the cost of staying where you are for 3 more years.'], ws: ['What I fear', 'How I could prevent or repair it', 'The cost of not changing']},
-      profile: {t: 'Profile refresh', mins: 45, steps: ['Rewrite your LinkedIn headline for the role you want, not the one you have.', 'Add three achievements with numbers.', 'Post or share one thing a week about your target field.']},
+      profile: {t: 'Profile refresh', mins: 45, steps: ['Rewrite your online profile headline for the role you want, not the one you have.', 'Add three achievements with numbers.', 'Post or share one thing a week about your target field.']},
       story: {t: 'Your switch story', mins: 20, steps: ['Write a 3-sentence story: where you come from, what you have learnt, why the new role fits.', 'Practise saying it in 30 seconds.'], ws: ['Where I come from', 'What I bring', 'Why this new role']}
     },
     resources: [
       ['Book', 'Designing Your Life — Burnett and Evans', 'Prototype your next career step instead of guessing.'],
       ['Book', 'Range — David Epstein', 'Why broad experience is an advantage.'],
       ['Book', 'So Good They Can\'t Ignore You — Cal Newport', 'Building rare, valuable skills.'],
-      ['Free courses', 'SWAYAM and NPTEL (Government of India)', 'Free online courses with certificates.'],
-      ['Tool', 'LinkedIn Learning / Coursera (free audits)', 'Short skill courses for most fields.']
+      ['Free courses', 'Free government online courses', 'Free online courses with certificates.'],
+      ['Tool', 'Short online skill courses (many free to audit)', 'Short skill courses for most fields.']
     ],
     support: {title: 'For your family', items: [
       'Talk openly about money runway and the timeline before the switch.',
@@ -1188,7 +1188,7 @@ const DEEP = {
       ['Book', 'The Blue Zones — Dan Buettner', 'What the longest-living people in the world do every day.'],
       ['Helpline', 'Elderline 14567 (free, Government of India)', 'Support, information and help for senior citizens.'],
       ['Helpline', 'Cyber-crime helpline 1930 / cybercrime.gov.in', 'Report online fraud immediately.'],
-      ['Free courses', 'SWAYAM (Government of India)', 'Free online courses on many subjects.']
+      ['Free courses', 'Free government online courses', 'Free online courses on many subjects.']
     ],
     support: {title: 'For your children and family', items: [
       'Ask for their advice and experience — feeling useful matters deeply.',
@@ -1469,7 +1469,7 @@ const YOUTH = {
         {id: 'C4', t: 'I learn new skills quickly when a job needs them', type: 'agree', sc: 'C', rev: true},
         {id: 'E1', t: 'I know people who work in the field I want to join', type: 'agree', sc: 'E', rev: true},
         {id: 'E2', t: 'In the last 3 months I have asked someone for a referral, advice or a short chat about their job', type: 'freq', sc: 'E', rev: true},
-        {id: 'E3', t: 'My LinkedIn or online profile is up to date', type: 'agree', sc: 'E', rev: true},
+        {id: 'E3', t: 'My professional online profile is up to date', type: 'agree', sc: 'E', rev: true},
         {id: 'E4', t: 'I avoid networking because asking for help feels awkward', type: 'agree', sc: 'E'},
         {id: 'P1', t: 'After a rejection I stop applying for a while', type: 'freq'}
       ]},
@@ -1492,12 +1492,12 @@ const YOUTH = {
       {when: a => a.D4 >= 4 && a.D5 >= 4, title: 'Waiting for a job is hard — you do not have to carry it alone', body: 'You said money worries and feeling your years are wasted are with you almost always. That is a heavy load. Please talk to someone this week — a BMA counsellor, a friend, or Tele-MANAS <a href="tel:14416">14416</a> (free, 24×7).'}
     ],
     plans: {
-      low: ['You are well prepared — keep applying with focus.', 'Refresh your CV and LinkedIn every 6 months.', 'Keep one new skill in progress at all times.'],
+      low: ['You are well prepared — keep applying with focus.', 'Refresh your CV and online profile every 6 months.', 'Keep one new skill in progress at all times.'],
       mild: ['21-day Job-Ready Sprint: rewrite your CV around 3 achievements with numbers.', 'Talk to three people in your target role this month.', 'Build one portfolio project you can show.', 'A daily routine: 2 hours of applications or skill work, at the same time each day.', 'Retake in 4–6 weeks.'],
-      mod: ['Start the 21-day Job-Ready Sprint above.', 'BMA CV and interview preparation, with two mock interviews.', 'A 90-day skills plan using free SWAYAM or NPTEL courses.', 'If you are unsure about the field itself, take Career Compass.', 'Retake in 4 weeks.'],
+      mod: ['Start the 21-day Job-Ready Sprint above.', 'BMA CV and interview preparation, with two mock interviews.', 'A 90-day skills plan using free government online courses.', 'If you are unsure about the field itself, take Career Compass.', 'Retake in 4 weeks.'],
       high: ['Please talk to a BMA counsellor this week — the waiting is weighing on you.', 'A simple daily structure plan: wake-up time, job-search hours, exercise, people.', 'A guided family conversation to turn taunts into support.', 'Then start the Job-Ready Sprint at your own pace.']
     },
-    resources: [['Portal', 'National Career Service — ncs.gov.in', 'Government job portal with counselling and job fairs.'], ['Portal', 'PM Internship Scheme', 'Paid internships with leading companies for young graduates.'], ['Free courses', 'SWAYAM and NPTEL', 'Free online courses with certificates.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Talk about the stress of job hunting.'], ['Book', 'What Color Is Your Parachute? — Richard Bolles', 'The classic guide to finding work that fits.']],
+    resources: [['Portal', 'National Career Service — ncs.gov.in', 'Government job portal with counselling and job fairs.'], ['Portal', 'PM Internship Scheme', 'Paid internships with leading companies for young graduates.'], ['Free courses', 'Free government online courses', 'Free online courses with certificates.'], ['Helpline', 'Tele-MANAS 14416 (free, 24×7)', 'Talk about the stress of job hunting.'], ['Book', 'What Color Is Your Parachute? — Richard Bolles', 'The classic guide to finding work that fits.']],
     routes: [['compass', 'Not sure which field fits you? Career Compass maps it.'], ['balance', 'For stress, energy and boundaries while you search.']]
   },
 
@@ -2397,7 +2397,7 @@ YOUTH.clarity = {
   }
 };
 
-// ---- Gap checks for the AB-SHWP themes (Dec 2026). BMA's own wording; aligned to the 11 national school health themes, no text copied. ----
+// ---- School health topic checks (Dec 2026). BMA's own wording; aligned to the 11 national school health themes, no text copied. ----
 const TEEN_AGES = ['11–13', '14–15', '16–17', '18–19'];
 
 // Theme 11: safe use of internet, gadgets and media
@@ -2841,8 +2841,8 @@ const RESULTS = {
         card('Your transferable strengths', top.map(k => bar(SK[k][0], s[k] || 0, '#0891b2')).join('') + `<p class="bn">Compound idea: combine <b>${esc(SK[top[0]][0])}</b> + <b>${esc(SK[top[1]][0])}</b> — dual skill stacks are harder to replace.</p>` + checkInLine('shift', ans.C1, 'Clarity about next step'), 'hero') +
         card('Pathways that use what you already have', '<div class="paths">' + top.map(k => `<div><b>${esc(SK[k][0])}</b>${list(SK[k][1].map(esc))}</div>`).join('') + '</div>' +
           `<p><b>AI exposure of your current role:</b> ${level(aix)}. ${aix >= 60 ? 'Shift toward tasks that need judgement, relationships or hands-on skill.' : 'Your work already relies on human judgement — build on it.'}</p>` + (vals.length ? `<p><b>What matters most to you:</b> ${vals.map(esc).join(' · ')}. Use these to judge every option.</p>` : '')) +
-        card('Your plan: ' + esc(path[0]), `<p class="lead">${esc(path[1])}</p><h4>Days 1–30 — Explore</h4>${list(['Shortlist 3 target roles from the pathways above.', 'Talk to 3 people already doing them (LinkedIn, alumni, friends).', 'List your achievements in the language of the new role.'])}
-          <h4>Days 31–60 — Build proof</h4>${list([time <= 0 ? 'With limited time, pick one short course (2–4 hours a week) and one small project.' : 'Take one focused course and complete one real project you can show.', 'Update your CV and LinkedIn headline for the target role.'])}
+        card('Your plan: ' + esc(path[0]), `<p class="lead">${esc(path[1])}</p><h4>Days 1–30 — Explore</h4>${list(['Shortlist 3 target roles from the pathways above.', 'Talk to 3 people already doing them (professional networks, alumni, friends).', 'List your achievements in the language of the new role.'])}
+          <h4>Days 31–60 — Build proof</h4>${list([time <= 0 ? 'With limited time, pick one short course (2–4 hours a week) and one small project.' : 'Take one focused course and complete one real project you can show.', 'Update your CV and online profile headline for the target role.'])}
           <h4>Days 61–90 — Move</h4>${list(['Apply to 10–15 well-chosen roles, or pitch an internal move.', 'Keep a Plan B: an adjacent role that uses 70% of your current skills.'])}`) +
         crossRoute(routes)
     };
@@ -3191,7 +3191,7 @@ function shareResearch(id, r, btn) {
 }
 
 // ---------------- School Wellbeing Programme page ----------------
-// ---- Career crossroads: nine common dilemmas (BMA's own composite cases; themes from the IITM Pravartak workshop list) ----
+// ---- Career crossroads: nine common dilemmas (BMA's own composite cases) ----
 const CASES = [
   {t: 'Engineering or a new-age career?', s: 'Aarav (Class 11, PCM) is good at Maths, but spends every free hour editing videos. His parents want B.Tech; he wants to try design and media.', r: 'Two real interests, and fear on both sides: the parents fear an unstable income, Aarav fears a life he does not enjoy.', q: ['What exactly does he enjoy — the creative idea, the software, or the audience?', 'Which careers use both his Maths and his creativity (UI/UX, animation, data storytelling, game design)?', 'What would a safe first step look like for one year?'], w: 'Look for overlap careers rather than either-or. Keep PCM (it keeps both doors open), add a design portfolio, and look at B.Des and B.Tech courses with design electives. Decide after UCEED / NID and JEE results, not before.', tools: ['Career Compass', 'Career cards: UI/UX, Animation & VFX, Software']},
   {t: 'NEET pressure', s: 'Sana (Class 12, PCB) has dropped two practice-test scores and sleeps 5 hours a night. Everyone at home expects her to be a doctor.', r: 'The goal may be right, but the pressure is turning effort into fear. Burnout lowers marks further.', q: ['Is medicine her choice, or the family’s?', 'What are her Plan B and C if the rank is not enough (BDS, nursing, physiotherapy, pharmacy, biotech, allied health)?', 'How is she sleeping and eating, and does she feel hopeless?'], w: 'Agree a realistic plan for this attempt and write down Plan B and C before the exam, so one rank does not feel like everything. Protect sleep. If she feels hopeless, involve a counsellor quickly.', tools: ['Aspirant Stress check', 'Focus & Friction Audit', 'Career cards: Dentist, Nurse, Physiotherapist, Biotechnologist']},
@@ -3230,7 +3230,7 @@ function schoolsPage() {
     ${card('A continuum of support', `<div class="tiers"><div class="t1"><b>Support for all</b><span>Most students: whole-school culture, life-skills lessons, daily activity.</span></div><div class="t2"><b>Support for some</b><span>Students at risk: early help in small groups, mentoring and coaching.</span></div><div class="t3"><b>Support for a few</b><span>Complex needs: individual plans and referral to counsellors or doctors.</span></div></div>`)}
     ${card('Teacher as the first career counsellor (training)', `<p>Most students can name only five or six careers, and many schools have no full-time counsellor. Teachers are the people students already trust. This practical training helps them guide students well — and know when to refer.</p>
       <ol class="steps3"><li><b>The world of work today</b><span>About 80 careers, how AI is changing them, streams, entrance exams and scholarships.</span></li><li><b>Reading a student</b><span>Interests, strengths and values; using the BMA Career Compass and self-check reports with care.</span></li><li><b>Good conversations</b><span>Rapport, listening, open questions, reflecting back; talking with parents; the nine common family dilemmas.</span></li><li><b>Plan and refer</b><span>Plan A, B and C; spotting distress early and referring safely; keeping student data private.</span></li></ol>
-      <p>Four 90-minute sessions, in person in Lucknow or online, with a toolkit and a certificate of participation. It fits alongside your two Health &amp; Wellness Ambassadors under the national School Health &amp; Wellness Programme. <a href="#/cases">Preview the nine family dilemmas</a>.</p>
+      <p>Four 90-minute sessions, in person in Lucknow or online, with a toolkit and a certificate of participation. It also prepares your school's health and wellness teachers to run weekly sessions with confidence. <a href="#/cases">Preview the nine family dilemmas</a>.</p>
       <p class="bn">This is a paid programme. Fees depend on the number of teachers; ask for a proposal.</p>
       <p><a class="btn calmbtn" target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I would like a proposal for the Teacher as Career Counsellor training.'))}">Ask for a training proposal</a></p>`)}
     ${card('Coming soon: BMA Wellbeing Coach training', `<p>A practical course for teachers and school counsellors — coaching ethics and boundaries, listening skills, mindfulness, reframing, goal setting and progress tracking — so your own staff can deliver "support for some".</p><p><a target="_blank" rel="noopener" href="${esc(waLink('Hello BMA, I am interested in the Wellbeing Coach training for teachers.'))}">Register interest on WhatsApp</a></p>`)}
@@ -3338,8 +3338,7 @@ const SCHOL = [
   {st: 'college', g: 0, name: 'INSPIRE-SHE (science students)', who: 'Top 1% of your Class 12 board, a top-10,000 JEE Advanced or NEET rank, or certain olympiad or institute routes, and studying B.Sc, BS or integrated M.Sc / MS in natural and basic sciences. Ages 17–22.', amt: '₹80,000 a year (₹60,000 scholarship plus a ₹20,000 summer research grant)', when: 'Online-INSPIRE portal; the 2026 window closed 7 December 2026', url: 'https://online-inspire.gov.in', where: 'online-inspire.gov.in'},
   {st: 'college', g: 1, name: 'AICTE Pragati (girls in technical courses)', who: 'Girls in the first or second year (lateral entry) of an AICTE-approved degree or diploma, family income up to ₹8 lakh a year; up to two girls per family.', amt: '₹50,000 a year', when: 'On NSP; the 2026-27 deadline was 31 October 2026', url: 'https://scholarships.gov.in', where: 'scholarships.gov.in · aicte.gov.in'},
   {st: 'college', g: 0, name: 'AICTE Saksham and Swanath', who: 'Saksham: students with a disability of 40% or more. Swanath: orphans, children of parents who died of COVID-19, and wards of martyred armed-forces or police personnel. Both in AICTE-approved technical courses.', amt: '₹50,000 a year', when: 'On NSP, same window as Pragati', url: 'https://scholarships.gov.in', where: 'scholarships.gov.in'},
-  {st: 'college', g: 0, name: 'Uttar Pradesh Dashmottar (post-matric, college level)', who: 'UP residents in UG, PG, diploma, ITI and other eligible courses, with family income within the category limit.', amt: 'Scholarship plus fee repayment, depending on category and course', when: 'Usually mid-September to end-October', url: 'https://scholarship.up.gov.in', where: 'scholarship.up.gov.in'},
-  {st: 'college', g: 0, name: 'Reliance Foundation Undergraduate Scholarship', who: 'First-year students in a full-time UG degree, Class 12 with 60% or more, household income under ₹15 lakh; an online aptitude test is part of selection. Up to 5,000 awards.', amt: 'Up to ₹2 lakh over the degree', when: 'Usually August to early October', url: 'https://scholarships.reliancefoundation.org', where: 'scholarships.reliancefoundation.org'}
+  {st: 'college', g: 0, name: 'Uttar Pradesh Dashmottar (post-matric, college level)', who: 'UP residents in UG, PG, diploma, ITI and other eligible courses, with family income within the category limit.', amt: 'Scholarship plus fee repayment, depending on category and course', when: 'Usually mid-September to end-October', url: 'https://scholarship.up.gov.in', where: 'scholarship.up.gov.in'}
 ];
 const scholPanel = (f) => {
   const show = SCHOL.filter(s => f === 'all' || (f === 'girls' ? s.g : s.st === f));
@@ -3394,7 +3393,7 @@ function home() {
   const drawTab = k => {
     store.set('hometab', k);
     app.querySelectorAll('.tabb').forEach(b => { b.classList.toggle('on', b.dataset.tab === k); b.setAttribute('aria-selected', b.dataset.tab === k); });
-    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><h3>For everyone</h3><div class="gchips big">${['wheel', 'friction', 'focus', 'homeclimate', 'parent', 'balance', 'burnout', 'clarity', 'couple', 'sel', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div><h3 class="mt">For ages 12–28</h3><p class="bn">Built on internationally validated questionnaires and written for Indian students and young professionals.</p><div class="gchips big">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'move', 'habits'].map(goChip).join('')}</div><h3 class="mt">School health topics</h3><p class="bn">Aligned to the themes of the national School Health &amp; Wellness Programme.</p><div class="gchips big">${['netsafe', 'respect', 'nourish', 'choices'].map(goChip).join('')}</div>`;
+    if (k === 'checks') panel.innerHTML = `<p class="lead">Short, private self-checks with an instant report and a plan. Tap one to begin.</p><h3>For everyone</h3><div class="gchips big">${['wheel', 'friction', 'focus', 'homeclimate', 'parent', 'balance', 'burnout', 'clarity', 'couple', 'sel', 'shift', 'encore', 'early', 'compass'].map(goChip).join('')}</div><h3 class="mt">For ages 12–28</h3><p class="bn">Built on internationally validated questionnaires and written for Indian students and young professionals.</p><div class="gchips big">${['digital', 'aspirant', 'college', 'jobready', 'workplace', 'money', 'family', 'move', 'habits'].map(goChip).join('')}</div><h3 class="mt">School health topics</h3><p class="bn">Built around the health and wellness themes taught in Indian schools.</p><div class="gchips big">${['netsafe', 'respect', 'nourish', 'choices'].map(goChip).join('')}</div>`;
     else if (k === 'mind') panel.innerHTML = `<p class="lead">Gentle self-care for your mind: music, breathing, small daily tools and checks for stress. These support you day to day; they do not replace a doctor or psychologist when you need one.</p><div class="gifts"><a class="gift2" href="calm.html"><span>🌤️</span><b>BMA Calm Mind (pilot)</b><small>Understand your worry: a check, 36 situation tools and a 6-week course. Not medical.</small></a><a class="gift2" href="learn.html#/music"><span>🎵</span><b>Healing Music</b><small>Peaceful music, a breathing guide and a sleep timer.</small></a><a class="gift2" href="learn.html#/p/calm"><span>🌿</span><b>Calm Path · 14 days</b><small>Ten quiet minutes a day of listening and breathing.</small></a><a class="gift2" href="#/toolkit"><span>🧰</span><b>BMA Toolkit</b><small>Calm your body, peace of mind, time and values tools.</small></a><a class="gift2" href="#/mood"><span>📅</span><b>Mood tracker</b><small>Rate each day 1–5 and see your month.</small></a></div><div class="gchips big mt">${['burnout', 'clarity', 'wheel'].map(goChip).join('')}</div><p class="bn mt">In distress right now? Tele-MANAS <a href="tel:14416">14416</a> is free and 24×7.</p>`;
     else if (k === 'know') panel.innerHTML = `<p class="lead">Free profiles to understand your style, how you learn and where you fit.</p><div class="gifts"><a class="gift2" href="personality.html"><span>🧩</span><b>BMA Personality Compass (pilot)</b><small>Your type out of 16, plus your interests in 18 areas.</small></a><a class="gift2" href="disc.html"><span>🧭</span><b>BMA DISC Profile</b><small>Your D, I, S, C style at work, study and home.</small></a><a class="gift2" href="learning-style.html"><span>📚</span><b>BMA Acquiring Style Profile</b><small>How you take in and learn new things.</small></a><a class="gift2" href="${COMPASS.snapshot}" target="_blank" rel="noopener"><span>🎯</span><b>Career Compass Snapshot</b><small>A free 10-minute look at careers that fit you.</small></a></div>`;
     else if (k === 'learn') panel.innerHTML = `<p class="lead">Ten minutes a day: guided programmes with role tracks, module quizzes and a certificate.</p><div class="gifts"><a class="gift2" href="learn.html#/p/disc"><span>🧭</span><b>DISC Path · 30 days</b><small>Know your style and work well with everyone.</small></a><a class="gift2" href="learn.html#/p/acq"><span>📚</span><b>Learning Style Path · 21 days</b><small>Learn how you learn best, with eight study habits.</small></a><a class="gift2" href="learn.html#/p/calm"><span>🌿</span><b>Calm Path · 14 days</b><small>Short listening and breathing practice each day.</small></a></div><div class="cta"><a class="btn ghost" href="learn.html">See all Learning Paths</a></div>`;
@@ -4101,6 +4100,7 @@ function route() {
   else if (a === 'pair') pairPage(b);
   else if (a === 'schools') schoolsPage();
   else if (a === 'cases') casesPage();
+  else if (a === 'scholarships') { home(); setTimeout(() => { const t = document.querySelector('[data-tab="scholar"]'); if (t) t.click(); const el = document.getElementById('tabs'); if (el) el.scrollIntoView(); }, 30); return; }
   else if (a === 'team') { home(); setTimeout(() => { const t = document.querySelector('[data-tab="team"]'); if (t) t.click(); const el = document.getElementById('tabs'); if (el) el.scrollIntoView(); }, 30); return; }
   else if (a === 'm' && MODULES[b]) runner(b);
   else if (a === 'r' && MODULES[b]) result(b);

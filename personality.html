@@ -142,7 +142,7 @@ function setTexts(){
  Object.entries(t).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=LL(v)});
  document.getElementById('langb').textContent=LANG==='hi'?'English':'हिंदी';
  document.getElementById('pilotbar').textContent=L("Pilot version: still being tested under the supervision of BMA's head counsellor.",'पायलट संस्करण: अभी BMA की मुख्य काउंसलर की देखरेख में परखा जा रहा है।');
- document.getElementById('foot').textContent=L('Based on Carl Jung\'s theory of psychological types. Not connected with the MBTI® publisher. For growth and guidance only.','कार्ल युंग के मनोवैज्ञानिक प्रकारों के सिद्धांत पर आधारित। MBTI® प्रकाशक से कोई संबंध नहीं। केवल विकास और मार्गदर्शन के लिए।');
+ document.getElementById('foot').textContent=L('Based on Carl Jung\'s theory of psychological types. Not connected with any other test publisher. For growth and guidance only.','कार्ल युंग के मनोवैज्ञानिक प्रकारों के सिद्धांत पर आधारित। किसी अन्य परीक्षण प्रकाशक से कोई संबंध नहीं। केवल विकास और मार्गदर्शन के लिए।');
 }
 document.getElementById('langb').onclick=()=>{LANG=LANG==='hi'?'en':'hi';try{localStorage.setItem('bma-learn-lang',LANG)}catch(e){}render()};
 
