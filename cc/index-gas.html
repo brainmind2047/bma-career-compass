@@ -385,6 +385,7 @@ a.btn{text-decoration:none}
 .roadwrap .col{min-width:520px}
 #main{padding-bottom:84px}
 .codeok{background:light-dark(#e8f8ef,#10291c);color:light-dark(#0f6b3d,#4fd39b);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.sumlist{margin:8px 0 12px;padding-left:20px;line-height:1.7}.advice{background:#fff8e6;border-left:4px solid #f5a524;padding:12px 14px;border-radius:10px;margin:12px 0 0}.cnsl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.cn{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:12px}.cn img{border-radius:50%;object-fit:cover;flex:none}.cn b{display:block}.cn .small{display:block;margin:2px 0 8px}
 </style>
 </head>
 <body>
@@ -2233,10 +2234,11 @@ function render() {
   acctBar();
   if (/^mini/.test(v)) { miniView(); window.scrollTo({top:0}); chatFab(); return; }
   if (GAS() && !AUTH && !READONLY) { $('#chips').innerHTML = ''; loginView(); window.scrollTo({top:0}); chatFab(); return; }
+  if (AUTH && AUTH.token && !render.lvl) { render.lvl = 1; gcall('studentLevel', AUTH.token).then(x => { if (AUTH) { AUTH.limited = x === 'limited'; setAuth(AUTH); if (/^(res|rep|care)$/.test(S.view)) render(); } }, () => { render.lvl = 0; }); }
   if (v === 'home' || !S.profile) homeView();
   else if (v === 'intro') introView();
   else if (v === 'mod') modView();
-  else if (v === 'res') resultsView();
+  else if (v === 'res' || (LIMITED() && (v === 'rep' || v === 'care'))) resultsView();
   else if (v === 'rep') reportView();
   else if (v === 'care') careView();
   else if (v === 'hub') hubView();
@@ -2534,7 +2536,40 @@ function score() {
 
 const bars = (rows, opts = {}) => `<div class="bars">${rows.map(r => `<div class="br ${opts.top && opts.top.includes(r.k) ? 'hi' : ''}"><span class="bl">${esc(r.name)}${r.tag ? `<span class="tg"> · ${esc(r.tag)}</span>` : ''}</span><span class="bt"><i style="width:${r.pct ?? 0}%"></i></span><span class="bv">${r.pct == null ? '—' : (opts.raw ? opts.raw(r) : Math.round(r.pct) + '%')}</span></div>`).join('')}</div>`;
 
+function summaryView() {
+  const R = score(), p = S.profile, H = HI(), T = (en, hi) => H ? hi : en;
+  const missing = MODS.filter(m => !modDone(m)), missReq = missing.filter(m => !m.optional);
+  resultsView.R = R;
+  const tn = k => { const t = TRAITS.find(x => x.k === k); return t ? hiT(t.name) : ''; };
+  const ri = (R.holland || '').split('').map(k => { const x = RIASEC.find(y => y.k === k); return x ? hiT(x.name) : ''; }).filter(Boolean);
+  const mi = (R.topMI || []).map(k => { const x = MI.find(m => m.k === k); return x ? hiT(x.name) : ''; }).filter(Boolean);
+  const ST = R.stream, CM = missReq.length ? null : careerMatch(R), sid = (AUTH && AUTH.id) || '';
+  const book = n => 'https://wa.me/919838793949?text=' + encodeURIComponent(`Hello BMA, I took the Career Compass${sid ? ' (Student ID ' + sid + ')' : ''}. I would like to book an appointment with ${n} to understand my results in detail.`);
+  const C = [['https://brainmind2047.github.io/bma-career-compass/img/team-kavita.jpg', 'Dr. Kavita Upadhyay', T('Head Counsellor · M.A. (Psychology), Ph.D. · 30+ years with students and families', 'मुख्य काउंसलर · एम.ए. (मनोविज्ञान), पीएच.डी. · छात्रों और परिवारों के साथ 30+ वर्ष')],
+             ['https://brainmind2047.github.io/bma-career-compass/img/team-anurag.jpg', 'Anurag Agrawal', T('Career & Life Skills Counsellor · 25+ years guiding students', 'करियर और जीवन कौशल काउंसलर · छात्रों के मार्गदर्शन में 25+ वर्ष')]];
+  const li = (k, v) => v ? `<li><b>${k}:</b> ${v}</li>` : '';
+  $('#main').innerHTML = `<section class="res">
+    <header class="rh"><div><p class="kicker">BMA Career Compass · ${T('Summary', 'सारांश')}</p><h1>${esc(p.name)}</h1>
+      <p class="pgc">${esc(p.grade)}${p.board ? ' · ' + esc((BOARDS[p.board] || {}).name || '') : ''} · ${esc(p.school)} · tested ${esc(p.date)}</p></div>
+      <div class="code" aria-label="Interest code"><small>${T('Interest code', 'रुचि कोड')}</small><b>${esc(R.holland || '—')}</b></div></header>
+    ${missing.length ? `<p class="warn">${T('Not finished yet', 'अभी पूरा नहीं हुआ')}: ${missing.map(m => `<button class="link" data-act="open" data-m="${m.id}">Part ${m.no} ${esc(m.title)}</button>`).join(', ')}.</p>` : ''}
+    <article class="card"><h2>${T('Your summary', 'आपका सारांश')}</h2><ul class="sumlist">
+      ${li(T('Interests', 'रुचियाँ'), ri.map(esc).join(', '))}
+      ${li(T('Strongest work-style traits', 'काम करने की सबसे मज़बूत शैली'), (R.topTraits || []).map(tn).filter(Boolean).map(esc).join(', '))}
+      ${li(T('Top intelligences', 'प्रमुख बुद्धियाँ'), mi.map(esc).join(', '))}
+      ${ST ? li(T('Stream that suits you best for now', 'अभी आपके लिए सबसे उपयुक्त स्ट्रीम'), esc(ST.rec.name)) : ''}
+      ${CM ? li(T('Career areas to explore', 'जिन करियर क्षेत्रों को देखें'), CM.list.slice(0, 3).map(c => esc(c.name)).join(', ')) : ''}
+    </ul>
+    ${R.well && R.well.done && R.well.band !== 'ok' ? `<p class="small"><b>${T('Wellbeing', 'मन की स्थिति')}:</b> ${H ? HI_WELL[R.well.band] : WELL_TXT[R.well.band].txt}</p><p class="small"><b>Free support, any time:</b> ${HELP.tele}.</p>` : ''}
+    <p class="advice">${T('This summary is only advice based on your inputs. It is not a final decision. Book an appointment with one of the counsellors below for the details: your full report, career-by-career guidance and a plan for your next steps.', 'यह सारांश केवल आपके उत्तरों पर आधारित सलाह है, अंतिम निर्णय नहीं। विस्तृत जानकारी के लिए नीचे दिए गए काउंसलर में से किसी के साथ अपॉइंटमेंट बुक करें: पूरी रिपोर्ट, हर करियर पर मार्गदर्शन और आगे के कदमों की योजना।')}</p></article>
+    <article class="card"><h2>${T('Book your appointment', 'अपना अपॉइंटमेंट बुक करें')}</h2><div class="cnsl">${C.map(([img, n, r]) => `<div class="cn"><img src="${img}" alt="" width="72" height="72" loading="lazy" onerror="this.remove()"><div><b>${n}</b><span class="small">${r}</span><a class="btn" target="_blank" rel="noopener" href="${book(n)}">${T('Book an appointment', 'अपॉइंटमेंट बुक करें')}</a></div></div>`).join('')}</div>
+      <p class="small">${T('Appointments are paid sessions. BMA will confirm the time and fee with you on WhatsApp.', 'अपॉइंटमेंट सशुल्क सत्र हैं। BMA आपसे WhatsApp पर समय और शुल्क की पुष्टि करेगा।')}</p></article>
+    <article class="card sub" id="subcard"><div><h2>${T('Send your results to BMA', 'अपने परिणाम BMA को भेजें')}</h2><p class="small">${missReq.length ? T('Finish all required parts first, then send your results so your counsellor can prepare.', 'पहले सभी ज़रूरी भाग पूरे करें, फिर परिणाम भेजें ताकि काउंसलर तैयारी कर सकें।') : (S.submitted ? `Sent on ${esc(new Date(S.submitted).toLocaleString())}.` : T('Send them now so your counsellor can prepare for your appointment.', 'अभी भेजें ताकि काउंसलर आपके अपॉइंटमेंट की तैयारी कर सकें।'))}</p></div>
+      <button class="btn big" data-act="submit" ${missReq.length ? 'disabled' : ''}>${S.submitted ? T('Send again', 'फिर भेजें') : T('Send results to BMA', 'परिणाम BMA को भेजें')}</button><div id="subout" style="flex-basis:100%"></div></article>
+  </section>`;
+}
 function resultsView() {
+  if (LIMITED()) return summaryView();
   const R = score(); const p = S.profile;
   const missing = MODS.filter(m => !modDone(m));
   const missReq = missing.filter(m => !m.optional);
@@ -3297,6 +3332,8 @@ function hubCsv() {
 const AUTH_KEY = 'bma-compass-auth';
 let AUTH = null; try { AUTH = JSON.parse(localStorage.getItem(AUTH_KEY)); } catch (e) {}
 const setAuth = a => { AUTH = a; try { a ? localStorage.setItem(AUTH_KEY, JSON.stringify(a)) : localStorage.removeItem(AUTH_KEY); } catch (e) {} acctBar(); };
+// Students who joined with a free code (BMA-FREE / GIFT / ALL) see a short summary only: no full report, no PDF.
+const LIMITED = () => !!(AUTH && AUTH.token && AUTH.limited !== false && !READONLY && !CAP.admin);
 const gcall = (fn, ...args) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...args));
 const SYNC = {timer:null, busy:null, dirty:false, state:'idle', retry:null};
 const errMsg = e => String((e && e.message) || e || 'Something went wrong').replace(/^Error:\s*/, '').replace(/^Exception:\s*/, '');
@@ -3394,7 +3431,7 @@ function loginView(tab) {
 
 function afterLogin(res) {
   const r = JSON.parse(res), prog = r.progress, local = S;
-  setAuth({token:r.token, id:r.id, name:r.name, mobile:r.mobile});
+  setAuth({token:r.token, id:r.id, name:r.name, mobile:r.mobile, limited:!!r.limited});
   const serverNewer = prog && prog.state && !(local.uid === r.id && (local.savedAt || 0) > (prog.at || 0) + 5000);
   if (serverNewer) { S = {...blank(), ...prog.state}; if (S.profile) S.profile.photo = prog.photo || ''; }
   else if (local.uid === r.id) { /* this device has the newest answers */ }
@@ -3842,6 +3879,7 @@ function hiSummaryPages(R, CM, PC) {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const act = b.dataset.act;
+  if (LIMITED() && /^(report|pdf|html|copy|copyTxt|care)$/.test(act)) { if (act === 'report') { S.view = 'res'; save(); render(); } return; }
   if (act === 'open') { S.mod = b.dataset.m; S.page = 0; S.view = 'intro'; save(); render(); }
   else if (act === 'toform') { const fs = $('#formsec'); if (!fs) { S.view = 'home'; save(); render(); } $('#formsec').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => $('#name').focus({preventScroll:true}), 450); }
   else if (act === 'tile') {
