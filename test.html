@@ -4025,7 +4025,14 @@ document.addEventListener('click', e => {
 langBtn();
 const setTop = () => document.documentElement.style.setProperty('--toph', document.querySelector('.top').offsetHeight + 'px');
 addEventListener('resize', setTop);
-render(); setTop();
+// Admin page in the hub hands over one saved result to open read-only (full report + PDF), then forgets it.
+const adminViewOpen = () => { try {
+  const AV = location.hash === '#adminview' && localStorage.getItem('bma-admin-view'); if (!AV) return false;
+  READONLY = true; $('#main').innerHTML = '<section class="card intro"><p class="lead">Opening the report…</p></section>';
+  decodeResult(AV).then(r => { localStorage.removeItem('bma-admin-view'); S = {...blank(), profile:r.profile, ans:r.ans || {}, ts:r.ts || {}, apt:r.apt || {start:null, done:true}, sapt:r.sapt || {start:null, done:true}, history:r.history || [], sid:r.sid, view:'rep'}; render(); },
+    e => { localStorage.removeItem('bma-admin-view'); $('#main').innerHTML = `<section class="card intro"><p class="warn">Could not open this report (${esc(e && e.message || 'error')}).</p></section>`; });
+  return true; } catch (e) { return false; } };
+if (!adminViewOpen()) render(); setTop();
 }
 
 </script>
