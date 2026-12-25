@@ -69,6 +69,7 @@ ul.l{margin:6px 0 0;padding-left:20px}ul.l li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--page);font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:6px}
 header.top{flex-wrap:wrap}
+input[type=radio],input[type=checkbox]{min-width:24px;min-height:24px}
 </style>
 <script src="firebase-config.js"></script>
 <script src="bmalink.js"></script>
@@ -301,7 +302,7 @@ function intro(){
  <div class="grid2"><label class="opt"><input type="radio" name="who" value="me" ${S.who==='me'?'checked':''}> ${T('About me','मेरे बारे में')}</label><label class="opt"><input type="radio" name="who" value="other" ${S.who==='other'?'checked':''}> ${T('About a student, child or trainee','किसी विद्यार्थी, बच्चे या प्रशिक्षु के बारे में')}</label></div>
  <div id="nameRow" style="${S.who==='other'?'':'display:none'}"><p class="muted small">${T('Their first name','उनका पहला नाम')}</p><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" placeholder="e.g. Aarav"></div>
  <p class="muted small">${T('Which situation should the tips focus on?','सुझाव किस स्थिति पर हों?')}</p>
- <select id="ctx" style="min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;background:var(--page);width:100%">${Object.entries(CTX).map(([k,v])=>`<option value="${k}" ${S.ctx===k?'selected':''}>${v.label}</option>`).join('')}</select>
+ <select id="ctx" aria-label="Context for the questions" style="min-height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 10px;background:var(--page);width:100%">${Object.entries(CTX).map(([k,v])=>`<option value="${k}" ${S.ctx===k?'selected':''}>${v.label}</option>`).join('')}</select>
  <p class="note">${T('Answer how you usually learn, not how you think you should. This profile describes learning preferences and habits. It does not measure intelligence or ability, and it uses no fingerprints or other physical tests. For growth only, never for admissions, streaming or selection.','जैसे आप आमतौर पर सीखते हैं वैसे उत्तर दें, जैसा होना चाहिए वैसे नहीं। यह प्रोफ़ाइल सीखने की पसंद और आदतें बताती है। यह बुद्धि या क्षमता नहीं मापती, और इसमें उँगलियों के निशान या कोई शारीरिक परीक्षण नहीं होता। केवल विकास के लिए, प्रवेश, धारा-विभाजन या चयन के लिए कभी नहीं।')}</p>
  <div class="nav"><span></span><button class="btn" id="go">${T('Start','शुरू करें')}</button></div></section>
  ${list.length?`<section class="card saved"><h2 style="font-size:20px">${T('Saved profiles','सहेजी गई प्रोफ़ाइलें')}</h2><ul>${list.map(s=>`<li><span><b style="color:${COL[s.result.top]}">${NAME[s.result.top]}</b> · ${s.who==='other'?esc(s.name||T('Someone','कोई')):T('Me','मैं')} · <span class="muted small">${new Date(s.at).toLocaleDateString()}</span></span><span><button data-open="${esc(s.id)}">${T('Open','खोलें')}</button> <button data-del="${esc(s.id)}" aria-label="Delete">✕</button></span></li>`).join('')}</ul></section>`:''}`;
