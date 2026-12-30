@@ -1,3 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="mhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><g><rect width="64" height="64" rx="18" fill="url(#mhg)"/>
-<path d="M32 46c-9.5-6.3-14-11.2-14-16.6 0-3.9 3-6.9 6.8-6.9 3 0 5.4 1.7 7.2 4.3 1.8-2.6 4.2-4.3 7.2-4.3 3.8 0 6.8 3 6.8 6.9 0 5.4-4.5 10.3-14 16.6z" fill="#fff"/>
-<path d="M12.5 33c0 10.8 8.7 19.5 19.5 19.5S51.5 43.8 51.5 33" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" opacity=".92"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="mhgold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f9c440"/><stop offset="1" stop-color="#f29d12"/></linearGradient><linearGradient id="mhg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset=".55" stop-color="#0f766e"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><g transform="translate(0 0) scale(1.0)">
+<rect width="64" height="64" rx="16" fill="url(#mhg)"/>
+<circle cx="32" cy="15.5" r="5.2" fill="url(#mhgold)"/>
+<path d="M32 47.5c-8.2-5.4-12.3-9.8-12.3-14.6 0-3.4 2.6-6 5.9-6 2.6 0 4.8 1.5 6.4 3.8 1.6-2.3 3.8-3.8 6.4-3.8 3.3 0 5.9 2.6 5.9 6 0 4.8-4.1 9.2-12.3 14.6z" fill="#fff"/>
+<path d="M14 26.5c-2.2 9.8 3.5 21.5 18 25.5 14.5-4 20.2-15.7 18-25.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" opacity=".95"/>
+</g></svg>
