@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BMA Calm Mind Check (pilot)</title>
+<title>Calm Mind Check (pilot) | MindHug by Brain &amp; Mind Academy</title>
 <meta name="description" content="BMA Calm Mind Check, pilot version: a counselling self-check for worry and anxiety. Not a medical test.">
 <meta name="theme-color" content="#1F3B45">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +67,7 @@ footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px
 </head>
 <body>
 <header class="top"><div class="in">
- <a href="index.html" aria-label="Brain &amp; Mind Academy, home"><img src="img/BMA-logo-horizontal-white.svg" alt="Brain &amp; Mind Academy" height="32"></a>
+ <a href="index.html" aria-label="MindHug by Brain &amp; Mind Academy, home"><img src="img/mindhug-logo-white.svg" alt="MindHug by Brain &amp; Mind Academy" height="32"></a>
  <nav><a href="#/" id="n1">Calm Mind Check</a><a href="#/situations" id="n4">Situations</a><a href="#/course" id="n5">Course</a><a href="#/help" id="n2">Find help</a><a href="index.html" id="n3">BMA home</a><button class="langb" id="langb" type="button">हिंदी</button></nav>
 </div></header>
 <div class="pilot" id="pilotbar">Pilot version: still being tested under the supervision of BMA's head counsellor.</div>
@@ -514,7 +514,7 @@ function vCert(){
  const c=cState();if(!c||Object.keys(c.done).length<42)return vCourse();
  const nm=store.get('certname','');
  return `<section class="card noprint"><label class="f" for="certn">${L('Name on the certificate','प्रमाणपत्र पर नाम')}</label><input type="text" id="certn" maxlength="60" value="${esc(nm)}"><div class="row"><button class="ghost" type="button" onclick="print()">${L('Print or save as PDF','प्रिंट करें या PDF सहेजें')}</button><a class="ghost" href="#/course">${L('Back to the course','कोर्स पर वापस')}</a></div></section>
- <section class="card" style="text-align:center;border:3px double var(--lake);padding:40px 24px"><img src="img/BMA-logo-horizontal-white.svg" alt="" height="0" style="display:none"><p class="eyebrow">Brain &amp; Mind Academy</p><h1>${L('Certificate of completion','पूर्णता प्रमाणपत्र')}</h1><p class="lead">${L('This is to certify that','यह प्रमाणित किया जाता है कि')}</p><h2 id="certshow" style="font-size:30px">${esc(nm||'—')}</h2><p class="lead">${L('has completed the BMA Calm Mind skills course: 42 days of practice in understanding and managing worry.','ने BMA शांत मन कौशल कोर्स पूरा किया है: चिंता को समझने और सँभालने के 42 दिनों का अभ्यास।')}</p><p class="small muted">${new Date(c.done[42].at).toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})} · ${L('Pilot edition','पायलट संस्करण')}</p><p class="small muted">${L('A skills course for self-care. Not a medical certificate or treatment.','स्व-देखभाल के लिए एक कौशल कोर्स। यह कोई मेडिकल प्रमाणपत्र या इलाज नहीं है।')}</p></section>`;
+ <section class="card" style="text-align:center;border:3px double var(--lake);padding:40px 24px"><img src="img/mindhug-logo-white.svg" alt="" height="0" style="display:none"><p class="eyebrow">Brain &amp; Mind Academy</p><h1>${L('Certificate of completion','पूर्णता प्रमाणपत्र')}</h1><p class="lead">${L('This is to certify that','यह प्रमाणित किया जाता है कि')}</p><h2 id="certshow" style="font-size:30px">${esc(nm||'—')}</h2><p class="lead">${L('has completed the BMA Calm Mind skills course: 42 days of practice in understanding and managing worry.','ने BMA शांत मन कौशल कोर्स पूरा किया है: चिंता को समझने और सँभालने के 42 दिनों का अभ्यास।')}</p><p class="small muted">${new Date(c.done[42].at).toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})} · ${L('Pilot edition','पायलट संस्करण')}</p><p class="small muted">${L('A skills course for self-care. Not a medical certificate or treatment.','स्व-देखभाल के लिए एक कौशल कोर्स। यह कोई मेडिकल प्रमाणपत्र या इलाज नहीं है।')}</p></section>`;
 }
 function bindCert(){const i=document.getElementById('certn');if(i)i.oninput=()=>{store.set('certname',i.value);document.getElementById('certshow').textContent=i.value||'—'}}
 
