@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Know Your Style learning hub · DISC and learning styles · MindHug</title>
+<meta name="description" content="MindHug Know Your Style: a progressive learning hub to understand DISC and learning styles completely. 10 levels, 20 Indian life situations with reflective remarks, and a certificate.">
+<meta name="theme-color" content="#1F3B45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Figtree:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F3B45;--lake:#2E7D7A;--mist:#F3F7F5;--dawn:#F2C4A0;--page:#FFFFFF;--soft:#5A6E75;--rule:#DCE6E2;
+ --g:#3E8E5A;--y:#C9A227;--o:#D9822B;--r:#C3402F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink);font:17px/1.6 Figtree,'Noto Sans Devanagari',system-ui,sans-serif}
+h1,h2,h3{font-family:Literata,'Noto Serif Devanagari',Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,40px)}h2{font-size:23px}h3{font-size:19px}
+a{color:var(--lake)}
+header.top{background:var(--ink);color:#fff}
+header.top .in{max-width:860px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header.top a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+header.top nav{display:flex;gap:16px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.langb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.pilot{background:var(--dawn);color:var(--ink);text-align:center;font-size:14px;font-weight:600;padding:7px 12px}
+main{max-width:860px;margin:0 auto;padding:22px max(4vw,16px) 70px}
+.card{background:var(--page);border:1px solid var(--rule);border-radius:18px;padding:22px;margin-bottom:16px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lake);margin:0 0 6px}
+.lead{font-size:19px;color:var(--soft)}
+.muted{color:var(--soft)}.small{font-size:14px}
+.btn{display:inline-block;background:var(--lake);color:#fff;border:0;border-radius:99px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ghost{display:inline-block;background:transparent;color:var(--lake);border:1.5px solid var(--lake);border-radius:99px;padding:9px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.note{border-left:4px solid var(--dawn);background:#FFF8F1;padding:12px 16px;border-radius:8px;margin:12px 0}
+.note.blue{border-color:var(--lake);background:#EEF6F5}
+.safety{border:2px solid var(--r);background:#FCEDEA;border-radius:16px;padding:18px;margin-bottom:16px}
+.safety h2{color:var(--r)}
+.tel{font-weight:700;font-size:20px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.check input{margin-top:6px;width:20px;height:20px;flex:none}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+select,input[type=text],textarea{font:inherit;padding:9px 12px;border:1px solid var(--rule);border-radius:10px;width:100%;max-width:420px;background:#fff;color:var(--ink)}
+textarea{max-width:100%;min-height:80px}
+.prog{height:8px;background:var(--rule);border-radius:99px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--lake)}
+.q{padding:14px 0;border-top:1px solid var(--rule)}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:1.5px solid var(--rule);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:15px;background:#fff}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts input:checked+span{font-weight:700}
+.opts label:has(input:checked){border-color:var(--lake);background:#E4F1EF}
+.opts label:has(input:focus-visible){outline:2px solid var(--lake);outline-offset:2px}
+.level{border-radius:18px;padding:22px;color:#fff;margin-bottom:16px}
+.level h1{color:#fff}.level p{margin:6px 0 0;font-size:18px}
+.lv-green{background:var(--g)}.lv-yellow{background:var(--y);color:var(--ink)}.lv-yellow h1{color:var(--ink)}.lv-orange{background:var(--o)}.lv-red{background:var(--r)}
+.meter{display:grid;grid-template-columns:190px 1fr 74px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.meter .bar{height:12px;background:var(--rule);border-radius:99px;overflow:hidden}.meter .bar i{display:block;height:100%;border-radius:99px}
+.b-low{background:#9CC9A9}.b-mild{background:var(--y)}.b-mod{background:var(--o)}.b-high{background:var(--r)}
+@media(max-width:560px){.meter{grid-template-columns:1fr 64px}.meter .bar{grid-column:1/-1;order:3}}
+.scale{display:flex;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700;margin:10px 0}
+.scale span{flex:1;padding:6px 4px;text-align:center;color:#fff}.scale .on{outline:3px solid var(--ink);outline-offset:-3px}
+.pat{border-top:1px solid var(--rule);padding:12px 0}
+ul.tight{margin:6px 0;padding-left:20px}
+footer{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--soft)}
+@media print{header,.pilot,.row,footer,.noprint{display:none!important}.card{break-inside:avoid}}
+</style>
+<style>
+.ladder{display:flex;flex-direction:column;gap:8px}
+.rung{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--rule);border-radius:14px;padding:10px 14px;text-decoration:none;color:var(--ink);max-width:560px}
+.rung .lvl{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--mist);flex:none}
+.rung .st{margin-left:auto;font-size:18px}
+.rung.done{border-color:#2E7D4F;background:#F1F8F3}.rung.done .lvl{background:#2E7D4F;color:#fff}
+.rung.open{border-color:var(--lake)}.rung.open .lvl{background:var(--lake);color:#fff}
+.rung.locked{opacity:.55;pointer-events:none}
+@media(max-width:560px){.rung{margin-left:0!important}}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}.tbl th,.tbl td{border:1px solid var(--rule);padding:8px;vertical-align:top;text-align:left}.tbl th{background:var(--mist)}
+.tbl td.me{background:#E4F1EF;outline:2px solid var(--lake)}
+.ok{color:#2E6B3A}.no{color:#9A3B26}
+.obsrow{display:grid;grid-template-columns:1.2fr .8fr 2fr;gap:8px;margin:8px 0}.obsrow input,.obsrow select{max-width:100%}
+@media(max-width:560px){.obsrow{grid-template-columns:1fr}}
+</style>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+.scard{display:flex;flex-direction:column;gap:6px;background:var(--page);border:1px solid var(--rule);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink)}
+.scard:hover{border-color:var(--lake)}.scard b{font-family:Literata,'Noto Serif Devanagari',serif;font-size:17px}
+.btn.bad{background:#B5543C}.ok{color:#2E6B3A}.no{color:#9A3B26}
+.opt{margin:10px 0}.opt.good .ghost{border-color:#2E7D4F;background:#E9F5EC}.opt.bad .ghost{border-color:#B5543C;background:#FBEDE8}
+.remark{border-left:5px solid var(--dawn)}
+.chip{display:inline-block;border:1.5px solid var(--rule);border-radius:99px;padding:4px 12px;font-size:14px;background:#fff}
+button[disabled]{cursor:default}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a href="index.html" aria-label="MindHug by Brain &amp; Mind Academy, home"><img src="img/mindhug-logo-white.svg" alt="MindHug by Brain &amp; Mind Academy" height="32"></a>
+ <nav><a href="#/" id="n1">Learning hub</a><a href="#/lab" id="n2">Situations Lab</a><a href="index.html" id="n4">MindHug home</a><button class="langb" id="langb" type="button">हिंदी</button></nav>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer id="foot"></footer>
+<script src="firebase-config.js"></script>
+<script src="bmalink.js"></script>
+<script src="kys-data.js"></script>
+<script src="lab-data.js"></script>
+<script>
+/* BMA Know Your Style: learning plan app */
+let LANG=(()=>{try{return localStorage.getItem('bma-site-lang')||localStorage.getItem('bma-learn-lang')||'en'}catch(e){return 'en'}})();
+const L=(en,hi)=>LANG==='hi'&&hi?hi:en;const LL=p=>L(p[0],p[1]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('bma-kys-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bma-kys-'+k,JSON.stringify(v))}catch(e){}}};
+const log=(ev,x)=>{try{window.BMALink&&BMALink.log('kys',ev,x)}catch(e){}};
+const app=document.getElementById('app');
+const lstore={get(k,d){try{const v=localStorage.getItem('bma-lab-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bma-lab-'+k,JSON.stringify(v))}catch(e){}}};
+const logL=(ev,x)=>{try{window.BMALink&&BMALink.log('stylelab',ev,x)}catch(e){}};
+const DISC=['D','I','S','C'],LEARN=['Cog','Aff','Rev','Ref'];let CUR={};
+const labDone=()=>Object.keys(lstore.get('done',{})).length;
+const isOpen=n=>n===1||!!store.get('done',{})[n-1];
+function complete(n){const d=store.get('done',{});if(!d[n]){d[n]=new Date().toISOString();store.set('done',d);log('done',{index:n,band:KYS[n-1].n[0]})}}
+function setTexts(){
+ document.documentElement.lang=LANG;
+ [['n1',['Learning hub','लर्निंग हब']],['n2',['Situations Lab','परिस्थिति लैब']],['n4',['MindHug home','माइंडहग होम']]].forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=LL(v)});
+ document.getElementById('langb').textContent=LANG==='hi'?'English':'हिंदी';
+ document.getElementById('foot').textContent=L('Styles describe preferences, not ability or worth. For growth only; never for hiring, admissions or labelling anyone.','शैलियाँ पसंद बताती हैं, क्षमता या मूल्य नहीं। केवल विकास के लिए; कभी भी नौकरी, प्रवेश या किसी पर ठप्पा लगाने के लिए नहीं।');
+}
+document.getElementById('langb').onclick=()=>{LANG=LANG==='hi'?'en':'hi';try{localStorage.setItem('bma-learn-lang',LANG);localStorage.setItem('bma-site-lang',LANG)}catch(e){}render()};
+
+function vHome(){
+ const d=store.get('done',{}),n=Object.keys(d).length,me=store.get('me',{});
+ const weeks=[[1,[1,2]],[2,[3]],[3,[4,5]],[4,[6,7]],[5,[8]],[6,[9,10]]];
+ return `<section class="card"><p class="eyebrow">${L('MindHug · Know Your Style','माइंडहग · अपनी शैली जानें')}</p><h1>${L('Know Your Style learning hub','अपनी शैली जानें: लर्निंग हब')}</h1>
+ <p class="lead">${L('Understand your DISC style and your learning style completely, step by step. Ten levels, about six weeks at 15 to 30 minutes a day. Each level opens when you finish the one before.','अपनी DISC शैली और सीखने की शैली को कदम-दर-कदम पूरी तरह समझें। दस स्तर, रोज़ 15 से 30 मिनट पर लगभग छह हफ़्ते। हर स्तर पिछला पूरा करने पर खुलता है।')}</p>
+ <p><b>${n}/10</b> ${L('levels done','स्तर पूरे')}${me.disc?` · ${L('Your styles','आपकी शैलियाँ')}: <b>${me.disc}</b> · <b>${esc(LL(KYS_LEARN[me.learn].n))}</b>`:''}</p><div class="prog"><i style="width:${n*10}%"></i></div><p class="small muted">${L('Situations Lab','परिस्थिति लैब')}: ${labDone()}/20${isOpen(8)?` · <a href="#/lab">${L('open','खोलें')}</a>`:` · ${L('opens at Level 8','स्तर 8 पर खुलती है')}`}</p>
+ ${n>=10?`<div class="note"><b>${L('Congratulations!','बधाई हो!')}</b> ${L('You have completed the Know Your Style programme.','आपने "अपनी शैली जानें" कार्यक्रम पूरा कर लिया है।')} <a href="#/cert">${L('Your certificate','आपका प्रमाणपत्र')}</a></div>`:''}</section>
+ <section class="card"><h2>${L('The ladder','सीढ़ी')}</h2><div class="ladder">${KYS.slice().reverse().map((lv,ri)=>{const k=10-ri,open=isOpen(k),dn=!!d[k];return `<a class="rung ${dn?'done':open?'open':'locked'}" style="margin-left:${(k-1)*3}%" href="${open?'#/l/'+k:'#/'}" ${open?'':'aria-disabled="true" tabindex="-1"'}><span class="lvl">${k}</span><span><b>${esc(LL(lv.n))}</b><br><span class="small muted">${esc(LL(KYS_STAGE[lv.st]))} · ${L('week','हफ़्ता')} ${lv.wk} · ${lv.min} ${L('min','मिनट')}</span></span><span class="st">${dn?'✓':open?'→':'🔒'}</span></a>`}).join('')}</div></section>
+ <section class="card"><h2>${L('Six-week plan','छह हफ़्ते की योजना')}</h2><table class="tbl"><thead><tr><th>${L('Week','हफ़्ता')}</th><th>${L('Levels','स्तर')}</th></tr></thead><tbody>${weeks.map(([w,ls])=>`<tr><td>${w}</td><td>${ls.map(k=>`${k}. ${esc(LL(KYS[k-1].n))}${d[k]?' ✓':''}`).join(' · ')}</td></tr>`).join('')}</tbody></table>
+ <p class="small muted">${L('Your own pace is fine. Progress is saved on this device.','अपनी रफ़्तार से करना ठीक है। प्रगति इसी डिवाइस पर सहेजी जाती है।')}</p></section>`;
+}
+const quizHtml=(n,lv)=>{const qs=store.get('quiz',{})[n];return `<section class="card"><p class="eyebrow">${L('Level check','स्तर जाँच')}</p>${qs!=null?`<p><b>${L('Your score','आपका स्कोर')}: ${qs}/${lv.quiz.length}</b></p>`:''}<form id="qz">${lv.quiz.map((it,i)=>`<fieldset class="q" style="border:0;margin:0;padding:12px 0"><legend style="padding:0"><p>${i+1}. ${esc(LL(it.q))}</p></legend><div class="opts">${[0,1,2,3].map(k=>(k+i+n)%4).map(v=>`<label><input type="radio" name="z${i}" value="${v}"><span>${esc(LL(it.o[v]))}</span></label>`).join('')}</div><p class="small" id="zf${i}"></p></fieldset>`).join('')}<div class="row"><button class="btn" type="submit">${L('Check my answers','मेरे उत्तर जाँचें')}</button><span class="small muted">${L('Pass mark','पास अंक')}: ${lv.quiz.length-1}/${lv.quiz.length}</span></div></form></section>`};
+function vLevel(n){
+ const lv=KYS[n-1];if(!lv)return vHome();if(!isOpen(n))return `<section class="card"><h2>${L('This level is locked','यह स्तर बंद है')}</h2><p>${L('Finish the level before it first.','पहले उससे पिछला स्तर पूरा करें।')}</p><div class="row"><a class="btn" href="#/">${L('Back to the plan','योजना पर वापस')}</a></div></section>`;
+ const d=store.get('done',{}),me=store.get('me',{}),notes=store.get('notes',{});
+ let h=`<a href="#/">← ${L('Learning hub','लर्निंग हब')}</a><section class="card"><p class="eyebrow">${L('Level','स्तर')} ${n} / 10 · ${esc(LL(KYS_STAGE[lv.st]))} · ${lv.min} ${L('min','मिनट')}</p><h1>${esc(LL(lv.n))}</h1>${lv.p.map(p=>`<p style="font-size:18px">${esc(LL(p))}</p>`).join('')}${lv.pts?`<ul>${lv.pts.map(p=>`<li>${esc(LL(p))}</li>`).join('')}</ul>`:''}</section>`;
+ if(lv.kind==='disc')h+=`<section class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>${L('Style','शैली')}</th><th>${L('Needs','ज़रूरतें')}</th><th>${L('Strengths','ताक़त')}</th><th>${L('Blind spot','कमज़ोर पक्ष')}</th><th>${L('Under pressure','दबाव में')}</th></tr></thead><tbody>${Object.values(KYS_DISC).map(s=>`<tr><td><b>${esc(LL(s.n))}</b></td><td>${esc(LL(s.need))}</td><td>${esc(LL(s.str))}</td><td>${esc(LL(s.blind))}</td><td>${esc(LL(s.pres))}</td></tr>`).join('')}</tbody></table></section>`;
+ if(lv.kind==='learn')h+=`<section class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>${L('Style','शैली')}</th><th>${L('Learns best','सबसे अच्छा सीखते हैं')}</th><th>${L('Tip','सुझाव')}</th></tr></thead><tbody>${Object.values(KYS_LEARN).map(s=>`<tr><td><b>${esc(LL(s.n))}</b></td><td>${esc(LL(s.how))}</td><td>${esc(LL(s.tip))}</td></tr>`).join('')}</tbody></table><h3 style="margin-top:16px">${L('Eight habits for every style','हर शैली के लिए आठ आदतें')}</h3><ol>${KYS_HABITS.map(x=>`<li>${esc(LL(x))}</li>`).join('')}</ol></section>`;
+ if(lv.quiz)h+=quizHtml(n,lv);
+ if(lv.kind==='profiles')h+=`<section class="card"><div class="row"><a class="btn" href="disc.html" target="_blank" rel="noopener">${L('Take the BMA DISC Profile','BMA DISC प्रोफ़ाइल दें')}</a><a class="btn" href="learning-style.html" target="_blank" rel="noopener">${L('Take the BMA Learning Style Profile','BMA सीखने की शैली प्रोफ़ाइल दें')}</a></div>
+  <label class="f" for="mdisc">${L('My main DISC style','मेरी मुख्य DISC शैली')}</label><select id="mdisc"><option value="">${L('Choose…','चुनें…')}</option>${Object.keys(KYS_DISC).map(k=>`<option value="${k}" ${me.disc===k?'selected':''}>${esc(LL(KYS_DISC[k].n))}</option>`).join('')}</select>
+  <label class="f" for="mlearn">${L('My main learning style','मेरी मुख्य सीखने की शैली')}</label><select id="mlearn"><option value="">${L('Choose…','चुनें…')}</option>${Object.keys(KYS_LEARN).map(k=>`<option value="${k}" ${me.learn===k?'selected':''}>${esc(LL(KYS_LEARN[k].n))}</option>`).join('')}</select>
+  <div class="row"><button class="btn" type="button" id="savep">${L('Save my styles','मेरी शैलियाँ सहेजें')}</button><span class="small muted" id="pmsg"></span></div></section>`;
+ if(lv.kind==='combo'){const g=me.disc&&me.learn?KYS_GRID[me.disc][me.learn]:null;
+  h+=`<section class="card"><p class="eyebrow">${L('Your combination card','आपका संयोजन कार्ड')}</p>${g?`<h2>${me.disc} + ${esc(LL(KYS_LEARN[me.learn].n))}</h2><p><b>${L('What helps you','आपकी क्या मदद करता है')}:</b> ${esc(LL(g[0]))}</p><p><b>${L('What to watch','किस पर ध्यान दें')}:</b> ${esc(LL(g[1]))}</p><p><b>${L('Your DISC needs','आपकी DISC ज़रूरतें')}:</b> ${esc(LL(KYS_DISC[me.disc].need))}</p><p><b>${L('Your learning tip','आपका सीखने का सुझाव')}:</b> ${esc(LL(KYS_LEARN[me.learn].tip))}</p>`:`<p>${L('Save your styles in Level 2 to see your card.','अपना कार्ड देखने के लिए स्तर 2 में अपनी शैलियाँ सहेजें।')} <a href="#/l/2">${L('Go to Level 2','स्तर 2 पर जाएँ')}</a></p>`}</section>
+  <section class="card" style="overflow-x:auto"><h3>${L('All 16 combinations','सभी 16 संयोजन')}</h3><table class="tbl"><thead><tr><th></th>${Object.keys(KYS_LEARN).map(k=>`<th>${esc(LL(KYS_LEARN[k].n))}</th>`).join('')}</tr></thead><tbody>${Object.keys(KYS_DISC).map(dk=>`<tr><td><b>${dk}</b></td>${Object.keys(KYS_LEARN).map(lk=>{const c=KYS_GRID[dk][lk];return `<td class="${me.disc===dk&&me.learn===lk?'me':''}"><span class="small">✓ ${esc(LL(c[0]))}</span><br><span class="small muted">⚠ ${esc(LL(c[1]))}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></section>
+  <section class="card"><label class="f" for="rnote">${L('Which line on your card is most true for you? Give one real example.','आपके कार्ड की कौन-सी पंक्ति आप पर सबसे ज़्यादा लागू होती है? एक असली उदाहरण दें।')}</label><textarea id="rnote" maxlength="800">${esc(notes[n]||'')}</textarea></section>`}
+ if(lv.kind==='observe'){const ob=store.get('obs',[{},{},{}]);h+=`<section class="card"><p class="eyebrow">${L('Practice: observe three people this week','अभ्यास: इस हफ़्ते तीन लोगों को देखें')}</p>${[0,1,2].map(i=>`<div class="obsrow"><input type="text" id="on${i}" maxlength="40" placeholder="${L('Who (e.g. my manager)','कौन (जैसे मेरे मैनेजर)')}" value="${esc(ob[i].who||'')}"><select id="od${i}"><option value="">${L('DISC guess','DISC अनुमान')}</option>${['D','I','S','C'].map(k=>`<option ${ob[i].g===k?'selected':''}>${k}</option>`).join('')}</select><input type="text" id="oc${i}" maxlength="120" placeholder="${L('The clue you noticed','आपने कौन-सा संकेत देखा')}" value="${esc(ob[i].clue||'')}"></div>`).join('')}</section>`}
+ if(lv.kind==='flex'){const fx=store.get('flex',{});h+=`<section class="card"><p class="eyebrow">${L('Practice: flex one real message','अभ्यास: एक असली संदेश को ढालें')}</p><label class="f" for="fs">${L('Their likely style','उनकी संभावित शैली')}</label><select id="fs"><option value="">${L('Choose…','चुनें…')}</option>${['D','I','S','C'].map(k=>`<option ${fx.s===k?'selected':''}>${k}</option>`).join('')}</select><label class="f" for="ft">${L('Write a message you need to send this week, in their style','इस हफ़्ते भेजना ज़रूरी कोई संदेश उनकी शैली में लिखें')}</label><textarea id="ft" maxlength="600">${esc(fx.t||'')}</textarea></section>`}
+ if(lv.kind==='lab'){const c=labDone();h+=`<section class="card"><p><b>${c}/20</b> ${L('situations done','परिस्थितियाँ पूरी')}</p><div class="prog"><i style="width:${c*5}%"></i></div><div class="row"><a class="btn" href="#/lab">${L('Open the Situations Lab','परिस्थिति लैब खोलें')}</a></div>${c<10?`<p class="small muted">${L('Finish at least 10 situations, then come back here.','कम से कम 10 परिस्थितियाँ पूरी करें, फिर यहाँ लौटें।')}</p>`:''}</section>`}
+ if(lv.kind==='plan'){const pl=store.get('plan',{});const re=new Date(Date.now()+30*864e5).toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long'});
+  h+=`<section class="card"><p class="eyebrow">${L('My 30-day plan','मेरी 30 दिन की योजना')}</p>${[0,1,2].map(i=>`<label class="f" for="g${i}">${[L('One way I will use my DISC style better','एक तरीक़ा जिससे मैं अपनी DISC शैली का बेहतर उपयोग करूँगा/करूँगी'),L('One person I will flex for, and how','एक व्यक्ति जिसके लिए मैं ढलूँगा/ढलूँगी, और कैसे'),L('One study or learning habit I will build','एक पढ़ाई या सीखने की आदत जो मैं बनाऊँगा/बनाऊँगी')][i]}</label><input type="text" id="g${i}" maxlength="160" value="${esc((pl.g||[])[i]||'')}" style="max-width:100%">`).join('')}
+  <label class="check"><input type="checkbox" id="teach" ${pl.teach?'checked':''}><span>${L('I will teach one idea from this programme to someone this month.','मैं इस महीने इस कार्यक्रम का एक विचार किसी को सिखाऊँगा/सिखाऊँगी।')}</span></label>
+  <p class="small muted">${L('Retake both profiles around','दोनों प्रोफ़ाइल दोबारा दें लगभग')} ${re}: <a href="disc.html">DISC</a> · <a href="learning-style.html">${L('Learning Style','सीखने की शैली')}</a></p></section>`}
+ const can=canComplete(n);
+ h+=`<section class="card"><div class="row">${d[n]?`<span class="ok"><b>✓ ${L('Level complete','स्तर पूरा')}</b></span>${n<10?`<a class="btn" href="#/l/${n+1}">${L('Next level','अगला स्तर')} →</a>`:`<a class="btn" href="#/cert">${L('My certificate','मेरा प्रमाणपत्र')}</a>`}`:`<button class="btn" type="button" id="cmp" ${can?'':'disabled'}>${L('Complete this level','यह स्तर पूरा करें')}</button><span class="small muted">${can?'':esc(LL(needMsg(lv)))}</span>`}</div></section>`;
+ return h;
+}
+function needMsg(lv){return {profiles:['Save both styles first.','पहले दोनों शैलियाँ सहेजें।'],combo:['Write your example first.','पहले अपना उदाहरण लिखें।'],observe:['Fill all three people with a guess.','तीनों लोगों के साथ अनुमान भरें।'],flex:['Choose a style and write your message.','शैली चुनें और अपना संदेश लिखें।'],lab:['Finish at least 10 situations.','कम से कम 10 परिस्थितियाँ पूरी करें।'],plan:['Fill all three goals.','तीनों लक्ष्य भरें।']}[lv.kind]||['Pass the level check first.','पहले स्तर जाँच पास करें।']}
+function canComplete(n){const lv=KYS[n-1],me=store.get('me',{});
+ if(lv.quiz){const s=store.get('quiz',{})[n];return s!=null&&s>=lv.quiz.length-1}
+ if(lv.kind==='profiles')return !!(me.disc&&me.learn);
+ if(lv.kind==='combo')return !!(store.get('notes',{})[n]||'').trim();
+ if(lv.kind==='observe')return store.get('obs',[{},{},{}]).every(o=>o.who&&o.g);
+ if(lv.kind==='flex'){const f=store.get('flex',{});return !!(f.s&&(f.t||'').trim().length>=15)}
+ if(lv.kind==='lab')return labDone()>=10;
+ if(lv.kind==='plan'){const g=store.get('plan',{}).g||[];return [0,1,2].every(i=>(g[i]||'').trim())}
+ return true}
+function bindLevel(n){
+ const lv=KYS[n-1];const refresh=()=>render(true);
+ const qz=document.getElementById('qz');if(qz)qz.onsubmit=e=>{e.preventDefault();let sc=0,miss=0;lv.quiz.forEach((it,i)=>{const v=(qz.querySelector(`input[name=z${i}]:checked`)||{}).value,el=document.getElementById('zf'+i);if(v==null){miss++;el.textContent=L('Please choose an answer.','कृपया एक उत्तर चुनें।');return}const ok=+v===it.a;if(ok)sc++;el.innerHTML=ok?`<span class="ok">✓ ${L('Correct','सही')}</span>`:`<span class="no">✗ ${L('The answer is','सही उत्तर है')}: ${esc(LL(it.o[it.a]))}</span>`});
+  if(miss)return;const q=store.get('quiz',{});q[n]=Math.max(q[n]||0,sc);store.set('quiz',q);log('quiz',{index:n*10+sc});const b=document.getElementById('cmp');if(b&&canComplete(n)){b.disabled=false;b.nextElementSibling.textContent=''}else if(b)b.nextElementSibling.textContent=L('Score below the pass mark. Read the lesson again and retry.','अंक पास अंक से कम हैं। पाठ फिर पढ़ें और दोबारा कोशिश करें।')};
+ const sp=document.getElementById('savep');if(sp)sp.onclick=()=>{const me={disc:document.getElementById('mdisc').value,learn:document.getElementById('mlearn').value};store.set('me',me);if(me.disc&&me.learn)log('styles',{band:me.disc+'-'+me.learn});refresh()};
+ const rn=document.getElementById('rnote');if(rn)rn.oninput=()=>{const x=store.get('notes',{});x[n]=rn.value;store.set('notes',x);const b=document.getElementById('cmp');if(b)b.disabled=!canComplete(n)};
+ if(lv.kind==='observe'){const up=()=>{store.set('obs',[0,1,2].map(i=>({who:document.getElementById('on'+i).value.trim(),g:document.getElementById('od'+i).value,clue:document.getElementById('oc'+i).value.trim()})));const b=document.getElementById('cmp');if(b)b.disabled=!canComplete(n)};document.querySelectorAll('.obsrow input,.obsrow select').forEach(x=>{x.oninput=up;x.onchange=up})}
+ if(lv.kind==='flex'){const up=()=>{store.set('flex',{s:document.getElementById('fs').value,t:document.getElementById('ft').value});const b=document.getElementById('cmp');if(b)b.disabled=!canComplete(n)};['fs','ft'].forEach(id=>{const x=document.getElementById(id);x.oninput=up;x.onchange=up})}
+ if(lv.kind==='plan'){const up=()=>{store.set('plan',{g:[0,1,2].map(i=>document.getElementById('g'+i).value),teach:document.getElementById('teach').checked});const b=document.getElementById('cmp');if(b)b.disabled=!canComplete(n)};document.querySelectorAll('#g0,#g1,#g2,#teach').forEach(x=>{x.oninput=up;x.onchange=up})}
+ const b=document.getElementById('cmp');if(b)b.onclick=()=>{if(!canComplete(n))return;complete(n);refresh()};
+}
+/* ---- Situations Lab (Level 8) ---- */
+function vLabList(){
+ if(!isOpen(8))return `<section class="card"><h2>${L('The Situations Lab opens at Level 8','परिस्थिति लैब स्तर 8 पर खुलती है')}</h2><p>${L('Finish Levels 1 to 7 first, so you have the ideas you need for the situations.','पहले स्तर 1 से 7 पूरे करें, ताकि परिस्थितियों के लिए ज़रूरी समझ आ जाए।')}</p><div class="row"><a class="btn" href="#/">${L('Back to the learning hub','लर्निंग हब पर वापस')}</a></div></section>`;
+ const done=lstore.get('done',{}),n=Object.keys(done).length,filt=lstore.get('filter','all');
+ const spots=Object.values(done).reduce((a,d)=>a+(d.q1?1:0)+(d.q2?1:0),0),best=Object.values(done).filter(d=>d.best).length;
+ const areas=[...new Set(LAB.map(s=>s.area[0]))];
+ const list=LAB.filter(s=>filt==='all'||s.area[0]===filt);
+ return `<section class="card"><a href="#/">← ${L('Learning hub','लर्निंग हब')}</a><p class="eyebrow" style="margin-top:10px">${L('Know Your Style · Level 8','अपनी शैली जानें · स्तर 8')}</p><h1>${L('Situations Lab','परिस्थिति लैब')}</h1>
+ <p class="lead">${L('20 real-life situations from Indian homes, schools and offices. Spot each person\'s DISC style and learning style, choose what would help most, and read BMA\'s reflective remark.','भारतीय घरों, स्कूलों और दफ़्तरों की 20 असली जैसी परिस्थितियाँ। हर व्यक्ति की DISC शैली और सीखने की शैली पहचानें, चुनें कि सबसे ज़्यादा क्या मदद करेगा, और BMA की चिंतनशील टिप्पणी पढ़ें।')}</p>
+ <div class="note blue"><b>${L('Quick reminder','छोटी याद')}:</b> ${L('DISC: D Dominance (fast, direct), I Influence (social, lively), S Steadiness (calm, loyal), C Conscientiousness (careful, exact). Learning: Cognitive (alone, reading), Affective (with people), Reverse Thinker (questioning, experimenting), Reflective (clear steps, checks).','DISC: D प्रभुत्व (तेज़, सीधे), I प्रभाव (मिलनसार, ज़िंदादिल), S स्थिरता (शांत, वफ़ादार), C कर्तव्यनिष्ठा (सावधान, सटीक)। सीखना: स्व-ज्ञानात्मक (अकेले, पढ़कर), भावनात्मक (लोगों के साथ), उल्टा विचारक (सवाल, प्रयोग), चिंतनशील (साफ़ कदम, जाँच)।')}</div>
+ <p><b>${n}/20</b> ${L('done','पूरी')} · ${L('style spots','शैली पहचान')} ${spots}/${n*2} · ${L('best choice first time','पहली बार में सबसे सही चुनाव')} ${best}/${n}</p>
+ <div class="prog"><i style="width:${n/20*100}%"></i></div>
+ ${n>=10?`<div class="note"><b>${L('Well done!','शाबाश!')}</b> ${n>=20?L('You have completed all 20 situations.','आपने सभी 20 परिस्थितियाँ पूरी कर ली हैं।'):L('You can now complete Level 8. Keep going to finish all 20.','अब आप स्तर 8 पूरा कर सकते हैं। सभी 20 पूरी करने के लिए आगे बढ़ते रहें।')} <a href="#/l/8">${L('Go to Level 8','स्तर 8 पर जाएँ')}</a></div>`:''}
+ <div class="row" id="filt"><button class="${filt==='all'?'btn':'ghost'}" data-f="all" style="padding:6px 14px">${L('All','सभी')}</button>${areas.map(a=>{const s=LAB.find(x=>x.area[0]===a);return `<button class="${filt===a?'btn':'ghost'}" data-f="${esc(a)}" style="padding:6px 14px">${esc(LL(s.area))}</button>`}).join('')}</div></section>
+ <div class="grid">${list.map(s=>{const i=LAB.indexOf(s),d=done[s.id];return `<a class="scard" href="#/s/${s.id}"><span class="small muted">${i+1} · ${esc(LL(s.area))}${d?' · ✓':''}</span><b>${esc(LL(s.t))}</b><span class="small">${s.people.map(p=>esc(p[0])).join(', ')}</span></a>`}).join('')}</div>
+`;
+}
+function bindLabList(){document.querySelectorAll('#filt [data-f]').forEach(b=>b.onclick=()=>{lstore.set('filter',b.dataset.f);render()})}
+
+function vSit(id){
+ const s=LAB.find(x=>x.id===id);if(!s)return vHome();const i=LAB.indexOf(s),d=lstore.get('done',{})[id],notes=lstore.get('notes',{});
+ if(CUR.id!==id)CUR={id,q1:null,q2:null,picks:[]};
+ const fin=CUR.picks.some(p=>s.opts[p][2]);
+ const showStyles=fin||d;
+ const pq=(key,q,opts,label)=>{const ans=CUR[key];return `<section class="card"><p class="eyebrow">${label}</p><h3>${q}</h3><div class="row">${opts.map(o=>`<button type="button" class="${ans===o?(o===s[key].a?'btn':'btn bad'):'ghost'}" data-${key}="${o}" ${ans?'disabled':''}>${esc(LL(STYLE_N[o]))}</button>`).join('')}</div>${ans?`<p class="${ans===s[key].a?'ok':'no'}"><b>${ans===s[key].a?L('Right.','सही।'):L('Not quite.','पूरी तरह सही नहीं।')+' '+L('It is','यह है')+' '+esc(LL(STYLE_N[s[key].a]))+'.'}</b> ${esc(LL(s[key].why))}</p>`:''}</section>`};
+ if(!isOpen(8))return vLabList();
+ let h=`<a href="#/lab">← ${L('All situations','सभी परिस्थितियाँ')}</a>
+ <section class="card"><p class="eyebrow">${L('Situation','परिस्थिति')} ${i+1} / 20 · ${esc(LL(s.area))}</p><h1>${esc(LL(s.t))}</h1>
+ <div class="row" style="margin-top:6px">${s.people.map(p=>`<span class="chip"><b>${esc(p[0])}</b> · ${esc(L(p[1],p[2]))}${showStyles?` · ${p[3]} · ${esc(LL(STYLE_N[p[4]]))}`:''}</span>`).join('')}</div>
+ <p style="font-size:18px;margin-top:14px">${esc(LL(s.story))}</p></section>`;
+ h+=pq('q1',L(`What is ${s.q1.who}'s DISC style?`,`${s.q1.who} की DISC शैली क्या है?`),DISC,L('Step 1 · Spot the DISC style','चरण 1 · DISC शैली पहचानें'));
+ if(CUR.q1||d)h+=pq('q2',L(`How does ${s.q2.who} learn best?`,`${s.q2.who} सबसे अच्छा कैसे सीखते/सीखती हैं?`),LEARN,L('Step 2 · Spot the learning style','चरण 2 · सीखने की शैली पहचानें'));
+ if(CUR.q2||d){h+=`<section class="card"><p class="eyebrow">${L('Step 3 · What would help most?','चरण 3 · सबसे ज़्यादा क्या मदद करेगा?')}</p>${s.opts.map((o,k)=>{const picked=CUR.picks.includes(k);return `<div class="opt ${picked?(o[2]?'good':'bad'):''}"><button type="button" class="ghost" data-pick="${k}" ${fin||picked?'disabled':''} style="text-align:left;width:100%">${esc(L(o[0],o[1]))}</button>${picked?`<p class="${o[2]?'ok':'no'}" style="margin:8px 4px 0"><b>${o[2]?L('Best choice.','सबसे सही चुनाव।'):L('Think again.','फिर सोचिए।')}</b> ${esc(L(o[3],o[4]))}</p>`:''}</div>`}).join('')}</section>`}
+ if(fin||(d&&CUR.picks.length===0&&d.done)){if(!fin&&d)CUR.picks=[s.opts.findIndex(o=>o[2])];
+  h+=`<section class="card remark"><p class="eyebrow">${L('Step 4 · Reflective remark','चरण 4 · चिंतनशील टिप्पणी')}</p><p style="font-size:18px">${esc(LL(s.remark))}</p></section>
+  <section class="card"><p class="eyebrow">${L('Step 5 · Words you could use','चरण 5 · शब्द जो आप इस्तेमाल कर सकते हैं')}</p><p style="font-size:18px">${esc(LL(s.line))}</p></section>
+  <section class="card"><p class="eyebrow">${L('Step 6 · Your turn','चरण 6 · आपकी बारी')}</p><label class="f" for="note">${esc(LL(s.reflect))}</label><textarea id="note" maxlength="800">${esc(notes[id]||'')}</textarea><p class="small muted">${L('Your notes stay on this device only.','आपके नोट्स केवल इसी डिवाइस पर रहते हैं।')}</p>
+  <div class="row"><button class="btn" type="button" id="save">${L('Save and next','सहेजें और आगे')}</button>${i>0?`<a class="ghost" href="#/s/${LAB[i-1].id}">${L('Previous','पिछली')}</a>`:''}<a class="ghost" href="#/lab">${L('All situations','सभी परिस्थितियाँ')}</a></div></section>`}
+ return h;
+}
+function bindSit(id){
+ const s=LAB.find(x=>x.id===id);if(!s)return;
+ document.querySelectorAll('[data-q1]').forEach(b=>b.onclick=()=>{CUR.q1=b.dataset.q1;render(true)});
+ document.querySelectorAll('[data-q2]').forEach(b=>b.onclick=()=>{CUR.q2=b.dataset.q2;render(true)});
+ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{CUR.picks.push(+b.dataset.pick);
+  if(s.opts[+b.dataset.pick][2]){const done=lstore.get('done',{});const prev=done[id];
+   if(!prev){const rec={q1:CUR.q1===s.q1.a,q2:CUR.q2===s.q2.a,best:CUR.picks.length===1,done:1,at:new Date().toISOString()};done[id]=rec;lstore.set('done',done);
+    logL('done',{band:id,index:(rec.q1?1:0)+(rec.q2?1:0)+(rec.best?1:0),summary:`${id} · disc ${CUR.q1}${rec.q1?'✓':'✗'} · learn ${CUR.q2}${rec.q2?'✓':'✗'} · tries ${CUR.picks.length}`})}}
+  render(true)});
+ const sv=document.getElementById('save');if(sv)sv.onclick=()=>{const notes=lstore.get('notes',{});notes[id]=document.getElementById('note').value.slice(0,800);lstore.set('notes',notes);
+  const i=LAB.findIndex(x=>x.id===id),done=lstore.get('done',{});const next=LAB.find((x,k)=>k>i&&!done[x.id])||LAB.find(x=>!done[x.id]);location.hash=next?'#/s/'+next.id:'#/l/8'};
+}
+function vCert(){
+ const d=store.get('done',{});if(Object.keys(d).length<10)return vHome();const nm=store.get('certname',''),me=store.get('me',{});
+ return `<section class="card noprint"><label class="f" for="certn">${L('Name on the certificate','प्रमाणपत्र पर नाम')}</label><input type="text" id="certn" maxlength="60" value="${esc(nm)}"><div class="row"><button class="ghost" type="button" onclick="print()">${L('Print or save as PDF','प्रिंट करें या PDF सहेजें')}</button><a class="ghost" href="#/">${L('Back','वापस')}</a></div></section>
+ <section class="card" style="text-align:center;border:3px double var(--lake);padding:40px 24px"><p class="eyebrow">MindHug · Brain &amp; Mind Academy</p><h1>${L('Certificate of completion','पूर्णता प्रमाणपत्र')}</h1><p class="lead">${L('This is to certify that','यह प्रमाणित किया जाता है कि')}</p><h2 id="certshow" style="font-size:30px">${esc(nm||'—')}</h2><p class="lead">${L('has completed all 10 levels of the BMA Know Your Style programme, on DISC and learning styles.','ने DISC और सीखने की शैलियों पर BMA "अपनी शैली जानें" कार्यक्रम के सभी 10 स्तर पूरे किए हैं।')}</p>${me.disc?`<p>${me.disc} · ${esc(LL(KYS_LEARN[me.learn].n))} · ${labDone()}/20 ${L('situations practised','परिस्थितियों का अभ्यास')}</p>`:''}<p class="small muted">${new Date(d[10]).toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'})}</p></section>`;
+}
+function bindCert(){const i=document.getElementById('certn');if(i)i.oninput=()=>{store.set('certname',i.value);document.getElementById('certshow').textContent=i.value||'—'}}
+function render(keep){setTexts();const r=(location.hash||'#/').slice(1);let v,b=null;const y=window.scrollY;
+ if(/^\/l\/\d+$/.test(r)){const n=+r.split('/')[2];v=vLevel(n);b=()=>bindLevel(n)}else if(r==='/cert'){v=vCert();b=bindCert}else if(r==='/lab'){v=vLabList();b=bindLabList}else if(/^\/s\/[a-z]+$/.test(r)){const id=r.split('/')[2];v=vSit(id);b=()=>bindSit(id)}else v=vHome();
+ app.innerHTML=v;b&&b();window.scrollTo(0,keep?y:0)}
+window.addEventListener('hashchange',()=>{CUR={};render()});render();
+
+</script>
+</body>
+</html>
