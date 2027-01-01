@@ -25,6 +25,7 @@
   var hi = function () { var l = (document.documentElement.getAttribute('data-lang') || document.documentElement.lang || '').toLowerCase(); return l.indexOf('hi') === 0; };
   var inr = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
+  var URLCODE = (function () { try { var c = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase(); return /^BMA-[A-Z]+-[A-Z0-9]+$/.test(c) ? c : ''; } catch (e) { return ''; } })();
   function price(item) { return PRICES[item] || null; }
   function isFree(item) { return !!FREE[item] || !price(item); }
   function unlocked(item) { if (isFree(item)) return true; var s = st; if (s.all && (!s.until || s.until > Date.now())) return true; var its = s.items || []; if (its.indexOf(item) >= 0) return true; return its.some(function (k) { return (INCLUDES[k] || []).indexOf(item) >= 0; }); }
@@ -78,7 +79,7 @@
       '<div class="bma-buy"><div class="bma-opt"><b>' + esc(name) + '</b> ' + tag(item) + '<button type="button" class="bma-btn" data-bma-pay="' + esc(item) + '">' + esc(t('Pay', 'भुगतान करें')) + ' ' + inr(p[2]) + '</button></div>' +
       (pp && item !== 'pass' ? '<div class="bma-opt"><b>' + esc(t('All reports for 1 year', 'सभी रिपोर्ट 1 साल के लिए')) + '</b> ' + tag('pass') + '<button type="button" class="bma-btn ghost" data-bma-pay="pass">' + esc(t('Pay', 'भुगतान करें')) + ' ' + inr(pp[2]) + '</button></div>' : '') + '</div>' +
       '<div class="bma-pay" hidden></div>' +
-      '<form class="bma-code" novalidate><label>' + esc(t('Have a coupon code?', 'कूपन कोड है?')) + ' <input maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="BMA-GIFT-XXXXX"></label><button type="submit" class="bma-btn ghost">' + esc(t('Apply', 'लगाएँ')) + '</button></form>' +
+      '<form class="bma-code" novalidate><label>' + esc(t('Have a coupon code?', 'कूपन कोड है?')) + ' <input maxlength="24" autocapitalize="characters" autocomplete="off" placeholder="BMA-GIFT-XXXXX"' + (URLCODE ? ' value="' + esc(URLCODE) + '"' : '') + '></label><button type="submit" class="bma-btn ghost">' + esc(t('Apply', 'लगाएँ')) + '</button></form>' +
       '<p class="bma-msg" role="status"></p>' +
       '<p class="bma-small">' + esc(t('Have free access from BMA? ', 'क्या BMA ने आपको मुफ़्त पहुँच दी है? ')) + '<a class="bma-login" href="' + HUB + '#/login">' + esc(t('Log in with your Google email', 'अपने Google ईमेल से लॉग इन करें')) + '</a>' + esc(t(' — everything opens automatically.', ' — सब कुछ अपने आप खुल जाएगा।')) + ' <button type="button" class="bma-link" data-bma-refresh>' + esc(t('Check again', 'फिर से जाँचें')) + '</button></p></section>';
   }
