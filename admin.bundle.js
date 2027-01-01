@@ -109,7 +109,7 @@ function admLoad(more) {
     const want = ADM_COLS[k] ? ADM_COLS[k].filter(h => d.head.includes(h)) : d.head.slice(0, 8);
     const idx = want.map(h => d.head.indexOf(h)), H = h => d.head.indexOf(h);
     document.getElementById('admcount').textContent = d.total ? `${d.matched} of ${d.total} rows${ADM.q ? ' match' : ''} · newest first` : 'Nothing here yet.';
-    document.getElementById('admhead').innerHTML = `<tr>${want.map(h => `<th>${esc(h)}</th>`).join('')}<th></th></tr>`;
+    document.getElementById('admhead').innerHTML = `<tr>${want.map(h => `<th>${esc(h)}</th>`).join('')}${k === 'free' ? '<th>Share link</th>' : ''}<th></th></tr>`;
     document.getElementById('admrows').innerHTML = ADM.rows.map(r => {
       const v = h => H(h) >= 0 ? r.c[H(h)] : '';
       const flag = /FOLLOW|^high/i.test(v('Wellbeing') + v('Status')) || /yes|true/i.test(v('Red flag'));
@@ -119,12 +119,16 @@ function admLoad(more) {
       if (k === 'payments' && !/^(Verified|Rejected)/.test(v('Status'))) acts.unshift(`<button class="btn sm" data-pay="verify" data-id="${esc(v('Order ID'))}">Verify</button> <button class="link" data-pay="reject" data-id="${esc(v('Order ID'))}">Reject</button>`);
       if (k === 'free' && v('Email').toLowerCase() !== 'brainmindspn@gmail.com') acts.push(`<button class="link" data-free="${esc(v('Email'))}">Remove</button>`);
       if (k === 'coupons' && /^Active/.test(v('Status'))) acts.push(`<button class="link" data-stop="${esc(v('Code'))}">Stop</button>`);
-      return `<tr${flag ? ' class="flag"' : ''}>${idx.map(i => `<td>${esc(r.c[i])}</td>`).join('')}<td class="acts">${acts.join(' ')}</td></tr>`;
+      const share = k === 'free' ? `<td class="acts">${admShare(v('Name'), v('Valid till'))}</td>` : '';
+      return `<tr${flag ? ' class="flag"' : ''}>${idx.map(i => `<td>${esc(r.c[i])}</td>`).join('')}${share}<td class="acts">${acts.join(' ')}</td></tr>`;
     }).join('');
     document.getElementById('admmore').hidden = ADM.rows.length >= d.matched;
     admBindRows(k);
   }).catch(e => { document.getElementById('admcount').innerHTML = `<span class="err">${esc(e.message)}</span>`; });
 }
+const ADM_ACCESS_URL = 'https://mindhug.space/#/access';
+function admShareText(name, till) { return `Hello${name ? ' ' + name : ''}, Brain & Mind Academy has given you full access to MindHug: all our programmes and reports${till ? ' (valid till ' + till + ')' : ''}. Open ${ADM_ACCESS_URL} and log in with Google using the same email address you shared with us.`; }
+function admShare(name, till) { return `<button class="link" data-share-copy="${esc(admShareText(name, till))}">Copy link</button> <a class="link" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(admShareText(name, till))}">WhatsApp</a>`; }
 function admDlg(html) { document.getElementById('admdlgbody').innerHTML = html; document.getElementById('admdlg').showModal(); }
 function admOut(html) { const o = document.getElementById('fout'); if (o) o.innerHTML = html; else admDlg(html); }
 const admLogin = (r, title) => `<div class="admok"><h3>${title}</h3><p>Student: <b>${esc(r.name || '')}</b><br>Student ID: <b>${esc(r.id)}</b><br>PIN: <b>${esc(r.pin)}</b></p><p class="small">Note the PIN now: it is stored only in a secure scrambled form.</p>
@@ -155,6 +159,7 @@ function admBindRows(k) {
       admCall('adminPay', id, 'verify', '', document.getElementById('vfmail').checked).then(r => { admDlg(`<div class="admok"><h3>Payment verified</h3><p>${r.existing ? 'Existing student — PIN reset.' : 'New login created.'}<br>Student ID: <b>${esc(r.id)}</b><br>PIN: <b>${esc(r.pin)}</b><br>Referral code: <b>${esc(r.code)}</b>${r.mailed ? '<br>Login emailed to ' + esc(r.email) : ''}${r.session ? '<br>Session requested: ' + esc(r.session) + ' — call to fix the time.' : ''}</p>${r.refNote ? `<p class="warn">${esc(r.refNote)}</p>` : ''}<a class="btn" target="_blank" rel="noopener" href="${esc(r.wa)}">Send the login on WhatsApp</a></div>`); admLoad(); })
         .catch(e => { document.getElementById('vferr').textContent = e.message; document.getElementById('vfgo').disabled = false; }); };
   });
+  R.querySelectorAll('[data-share-copy]').forEach(b => b.onclick = () => { const txt = b.dataset.shareCopy, done = () => { b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy link'; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(() => admDlg(`<p>Copy this message:</p><textarea class="admcodes" readonly rows="4">${esc(txt)}</textarea>`)); else admDlg(`<p>Copy this message:</p><textarea class="admcodes" readonly rows="4">${esc(txt)}</textarea>`); });
   R.querySelectorAll('[data-free]').forEach(b => b.onclick = () => admConfirm(b, 'Tap again to remove', () => admCall('adminFree', 'remove', b.dataset.free).then(r => { admOut(`<p>${esc(r.message)}</p>`); admLoad(); }).catch(e => admOut(`<p class="err">${esc(e.message)}</p>`))));
   R.querySelectorAll('[data-stop]').forEach(b => b.onclick = () => admConfirm(b, 'Tap again to stop', () => admCall('adminStopCoupon', b.dataset.stop).then(r => { admOut(`<p>${esc(r.message)}</p>`); admLoad(); }).catch(e => admOut(`<p class="err">${esc(e.message)}</p>`))));
 }

@@ -3543,7 +3543,7 @@ const TEAM = [
     areas: ['Competitive-exam preparation and concentration', 'Career counselling and life skills', 'Couples and parent–child relationships', 'Pranic healing for emotional balance']},
 ];
 // Load a part of the hub on demand (Today tools, admin page), then show it
-const LAZY_VER = /*LAZYVER*/{"today": "7d3c55a640", "admin": "9a3853308b"}, LAZY = {};
+const LAZY_VER = /*LAZYVER*/{"today": "7d3c55a640", "admin": "d659855183"}, LAZY = {};
 function lazy(name, show) {
   if (!LAZY[name]) {
     app.innerHTML = nav(name) + '<main class="calm"><section class="sec narrow"><p class="lead" role="status">Loading…</p></section></main>';
@@ -4149,6 +4149,26 @@ function bookPage() {
 }
 
 // ---- privacy ----
+function accessPage() {
+  const u = me();
+  const progs = [['know-your-style.html', '🪜', 'Know Your Style learning hub', 'DISC + learning styles: 10 levels, 20 situations, certificate'], ['personality.html', '🧭', 'Personality Compass', 'Your 16-type Jung-based profile and full report'], ['disc.html', '🎯', 'DISC profile', 'How you act, lead and handle pressure'], ['learning-style.html', '📘', 'Learning Style', 'How you take in new things, with study habits'], ['calm.html', '🌿', 'Calm Mind', 'Anxiety check, 36 situation tools and the 42-day course'], ['#/', '🧩', 'All self-checks', 'Every student, adult and parent check with full reports']];
+  const grid = `<div class="gifts">${progs.map(([h, i, b, s]) => `<a class="gift2" href="${h}"><span>${i}</span><b>${b}</b><small>${s}</small></a>`).join('')}</div>`;
+  const shell = inner => { app.innerHTML = nav('') + `<main class="calm"><section class="sec narrow"><p class="kicker">MindHug full access</p>${inner}<p class="bn">Questions? WhatsApp BMA on <a href="https://wa.me/919838793949">+91 98387 93949</a>. MindHug offers counselling and self-understanding only, nothing medical. In a crisis call Tele-MANAS <b>14416</b> or <b>112</b>.</p></section></main>` + footer(); };
+  if (!ready(u)) {
+    store.set('next', '#/access');
+    shell(`<h1>Welcome to MindHug</h1><p class="lead">Brain &amp; Mind Academy has given you <b>full access</b> to its programmes and reports. Log in with Google using the <b>same email address you shared with BMA</b>, and everything opens for you.</p><div class="row"><a class="btn" href="#/login">Log in with Google</a></div><h3>What you get</h3>${grid}`);
+    return;
+  }
+  shell(`<h1>Checking your access…</h1><p class="lead" role="status">One moment.</p>`);
+  const show = s => {
+    if (location.hash !== '#/access') return;
+    const until = s.until ? new Date(s.until).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+    if (s.all) shell(`<h1>✓ You have full access</h1><p class="lead">Logged in as <b>${esc(s.email || u.email || '')}</b>. Every programme and report below is open for you${until ? ', until <b>' + esc(until) + '</b>' : ''}.</p>${grid}`);
+    else shell(`<h1>Full access is not on this login yet</h1><p class="lead">You are logged in as <b>${esc(s.email || u.email || 'a guest')}</b>, but this email is not on BMA's full-access list.</p><ul><li>Check that you used the same Google email you gave BMA. If not, log out from <a href="#/me">My space</a> and log in with that email.</li><li>If it is the right email, send BMA a WhatsApp message and we will sort it out.</li></ul><div class="row"><button class="btn ghost" id="acrec" type="button">Check again</button></div>`);
+    const b = document.getElementById('acrec'); if (b) b.onclick = () => { b.disabled = true; window.BMAAccess.refresh().then(show); };
+  };
+  if (window.BMAAccess) window.BMAAccess.refresh().then(show); else show({});
+}
 function privacyPage() {
   app.innerHTML = nav('') + `<main class="calm"><section class="sec narrow prose"><p class="kicker">Privacy</p><h1>How we look after your information</h1>
     <p class="lead">Brain &amp; Mind Academy (BMA) treats what you share with the same care a counsellor would. This page explains, in plain words, what we keep and why.</p>
@@ -4420,6 +4440,7 @@ function route() {
   else if (a === 'me') mePage();
   else if (a === 'book') bookPage();
   else if (a === 'privacy') privacyPage();
+  else if (a === 'access') accessPage();
   else if (a === 'toolkit') toolkitPage(b);
   else if (a === 'tracks') tracksPage();
   else if (a === 'start') triagePage();
