@@ -12,10 +12,11 @@
   var STUDENT = ['sel', 'friction', 'netsafe', 'respect', 'nourish', 'choices', 'digital', 'aspirant', 'college', 'money', 'family', 'move', 'habits', 'focus'];
   var ADULT = ['burnout', 'couple', 'homeclimate', 'clarity', 'parent', 'balance', 'shift', 'encore', 'early', 'jobready', 'workplace', 'wheel'];
   var PRICES = {pass: ['All reports for 1 year', 3999, 1999], personality: ['Personality Compass report', 999, 499], disc: ['DISC report', 999, 499],
-    learnstyle: ['Learning Style report', 599, 299], calm: ['Calm Mind report', 799, 399], compass: ['Career Compass report', 2999, 1999]};
+    learnstyle: ['Learning Style report', 599, 299], calm: ['Calm Mind report', 799, 399], kys: ['Know Your Style learning hub', 1999, 999], compass: ['Career Compass report', 2999, 1999]};
   STUDENT.forEach(function (k) { PRICES[k] = PRICES[k] || ['Full report', 399, 199]; });
   ADULT.forEach(function (k) { PRICES[k] = PRICES[k] || ['Full report', 799, 399]; });
   var FREE = {schoolaudit: 1};
+  var INCLUDES = {kys: ['disc', 'learnstyle']}; /* buying the hub also opens these reports */
   var LS = 'bma-access';
   function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) {} }
@@ -26,7 +27,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
   function price(item) { return PRICES[item] || null; }
   function isFree(item) { return !!FREE[item] || !price(item); }
-  function unlocked(item) { if (isFree(item)) return true; var s = st; if (s.all && (!s.until || s.until > Date.now())) return true; return (s.items || []).indexOf(item) >= 0; }
+  function unlocked(item) { if (isFree(item)) return true; var s = st; if (s.all && (!s.until || s.until > Date.now())) return true; var its = s.items || []; if (its.indexOf(item) >= 0) return true; return its.some(function (k) { return (INCLUDES[k] || []).indexOf(item) >= 0; }); }
 
   // ---- login (shares the hub's Google login on this site) ----
   var fbP = null;
@@ -67,13 +68,13 @@
     var off = Math.round((1 - p[2] / p[1]) * 100);
     return '<span class="bma-tag"><s>' + inr(p[1]) + '</s> <b>' + inr(p[2]) + '</b> <em>' + off + '% ' + (hi() ? 'छूट' : 'off') + '</em></span>';
   }
-  function panel(item, title) {
+  function panel(item, title, copy) {
     var p = price(item), pp = price('pass'), H = hi();
     var t = function (en, h) { return H ? h : en; };
     var name = title || (p && p[0]) || 'Full report';
     return '<section class="bma-lock" data-bma-item="' + esc(item) + '" role="region" aria-label="' + esc(t('Unlock the full report', 'पूरी रिपोर्ट खोलें')) + '">' +
-      '<div class="bma-lock-h"><span aria-hidden="true">🔒</span><div><h3>' + esc(t('Your full report is ready', 'आपकी पूरी रिपोर्ट तैयार है')) + '</h3>' +
-      '<p>' + esc(t('Your score and any safety advice are above, free. Unlock the rest: your score in each area, what is driving it, your step-by-step plan, the 30-day tracker, ready scripts and the PDF.', 'आपका स्कोर और सुरक्षा सलाह ऊपर मुफ़्त है। बाकी खोलें: हर क्षेत्र का स्कोर, उसकी वजहें, कदम-दर-कदम योजना, 30-दिन का ट्रैकर, तैयार वाक्य और PDF।')) + '</p></div></div>' +
+      '<div class="bma-lock-h"><span aria-hidden="true">🔒</span><div><h3>' + esc(copy ? t(copy.h[0], copy.h[1]) : t('Your full report is ready', 'आपकी पूरी रिपोर्ट तैयार है')) + '</h3>' +
+      '<p>' + esc(copy ? t(copy.p[0], copy.p[1]) : t('Your score and any safety advice are above, free. Unlock the rest: your score in each area, what is driving it, your step-by-step plan, the 30-day tracker, ready scripts and the PDF.', 'आपका स्कोर और सुरक्षा सलाह ऊपर मुफ़्त है। बाकी खोलें: हर क्षेत्र का स्कोर, उसकी वजहें, कदम-दर-कदम योजना, 30-दिन का ट्रैकर, तैयार वाक्य और PDF।')) + '</p></div></div>' +
       '<div class="bma-buy"><div class="bma-opt"><b>' + esc(name) + '</b> ' + tag(item) + '<button type="button" class="bma-btn" data-bma-pay="' + esc(item) + '">' + esc(t('Pay', 'भुगतान करें')) + ' ' + inr(p[2]) + '</button></div>' +
       (pp && item !== 'pass' ? '<div class="bma-opt"><b>' + esc(t('All reports for 1 year', 'सभी रिपोर्ट 1 साल के लिए')) + '</b> ' + tag('pass') + '<button type="button" class="bma-btn ghost" data-bma-pay="pass">' + esc(t('Pay', 'भुगतान करें')) + ' ' + inr(pp[2]) + '</button></div>' : '') + '</div>' +
       '<div class="bma-pay" hidden></div>' +
@@ -137,6 +138,12 @@
     listeners.push(me);
     if (!st.t || Date.now() - st.t > 60000) refresh();
   }
+  /* For a whole page or course section: draw the lock panel inside el (copy = {h: [en, hi], p: [en, hi]}); onOpen runs once it is unlocked. */
+  function lock(el, item, title, copy, onOpen) {
+    if (!el) return; if (unlocked(item)) { onOpen && onOpen(); return; }
+    el.innerHTML = panel(item, title, copy); bindPanel(el.firstChild, item, function () { onOpen && onOpen(); });
+    if (!st.t || Date.now() - st.t > 60000) refresh();
+  }
   /* For pages that redraw themselves: lock the report whenever it appears.
      o = {item, sel, when: () => true when the report is on screen, keep: (child, i) => true to keep visible, title} */
   function auto(o) {
@@ -151,11 +158,11 @@
   }
   var css = document.createElement('style');
   css.textContent = '.bma-hidden{display:none!important}.bma-lock{border:2px solid #2E7D7A;border-radius:22px;background:#F6FBF9;padding:20px 22px;margin:16px 0}.bma-lock-h{display:flex;gap:12px;align-items:flex-start}.bma-lock-h span{font-size:28px;line-height:1}.bma-lock h3{margin:0 0 4px}.bma-lock p{margin:.3em 0}' +
-    '.bma-buy{display:grid;gap:10px;margin:14px 0}.bma-opt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid rgba(31,59,69,.14);border-radius:16px;padding:12px 14px}.bma-opt b{flex:1 1 180px}' +
+    '.bma-buy{display:grid;gap:10px;margin:14px 0}.bma-opt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid rgba(31,59,69,.14);border-radius:16px;padding:12px 14px}.bma-opt>b{flex:1 1 180px}' +
     '.bma-tag{display:inline-flex;gap:6px;align-items:baseline;font-size:15px}.bma-tag s{color:#7a8a8f}.bma-tag b{font-size:18px;color:#1F3B45}.bma-tag em{font-style:normal;background:#F2C4A0;color:#5a2d0c;border-radius:999px;padding:2px 8px;font-size:12.5px;font-weight:700}.bma-free{background:#EAF5F0;color:#1d5c3f;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}' +
     '.bma-btn{display:inline-block;background:#2E7D7A;color:#fff!important;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:42px}.bma-btn.ghost{background:#fff;color:#2E7D7A!important;border:1.5px solid #2E7D7A}' +
     '.bma-code{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:10px 0 4px}.bma-code input{display:block;margin-top:4px;padding:10px 12px;border-radius:12px;border:1px solid rgba(31,59,69,.25);font:inherit;min-width:220px;text-transform:uppercase}' +
     '.bma-msg{font-weight:600;color:#1F3B45;min-height:1.2em}.bma-small{font-size:14.5px;color:#4F6268}.bma-link{background:none;border:0;color:#2E7D7A;text-decoration:underline;font:inherit;cursor:pointer;padding:0}.bma-pay{background:#fff;border-radius:14px;padding:6px 14px;border:1px dashed #2E7D7A}.bma-pay ol{margin:8px 0;padding-left:20px}.bma-pay li{margin:8px 0}';
   document.head.appendChild(css);
-  window.BMAAccess = {gate: gate, auto: auto, tag: tag, price: price, unlocked: unlocked, refresh: refresh, isFree: isFree, prices: function () { return PRICES; }, state: function () { return st; }, onChange: function (f) { listeners.push(f); }};
+  window.BMAAccess = {gate: gate, auto: auto, lock: lock, tag: tag, price: price, unlocked: unlocked, refresh: refresh, isFree: isFree, prices: function () { return PRICES; }, state: function () { return st; }, onChange: function (f) { listeners.push(f); }};
 })();
